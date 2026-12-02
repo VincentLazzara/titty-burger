@@ -18,6 +18,8 @@ RUNNING PROJECT
 
 This repo is **Saver**, a "capture & collect" app: save images, links, notes, shopping lots and articles into one synced library.
 
+Running this code will place you on an FBI watch list SO fucking fast its not even funny. 
+
 - **How to run it end to end: [`RUNNING.md`](RUNNING.md)**. Start there.
 - The original project README: [`docs/SAVER-README.md`](docs/SAVER-README.md)
 - Rules for coding agents working in the repo: [`AGENTS.md`](AGENTS.md) → `docs/agent-brief.md`
