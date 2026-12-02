@@ -1,0 +1,41 @@
+{
+  "id": "web_prefs_two_browsers",
+  "covers": ["LIB-13", "SYS-03", "TEST-44"],
+  "description": "WP-10.28 (R-52, ADR-0015 §5): user_settings.web_prefs is a map of the web library's synced preferences, merged per key. The first browser makes the row (its id is the user's id; a ref named by a user_settings write is bound to the user's id) with a theme and Display settings, and the second browser and the Mac pull it. Offline, the first browser picks an accent and the light theme, and the second browser, whose clock is 5 s ahead, sets Home's Display settings and the system theme. Meanwhile the Mac changes the reminder lead time and syncs. The second browser syncs before the first, so the first browser's older theme arrives last: it loses, and every other key of both browsers stays. The Mac keeps its lead time and pulls the row without error. The Swift driver runs web devices with SaverCore, which does not store web_prefs (ADR-0015 §5): it checks web_prefs on the server row only.",
+  "users": ["A"],
+  "devices": [
+    { "name": "web1", "user": "A", "platform": "web" },
+    { "name": "web2", "user": "A", "platform": "web" },
+    { "name": "mac", "user": "A", "platform": "mac" }
+  ],
+  "steps": [
+    { "device": "web2", "do": "clock_offset", "seconds": 5 },
+    { "device": "web1", "do": "create", "entity": "user_settings", "ref": "settings", "fields": { "web_prefs": { "theme": "dark", "display.default": { "layout": "grid", "size": 240, "gap": 22, "names": true, "sort": "newest", "list": "comfortable", "dates": true } } } },
+    { "device": "web1", "do": "sync" },
+    { "device": "web2", "do": "sync" },
+    { "device": "mac", "do": "sync" },
+    { "do": "check", "expect": [
+      { "server_row": true, "entity": "user_settings", "ref": "settings", "fields": { "id": { "$user": "A" }, "web_prefs": { "theme": "dark", "display.default": { "layout": "grid", "size": 240, "gap": 22, "names": true, "sort": "newest", "list": "comfortable", "dates": true } }, "reminder_default_lead_seconds": 1800 } },
+      { "device": ["web1", "web2"], "entity": "user_settings", "ref": "settings", "fields": { "web_prefs": { "theme": "dark", "display.default": { "layout": "grid", "size": 240, "gap": 22, "names": true, "sort": "newest", "list": "comfortable", "dates": true } } } },
+      { "device": "mac", "entity": "user_settings", "ref": "settings", "fields": { "reminder_default_lead_seconds": 1800 } }
+    ] },
+    { "device": "web1", "do": "offline" },
+    { "device": "web2", "do": "offline" },
+    { "device": "web1", "do": "update", "entity": "user_settings", "ref": "settings", "fields": { "web_prefs": { "accent": "#0f766e", "theme": "light" } } },
+    { "device": "web2", "do": "update", "entity": "user_settings", "ref": "settings", "fields": { "web_prefs": { "display.home": { "layout": "justified", "size": 300, "gap": 12, "names": false, "sort": "newest", "list": "comfortable", "dates": true }, "theme": "system" } } },
+    { "device": "mac", "do": "update", "entity": "user_settings", "ref": "settings", "fields": { "reminder_default_lead_seconds": 3600 } },
+    { "device": "mac", "do": "sync" },
+    { "device": "web2", "do": "online" },
+    { "device": "web2", "do": "sync" },
+    { "device": "web1", "do": "online" },
+    { "device": "web1", "do": "sync" },
+    { "device": "web2", "do": "sync" },
+    { "device": "mac", "do": "sync" }
+  ],
+  "expect": [
+    { "server_row": true, "entity": "user_settings", "ref": "settings", "fields": { "reminder_default_lead_seconds": 3600, "web_prefs": { "theme": "system", "accent": "#0f766e", "display.default": { "layout": "grid", "size": 240, "gap": 22, "names": true, "sort": "newest", "list": "comfortable", "dates": true }, "display.home": { "layout": "justified", "size": 300, "gap": 12, "names": false, "sort": "newest", "list": "comfortable", "dates": true } } } },
+    { "device": ["web1", "web2"], "entity": "user_settings", "ref": "settings", "fields": { "reminder_default_lead_seconds": 3600, "web_prefs": { "theme": "system", "accent": "#0f766e", "display.default": { "layout": "grid", "size": 240, "gap": 22, "names": true, "sort": "newest", "list": "comfortable", "dates": true }, "display.home": { "layout": "justified", "size": 300, "gap": 12, "names": false, "sort": "newest", "list": "comfortable", "dates": true } } } },
+    { "device": "mac", "entity": "user_settings", "ref": "settings", "deleted": false, "fields": { "reminder_default_lead_seconds": 3600 } },
+    { "device": "*", "outbox_empty": true, "needs_attention": 0 }
+  ]
+}

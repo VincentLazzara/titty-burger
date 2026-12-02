@@ -1,0 +1,63 @@
+{
+  "description": "Recorded 2026-10-12 21:15 UTC. The S5 live lot after its sale on 2026-10-07: /item/241113952_… redirects to this /price-result/ page. The state has isSold, salePrice 3900 and catalogStatus done; the rendered page hides the realized price ('Unlock'). The page has no catalog entry, so the buyer's premium is unknown, and no Product JSON-LD, so condition is unknown.",
+  "url": "https://www.liveauctioneers.com/price-result/rookwood-standard-glaze-pitcher-native-american-by-artus-van-briggle-1889/",
+  "time_zone": "America/New_York",
+  "expected": {
+    "site": "liveauctioneers",
+    "kind": "auction",
+    "url": "https://www.liveauctioneers.com/price-result/rookwood-standard-glaze-pitcher-native-american-by-artus-van-briggle-1889/",
+    "listing_id": "241113952",
+    "title": "Rookwood Standard glaze pitcher, Native American by Artus Van Briggle, 1889.",
+    "images": [
+      "https://p1.liveauctioneers.com/6489/432224/241113952_1_x.jpg?quality=70&version=1789759739",
+      "https://p1.liveauctioneers.com/6489/432224/241113952_2_x.jpg?quality=70&version=1789759739",
+      "https://p1.liveauctioneers.com/6489/432224/241113952_3_x.jpg?quality=70&version=1789759739",
+      "https://p1.liveauctioneers.com/6489/432224/241113952_4_x.jpg?quality=70&version=1789759739",
+      "https://p1.liveauctioneers.com/6489/432224/241113952_5_x.jpg?quality=70&version=1789759739",
+      "https://p1.liveauctioneers.com/6489/432224/241113952_6_x.jpg?quality=70&version=1789759739"
+    ],
+    "price": null,
+    "shop": "Caza Sikes",
+    "condition": null,
+    "variant": null,
+    "category": "Home & Décor > Tableware & Barware > Serveware > Jugs, Carafes & Pitchers",
+    "auction": {
+      "kind": "live",
+      "house": "Caza Sikes",
+      "auction_title": "Fall 2026: Rookwood + Art Pottery",
+      "lot_number": "0128",
+      "starts_at": "2026-10-07T14:00:00Z",
+      "ends_at": null,
+      "tz_assumed": false,
+      "current_bid": {
+        "amount": 3900,
+        "currency": "USD"
+      },
+      "starting_bid": {
+        "amount": 1500,
+        "currency": "USD"
+      },
+      "bid_count": 26,
+      "estimate_low": {
+        "amount": 3000,
+        "currency": "USD"
+      },
+      "estimate_high": {
+        "amount": 5000,
+        "currency": "USD"
+      },
+      "buyers_premium_pct": null,
+      "pickup_location": "Cincinnati, OH 45209, US",
+      "status": "closed",
+      "parent_url": "https://www.liveauctioneers.com/catalog/432224/"
+    },
+    "source": "adapter:liveauctioneers",
+    "missing": [
+      "price",
+      "condition",
+      "variant",
+      "auction.ends_at",
+      "auction.buyers_premium_pct"
+    ]
+  }
+}

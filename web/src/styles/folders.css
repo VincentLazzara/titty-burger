@@ -1,0 +1,576 @@
+/*
+ * The folder stack (WP-10.62, ui/home/FolderStack.tsx): flat colored folders with a tab on the
+ * top-left edge, overlapping in rows like papers in a drawer. A row's folders are all the same
+ * height; each row after the first starts `--pitch` below the one before, so it covers that row's
+ * lower part and leaves its tab, count, name (and chips, and on touch its pictures) in view: the
+ * pitch grows by the chips' and the pictures' rows when the stack has them, and `--hidden`, the
+ * part a later row covers, stays. The last row covers nothing: its folders stand `--foot` below
+ * the pitch, not a whole `--hidden`. Every folder also reaches down under the later rows to the
+ * stack's foot (`.folder-under`, `--below` rows), so a gap between two folders of a row shows the
+ * folder behind it, never the page; the reach is the folder's sibling on its slot, so it neither
+ * lifts nor tilts with it, and takes no pointer, so a gap wakes nothing. Later rows lie on top
+ * (their z-index); the folder under the pointer, or under dragged items (R-28), rises and fans its
+ * pictures from behind its front; keyboard focus brings its whole row forward. No borders or
+ * shadows at rest.
+ */
+.folders {
+  --pitch-base: 120px;
+  --hidden: 116px;
+  --kids-h: 0px;
+  --thumbs-h: 0px;
+  --pitch: calc(var(--pitch-base) + var(--kids-h) + var(--thumbs-h));
+  --folder-h: calc(var(--pitch) + var(--hidden));
+  /* How far the last row's folders stand below the pitch: a short foot under the words. */
+  --foot: 28px;
+  --tab-h: 30px;
+  /* How far the fan rises above a folder's front: never past the top third of the folder
+     behind (lift 7px and the turned corners included). */
+  --fan-rise: calc(var(--tab-h) + 6px + var(--pitch) / 3 - 15px);
+  position: relative;
+  padding-top: calc(var(--pitch) / 3 + 6px);
+  padding-bottom: 6px;
+  /* Room for the focus ring inside the clip, the stack still flush with the column. */
+  padding-inline: 8px;
+  margin-inline: -8px;
+  /* The fan never makes the page scroll sideways. */
+  overflow-x: clip;
+}
+.folders.is-single {
+  --pitch-base: 96px;
+  --hidden: 80px;
+  --foot: 22px;
+  --tab-h: 24px;
+}
+.folders[data-kids] {
+  --kids-h: 32px;
+}
+.folders[data-thumbs] {
+  --thumbs-h: 46px;
+}
+.folders.is-single[data-thumbs] {
+  --thumbs-h: 40px;
+}
+
+.folders-row {
+  /* This row's folder height: a later row covers all but the pitch, so only the last is shorter. */
+  --h: var(--folder-h);
+  position: relative;
+  display: flex;
+  gap: 10px;
+  perspective: 1200px;
+}
+.folders-row:last-child {
+  --h: calc(var(--pitch) + var(--foot));
+}
+.folders-row + .folders-row {
+  margin-top: calc(var(--pitch) - var(--folder-h));
+}
+.folders-row:has(:focus-visible) {
+  /* Above every row: --front is the row count plus one (FolderStack). */
+  z-index: var(--front, 999) !important;
+}
+/* A row brought forward would lay its reach over the rows in front of it. */
+.folders-row:has(:focus-visible) .folder-under {
+  display: none;
+}
+
+.folder-slot {
+  position: relative;
+  flex-grow: 0;
+  flex-shrink: 0;
+  min-width: 0;
+  /* The words size to the folder's width (cqi). */
+  container-type: inline-size;
+}
+.folder-slot:has(.is-active) {
+  z-index: 2;
+}
+
+.folder {
+  position: relative;
+  z-index: 1;
+  display: block;
+  height: var(--h);
+  isolation: isolate;
+  color: var(--folder-ink);
+  text-decoration: none;
+  transform-origin: 50% 100%;
+  transition:
+    transform var(--dur-slow) var(--ease-out),
+    filter var(--dur-slow) var(--ease-out);
+  -webkit-tap-highlight-color: transparent;
+  /* The box is not the folder: beside the tab it shows the folder behind. Only the link (cut to
+     the folder's outline) and the chips take the pointer, so what shows is what a point wakes. */
+  pointer-events: none;
+}
+.folder.is-active {
+  transform: translateY(-7px);
+}
+.folder.is-tilt.is-active {
+  transform: translateY(-7px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition:
+    transform var(--dur-fast) var(--ease-out),
+    filter var(--dur-slow) var(--ease-out);
+}
+/* The folder's link covers it, under its words and chips, cut to the tab, its slant and the body
+   (the slant's ends, approximately: tab-w + 0.3 tab-h at the top, + 0.8 tab-h at the body). */
+.folder-link {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  border-radius: 5px;
+  outline: none;
+  pointer-events: auto;
+  clip-path: polygon(
+    0 0,
+    calc(var(--tab-w, 40%) + var(--tab-h) * 0.3) 0,
+    calc(var(--tab-w, 40%) + var(--tab-h) * 0.8) var(--tab-h),
+    100% var(--tab-h),
+    100% 100%,
+    0 100%
+  );
+  -webkit-tap-highlight-color: transparent;
+}
+/* The focus ring, round the folder's box as before: drawn by the folder, outside the link's cut. */
+.folder:has(> .folder-link:focus-visible)::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  border-radius: 5px;
+  outline: 2.5px solid var(--page-accent, var(--accent));
+  outline-offset: 4px;
+  pointer-events: none;
+}
+
+/* Every other folder goes grey while one is under the pointer or focused. */
+.folders[data-active] .folder:not(.is-active) {
+  filter: grayscale(1);
+}
+
+/* -- the shape ---------------------------------------------------------------------------------- */
+
+.folder-shape {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  transition: filter var(--dur-slow) var(--ease-out);
+}
+.folder.is-active .folder-shape {
+  filter: drop-shadow(0 12px 22px rgb(20 24 30 / 0.16));
+}
+.folder-tab {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: var(--tab-w, 40%);
+  height: calc(var(--tab-h) + 1px);
+  background: var(--fill);
+  border-radius: 4px 0 0 0;
+}
+/* The tab's right edge: a slant that eases into the folder's top, drawn at the tab's height. */
+.folder-tab-slant {
+  position: absolute;
+  top: 0;
+  left: calc(100% - 1px);
+  width: calc(var(--tab-h) * 1.25);
+  height: calc(var(--tab-h) + 1px);
+  overflow: visible;
+  fill: var(--fill);
+}
+.folder-body {
+  position: absolute;
+  top: var(--tab-h);
+  right: 0;
+  bottom: 0;
+  left: 0;
+  background: var(--fill);
+  border-radius: 0 4px 3px 3px;
+}
+/* The folder's reach under the later rows, to the stack's foot: only a row gap in front shows it.
+   A sibling of the folder on its slot, behind it, from 12px above its foot (more than the lift)
+   to the stack's foot ((--below + 1) pitches and the last row's foot below the row's top): it
+   stays down when the folder lifts or tilts, so the foot stays one straight edge, and the pointer
+   goes through it, so a gap neither wakes nor turns a folder. */
+.folder-under {
+  position: absolute;
+  z-index: 0;
+  top: calc(var(--h) - 12px);
+  right: 0;
+  left: 0;
+  height: calc((var(--below, 0) + 1) * var(--pitch) + var(--foot) - var(--h) + 12px);
+  background: var(--fill);
+  border-radius: 0 0 3px 3px;
+  pointer-events: none;
+}
+/* The tilt's light, following the pointer over the folder's front. */
+.folder-gloss {
+  position: absolute;
+  top: var(--tab-h);
+  right: 0;
+  bottom: 0;
+  left: 0;
+  border-radius: 0 4px 3px 3px;
+  background: radial-gradient(
+    circle at var(--mx, 50%) var(--my, 30%),
+    rgb(255 255 255 / 0.3),
+    transparent 58%
+  );
+  opacity: 0;
+  transition: opacity var(--dur) var(--ease-out);
+  pointer-events: none;
+}
+.folder.is-active .folder-gloss {
+  opacity: 1;
+}
+:root[data-theme='dark'] .folder-gloss {
+  background: radial-gradient(
+    circle at var(--mx, 50%) var(--my, 30%),
+    rgb(255 255 255 / 0.12),
+    transparent 58%
+  );
+}
+
+/* -- the words ---------------------------------------------------------------------------------- */
+
+/* The words lie over the link but let the pointer through to it; only the chips take it. */
+.folder-count {
+  position: absolute;
+  z-index: 4;
+  top: 0;
+  left: 16px;
+  display: flex;
+  align-items: center;
+  max-width: calc(var(--tab-w, 40%) + var(--tab-h) * 0.5 - 16px);
+  height: var(--tab-h);
+  overflow: hidden;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  color: var(--folder-soft);
+  pointer-events: none;
+}
+/* A long count ("1,234 items · Smart space" on a phone) ends in an ellipsis on the tab. */
+.folder-count-text {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.folder-content {
+  position: absolute;
+  z-index: 4;
+  top: calc(var(--tab-h) + 9px);
+  right: 18px;
+  left: 18px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  pointer-events: none;
+}
+.folder-name {
+  display: block;
+  max-width: 100%;
+  min-width: 0;
+  margin-left: -0.045em;
+  padding-bottom: 0.1em;
+  overflow: hidden;
+  font-family: var(--font-ui);
+  font-size: clamp(30px, 14cqi, 64px);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.055em;
+  text-overflow: ellipsis;
+  text-transform: lowercase;
+  white-space: nowrap;
+}
+.is-single .folder-content {
+  top: calc(var(--tab-h) + 8px);
+  right: 14px;
+  left: 14px;
+}
+.is-single .folder-count {
+  left: 13px;
+}
+
+/* A folder's subcollections (All collections): small outlined chips, each its own link. */
+.folder-kids {
+  display: flex;
+  max-width: 100%;
+  min-width: 0;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.folder-kids > li {
+  display: flex;
+  min-width: 0;
+}
+.folder-kid {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  height: 24px;
+  padding: 0 9px;
+  border-radius: 999px;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--folder-ink) 32%, transparent);
+  font-family: var(--font-ui);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1;
+  white-space: nowrap;
+  color: var(--folder-ink);
+  text-decoration: none;
+  pointer-events: auto;
+  transition:
+    background-color var(--dur-fast) var(--ease-out),
+    box-shadow var(--dur-fast) var(--ease-out);
+}
+a.folder-kid:hover {
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--folder-ink) 60%, transparent);
+}
+a.folder-kid:focus-visible {
+  outline: 2px solid var(--folder-ink);
+  outline-offset: 2px;
+}
+.folder-kid-name {
+  min-width: 0;
+  max-width: 14ch;
+  /* Room for descenders inside the clip. */
+  padding-block: 2px;
+  line-height: 1.2;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.folder-kid-count,
+.folder-kid.is-more {
+  flex: none;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 400;
+  color: var(--folder-soft);
+}
+.folder-kid.is-more {
+  box-shadow: none;
+  padding: 0 4px;
+  pointer-events: none;
+}
+
+/* Touch: a strip of the newest pictures under the name, in place of the fan. */
+.folder-thumbs {
+  display: flex;
+  gap: 5px;
+}
+.folder-thumb {
+  display: block;
+  width: 34px;
+  height: 34px;
+  padding: 2px;
+  border-radius: 4px;
+  background: #fbfaf7;
+  box-shadow: 0 1px 2px rgb(20 24 30 / 0.16);
+}
+:root[data-theme='dark'] .folder-thumb {
+  background: #e7e3da;
+}
+.is-single .folder-thumb {
+  width: 30px;
+  height: 30px;
+}
+.is-single .folder-name {
+  font-size: clamp(28px, 11.5cqi, 44px);
+}
+
+/* -- the fan ------------------------------------------------------------------------------------ */
+
+.folder-fan {
+  position: absolute;
+  z-index: 0;
+  top: calc(var(--tab-h) + 6px);
+  right: 14%;
+  width: clamp(72px, 26cqi, 128px);
+  aspect-ratio: 4 / 5;
+  pointer-events: none;
+  /* Never below the folder's own foot (the last row's folders are short): free above and aside. */
+  clip-path: inset(-100vh -100vw calc(100% + var(--tab-h) + 6px - var(--h)) -100vw);
+}
+.folder-pic {
+  position: absolute;
+  inset: 0;
+  padding: 3px;
+  border-radius: 5px;
+  background: #fbfaf7;
+  box-shadow:
+    0 1px 2px rgb(20 24 30 / 0.14),
+    0 10px 22px -10px rgb(20 24 30 / 0.38);
+  opacity: 0;
+  transform: translate(var(--x, 0%), 30%);
+  transform-origin: 50% 100%;
+  transition:
+    transform var(--dur-slow) var(--ease-spring) var(--delay, 0ms),
+    opacity var(--dur-fast) var(--ease-out) var(--delay, 0ms);
+}
+:root[data-theme='dark'] .folder-pic {
+  background: #e7e3da;
+}
+/* A fan mounts on the first hover, already active: it rises in rather than popping. */
+@keyframes folder-pic-in {
+  from {
+    opacity: 0;
+    transform: translate(var(--x, 0%), 30%);
+  }
+}
+.folder.is-active .folder-pic {
+  animation: folder-pic-in var(--dur-slow) var(--ease-spring) var(--delay, 0ms) backwards;
+  opacity: 1;
+  transform: translate(var(--x, 0%), calc(-1 * var(--fan-rise))) rotate(var(--r, 0deg));
+}
+
+/* -- dragged items (R-28) ---------------------------------------------------------------------- */
+
+/* Over a folder the items lift it as the pointer does and ring its shape in the collection's
+   accent, as they ring a pile; the generic target's wash and inset ring (stacks.css) would paint
+   the folder's whole box, tab corner and all, so they are off here. A chip keeps the generic one. */
+.folder[data-drop-target='collection'] {
+  transition:
+    transform var(--dur-slow) var(--ease-out),
+    filter var(--dur-slow) var(--ease-out);
+}
+.folder[data-drop-target='collection'][data-drop-over] {
+  background-color: transparent;
+  box-shadow: none;
+  transform: translateY(-7px);
+}
+.folder[data-drop-over] .folder-shape {
+  --ring: var(--drop-accent, var(--folder-ink));
+  filter: drop-shadow(2px 0 0 var(--ring)) drop-shadow(-2px 0 0 var(--ring))
+    drop-shadow(0 2px 0 var(--ring)) drop-shadow(0 -2px 0 var(--ring));
+}
+.folder-slot:has([data-drop-over]) {
+  z-index: 2;
+}
+
+/* With reduced motion only the color changes: no lift, tilt or fan (the fan is not drawn). */
+.folders[data-reduced] .folder,
+.folders[data-reduced] .folder.is-active,
+.folders[data-reduced] .folder[data-drop-target='collection'][data-drop-over] {
+  transform: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .folder,
+  .folder.is-active,
+  .folder.is-tilt.is-active,
+  .folder[data-drop-target='collection'][data-drop-over] {
+    transform: none;
+  }
+  .folder-pic {
+    display: none;
+  }
+}
+
+/* -- All collections' Piles / Folders switch: its checked option filled, as on a collection
+   page's header (the page's --surface, styles.css .page-doc[data-colors]). */
+.folders-switch {
+  --surface: color-mix(in srgb, var(--bg) 50%, white);
+}
+.folders-switch.is-dark {
+  --surface: color-mix(in srgb, var(--bg) 88%, white);
+}
+
+/* -- Customize › Subcollections: the choices' small pictures ------------------------------------- */
+
+.children-look-art,
+.children-hover-art {
+  position: relative;
+  display: block;
+  width: 44px;
+  height: 30px;
+}
+/* Cards: two cards side by side. */
+.children-look-art[data-look='cards']::before,
+.children-look-art[data-look='cards']::after {
+  content: '';
+  position: absolute;
+  top: 5px;
+  width: 20px;
+  height: 20px;
+  border-radius: 4px;
+  background: color-mix(in srgb, currentColor 34%, transparent);
+}
+.children-look-art[data-look='cards']::before {
+  left: 1px;
+}
+.children-look-art[data-look='cards']::after {
+  right: 1px;
+}
+/* Folders: two tabbed folders, the front one lower. */
+.children-look-art[data-look='folders']::before,
+.children-look-art[data-look='folders']::after {
+  content: '';
+  position: absolute;
+  left: 2px;
+  right: 2px;
+  height: 18px;
+  border-radius: 0 4px 4px 4px;
+  clip-path: polygon(0 0, 42% 0, 52% 4px, 100% 4px, 100% 100%, 0 100%);
+}
+.children-look-art[data-look='folders']::before {
+  top: 2px;
+  background: #f0ee9a;
+}
+.children-look-art[data-look='folders']::after {
+  top: 11px;
+  background: #ffadb5;
+}
+.children-palette-art {
+  display: flex;
+  height: 30px;
+  align-items: flex-end;
+}
+.children-palette-art i {
+  width: 14px;
+  height: 22px;
+  margin-left: -4px;
+  border-radius: 3px 3px 4px 4px;
+  background: var(--fill);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--ink) 8%, transparent);
+}
+.children-palette-art i:first-child {
+  margin-left: 0;
+  height: 18px;
+}
+.children-palette-art i:last-child {
+  height: 26px;
+}
+/* Lift: a folder raised off its line; tilt: the same folder turned. */
+.children-hover-art::before {
+  content: '';
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  top: 6px;
+  height: 18px;
+  border-radius: 0 4px 4px 4px;
+  background: color-mix(in srgb, currentColor 38%, transparent);
+  clip-path: polygon(0 0, 42% 0, 52% 4px, 100% 4px, 100% 100%, 0 100%);
+}
+.children-hover-art::after {
+  content: '';
+  position: absolute;
+  left: 6px;
+  right: 6px;
+  bottom: 2px;
+  height: 1.5px;
+  border-radius: 1px;
+  background: color-mix(in srgb, currentColor 30%, transparent);
+}
+.children-hover-art[data-hover='lift']::before {
+  top: 3px;
+}
+.children-hover-art[data-hover='tilt']::before {
+  transform: perspective(60px) rotateY(-24deg) rotateX(10deg);
+}

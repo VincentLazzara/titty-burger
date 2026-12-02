@@ -1,0 +1,16 @@
+{
+  "name": "saver-spike-s1",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Spike S1: Firefox Google sign-in through Supabase PKCE. Throwaway.",
+  "scripts": {
+    "build": "node build.mjs"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "2.117.2"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  }
+}

@@ -1,0 +1,76 @@
+# Spike S3 project. Generate with ./gen.sh (reads BUNDLE_PREFIX and APPLE_TEAM_ID from .env.local).
+# Bundle ids are the real ones from docs/ops/signing-and-distribution.md.
+name: S3
+options:
+  deploymentTarget:
+    iOS: "17.0"
+packages:
+  S3Core:
+    path: Packages/S3Core
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    DEVELOPMENT_TEAM: ${APPLE_TEAM_ID}
+    MARKETING_VERSION: "0.0.1"
+    CURRENT_PROJECT_VERSION: "1"
+    CODE_SIGN_STYLE: Automatic
+    S3_APP_GROUP: group.${BUNDLE_PREFIX}
+targets:
+  S3Host:
+    type: application
+    platform: iOS
+    sources: [S3Host]
+    dependencies:
+      - package: S3Core
+      - target: S3Share
+        embed: true
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: ${BUNDLE_PREFIX}.ios
+        CODE_SIGN_ENTITLEMENTS: S3Host/S3Host.entitlements
+        TARGETED_DEVICE_FAMILY: "1"
+    info:
+      path: S3Host/Info.plist
+      properties:
+        CFBundleDisplayName: S3 Share Spike
+        UILaunchScreen: {}
+        S3AppGroup: $(S3_APP_GROUP)
+        NSLocalNetworkUsageDescription: The spike uploads test files to a receiver on your Mac.
+        NSAppTransportSecurity:
+          NSAllowsLocalNetworking: true
+        UIFileSharingEnabled: true
+        ITSAppUsesNonExemptEncryption: false
+    entitlements:
+      path: S3Host/S3Host.entitlements
+      properties:
+        com.apple.security.application-groups: [$(S3_APP_GROUP)]
+  S3Share:
+    type: app-extension
+    platform: iOS
+    sources: [S3Share]
+    dependencies:
+      - package: S3Core
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: ${BUNDLE_PREFIX}.ios.share
+        CODE_SIGN_ENTITLEMENTS: S3Share/S3Share.entitlements
+        TARGETED_DEVICE_FAMILY: "1"
+    info:
+      path: S3Share/Info.plist
+      properties:
+        CFBundleDisplayName: S3 Spike
+        S3AppGroup: $(S3_APP_GROUP)
+        NSAppTransportSecurity:
+          NSAllowsLocalNetworking: true
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.share-services
+          NSExtensionPrincipalClass: $(PRODUCT_MODULE_NAME).ShareViewController
+          NSExtensionAttributes:
+            NSExtensionActivationRule:
+              NSExtensionActivationSupportsImageWithMaxCount: 1
+              NSExtensionActivationSupportsMovieWithMaxCount: 1
+              NSExtensionActivationSupportsFileWithMaxCount: 1
+    entitlements:
+      path: S3Share/S3Share.entitlements
+      properties:
+        com.apple.security.application-groups: [$(S3_APP_GROUP)]

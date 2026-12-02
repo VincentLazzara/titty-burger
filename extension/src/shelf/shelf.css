@@ -1,0 +1,84 @@
+/* The drop shelf: a strip along one edge of the page (content/drop/shelf.ts sizes and places the
+   frame), with the Saver mark and Saver's accent. In a tall strip the mark sits over the label;
+   in the bottom strip, beside it. */
+:root {
+  color-scheme: light dark;
+  --text: #1c1c1e;
+  --surface: #ffffff;
+  --accent: #ec5b2a;
+  --accent-surface: #fdebe3;
+  --line: color-mix(in srgb, var(--accent) 55%, #8e8e93);
+  --error: #b3261e;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --text: #f2f2f7;
+    --surface: #2c2c2e;
+    --accent: #f2683a;
+    --accent-surface: #4a2416;
+    --error: #ff8a80;
+  }
+}
+html,
+body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  background: color-mix(in srgb, var(--accent) 6%, var(--surface));
+}
+body {
+  box-sizing: border-box;
+  padding: 8px;
+}
+.shelf {
+  box-sizing: border-box;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 6px;
+  font:
+    600 12.5px/1.3 system-ui,
+    -apple-system,
+    'Segoe UI',
+    sans-serif;
+  text-align: center;
+  overflow-wrap: break-word;
+  color: var(--text);
+  border: 2px dashed var(--line);
+  border-radius: 14px;
+  transition:
+    border-color 120ms,
+    background 120ms;
+}
+@media (min-aspect-ratio: 2/1) {
+  .shelf {
+    flex-direction: row;
+    gap: 10px;
+    font-size: 13.5px;
+  }
+}
+.shelf[data-phase='over'] {
+  border-style: solid;
+  border-color: var(--accent);
+  background: var(--accent-surface);
+}
+.shelf[data-phase='saving'],
+.shelf[data-phase='done'] {
+  border-style: solid;
+}
+.shelf[data-result='failed'] {
+  color: var(--error);
+}
+.mark {
+  flex: none;
+  width: 32px;
+  height: 32px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .shelf {
+    transition: none;
+  }
+}

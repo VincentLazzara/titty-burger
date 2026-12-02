@@ -1,0 +1,41 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "%@ does not work. %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ does not work. %2$@"
+          }
+        }
+      }
+    },
+    "Allow Saver in System Settings > General > Login Items to open it at login." : {},
+    "Another app uses this shortcut. Choose another one." : {},
+    "Key %lld" : {},
+    "Open Login Items Settings" : {},
+    "Open Saver at login" : {},
+    "Press %@ now. If nothing happens, another app is using this shortcut." : {},
+    "Quick capture" : {},
+    "Quick note" : {},
+    "Record shortcut" : {},
+    "Saver already uses this shortcut for %@." : {},
+    "Saver cannot use this shortcut (error %lld). Choose another one." : {},
+    "Saver could not turn off Open at login. Try again." : {},
+    "Saver could not turn on Open at login. Try again." : {},
+    "Saver did not receive the shortcut. Another app is probably using it. Choose another one." : {},
+    "Saver received the shortcut. It works." : {},
+    "Shortcuts" : {},
+    "Shortcuts work in every app while Saver is open. They are saved on this Mac only." : {},
+    "Snip" : {},
+    "Space" : {},
+    "Test shortcut" : {},
+    "Type a shortcut" : {},
+    "Type the new shortcut. Press Delete to turn it off, or Escape to stop." : {},
+    "Use at least one of Command, Option or Control. You can use F1 to F20 without them." : {},
+    "Use default" : {},
+    "macOS uses this shortcut. Choose another one, or turn it off in System Settings > Keyboard > Keyboard Shortcuts." : {}
+  },
+  "version" : "1.0"
+}

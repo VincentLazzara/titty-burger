@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title data-i18n="panelTitle"></title>
+    <link rel="stylesheet" href="../ui/ui.css" />
+    <link rel="stylesheet" href="./panel.css" />
+    <script type="module" src="./panel.ts"></script>
+  </head>
+  <body>
+    <main class="note">
+      <h1 data-i18n="noteHeading"></h1>
+      <section id="page" class="page">
+        <div id="page-title" class="page-title"></div>
+        <div id="page-url" class="page-url"></div>
+        <p id="page-none" class="help" hidden></p>
+      </section>
+      <p id="other-tab" class="notice" hidden></p>
+      <div id="format-bar" class="format-bar" role="toolbar">
+        <button type="button" data-format="heading"></button>
+        <button type="button" data-format="bold"></button>
+        <button type="button" data-format="italic"></button>
+        <button type="button" data-format="bullets"></button>
+        <button type="button" data-format="numbers"></button>
+        <button type="button" data-format="link"></button>
+        <button type="button" data-format="code"></button>
+      </div>
+      <textarea id="editor" data-i18n-placeholder="notePlaceholder" spellcheck="true"></textarea>
+      <p id="status" class="status" role="status" aria-live="polite"></p>
+      <div class="row actions">
+        <button id="save" type="button" class="primary" data-i18n="noteSave"></button>
+        <button id="cancel" type="button" data-i18n="noteCancel"></button>
+      </div>
+      <details id="drafts" class="drafts" hidden>
+        <summary id="drafts-summary"></summary>
+        <ul id="drafts-list" class="plain"></ul>
+      </details>
+      <section class="drop-area" aria-labelledby="drop-heading">
+        <div class="drop-box">
+          <svg
+            class="drop-icon"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M12 4v11" />
+            <path d="m7.5 10.5 4.5 4.5 4.5-4.5" />
+            <path d="M5 19h14" />
+          </svg>
+          <h2 id="drop-heading" data-i18n="dropHeading"></h2>
+          <p class="help" data-i18n="dropHelp"></p>
+        </div>
+        <ul id="drop-results" class="plain drop-results" aria-live="polite"></ul>
+      </section>
+    </main>
+    <div id="drop-overlay" class="drop-overlay" hidden>
+      <p id="drop-overlay-text"></p>
+    </div>
+  </body>
+</html>

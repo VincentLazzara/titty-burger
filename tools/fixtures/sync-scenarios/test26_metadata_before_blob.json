@@ -1,0 +1,35 @@
+{
+  "id": "test26_metadata_before_blob",
+  "covers": ["TEST-26", "SYS-03", "SYS-04"],
+  "description": "The rows sync but the image upload is interrupted. The other device shows the title with the image still arriving, never a complete empty card. The retry finishes the same item and the peer can download it.",
+  "users": ["A"],
+  "devices": [{ "name": "mac1", "user": "A", "platform": "mac" }, { "name": "iphone", "user": "A", "platform": "ios" }],
+  "steps": [
+    { "device": "mac1", "do": "create", "entity": "items", "ref": "item1", "fields": { "type": "image", "title": "Vase" } },
+    { "device": "mac1", "do": "attach_asset", "item": "item1", "ref": "orig1", "role": "original", "content": "vase original", "cover": true },
+    { "device": "mac1", "do": "attach_asset", "item": "item1", "ref": "thumb1", "role": "thumbnail", "content": "vase thumbnail" },
+    { "device": "mac1", "do": "sync" },
+    { "device": "mac1", "do": "interrupt_upload" },
+    { "device": "iphone", "do": "sync" },
+    {
+      "do": "check",
+      "expect": [
+        { "device": "iphone", "entity": "items", "ref": "item1", "fields": { "title": "Vase" } },
+        { "device": "iphone", "item": "item1", "content": "arriving", "sync": "synced", "available_offline": false },
+        { "device": "iphone", "ref": "orig1", "asset_state": "pending_upload", "local_bytes": false },
+        { "device": "mac1", "item": "item1", "content": "complete_here", "sync": "saved_here" }
+      ]
+    },
+    { "device": "mac1", "do": "upload" },
+    { "device": "iphone", "do": "sync" },
+    { "do": "check", "expect": [{ "device": "iphone", "item": "item1", "content": "not_downloaded", "available_offline": false }] },
+    { "device": "iphone", "do": "download" },
+    { "device": "mac1", "do": "sync" }
+  ],
+  "expect": [
+    { "device": "*", "item": "item1", "content": "complete_here", "sync": "synced", "available_offline": true },
+    { "server_row": true, "entity": "items", "where": { "user_id": { "$user": "A" } }, "count": 1 },
+    { "server_row": true, "ref": "orig1", "asset_state": "uploaded" },
+    { "device": "*", "outbox_empty": true, "needs_attention": 0 }
+  ]
+}

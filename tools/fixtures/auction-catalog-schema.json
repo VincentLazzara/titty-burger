@@ -1,0 +1,282 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://saver.local/schemas/auction-catalog.json",
+  "title": "AuctionCatalogPage",
+  "description": "One page of a tracked auction catalog, read on the device by SaverAdapters.listLots (WP-6.2, docs/dev-plan/16-phase-6.md, 02 'Tracker tables'). Page 1 carries the auction; later pages carry auction null. Unknown values are null, never invented. Amounts are numbers in the listing currency.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "site",
+    "url",
+    "site_auction_id",
+    "page",
+    "page_size",
+    "total",
+    "has_more",
+    "auction",
+    "lots"
+  ],
+  "properties": {
+    "site": {
+      "enum": [
+        "hibid"
+      ]
+    },
+    "url": {
+      "type": "string",
+      "pattern": "^https?://"
+    },
+    "site_auction_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "page": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "page_size": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "total": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "has_more": {
+      "type": "boolean"
+    },
+    "auction": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "$ref": "#/definitions/auction"
+        }
+      ]
+    },
+    "lots": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/lot"
+      }
+    }
+  },
+  "definitions": {
+    "money_or_null": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "$ref": "#/definitions/money"
+        }
+      ]
+    },
+    "money": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "amount",
+        "currency"
+      ],
+      "properties": {
+        "amount": {
+          "type": "number",
+          "minimum": 0
+        },
+        "currency": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^[A-Z]{3}$"
+        }
+      }
+    },
+    "instant": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d+)?Z$"
+    },
+    "auction": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "title",
+        "house",
+        "kind",
+        "starts_at",
+        "ends_at",
+        "tz_assumed",
+        "pickup_text",
+        "pickup_location",
+        "lot_count",
+        "currency",
+        "buyers_premium_pct"
+      ],
+      "properties": {
+        "title": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "house": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "kind": {
+          "enum": [
+            "timed",
+            "live",
+            null
+          ]
+        },
+        "starts_at": {
+          "$ref": "#/definitions/instant"
+        },
+        "ends_at": {
+          "$ref": "#/definitions/instant"
+        },
+        "tz_assumed": {
+          "type": "boolean"
+        },
+        "pickup_text": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "The pickup line as printed, for example 'Thursday, October 15th from 1-6PM'."
+        },
+        "pickup_location": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "lot_count": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "currency": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^[A-Z]{3}$"
+        },
+        "buyers_premium_pct": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 100
+        }
+      }
+    },
+    "lot": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "site_lot_id",
+        "lot_number",
+        "url",
+        "title",
+        "description",
+        "image_urls",
+        "category",
+        "estimate_low",
+        "estimate_high",
+        "current_bid",
+        "bid_count",
+        "ends_at",
+        "tz_assumed",
+        "status"
+      ],
+      "properties": {
+        "site_lot_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "lot_number": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "url": {
+          "type": "string",
+          "pattern": "^https?://"
+        },
+        "title": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "description": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "image_urls": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^https?://"
+          },
+          "uniqueItems": true
+        },
+        "category": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "estimate_low": {
+          "$ref": "#/definitions/money_or_null"
+        },
+        "estimate_high": {
+          "$ref": "#/definitions/money_or_null"
+        },
+        "current_bid": {
+          "$ref": "#/definitions/money_or_null"
+        },
+        "bid_count": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "ends_at": {
+          "$ref": "#/definitions/instant"
+        },
+        "tz_assumed": {
+          "type": "boolean"
+        },
+        "status": {
+          "enum": [
+            "open",
+            "closing",
+            "closed",
+            null
+          ]
+        }
+      }
+    }
+  }
+}

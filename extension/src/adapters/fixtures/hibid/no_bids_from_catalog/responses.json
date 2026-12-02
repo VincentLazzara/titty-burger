@@ -1,0 +1,376 @@
+[
+  {
+    "method": "POST",
+    "url": "https://hibid.com/graphql",
+    "status": 200,
+    "request_body": {
+      "operationName": "GetLotDetails",
+      "variables": {
+        "countAsView": true,
+        "lotId": "322565964"
+      },
+      "query": "query GetLotDetails($lotId: ID!, $countAsView: Boolean = true) {\n  lot(input: $lotId, countAsView: $countAsView) {\n    accessability\n    lot {\n      ...lotFull\n      __typename\n    }\n    __typename\n  }\n}\n\nfragment lotFull on Lot {\n  auction {\n    ...auction\n    __typename\n  }\n  ...lotOnly\n  __typename\n}\n\nfragment auction on Auction {\n  id\n  altBiddingUrl\n  altBiddingUrlCaption\n  amexAccepted\n  discoverAccepted\n  mastercardAccepted\n  visaAccepted\n  regType\n  holdAmount\n  termsAndConditions\n  auctioneer {\n    ...auctioneer\n    __typename\n  }\n  auctionNotice\n  auctionOptions {\n    bidding\n    altBidding\n    catalog\n    liveCatalog\n    shippingType\n    preview\n    registration\n    webcast\n    useLotNumber\n    useSaleOrder\n    __typename\n  }\n  auctionState {\n    auctionStatus\n    bidCardNumber\n    isRegistered\n    openLotCount\n    timeToOpen\n    __typename\n  }\n  bidAmountType\n  biddingNotice\n  bidIncrements {\n    minBidIncrement\n    upToAmount\n    __typename\n  }\n  bidOpenDateTime\n  bidCloseDateTime\n  bidType\n  buyerPremium\n  buyerPremiumRate\n  checkoutDateInfo\n  previewDateInfo\n  currencyAbbreviation\n  description\n  eventAddress\n  eventCity\n  eventDateBegin\n  eventDateEnd\n  eventDateInfo\n  eventName\n  eventState\n  eventZip\n  featuredPicture {\n    description\n    fullSizeLocation\n    height\n    hdThumbnailLocation\n    thumbnailLocation\n    width\n    __typename\n  }\n  links {\n    description\n    id\n    type\n    url\n    videoId\n    __typename\n  }\n  lotCount\n  showBuyerPremium\n  audioVideoChatInfo {\n    aVCEnabled\n    blockChat\n    __typename\n  }\n  shippingAndPickupInfo\n  paymentInfo\n  hidden\n  sourceType\n  distanceMiles\n  __typename\n}\n\nfragment auctioneer on Auctioneer {\n  address\n  bidIncrementDisclaimer\n  buyerRegNotesCaption\n  city\n  countryId\n  country\n  cRMID\n  email\n  fax\n  id\n  internetAddress\n  missingThumbnail\n  name\n  noMinimumCaption\n  phone\n  state\n  postalCode\n  __typename\n}\n\nfragment lotOnly on Lot {\n  bidAmount\n  bidList\n  bidQuantity\n  description\n  estimate\n  featuredPicture {\n    description\n    fullSizeLocation\n    height\n    hdThumbnailLocation\n    thumbnailLocation\n    width\n    __typename\n  }\n  forceLiveCatalog\n  fr8StarUrl\n  hideLeadWithDescription\n  id\n  itemId\n  lead\n  links {\n    description\n    id\n    type\n    url\n    videoId\n    __typename\n  }\n  linkTypes\n  lotNavigator {\n    lotCount\n    lotPosition\n    nextId\n    previousId\n    __typename\n  }\n  lotNumber\n  lotState {\n    ...lotState\n    __typename\n  }\n  pictureCount\n  pictures {\n    description\n    fullSizeLocation\n    height\n    hdThumbnailLocation\n    thumbnailLocation\n    width\n    __typename\n  }\n  quantity\n  ringNumber\n  rv\n  category {\n    baseCategoryId\n    categoryName\n    description\n    fullCategory\n    header\n    id\n    parentCategoryId\n    uRLPath\n    __typename\n  }\n  shippingOffered\n  simulcastStatus\n  site {\n    domain\n    fr8StarUrl\n    isDomainRequest\n    isExtraWWWRequest\n    siteType\n    subdomain\n    __typename\n  }\n  saleOrder\n  __typename\n}\n\nfragment lotState on LotState {\n  bidCount\n  biddingExtended\n  bidMax\n  bidMaxTotal\n  buyerBidStatus\n  buyerHighBid\n  buyerHighBidTotal\n  buyNow\n  choiceType\n  highBid\n  highBuyerId\n  isArchived\n  isClosed\n  isHidden\n  isLive\n  isNotYetLive\n  isOnLiveCatalog\n  isPosted\n  isPublicHidden\n  isRegistered\n  isWatching\n  linkedSoftClose\n  mayHaveWonStatus\n  minBid\n  priceRealized\n  priceRealizedMessage\n  priceRealizedPerEach\n  productStatus\n  productUrl\n  quantitySold\n  reserveSatisfied\n  sealed\n  showBidStatus\n  showReserveStatus\n  softCloseMinutes\n  softCloseSeconds\n  status\n  timeLeft\n  timeLeftLead\n  timeLeftSeconds\n  timeLeftTitle\n  timeLeftWithLimboSeconds\n  timeLeftWithLimboSeconds\n  watchNotes\n  __typename\n}"
+    },
+    "body": {
+      "data": {
+        "lot": {
+          "accessability": "ACCESSIBLE",
+          "lot": {
+            "auction": {
+              "id": 778664,
+              "altBiddingUrl": null,
+              "altBiddingUrlCaption": "",
+              "amexAccepted": false,
+              "discoverAccepted": true,
+              "mastercardAccepted": true,
+              "visaAccepted": true,
+              "regType": "CREDIT_CARD_EVERY_TIME",
+              "holdAmount": 0,
+              "termsAndConditions": "PICKUP Thursday, October 15th from 1-6PM\r\n\r\nBIDDING\r\nAll items sold \"as is where is,\" with all descriptions believed to be accurate but not guaranteed.\r\nPLEASE NOTE: We are not gold experts and can only go by how items are marked as we do not have the appropriate equipment to test items. We cannot be held responsible for items that are marked incorrectly or not at all. Additionally, we are not experts in ball cards and cannot speak to their authenticity.\r\nBidding is in a staggered/soft close format. Items will close in 10 second increments, and if an item receives a bid close to its closing, the time will be extended to allow others to bid until the item stops receiving bids.\r\nBy bidding on an item, the bidder is entering into a legally binding contract.\r\n\r\nBUYERS PREMIUM\r\nBuyers premium of 12% on all items.\r\n\r\nPAYMENT\r\nAll payments must be made in USD.\r\nAn additional 4% charge will be added for all credit card transactions.\r\nCredit cards accepted: Visa, Mastercard, Discover. Other payment types may be accepted; contact our office at (618) 592-4200 for more information.\r\nGOLD, SILVER, JEWELRY, AND FIREARMS ARE SUBJECT TO A WIRE TRANSFER FOR ANY PURCHASES OVER $500. PAYMENTS MUST BE RECEIVED WITHIN 24 HOURS OF THE AUCTION CLOSING.\r\nInvoices will be sent out the morning after the auction closes, and will come via email from United Country Burke Auction and Realty. Invoices are sent UNPAID after the auction closes, as we allow cash and check payment at pickup. If you need shipping, your card will be charged before we start packaging your item.\r\nIf an invoice remains UNPAID 7 consecutive days after the day of auction pickup, the items will be considered forfeited and the bidder blocked from bidding in the future.\r\n\r\nPICKUP\r\nBuyers are responsible for bringing help and/or tools to pickup. We will not always have enough people available to help.\r\nAfter invoices are sent out, please allow 24 hours for a second email to be sent from Shipping  Saint. This email will allow you to choose whether you'd like to pick up your items, or have them  shipped. It will also allow you to select a pickup time. \r\nIf you miss the pickup date and off-site items need to be brought back to our auction house as a result, you WILL be charged up to $30. For excessively large orders, an additional fee of $90/hr will be applied.\r\nPLEASE READ PICKUP DATE AND TIME BEFORE BIDDING. All items must be picked up within 14 days of auction close. Items left after 14 consecutive days will be subject to resale at our discretion.\r\n\r\nSHIPPING\r\nWhen you request shipping, we will charge your card and your information will be given to our  shipping department. When your order is being packed, you will receive an email from Shipping Saint. Once your order is packed, you will receive another email from Shipping Saint with an invoice that will need to be paid in order for us to ship your item. When that invoice is paid, your item will be sent to you via either UPS or USPS. Please allow 14 days after the auction closes for shipping updates. \r\nWe do not allow for prepaid shipping labels to be sent to us to ship your item. Shipping costs  include our labor and materials in addition to size and weight. \r\nAll shipping orders will incur a flat $5 handling fee regardless of number of lots. Lots may be split between boxes to save on shipping costs; please check for multiple tracking numbers in your Shipping Saint emails.\r\nIf we are shipping firearms or ammunition it must be to a licensed FFL. Firearm transfers will incur a $20 transfer fee.",
+              "auctioneer": {
+                "address": "6451 E. 1050th Avenue",
+                "bidIncrementDisclaimer": "Your bid must adhere to the<br/>bid increment schedule.",
+                "buyerRegNotesCaption": "YOUR NOTES TO THE AUCTIONEER",
+                "city": "Robinson",
+                "countryId": 178,
+                "country": "United States",
+                "cRMID": 0,
+                "email": "REDACTED",
+                "fax": "",
+                "id": 78163,
+                "internetAddress": "www.burkeauctionrealty.com",
+                "missingThumbnail": "https://cdn.hibid.com/cdn/images/hibid/missing/thumbnail_en.png",
+                "name": "United Country Burke Auction and Realty",
+                "noMinimumCaption": "No Minimum",
+                "phone": "REDACTED",
+                "state": "IL",
+                "postalCode": "62454",
+                "__typename": "Auctioneer"
+              },
+              "auctionNotice": "",
+              "auctionOptions": {
+                "bidding": true,
+                "altBidding": false,
+                "catalog": true,
+                "liveCatalog": true,
+                "shippingType": "SHIPPING_OFFERED_SOME",
+                "preview": false,
+                "registration": true,
+                "webcast": false,
+                "useLotNumber": true,
+                "useSaleOrder": false,
+                "__typename": "AuctionOptionsType"
+              },
+              "auctionState": {
+                "auctionStatus": "OPEN_ABSENTEE",
+                "bidCardNumber": 0,
+                "isRegistered": false,
+                "openLotCount": 1003,
+                "timeToOpen": "",
+                "__typename": "AuctionStateType"
+              },
+              "bidAmountType": "MAX_BIDDING",
+              "biddingNotice": "Bidding is \"ebay style\"; the highest bid will win. All items sell with reserve unless otherwise stated",
+              "bidIncrements": [
+                {
+                  "minBidIncrement": 1,
+                  "upToAmount": 99.5,
+                  "__typename": "BidIncrementType"
+                },
+                {
+                  "minBidIncrement": 2.5,
+                  "upToAmount": 197.5,
+                  "__typename": "BidIncrementType"
+                },
+                {
+                  "minBidIncrement": 5,
+                  "upToAmount": 595,
+                  "__typename": "BidIncrementType"
+                },
+                {
+                  "minBidIncrement": 25,
+                  "upToAmount": 975,
+                  "__typename": "BidIncrementType"
+                },
+                {
+                  "minBidIncrement": 50,
+                  "upToAmount": 1950,
+                  "__typename": "BidIncrementType"
+                },
+                {
+                  "minBidIncrement": 100,
+                  "upToAmount": 4900,
+                  "__typename": "BidIncrementType"
+                },
+                {
+                  "minBidIncrement": 250,
+                  "upToAmount": 14750,
+                  "__typename": "BidIncrementType"
+                },
+                {
+                  "minBidIncrement": 500,
+                  "upToAmount": 25000,
+                  "__typename": "BidIncrementType"
+                },
+                {
+                  "minBidIncrement": 1000,
+                  "upToAmount": 199000,
+                  "__typename": "BidIncrementType"
+                },
+                {
+                  "minBidIncrement": 2500,
+                  "upToAmount": 9999999.99,
+                  "__typename": "BidIncrementType"
+                }
+              ],
+              "bidOpenDateTime": "2026-08-18T14:09:00",
+              "bidCloseDateTime": "2026-10-12T19:00:00",
+              "bidType": "INTERNET_ONLY",
+              "buyerPremium": "12% buyers premium and 4% credit card",
+              "buyerPremiumRate": 1.12,
+              "checkoutDateInfo": "Thursday, October 15th from 1-6PM",
+              "previewDateInfo": "Monday, October 5th from 4-5PM",
+              "currencyAbbreviation": "USD",
+              "description": "Antique Farm Equipment, Yard Decor, Vintage and Household Items, Appliances, Christmas Decor, Furniture, and more!",
+              "eventAddress": "12317 N. Hwy 49",
+              "eventCity": "Willow Hill",
+              "eventDateBegin": "2026-08-19T00:00:00",
+              "eventDateEnd": "2026-10-12T00:00:00",
+              "eventDateInfo": "Online-Only",
+              "eventName": "Leffler Estate Auction",
+              "eventState": "IL",
+              "eventZip": "62480",
+              "featuredPicture": {
+                "description": "Leffler Estate Auction",
+                "fullSizeLocation": "https://cdn.hibid.com/img.axd?id=8430049270&wid=&rwl=false&p=&ext=&w=0&h=0&t=&lp=&c=true&wt=false&sz=MAX&checksum=DcThvBJL4I50EUyt26RKlRd67L9t8vcf",
+                "height": 0,
+                "hdThumbnailLocation": "",
+                "thumbnailLocation": "https://cdn.hibid.com/img.axd?id=8430049270&wid=&rwl=false&p=&ext=&w=0&h=0&t=&lp=&c=true&wt=false&sz=MAX&checksum=DcThvBJL4I50EUyt26RKlRd67L9t8vcf&h=200&w=200",
+                "width": 0,
+                "__typename": "Picture"
+              },
+              "links": [],
+              "lotCount": 1003,
+              "showBuyerPremium": true,
+              "audioVideoChatInfo": {
+                "aVCEnabled": false,
+                "blockChat": false,
+                "__typename": "AuctionAudioVideoChat"
+              },
+              "shippingAndPickupInfo": "Thursday, October 15th from 1-6PM\r\nBuyers are responsible for bringing help and/or tools to pickup. We will not always have enough people available to help.\r\nAfter invoices are sent out, please allow 24 hours for a second email to be sent from Shipping  Saint. This email will allow you to choose whether you'd like to pick up your items, or have them  shipped. It will also allow you to select a pickup time. \r\nIf you miss the pickup date and off-site items need to be brought back to our auction house as a result, you WILL be charged up to $30. For excessively large orders, an additional fee of $90/hr will be applied.\r\nPLEASE READ PICKUP DATE AND TIME BEFORE BIDDING. All items must be picked up within 14 days of auction close. Items left after 14 days will be subject to resale at our discretion.\r\n\r\nSHIPPING\r\nWhen you request shipping, we will charge your card and your information will be given to our  shipping department. When your order is being packed, you will receive an email from Shipping Saint. Once your order is packed, you will receive another email from Shipping Saint with an invoice that will need to be paid in order for us to ship your item. When that invoice is paid, your item will be sent to you via either UPS or USPS. Please allow 14 days after the auction closes for shipping updates. \r\nWe do not allow for prepaid shipping labels to be sent to us to ship your item. Shipping costs  include our labor and materials in addition to size and weight. \r\nAll shipping orders will incur a flat $5 handling fee regardless of number of lots. Lots may be split between boxes to save on shipping costs; please check for multiple tracking numbers in your Shipping Saint emails.\r\nIf we are shipping firearms or ammunition it must be to a licensed FFL. Firearm transfers will incur a $20 transfer fee.",
+              "paymentInfo": "BUYERS PREMIUM\r\nBuyers premium of 12% on all items.\r\n\r\nPAYMENT\r\nAll payments must be made in USD.\r\nAn additional 4% charge will be added for all credit card transactions.\r\nCredit cards accepted: Visa, Mastercard, Discover. Other payment types may be accepted; contact our office at (618) 592-4200 for more information.\r\nGOLD, SILVER, JEWELRY, AND FIREARMS ARE SUBJECT TO A WIRE TRANSFER FOR ANY PURCHASES OVER $500. PAYMENTS MUST BE RECEIVED WITHIN 24 HOURS OF THE AUCTION CLOSING.\r\nBuyers are responsible for contacting us and providing sales tax exemption paperwork.\r\nInvoices will be sent out the morning after the auction closes, and will come via email from United Country Burke Auction and Realty. Invoices are sent UNPAID after the auction closes, as we allow cash and check payment at pickup. If you need shipping, your card will be charged before we start packaging your item.\r\nIf an invoice remains UNPAID 7 consecutive days after the day of auction pickup, the items will be considered forfeited and the bidder blocked from bidding in the future.",
+              "hidden": false,
+              "sourceType": "AFLEX",
+              "distanceMiles": null,
+              "__typename": "Auction"
+            },
+            "bidAmount": 123.45,
+            "bidList": [
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19,
+              20,
+              21,
+              22,
+              23,
+              24,
+              25,
+              26,
+              27,
+              28,
+              29,
+              30,
+              31,
+              32,
+              33,
+              34,
+              35,
+              36,
+              37,
+              38,
+              39,
+              40,
+              41,
+              42,
+              43,
+              44,
+              45,
+              46,
+              47,
+              48,
+              49,
+              50,
+              51,
+              52
+            ],
+            "bidQuantity": "",
+            "description": "",
+            "estimate": "",
+            "featuredPicture": {
+              "description": "Ceramic bear figurines",
+              "fullSizeLocation": "https://cdn.hibid.com/img.axd?id=8430040262&wid=&rwl=false&p=&ext=&w=0&h=0&t=&lp=&c=true&wt=false&sz=MAX&checksum=%2bWPRqbqgQhTZx%2fOfM9wcXxC7Zn2GQf03",
+              "height": 0,
+              "hdThumbnailLocation": "https://cdn.hibid.com/img.axd?id=8430040262&wid=&rwl=false&p=&ext=&w=0&h=0&t=&lp=&c=true&wt=false&sz=MAX&checksum=%2bWPRqbqgQhTZx%2fOfM9wcXxC7Zn2GQf03&h=400&w=400",
+              "thumbnailLocation": "https://cdn.hibid.com/img.axd?id=8430040262&wid=&rwl=false&p=&ext=&w=0&h=0&t=&lp=&c=true&wt=false&sz=MAX&checksum=%2bWPRqbqgQhTZx%2fOfM9wcXxC7Zn2GQf03&h=350&w=350",
+              "width": 0,
+              "__typename": "Picture"
+            },
+            "forceLiveCatalog": true,
+            "fr8StarUrl": "https://app.fr8star.com/transport-estimate?utm_channel=referral&utm_source=hibid&utm_medium=site-link&utm_campaign=shipping&utm_content=homepage&lot_id=322565964&origin_address_line_1=12317+N.+Hwy+49&origin_address_city=Willow+Hill&origin_address_state=IL&origin_address_postal_code=62480&origin_address_country=United+States",
+            "hideLeadWithDescription": false,
+            "id": 322565964,
+            "itemId": 233395,
+            "lead": "Ceramic bear figurines",
+            "links": [],
+            "linkTypes": [],
+            "lotNavigator": null,
+            "lotNumber": "57",
+            "lotState": {
+              "bidCount": 0,
+              "biddingExtended": false,
+              "bidMax": 0,
+              "bidMaxTotal": 0,
+              "buyerBidStatus": "NO_BID",
+              "buyerHighBid": 0,
+              "buyerHighBidTotal": 0,
+              "buyNow": 0,
+              "choiceType": "SINGLE_LOT",
+              "highBid": 0,
+              "highBuyerId": "REDACTED",
+              "isArchived": false,
+              "isClosed": false,
+              "isHidden": false,
+              "isLive": false,
+              "isNotYetLive": true,
+              "isOnLiveCatalog": false,
+              "isPosted": false,
+              "isPublicHidden": false,
+              "isRegistered": false,
+              "isWatching": false,
+              "linkedSoftClose": "",
+              "mayHaveWonStatus": "",
+              "minBid": 2,
+              "priceRealized": 0,
+              "priceRealizedMessage": null,
+              "priceRealizedPerEach": 0,
+              "productStatus": "BUY_NOW_SET",
+              "productUrl": null,
+              "quantitySold": 0,
+              "reserveSatisfied": true,
+              "sealed": false,
+              "showBidStatus": false,
+              "showReserveStatus": false,
+              "softCloseMinutes": 3,
+              "softCloseSeconds": 0,
+              "status": "OPEN",
+              "timeLeft": "1h  54m  ",
+              "timeLeftLead": "",
+              "timeLeftSeconds": 6845.777,
+              "timeLeftTitle": "Internet Bidding closes at: 10/12/2026 7:13:40 PM EST",
+              "timeLeftWithLimboSeconds": 6846.777,
+              "watchNotes": null,
+              "__typename": "LotState"
+            },
+            "pictureCount": 3,
+            "pictures": [
+              {
+                "description": "",
+                "fullSizeLocation": "https://cdn.hibid.com/img.axd?id=8430040262&wid=&rwl=false&p=&ext=&w=0&h=0&t=&lp=&c=true&wt=false&sz=MAX&checksum=%2bWPRqbqgQhTZx%2fOfM9wcXxC7Zn2GQf03",
+                "height": 0,
+                "hdThumbnailLocation": "",
+                "thumbnailLocation": "https://cdn.hibid.com/img.axd?id=8430040262&wid=&rwl=false&p=&ext=&w=0&h=0&t=&lp=&c=true&wt=false&sz=MAX&checksum=%2bWPRqbqgQhTZx%2fOfM9wcXxC7Zn2GQf03&h=200&w=200",
+                "width": 0,
+                "__typename": "Picture"
+              },
+              {
+                "description": "",
+                "fullSizeLocation": "https://cdn.hibid.com/img.axd?id=8430040263&wid=&rwl=false&p=&ext=&w=0&h=0&t=&lp=&c=true&wt=false&sz=MAX&checksum=%2bWPRqbqgQhSlEt8XrIq%2fU9A2lyTAyvv5",
+                "height": 0,
+                "hdThumbnailLocation": "",
+                "thumbnailLocation": "https://cdn.hibid.com/img.axd?id=8430040263&wid=&rwl=false&p=&ext=&w=0&h=0&t=&lp=&c=true&wt=false&sz=MAX&checksum=%2bWPRqbqgQhSlEt8XrIq%2fU9A2lyTAyvv5&h=200&w=200",
+                "width": 0,
+                "__typename": "Picture"
+              },
+              {
+                "description": "",
+                "fullSizeLocation": "https://cdn.hibid.com/img.axd?id=8430040264&wid=&rwl=false&p=&ext=&w=0&h=0&t=&lp=&c=true&wt=false&sz=MAX&checksum=%2bWPRqbqgQhRrgRlfKTqVRXaqShfdH6mj",
+                "height": 0,
+                "hdThumbnailLocation": "",
+                "thumbnailLocation": "https://cdn.hibid.com/img.axd?id=8430040264&wid=&rwl=false&p=&ext=&w=0&h=0&t=&lp=&c=true&wt=false&sz=MAX&checksum=%2bWPRqbqgQhRrgRlfKTqVRXaqShfdH6mj&h=200&w=200",
+                "width": 0,
+                "__typename": "Picture"
+              }
+            ],
+            "quantity": 1,
+            "ringNumber": 0,
+            "rv": 6,
+            "category": [
+              {
+                "baseCategoryId": 700001,
+                "categoryName": "Figurines",
+                "description": null,
+                "fullCategory": "Antiques & Collectibles - Collectibles - Figurines",
+                "header": null,
+                "id": 40158,
+                "parentCategoryId": 40143,
+                "uRLPath": "antiques-and-collectibles/collectibles/figurines",
+                "__typename": "CategoryTree"
+              },
+              {
+                "baseCategoryId": 700001,
+                "categoryName": "Collectibles",
+                "description": null,
+                "fullCategory": "Antiques & Collectibles - Collectibles",
+                "header": null,
+                "id": 40143,
+                "parentCategoryId": 700001,
+                "uRLPath": "antiques-and-collectibles/collectibles",
+                "__typename": "CategoryTree"
+              },
+              {
+                "baseCategoryId": 700001,
+                "categoryName": "Antiques & Collectibles",
+                "description": "",
+                "fullCategory": "Antiques & Collectibles",
+                "header": "",
+                "id": 700001,
+                "parentCategoryId": 0,
+                "uRLPath": "antiques-and-collectibles",
+                "__typename": "CategoryTree"
+              }
+            ],
+            "shippingOffered": true,
+            "simulcastStatus": "PENDING",
+            "site": {
+              "domain": null,
+              "fr8StarUrl": "https://app.fr8star.com/transport-estimate?utm_channel=referral&utm_source=hibid&utm_medium=site-link&utm_campaign=shipping&utm_content=homepage",
+              "isDomainRequest": false,
+              "isExtraWWWRequest": false,
+              "siteType": "PUBLIC",
+              "subdomain": "WWW",
+              "__typename": "Site"
+            },
+            "saleOrder": 83,
+            "__typename": "Lot"
+          },
+          "__typename": "LotAccessType"
+        }
+      }
+    }
+  }
+]

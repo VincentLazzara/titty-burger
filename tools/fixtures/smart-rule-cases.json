@@ -1,0 +1,1661 @@
+{
+  "description": "Smart space rules (collections.rule, migration 0041): which rules are valid. The database check (app_private.smart_rule_valid), the assistant-rule Edge Function (rule.ts validRule) and the web library read these cases.",
+  "format": [
+    "A rule is an object with exactly the keys v, match and when. v is the number 1. match is \"all\" or \"any\". when is an array of 1 to 8 conditions.",
+    "A condition is an object with exactly the keys field and that field's operator, plus optionally not (true or false; true negates the condition).",
+    "kind: {\"in\": [...]} 1-20 entries, each one of article, recipe, product, book, movie, video, music (items.source_kind).",
+    "type: {\"in\": [...]} 1-20 entries, each one of image, snip, bookmark, link, note, text, file, product, auction, article, video (items.type).",
+    "tag: {\"in\": [...]} 1-20 entries, each a normalized tag (tag-norm-cases.json: the string equals its own tag_norm) of 1-64 characters.",
+    "site: {\"in\": [...]} 1-20 entries, each an ASCII (punycode) host of at most 253 characters that equals its own host_steps normalization (url-normalization.json: lower case, no scheme, path, port or leading www.), made of two or more dot-separated labels of letters, digits and inner hyphens.",
+    "text: {\"has\": \"...\"} a string of 1-80 characters.",
+    "saved: {\"days\": N} an integer from 1 to 3650.",
+    "read: {\"is\": true|false}.",
+    "collection: {\"in\": [...]} 1-20 entries, each a UUID string (any letter case).",
+    "No other keys anywhere. The whole rule is at most 4096 bytes as PostgreSQL prints jsonb (separators ', ' and ': ', UTF-8).",
+    "Characters are Unicode code points (PostgreSQL char_length; in JavaScript count [...s].length, not s.length).",
+    "Numbers are compared as values, not spellings: 7.0 and 1e1 are the integers 7 and 10, and v 1.0 is 1. JavaScript's JSON.parse cannot see a spelling, so these cases are valid everywhere. A fraction too small for a JavaScript number (7.0000000000000000001) is refused by the database and read as 7 by JavaScript; it is not a shared case (smart_spaces.test.sql has it). Clients write canonical numbers.",
+    "Text jsonb cannot store (U+0000, a lone surrogate) cannot be a case here, since the file is read as jsonb; validRule refuses it (rule_test.ts)."
+  ],
+  "cases": [
+    {
+      "name": "one kind",
+      "rule": {
+        "v": 1,
+        "match": "all",
+        "when": [
+          {
+            "field": "kind",
+            "in": [
+              "recipe"
+            ]
+          }
+        ]
+      },
+      "valid": true
+    },
+    {
+      "name": "every kind",
+      "rule": {
+        "v": 1,
+        "match": "all",
+        "when": [
+          {
+            "field": "kind",
+            "in": [
+              "article",
+              "recipe",
+              "product",
+              "book",
+              "movie",
+              "video",
+              "music"
+            ]
+          }
+        ]
+      },
+      "valid": true
+    },
+    {
+      "name": "every type",
+      "rule": {
+        "v": 1,
+        "match": "all",
+        "when": [
+          {
+            "field": "type",
+            "in": [
+              "image",
+              "snip",
+              "bookmark",
+              "link",
+              "note",
+              "text",
+              "file",
+              "product",
+              "auction",
+              "article",
+              "video"
+            ]
+          }
+        ]
+      },
+      "valid": true
+    },
+    {
+      "name": "tags",
+      "rule": {
+        "v": 1,
+        "match": "all",
+        "when": [
+          {
+            "field": "tag",
+            "in": [
+              "lamps",
+              "mid-century",
+              "living room",
+              "café"
+            ]
+          }
+        ]
+      },
+      "valid": true
+    },
+    {
+      "name": "tag of 64 characters",
+      "rule": {
+        "v": 1,
+        "match": "all",
+        "when": [
+          {
+            "field": "tag",
+            "in": [
+              "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+            ]
+          }
+        ]
+      },
+      "valid": true
+    },
+    {
+      "name": "twenty tags",
+      "rule": {
+        "v": 1,
+        "match": "all",
+        "when": [
+          {
+            "field": "tag",
+            "in": [
+              "t0",
+              "t1",
+              "t2",
+              "t3",
+              "t4",
+              "t5",
+              "t6",
+              "t7",
+              "t8",
+              "t9",
+              "t10",
+              "t11",
+              "t12",
+              "t13",
+              "t14",
+              "t15",
+              "t16",
+              "t17",
+              "t18",
+              "t19"
+            ]
+          }
+        ]
+      },
+      "valid": true
+    },
+    {
+      "name": "sites",
+      "rule": {
+        "v": 1,
+        "match": "all",
+        "when": [
+          {
+            "field": "site",
+            "in": [
+              "nytimes.com",
+              "cooking.nytimes.com",
+              "xn--bcher-kva.example"
+            ]
+          }
+        ]
+      },
+      "valid": true
+    },
+    {
+      "name": "text",
+      "rule": {
+        "v": 1,
+        "match": "all",
+        "when": [
+          {
+            "field": "text",
+            "has": "sourdough"
+          }
+        ]
+      },
+      "valid": true
+    },
+    {
+      "name": "text of 80 characters",
+      "rule": {
+        "v": 1,
+        "match": "all",
+        "when": [
+          {
+            "field": "text",
+            "has": "wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww"
+          }
+        ]
+      },
+      "valid": true
+    },
+    {
+      "name": "text of 80 non-ASCII characters",
+      "rule": {
+        "v": 1,
+        "match": "all",
+        "when": [
+          {
+            "field": "text",
+            "has": "éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé"
+          }
+        ]
+      },
+      "valid": true
+    },
+    {
+      "name": "saved 1 day",
+      "rule": {
+        "v": 1,
+        "match": "all",
+        "when": [
+          {
+            "field": "saved",
+            "days": 1
+          }
+        ]
+      },
+      "valid": true
+    },
+    {
+      "name": "saved 3650 days",
+      "rule": {
+        "v": 1,
+        "match": "all",
+        "when": [
+          {
+            "field": "saved",
+            "days": 3650
+          }
+        ]
+      },
+      "valid": true
+    },
+    {
+      "name": "saved 7.0 days (JSON.parse reads 7; jsonb keeps 7.0 but compares it equal to 7)",
+      "rule": {
+        "v": 1,
+        "match": "all",
+        "when": [
+          {
+            "field": "saved",
+            "days": 7.0
+          }
+        ]
+      },
+      "valid": true
+    },
+    {
+      "name": "saved 1e1 days (the integer 10 in JavaScript and in jsonb)",
+      "rule": {
+        "v": 1,
+        "match": "all",
+        "when": [
+          {
+            "field": "saved",
+            "days": 1e1
+          }
+        ]
+      },
+      "valid": true
+    },
+    {
+      "name": "v 1.0 (JavaScript cannot tell it from 1; jsonb compares it equal to 1)",
+      "rule": {
+        "v": 1.0,
+        "match": "all",
+        "when": [
+          {
+            "field": "kind",
+            "in": [
+              "recipe"
+            ]
+          }
+        ]
+      },
+      "valid": true
+    },
+    {
+      "name": "read true",
+      "rule": {
+        "v": 1,
+        "match": "all",
+        "when": [
+          {
+            "field": "read",
+            "is": true
+          }
+        ]
+      },
+      "valid": true
+    },
+    {
+      "name": "read false",
+      "rule": {
+        "v": 1,
+        "match": "all",
+        "when": [
+          {
+            "field": "read",
+            "is": false
+          }
+        ]
+      },
+      "valid": true
+    },
+    {
+      "name": "collections",
+      "rule": {
+        "v": 1,
+        "match": "all",
+        "when": [
+          {
+            "field": "collection",
+            "in": [
+              "0b5e9a64-6a7e-4c38-9a8e-2f6f2c1d5a01",
+              "6f1c2d3e-4b5a-4978-8a6b-5c4d3e2f1a02"
+            ]
+          }
+        ]
+      },
+      "valid": true
+    },
+    {
+      "name": "upper-case uuid",
+      "rule": {
+        "v": 1,
+        "match": "all",
+        "when": [
+          {
+            "field": "collection",
+            "in": [
+              "0B5E9A64-6A7E-4C38-9A8E-2F6F2C1D5A01"
+            ]
+          }
+        ]
+      },
+      "valid": true
+    },
+    {
+      "name": "not true",
+      "rule": {
+        "v": 1,
+        "match": "all",
+        "when": [
+          {
+            "field": "kind",
+            "in": [
+              "recipe"
+            ],
+            "not": true
+          }
+        ]
+      },
+      "valid": true
+    },
+    {
+      "name": "not false",
+      "rule": {
+        "v": 1,
+        "match": "all",
+        "when": [
+          {
+            "field": "read",
+            "is": true,
+            "not": false
+          }
+        ]
+      },
+      "valid": true
+    },
+    {
+      "name": "match any",
+      "rule": {
+        "v": 1,
+        "match": "any",
+        "when": [
+          {
+            "field": "site",
+            "in": [
+              "nytimes.com"
+            ]
+          },
+          {
+            "field": "tag",
+            "in": [
+              "news"
+            ]
+          }
+        ]
+      },
+      "valid": true
+    },
+    {
+      "name": "eight conditions",
+      "rule": {
+        "v": 1,
+        "match": "all",
+        "when": [
+          {
+            "field": "saved",
+            "days": 1
+          },
+          {
+            "field": "saved",
+            "days": 2
+          },
+          {
+            "field": "saved",
+            "days": 3
+          },
+          {
+            "field": "saved",
+            "days": 4
+          },
+          {
+            "field": "saved",
+            "days": 5
+          },
+          {
+            "field": "saved",
+            "days": 6
+          },
+          {
+            "field": "saved",
+            "days": 7
+          },
+          {
+            "field": "saved",
+            "days": 8
+          }
+        ]
+      },
+      "valid": true
+    },
+    {
+      "name": "every field together",
+      "rule": {
+        "v": 1,
+        "match": "all",
+        "when": [
+          {
+            "field": "kind",
+            "in": [
+              "article"
+            ]
+          },
+          {
+            "field": "type",
+            "in": [
+              "bookmark"
+            ]
+          },
+          {
+            "field": "tag",
+            "in": [
+              "news"
+            ]
+          },
+          {
+            "field": "site",
+            "in": [
+              "nytimes.com"
+            ]
+          },
+          {
+            "field": "text",
+            "has": "election"
+          },
+          {
+            "field": "saved",
+            "days": 30
+          },
+          {
+            "field": "read",
+            "is": false
+          },
+          {
+            "field": "collection",
+            "in": [
+              "0b5e9a64-6a7e-4c38-9a8e-2f6f2c1d5a01"
+            ],
+            "not": true
+          }
+        ]
+      },
+      "valid": true
+    },
+    {
+      "name": "exactly 4096 bytes",
+      "rule": {
+        "v": 1,
+        "match": "all",
+        "when": [
+          {
+            "field": "tag",
+            "in": [
+              "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+              "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+            ]
+          },
+          {
+            "field": "tag",
+            "in": [
+              "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+            ]
+          },
+          {
+            "field": "tag",
+            "in": [
+              "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+            ]
+          },
+          {
+            "field": "tag",
+            "in": [
+              "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+            ]
+          },
+          {
+            "field": "tag",
+            "in": [
+              "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+            ]
+          },
+          {
+            "field": "tag",
+            "in": [
+              "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+            ]
+          },
+          {
+            "field": "tag",
+            "in": [
+              "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+            ]
+          },
+          {
+            "field": "text",
+            "has": "x"
+          }
+        ]
+      },
+      "valid": true
+    },
+    {
+      "name": "4097 bytes",
+      "rule": {
+        "v": 1,
+        "match": "all",
+        "when": [
+          {
+            "field": "tag",
+            "in": [
+              "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+              "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+            ]
+          },
+          {
+            "field": "tag",
+            "in": [
+              "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+            ]
+          },
+          {
+            "field": "tag",
+            "in": [
+              "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+            ]
+          },
+          {
+            "field": "tag",
+            "in": [
+              "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+            ]
+          },
+          {
+            "field": "tag",
+            "in": [
+              "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+            ]
+          },
+          {
+            "field": "tag",
+            "in": [
+              "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+            ]
+          },
+          {
+            "field": "tag",
+            "in": [
+              "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+            ]
+          },
+          {
+            "field": "text",
+            "has": "x"
+          }
+        ]
+      },
+      "valid": false
+    },
+    {
+      "name": "not an object",
+      "rule": [
+        {
+          "field": "kind",
+          "in": [
+            "recipe"
+          ]
+        }
+      ],
+      "valid": false
+    },
+    {
+      "name": "a string",
+      "rule": "recipes",
+      "valid": false
+    },
+    {
+      "name": "v missing",
+      "rule": {
+        "match": "all",
+        "when": [
+          {
+            "field": "kind",
+            "in": [
+              "recipe"
+            ]
+          }
+        ]
+      },
+      "valid": false
+    },
+    {
+      "name": "v 2",
+      "rule": {
+        "v": 2,
+        "match": "all",
+        "when": [
+          {
+            "field": "kind",
+            "in": [
+              "recipe"
+            ]
+          }
+        ]
+      },
+      "valid": false
+    },
+    {
+      "name": "v as a string",
+      "rule": {
+        "v": "1",
+        "match": "all",
+        "when": [
+          {
+            "field": "kind",
+            "in": [
+              "recipe"
+            ]
+          }
+        ]
+      },
+      "valid": false
+    },
+    {
+      "name": "match missing",
+      "rule": {
+        "v": 1,
+        "when": [
+          {
+            "field": "kind",
+            "in": [
+              "recipe"
+            ]
+          }
+        ]
+      },
+      "valid": false
+    },
+    {
+      "name": "match some",
+      "rule": {
+        "v": 1,
+        "match": "some",
+        "when": [
+          {
+            "field": "kind",
+            "in": [
+              "recipe"
+            ]
+          }
+        ]
+      },
+      "valid": false
+    },
+    {
+      "name": "when missing",
+      "rule": {
+        "v": 1,
+        "match": "all"
+      },
+      "valid": false
+    },
+    {
+      "name": "when empty",
+      "rule": {
+        "v": 1,
+        "match": "all",
+        "when": []
+      },
+      "valid": false
+    },
+    {
+      "name": "when an object",
+      "rule": {
+        "v": 1,
+        "match": "all",
+        "when": {
+          "field": "kind",
+          "in": [
+            "recipe"
+          ]
+        }
+      },
+      "valid": false
+    },
+    {
+      "name": "nine conditions",
+      "rule": {
+        "v": 1,
+        "match": "all",
+        "when": [
+          {
+            "field": "saved",
+            "days": 1
+          },
+          {
+            "field": "saved",
+            "days": 2
+          },
+          {
+            "field": "saved",
+            "days": 3
+          },
+          {
+            "field": "saved",
+            "days": 4
+          },
+          {
+            "field": "saved",
+            "days": 5
+          },
+          {
+            "field": "saved",
+            "days": 6
+          },
+          {
+            "field": "saved",
+            "days": 7
+          },
+          {
+            "field": "saved",
+            "days": 8
+          },
+          {
+            "field": "saved",
+            "days": 9
+          }
+        ]
+      },
+      "valid": false
+    },
+    {
+      "name": "unknown top-level key",
+      "rule": {
+        "v": 1,
+        "match": "all",
+        "when": [
+          {
+            "field": "kind",
+            "in": [
+              "recipe"
+            ]
+          }
+        ],
+        "name": "Recipes"
+      },
+      "valid": false
+    },
+    {
+      "name": "condition not an object",
+      "rule": {
+        "v": 1,
+        "match": "all",
+        "when": [
+          "kind"
+        ]
+      },
+      "valid": false
+    },
+    {
+      "name": "field missing",
+      "rule": {
+        "v": 1,
+        "match": "all",
+        "when": [
+          {
+            "in": [
+              "recipe"
+            ]
+          }
+        ]
+      },
+      "valid": false
+    },
+    {
+      "name": "unknown field",
+      "rule": {
+        "v": 1,
+        "match": "all",
+        "when": [
+          {
+            "field": "color",
+            "in": [
+              "red"
+            ]
+          }
+        ]
+      },
+      "valid": false
+    },
+    {
+      "name": "field not a string",
+      "rule": {
+        "v": 1,
+        "match": "all",
+        "when": [
+          {
+            "field": 1,
+            "in": [
+              "recipe"
+            ]
+          }
+        ]
+      },
+      "valid": false
+    },
+    {
+      "name": "unknown condition key",
+      "rule": {
+        "v": 1,
+        "match": "all",
+        "when": [
+          {
+            "field": "kind",
+            "in": [
+              "recipe"
+            ],
+            "boost": 2
+          }
+        ]
+      },
+      "valid": false
+    },
+    {
+      "name": "wrong operator for the field",
+      "rule": {
+        "v": 1,
+        "match": "all",
+        "when": [
+          {
+            "field": "kind",
+            "has": "recipe"
+          }
+        ]
+      },
+      "valid": false
+    },
+    {
+      "name": "operator missing",
+      "rule": {
+        "v": 1,
+        "match": "all",
+        "when": [
+          {
+            "field": "kind"
+          }
+        ]
+      },
+      "valid": false
+    },
+    {
+      "name": "two operators",
+      "rule": {
+        "v": 1,
+        "match": "all",
+        "when": [
+          {
+            "field": "text",
+            "has": "a",
+            "in": [
+              "a"
+            ]
+          }
+        ]
+      },
+      "valid": false
+    },
+    {
+      "name": "not as a string",
+      "rule": {
+        "v": 1,
+        "match": "all",
+        "when": [
+          {
+            "field": "kind",
+            "in": [
+              "recipe"
+            ],
+            "not": "yes"
+          }
+        ]
+      },
+      "valid": false
+    },
+    {
+      "name": "not as a number",
+      "rule": {
+        "v": 1,
+        "match": "all",
+        "when": [
+          {
+            "field": "kind",
+            "in": [
+              "recipe"
+            ],
+            "not": 1
+          }
+        ]
+      },
+      "valid": false
+    },
+    {
+      "name": "kind list empty",
+      "rule": {
+        "v": 1,
+        "match": "all",
+        "when": [
+          {
+            "field": "kind",
+            "in": []
+          }
+        ]
+      },
+      "valid": false
+    },
+    {
+      "name": "kind not a list",
+      "rule": {
+        "v": 1,
+        "match": "all",
+        "when": [
+          {
+            "field": "kind",
+            "in": "recipe"
+          }
+        ]
+      },
+      "valid": false
+    },
+    {
+      "name": "unknown kind",
+      "rule": {
+        "v": 1,
+        "match": "all",
+        "when": [
+          {
+            "field": "kind",
+            "in": [
+              "podcast"
+            ]
+          }
+        ]
+      },
+      "valid": false
+    },
+    {
+      "name": "kind in upper case",
+      "rule": {
+        "v": 1,
+        "match": "all",
+        "when": [
+          {
+            "field": "kind",
+            "in": [
+              "Recipe"
+            ]
+          }
+        ]
+      },
+      "valid": false
+    },
+    {
+      "name": "unknown type",
+      "rule": {
+        "v": 1,
+        "match": "all",
+        "when": [
+          {
+            "field": "type",
+            "in": [
+              "photo"
+            ]
+          }
+        ]
+      },
+      "valid": false
+    },
+    {
+      "name": "tag list empty",
+      "rule": {
+        "v": 1,
+        "match": "all",
+        "when": [
+          {
+            "field": "tag",
+            "in": []
+          }
+        ]
+      },
+      "valid": false
+    },
+    {
+      "name": "twenty-one tags",
+      "rule": {
+        "v": 1,
+        "match": "all",
+        "when": [
+          {
+            "field": "tag",
+            "in": [
+              "t0",
+              "t1",
+              "t2",
+              "t3",
+              "t4",
+              "t5",
+              "t6",
+              "t7",
+              "t8",
+              "t9",
+              "t10",
+              "t11",
+              "t12",
+              "t13",
+              "t14",
+              "t15",
+              "t16",
+              "t17",
+              "t18",
+              "t19",
+              "t20"
+            ]
+          }
+        ]
+      },
+      "valid": false
+    },
+    {
+      "name": "tag in upper case",
+      "rule": {
+        "v": 1,
+        "match": "all",
+        "when": [
+          {
+            "field": "tag",
+            "in": [
+              "Lamps"
+            ]
+          }
+        ]
+      },
+      "valid": false
+    },
+    {
+      "name": "tag empty",
+      "rule": {
+        "v": 1,
+        "match": "all",
+        "when": [
+          {
+            "field": "tag",
+            "in": [
+              ""
+            ]
+          }
+        ]
+      },
+      "valid": false
+    },
+    {
+      "name": "tag of 65 characters",
+      "rule": {
+        "v": 1,
+        "match": "all",
+        "when": [
+          {
+            "field": "tag",
+            "in": [
+              "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+            ]
+          }
+        ]
+      },
+      "valid": false
+    },
+    {
+      "name": "tag with outer space",
+      "rule": {
+        "v": 1,
+        "match": "all",
+        "when": [
+          {
+            "field": "tag",
+            "in": [
+              " lamps"
+            ]
+          }
+        ]
+      },
+      "valid": false
+    },
+    {
+      "name": "tag with a double space",
+      "rule": {
+        "v": 1,
+        "match": "all",
+        "when": [
+          {
+            "field": "tag",
+            "in": [
+              "living  room"
+            ]
+          }
+        ]
+      },
+      "valid": false
+    },
+    {
+      "name": "tag not a string",
+      "rule": {
+        "v": 1,
+        "match": "all",
+        "when": [
+          {
+            "field": "tag",
+            "in": [
+              7
+            ]
+          }
+        ]
+      },
+      "valid": false
+    },
+    {
+      "name": "site with a scheme",
+      "rule": {
+        "v": 1,
+        "match": "all",
+        "when": [
+          {
+            "field": "site",
+            "in": [
+              "https://nytimes.com"
+            ]
+          }
+        ]
+      },
+      "valid": false
+    },
+    {
+      "name": "site with a path",
+      "rule": {
+        "v": 1,
+        "match": "all",
+        "when": [
+          {
+            "field": "site",
+            "in": [
+              "nytimes.com/cooking"
+            ]
+          }
+        ]
+      },
+      "valid": false
+    },
+    {
+      "name": "site in upper case",
+      "rule": {
+        "v": 1,
+        "match": "all",
+        "when": [
+          {
+            "field": "site",
+            "in": [
+              "NYTimes.com"
+            ]
+          }
+        ]
+      },
+      "valid": false
+    },
+    {
+      "name": "site with www",
+      "rule": {
+        "v": 1,
+        "match": "all",
+        "when": [
+          {
+            "field": "site",
+            "in": [
+              "www.nytimes.com"
+            ]
+          }
+        ]
+      },
+      "valid": false
+    },
+    {
+      "name": "site without a dot",
+      "rule": {
+        "v": 1,
+        "match": "all",
+        "when": [
+          {
+            "field": "site",
+            "in": [
+              "localhost"
+            ]
+          }
+        ]
+      },
+      "valid": false
+    },
+    {
+      "name": "site with a port",
+      "rule": {
+        "v": 1,
+        "match": "all",
+        "when": [
+          {
+            "field": "site",
+            "in": [
+              "nytimes.com:443"
+            ]
+          }
+        ]
+      },
+      "valid": false
+    },
+    {
+      "name": "site not in ASCII",
+      "rule": {
+        "v": 1,
+        "match": "all",
+        "when": [
+          {
+            "field": "site",
+            "in": [
+              "bücher.example"
+            ]
+          }
+        ]
+      },
+      "valid": false
+    },
+    {
+      "name": "site label starting with a hyphen",
+      "rule": {
+        "v": 1,
+        "match": "all",
+        "when": [
+          {
+            "field": "site",
+            "in": [
+              "-a.example"
+            ]
+          }
+        ]
+      },
+      "valid": false
+    },
+    {
+      "name": "site of 254 characters",
+      "rule": {
+        "v": 1,
+        "match": "all",
+        "when": [
+          {
+            "field": "site",
+            "in": [
+              "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.ab"
+            ]
+          }
+        ]
+      },
+      "valid": false
+    },
+    {
+      "name": "twenty-one sites",
+      "rule": {
+        "v": 1,
+        "match": "all",
+        "when": [
+          {
+            "field": "site",
+            "in": [
+              "s0.example",
+              "s1.example",
+              "s2.example",
+              "s3.example",
+              "s4.example",
+              "s5.example",
+              "s6.example",
+              "s7.example",
+              "s8.example",
+              "s9.example",
+              "s10.example",
+              "s11.example",
+              "s12.example",
+              "s13.example",
+              "s14.example",
+              "s15.example",
+              "s16.example",
+              "s17.example",
+              "s18.example",
+              "s19.example",
+              "s20.example"
+            ]
+          }
+        ]
+      },
+      "valid": false
+    },
+    {
+      "name": "collection not a uuid",
+      "rule": {
+        "v": 1,
+        "match": "all",
+        "when": [
+          {
+            "field": "collection",
+            "in": [
+              "Recipes"
+            ]
+          }
+        ]
+      },
+      "valid": false
+    },
+    {
+      "name": "collection list empty",
+      "rule": {
+        "v": 1,
+        "match": "all",
+        "when": [
+          {
+            "field": "collection",
+            "in": []
+          }
+        ]
+      },
+      "valid": false
+    },
+    {
+      "name": "twenty-one collections",
+      "rule": {
+        "v": 1,
+        "match": "all",
+        "when": [
+          {
+            "field": "collection",
+            "in": [
+              "0b5e9a64-6a7e-4c38-9a8e-2f6f2c1d5a00",
+              "0b5e9a64-6a7e-4c38-9a8e-2f6f2c1d5a01",
+              "0b5e9a64-6a7e-4c38-9a8e-2f6f2c1d5a02",
+              "0b5e9a64-6a7e-4c38-9a8e-2f6f2c1d5a03",
+              "0b5e9a64-6a7e-4c38-9a8e-2f6f2c1d5a04",
+              "0b5e9a64-6a7e-4c38-9a8e-2f6f2c1d5a05",
+              "0b5e9a64-6a7e-4c38-9a8e-2f6f2c1d5a06",
+              "0b5e9a64-6a7e-4c38-9a8e-2f6f2c1d5a07",
+              "0b5e9a64-6a7e-4c38-9a8e-2f6f2c1d5a08",
+              "0b5e9a64-6a7e-4c38-9a8e-2f6f2c1d5a09",
+              "0b5e9a64-6a7e-4c38-9a8e-2f6f2c1d5a10",
+              "0b5e9a64-6a7e-4c38-9a8e-2f6f2c1d5a11",
+              "0b5e9a64-6a7e-4c38-9a8e-2f6f2c1d5a12",
+              "0b5e9a64-6a7e-4c38-9a8e-2f6f2c1d5a13",
+              "0b5e9a64-6a7e-4c38-9a8e-2f6f2c1d5a14",
+              "0b5e9a64-6a7e-4c38-9a8e-2f6f2c1d5a15",
+              "0b5e9a64-6a7e-4c38-9a8e-2f6f2c1d5a16",
+              "0b5e9a64-6a7e-4c38-9a8e-2f6f2c1d5a17",
+              "0b5e9a64-6a7e-4c38-9a8e-2f6f2c1d5a18",
+              "0b5e9a64-6a7e-4c38-9a8e-2f6f2c1d5a19",
+              "0b5e9a64-6a7e-4c38-9a8e-2f6f2c1d5a20"
+            ]
+          }
+        ]
+      },
+      "valid": false
+    },
+    {
+      "name": "text empty",
+      "rule": {
+        "v": 1,
+        "match": "all",
+        "when": [
+          {
+            "field": "text",
+            "has": ""
+          }
+        ]
+      },
+      "valid": false
+    },
+    {
+      "name": "text of 81 characters",
+      "rule": {
+        "v": 1,
+        "match": "all",
+        "when": [
+          {
+            "field": "text",
+            "has": "wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww"
+          }
+        ]
+      },
+      "valid": false
+    },
+    {
+      "name": "text not a string",
+      "rule": {
+        "v": 1,
+        "match": "all",
+        "when": [
+          {
+            "field": "text",
+            "has": [
+              "a"
+            ]
+          }
+        ]
+      },
+      "valid": false
+    },
+    {
+      "name": "saved 0 days",
+      "rule": {
+        "v": 1,
+        "match": "all",
+        "when": [
+          {
+            "field": "saved",
+            "days": 0
+          }
+        ]
+      },
+      "valid": false
+    },
+    {
+      "name": "saved 3651 days",
+      "rule": {
+        "v": 1,
+        "match": "all",
+        "when": [
+          {
+            "field": "saved",
+            "days": 3651
+          }
+        ]
+      },
+      "valid": false
+    },
+    {
+      "name": "saved a fraction",
+      "rule": {
+        "v": 1,
+        "match": "all",
+        "when": [
+          {
+            "field": "saved",
+            "days": 1.5
+          }
+        ]
+      },
+      "valid": false
+    },
+    {
+      "name": "saved as a string",
+      "rule": {
+        "v": 1,
+        "match": "all",
+        "when": [
+          {
+            "field": "saved",
+            "days": "7"
+          }
+        ]
+      },
+      "valid": false
+    },
+    {
+      "name": "saved negative",
+      "rule": {
+        "v": 1,
+        "match": "all",
+        "when": [
+          {
+            "field": "saved",
+            "days": -7
+          }
+        ]
+      },
+      "valid": false
+    },
+    {
+      "name": "read as a string",
+      "rule": {
+        "v": 1,
+        "match": "all",
+        "when": [
+          {
+            "field": "read",
+            "is": "false"
+          }
+        ]
+      },
+      "valid": false
+    },
+    {
+      "name": "read null",
+      "rule": {
+        "v": 1,
+        "match": "all",
+        "when": [
+          {
+            "field": "read",
+            "is": null
+          }
+        ]
+      },
+      "valid": false
+    }
+  ]
+}

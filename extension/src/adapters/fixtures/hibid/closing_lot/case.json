@@ -1,0 +1,101 @@
+{
+  "description": "Recorded 2026-10-12 21:12 UTC: a lot 4 min 46 s before its close, 15 bids, 1 min soft close. Its auction states the premium only as buyerPremiumRate 1.23 (23 %), and the markup does not show it.",
+  "url": "https://hibid.com/lot/325504936/eotech-complete-system-exps3-4-hws-g45-sts-mnt",
+  "time_zone": "America/New_York",
+  "now": "2026-10-12T21:12:44Z",
+  "expected": {
+    "site": "hibid",
+    "kind": "auction",
+    "url": "https://hibid.com/lot/325504936/eotech-complete-system-exps3-4-hws-g45-sts-mnt",
+    "listing_id": "325504936",
+    "title": "EOTECH COMPLETE SYSTEM EXPS3-4 HWS G45 STS MNT",
+    "images": [
+      "https://cdn.hibid.com/img.axd?id=8441963345&wid=&rwl=false&p=&ext=&w=0&h=0&t=&lp=&c=true&wt=false&sz=MAX&checksum=XvXbbZRyJfIUNNe39cChO%2bk8zsqV6OWD"
+    ],
+    "price": null,
+    "shop": "Guns & Gear",
+    "condition": null,
+    "variant": null,
+    "category": "Construction & Farm > Precision Ag > GPS Complete Systems",
+    "auction": {
+      "kind": "timed",
+      "house": "Guns & Gear",
+      "auction_title": "October 12 @ 4pm CST Guns-Gear.com",
+      "lot_number": "115",
+      "starts_at": null,
+      "ends_at": "2026-10-12T21:17:30Z",
+      "tz_assumed": false,
+      "current_bid": {
+        "amount": 560,
+        "currency": "USD"
+      },
+      "starting_bid": null,
+      "bid_count": 15,
+      "estimate_low": null,
+      "estimate_high": null,
+      "buyers_premium_pct": 23,
+      "pickup_location": "Steele, ND 58482",
+      "status": "open",
+      "parent_url": "https://hibid.com/catalog/784181"
+    },
+    "source": "adapter:hibid",
+    "missing": [
+      "price",
+      "condition",
+      "variant",
+      "auction.starts_at",
+      "auction.starting_bid",
+      "auction.estimate_low",
+      "auction.estimate_high"
+    ]
+  },
+  "refresh": {
+    "now": "2026-10-12T21:12:44Z",
+    "expected": {
+      "site": "hibid",
+      "kind": "auction",
+      "url": "https://hibid.com/lot/325504936/eotech-complete-system-exps3-4-hws-g45-sts-mnt",
+      "listing_id": "325504936",
+      "title": "EOTECH COMPLETE SYSTEM EXPS3-4 HWS G45 STS MNT",
+      "images": [
+        "https://cdn.hibid.com/img.axd?id=8441963345&wid=&rwl=false&p=&ext=&w=0&h=0&t=&lp=&c=true&wt=false&sz=MAX&checksum=XvXbbZRyJfIUNNe39cChO%2bk8zsqV6OWD"
+      ],
+      "price": null,
+      "shop": "Guns & Gear",
+      "condition": null,
+      "variant": null,
+      "category": "Construction & Farm > Precision Ag > GPS Complete Systems",
+      "auction": {
+        "kind": "timed",
+        "house": "Guns & Gear",
+        "auction_title": "October 12 @ 4pm CST Guns-Gear.com",
+        "lot_number": "115",
+        "starts_at": null,
+        "ends_at": "2026-10-12T21:17:30Z",
+        "tz_assumed": false,
+        "current_bid": {
+          "amount": 560,
+          "currency": "USD"
+        },
+        "starting_bid": null,
+        "bid_count": 15,
+        "estimate_low": null,
+        "estimate_high": null,
+        "buyers_premium_pct": 23,
+        "pickup_location": "Steele, ND 58482",
+        "status": "open",
+        "parent_url": "https://hibid.com/catalog/784181"
+      },
+      "source": "adapter:hibid",
+      "missing": [
+        "price",
+        "condition",
+        "variant",
+        "auction.starts_at",
+        "auction.starting_bid",
+        "auction.estimate_low",
+        "auction.estimate_high"
+      ]
+    }
+  }
+}

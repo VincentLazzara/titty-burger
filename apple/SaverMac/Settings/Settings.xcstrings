@@ -1,0 +1,153 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "%lld changes have not synced." : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld change has not synced."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld changes have not synced."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld files have not uploaded." : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld file has not uploaded."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld files have not uploaded."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld minutes before the end" : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld minute before the end"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld minutes before the end"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld pixels" : {},
+    "%lld seconds before the end" : {},
+    "1 hour before the end" : {},
+    "A new reminder uses this time before the end. You can change it for each reminder." : {},
+    "Account" : {},
+    "Address or place" : {},
+    "All my Apple devices" : {},
+    "Also remove downloaded files from this Mac" : {},
+    "Backups keep this data for up to 30 days. After that, it is deleted." : {},
+    "Cancel" : {},
+    "Capture" : {},
+    "Default collection" : {},
+    "Delete Account" : {},
+    "Delete Account…" : {},
+    "Delete account" : {},
+    "Delete this account and everything saved in it. You see what is removed before you confirm." : {},
+    "Delete this account?" : {},
+    "Diagnostics" : {},
+    "Distance" : {},
+    "Downloaded files" : {},
+    "Email" : {},
+    "Everything on this Mac has synced. Your library stays on this Mac until you sign in again." : {},
+    "Export Diagnostics…" : {},
+    "Firefox hover-save ignores images that are smaller than this. The setting syncs to Firefox." : {},
+    "Global shortcuts for capture appear here." : {},
+    "Google account" : {},
+    "Home location" : {},
+    "Hover-save sites" : {},
+    "It is not added to the other account." : {},
+    "Keep up to" : {},
+    "Kept offline or not uploaded" : {},
+    "Library" : {},
+    "Minimum image size" : {},
+    "Needs attention: %lld" : {},
+    "New saves go to this collection. With none, they stay in the Inbox. The setting syncs to your other devices." : {},
+    "No shortcuts yet" : {},
+    "No sites yet. Turn on hover-save for a site in Firefox, and it appears here." : {},
+    "None (Inbox)" : {},
+    "Not available. Saver servers never open shopping or auction sites. Your devices read the listings." : {},
+    "Refresh" : {},
+    "Refresh from Saver's servers" : {},
+    "Refresh saved listings" : {},
+    "Remind me" : {},
+    "Remind on" : {},
+    "Reminders" : {},
+    "Reminders go to these devices. You can change the devices for each reminder." : {},
+    "Remove" : {},
+    "Saver cannot reach the server. Nothing was deleted. Check the connection and try again." : {},
+    "Saver checks the price and end time of saved listings in Firefox, on this Mac, and on your iPhone. Nothing refreshes when those are closed or asleep." : {},
+    "Saver could not save the diagnostics file." : {},
+    "Saver could not save this setting. Try again." : {},
+    "Saver removes:" : {},
+    "Saver uses your home location to show the distance to a pickup place. It finds the place on your device." : {},
+    "Shopping" : {},
+    "Shortcuts" : {},
+    "Sign Out" : {},
+    "Sign Out…" : {},
+    "Sign in to change these settings." : {},
+    "Sign in to see your account." : {},
+    "Sign out of this account?" : {},
+    "Some of your work has not synced." : {},
+    "Storage" : {},
+    "Switch" : {},
+    "Switch account?" : {},
+    "The diagnostics file is saved." : {},
+    "The email does not match. Nothing was deleted." : {},
+    "The file shows what synced and what failed. It has no titles, notes, links, or images." : {},
+    "This removes files that Saver can download again. Files that have not uploaded stay. Your notes and items stay." : {},
+    "This work stays on this Mac with this account. It syncs when you sign in to this account again. It is never added to another account." : {},
+    "This work stays with %@. It syncs when you switch back to that account." : {},
+    "This work stays with the current account. It syncs when you switch back to that account." : {},
+    "To confirm, type the email of this account." : {},
+    "When downloaded files pass this limit, Saver removes the ones you opened least recently. It never removes files that you keep offline or that have not uploaded. This setting is only for this Mac." : {},
+    "Work that has not synced on this Mac is deleted too." : {},
+    "Work that has not synced on your other devices is lost when they connect again." : {},
+    "You are signed out" : {},
+    "Your Google account is not changed. You can sign in again later and start a new library." : {},
+    "Your library syncs through this Google account." : {},
+    "• Your devices and reminders" : {},
+    "• Your library: items, notes, tags, and collections" : {},
+    "• Your saved files and images" : {}
+  },
+  "version" : "1.0"
+}

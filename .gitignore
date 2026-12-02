@@ -1,0 +1,62 @@
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Signing and distribution material (WP-0.11)
+*.p8
+*.p12
+*.mobileprovision
+*.provisionprofile
+*.certSigningRequest
+spikes/*/artifacts/
+spikes/*/build/
+spikes/*/*.xcodeproj/
+spikes/*/received/
+spikes/*/sent.jsonl
+
+# OS and editors
+.DS_Store
+.idea/
+.vscode/
+
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+
+# Node and extension builds
+node_modules/
+dist/
+dist-adapters/
+web-ext-artifacts/
+coverage/
+
+# Apple
+apple/*.xcodeproj/
+DerivedData/
+.build/
+.swiftpm/
+xcuserdata/
+*.xcresult
+
+# Downloaded tool caches
+.cache/
+
+# Supabase
+supabase/.temp/
+supabase/.branches/
+supabase/snippets/
+
+# Release output (scripts/release-*.sh)
+build/
+
+# Agent tooling (local)
+.agents/
+skills-lock.json
+
+# Browser screenshots from local checks
+.playwright-mcp/
+.prod-copy/

@@ -1,0 +1,31 @@
+{
+  "id": "same_image_saved_twice",
+  "covers": ["SYS-03"],
+  "description": "Spec 07 'Intentionally saving the same image again': two saves of identical bytes from two sources share one Storage object, and each keeps its own source and note.",
+  "users": ["A"],
+  "devices": [{ "name": "mac1", "user": "A", "platform": "firefox" }, { "name": "iphone", "user": "A", "platform": "ios" }],
+  "steps": [
+    { "device": "mac1", "do": "create", "entity": "items", "ref": "item1", "fields": { "type": "image", "title": "Chair from shop A", "source_url": "https://a.example/chair" } },
+    { "device": "mac1", "do": "attach_asset", "item": "item1", "ref": "img1", "role": "original", "content": "the same chair photo", "cover": true },
+    { "device": "mac1", "do": "edit_note", "item": "item1", "body": "Seen at shop A" },
+    { "device": "mac1", "do": "sync" },
+    { "device": "mac1", "do": "upload" },
+    { "device": "iphone", "do": "sync" },
+    { "device": "iphone", "do": "create", "entity": "items", "ref": "item2", "fields": { "type": "image", "title": "Chair from shop B", "source_url": "https://b.example/chair" } },
+    { "device": "iphone", "do": "attach_asset", "item": "item2", "ref": "img2", "role": "original", "content": "the same chair photo", "cover": true },
+    { "device": "iphone", "do": "edit_note", "item": "item2", "body": "Seen at shop B" },
+    { "device": "iphone", "do": "sync" },
+    { "device": "iphone", "do": "upload" },
+    { "device": "mac1", "do": "sync" }
+  ],
+  "expect": [
+    { "server_row": true, "entity": "items", "where": { "user_id": { "$user": "A" } }, "count": 2 },
+    { "server_row": true, "ref": "img1", "asset_state": "uploaded" },
+    { "server_row": true, "ref": "img2", "asset_state": "uploaded" },
+    { "objects": { "user": "A", "bucket": "originals" }, "count": 1 },
+    { "device": "*", "entity": "items", "ref": "item1", "fields": { "source_url": "https://a.example/chair", "body_md": "Seen at shop A", "captured_by": "extension" } },
+    { "device": "*", "entity": "items", "ref": "item2", "fields": { "source_url": "https://b.example/chair", "body_md": "Seen at shop B", "captured_by": "ios" } },
+    { "device": "*", "entity": "assets", "where": { "role": "original" }, "count": 2 },
+    { "device": "*", "outbox_empty": true, "needs_attention": 0 }
+  ]
+}

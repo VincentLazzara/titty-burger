@@ -1,0 +1,138 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "Account" : {},
+    "Add Account…" : {},
+    "Available offline here" : {},
+    "Cancel" : {},
+    "Downloading %lld files" : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Downloading %lld file"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Downloading %lld files"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Downloading original…" : {},
+    "Downloading…" : {},
+    "Edit" : {},
+    "Email" : {},
+    "File missing" : {},
+    "File still arriving" : {},
+    "File still arriving from %@" : {},
+    "File still arriving from %@, last seen %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "File still arriving from %1$@, last seen %2$@"
+          }
+        }
+      }
+    },
+    "Image missing" : {},
+    "Image still arriving" : {},
+    "Image still arriving from %@" : {},
+    "Image still arriving from %@, last seen %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Image still arriving from %1$@, last seen %2$@"
+          }
+        }
+      }
+    },
+    "Items you save on any device appear here." : {},
+    "Library" : {},
+    "Needs a connection" : {},
+    "Needs attention" : {},
+    "Needs attention: %lld" : {},
+    "No items yet" : {},
+    "No note" : {},
+    "Note" : {},
+    "Password" : {},
+    "Save" : {},
+    "Saved on this device" : {},
+    "Saver" : {},
+    "Saver cannot start" : {},
+    "Sign In" : {},
+    "Sign in with Google" : {},
+    "Sign in with the Google account that holds your library." : {},
+    "Sign Out" : {},
+    "Sign-in failed. Check the connection and try again." : {},
+    "Source" : {},
+    "Synced" : {},
+    "Syncing" : {},
+    "Test user (local stack)" : {},
+    "The server address is missing from this build." : {},
+    "This item is no longer in the library" : {},
+    "Untitled" : {},
+    "Waiting to sync" : {},
+    "Your session expired." : {},
+    "Your work stays on this Mac. Sign in again to sync it." : {},
+    "reminder_push_due" : {
+      "comment" : "APNs alert body on the Mac (send-apns loc-key) for an absolute reminder.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reminder is due"
+          }
+        }
+      }
+    },
+    "reminder_push_ends_in" : {
+      "comment" : "APNs alert body on the Mac (send-apns loc-key); the argument is minutes. The title is the item title.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ends in %@ min"
+          }
+        }
+      }
+    },
+    "reminder_push_starts_in" : {
+      "comment" : "APNs alert body on the Mac (send-apns loc-key); the argument is minutes. The title is the item title.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Starts in %@ min"
+          }
+        }
+      }
+    },
+    "reminder_push_untitled" : {
+      "comment" : "APNs alert title on the Mac (send-apns loc-key) when the item has no title.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Saved item"
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.0"
+}

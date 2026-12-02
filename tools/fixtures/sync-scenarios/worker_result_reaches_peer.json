@@ -1,0 +1,29 @@
+{
+  "id": "worker_result_reaches_peer",
+  "covers": ["SYS-03"],
+  "description": "03 jobs: a polished image written by the worker reaches another device by delta pull (no full resync), and the device downloads it.",
+  "users": ["A"],
+  "devices": [{ "name": "mac1", "user": "A", "platform": "mac" }, { "name": "iphone", "user": "A", "platform": "ios" }],
+  "steps": [
+    { "device": "mac1", "do": "create", "entity": "items", "ref": "item1", "fields": { "type": "product", "title": "Teak bench" } },
+    { "device": "mac1", "do": "create", "entity": "product_details", "ref": "item1", "fields": { "site": "generic", "price": 300, "currency": "USD" } },
+    { "device": "mac1", "do": "attach_asset", "item": "item1", "ref": "orig1", "role": "original", "content": "teak bench original", "cover": true },
+    { "device": "mac1", "do": "attach_asset", "item": "item1", "ref": "thumb1", "role": "thumbnail", "content": "teak bench thumbnail" },
+    { "device": "mac1", "do": "sync" },
+    { "device": "mac1", "do": "upload" },
+    { "device": "iphone", "do": "sync" },
+    { "do": "check", "expect": [{ "device": "iphone", "entity": "product_details", "ref": "item1", "fields": { "polish_state": "pending" } }] },
+    { "do": "worker", "queue": "polish", "action": "claim", "result": { "claimed": 1 } },
+    { "do": "worker", "queue": "polish", "action": "complete", "item": "item1", "result": { "status": "done" } },
+    { "device": "iphone", "do": "pull" },
+    { "device": "iphone", "do": "download" },
+    { "device": "mac1", "do": "sync" }
+  ],
+  "expect": [
+    { "device": "*", "entity": "product_details", "ref": "item1", "fields": { "polish_state": "ready" } },
+    { "device": "iphone", "entity": "assets", "where": { "item_id": { "$ref": "item1" }, "role": "polished" }, "count": 1, "asset_state": "uploaded", "local_bytes": true, "fields": { "acquisition": "worker", "bucket": "derived", "mime": "image/png", "origin_device_id": null } },
+    { "device": "mac1", "entity": "assets", "where": { "item_id": { "$ref": "item1" }, "role": "polished" }, "count": 1, "local_bytes": false },
+    { "device": "iphone", "full_resyncs": 1 },
+    { "device": "*", "outbox_empty": true, "needs_attention": 0 }
+  ]
+}

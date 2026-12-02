@@ -1,0 +1,8 @@
+{
+  "nodeModulesDir": "none",
+  "lock": false,
+  "imports": {
+    "linkedom": "npm:linkedom@0.18.13",
+    "@mozilla/readability": "npm:@mozilla/readability@0.6.0"
+  }
+}

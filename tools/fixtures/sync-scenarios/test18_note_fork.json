@@ -1,0 +1,50 @@
+{
+  "id": "test18_note_fork",
+  "covers": ["TEST-18", "SYS-03", "SYS-04"],
+  "description": "The same note is edited offline on two devices. After reconnecting, both versions survive as two leaves and the item shows a conflict everywhere. Combine resolves one note; Keep resolves the other. Nothing is discarded silently.",
+  "users": ["A"],
+  "devices": [{ "name": "mac1", "user": "A", "platform": "mac" }, { "name": "iphone", "user": "A", "platform": "ios" }],
+  "steps": [
+    { "device": "mac1", "do": "create", "entity": "items", "ref": "note1", "fields": { "type": "note", "title": "Packing list" } },
+    { "device": "mac1", "do": "edit_note", "item": "note1", "body": "socks", "ref": "rev1" },
+    { "device": "mac1", "do": "create", "entity": "items", "ref": "note2", "fields": { "type": "note", "title": "Gift ideas" } },
+    { "device": "mac1", "do": "edit_note", "item": "note2", "body": "book", "ref": "rev2" },
+    { "device": "mac1", "do": "sync" },
+    { "device": "iphone", "do": "sync" },
+    { "device": "mac1", "do": "offline" },
+    { "device": "iphone", "do": "offline" },
+    { "device": "mac1", "do": "edit_note", "item": "note1", "body": "socks, shirts", "ref": "rev_mac" },
+    { "device": "mac1", "do": "edit_note", "item": "note1", "body": "socks, shirts, belt", "ref": "rev_mac" },
+    { "device": "iphone", "do": "edit_note", "item": "note1", "body": "socks, charger", "ref": "rev_phone" },
+    { "device": "mac1", "do": "edit_note", "item": "note2", "body": "book, scarf", "ref": "rev2_mac" },
+    { "device": "iphone", "do": "edit_note", "item": "note2", "body": "book, mug", "ref": "rev2_phone" },
+    { "device": "mac1", "do": "online" },
+    { "device": "iphone", "do": "online" },
+    { "device": "mac1", "do": "sync" },
+    { "device": "iphone", "do": "sync" },
+    { "device": "mac1", "do": "sync" },
+    {
+      "do": "check",
+      "expect": [
+        { "device": "*", "item": "note1", "leaves": 2, "leaf_bodies": ["socks, charger", "socks, shirts, belt"], "conflict": true },
+        { "device": "*", "item": "note2", "leaves": 2, "leaf_bodies": ["book, mug", "book, scarf"], "conflict": true },
+        { "server_row": true, "entity": "items", "ref": "note1", "fields": { "conflict": true } },
+        { "server_row": true, "entity": "note_revisions", "where": { "item_id": { "$ref": "note1" } }, "count": 3 }
+      ]
+    },
+    { "device": "iphone", "do": "resolve_conflict", "item": "note1", "combine": "socks, shirts, belt, charger", "ref": "rev_both" },
+    { "device": "mac1", "do": "resolve_conflict", "item": "note2", "keep": "rev2_phone", "ref": "rev2_kept" },
+    { "device": "iphone", "do": "sync" },
+    { "device": "mac1", "do": "sync" },
+    { "device": "iphone", "do": "sync" }
+  ],
+  "expect": [
+    { "device": "*", "item": "note1", "leaves": 1, "leaf_bodies": ["socks, shirts, belt, charger"], "conflict": false },
+    { "device": "*", "entity": "items", "ref": "note1", "fields": { "body_md": "socks, shirts, belt, charger" } },
+    { "device": "*", "item": "note2", "leaves": 1, "leaf_bodies": ["book, mug"], "conflict": false },
+    { "device": "*", "entity": "note_revisions", "ref": "rev2_kept", "fields": { "parent_rev_id": { "$ref": "rev2_phone" }, "resolves": [{ "$ref": "rev2_mac" }] } },
+    { "server_row": true, "entity": "items", "ref": "note1", "fields": { "conflict": false, "body_md": "socks, shirts, belt, charger" } },
+    { "server_row": true, "entity": "items", "ref": "note2", "fields": { "conflict": false, "body_md": "book, mug" } },
+    { "device": "*", "outbox_empty": true, "needs_attention": 0 }
+  ]
+}

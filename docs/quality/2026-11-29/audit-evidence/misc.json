@@ -1,0 +1,138 @@
+{
+ "results": {
+  "search skoläst": {
+   "header": null,
+   "cards": [
+    "SKOLÄST Sink Container - Extendable"
+   ],
+   "n": 1,
+   "empty": false
+  },
+  "search skolast": {
+   "header": null,
+   "cards": [
+    "SKOLÄST Sink Container - Extendable"
+   ],
+   "n": 1,
+   "empty": false
+  },
+  "search nysjon": {
+   "header": null,
+   "cards": [
+    "Laundry Cabinet"
+   ],
+   "n": 1,
+   "empty": false
+  },
+  "search gerome": {
+   "header": null,
+   "cards": [
+    "Pygmalion and Galatea Print",
+    "Pygmalion and Galatea Print"
+   ],
+   "n": 2,
+   "empty": false
+  },
+  "search bathroom storage": {
+   "header": null,
+   "cards": [
+    "Under Sink Bathroom Storage"
+   ],
+   "n": 1,
+   "empty": false
+  },
+  "search Pantry Closet": {
+   "header": null,
+   "cards": [],
+   "n": 0,
+   "empty": true
+  },
+  "search dispenser": {
+   "header": null,
+   "cards": [
+    "Dog Treat Dispenser",
+    "Laundry Dryer Sheet Holder"
+   ],
+   "n": 2,
+   "empty": false
+  },
+  "search Laundry cabinet": {
+   "header": null,
+   "cards": [
+    "Laundry Cabinet"
+   ],
+   "n": 1,
+   "empty": false
+  },
+  "search \"laundry cabinet\"": {
+   "header": null,
+   "cards": [
+    "Laundry Cabinet"
+   ],
+   "n": 1,
+   "empty": false
+  },
+  "search sink container": {
+   "header": null,
+   "cards": [
+    "SKOLÄST Sink Container - Extendable"
+   ],
+   "n": 1,
+   "empty": false
+  },
+  "later": {
+   "n": 13,
+   "buttons": [
+    "Show the sidebar",
+    "New note",
+    "Search",
+    "Unread13",
+    "Read0",
+    "Select",
+    "Show details",
+    "Favorite",
+    "Add to collection",
+    "More",
+    "Sort",
+    "Layout"
+   ]
+  },
+  "note": {
+   "id": "01a2261e-e2dd-7000-9a6e-5ba18cbb6ed0",
+   "x": 679.566650390625,
+   "y": 639.7833251953125
+  },
+  "addTag": {
+   "x": 1250.7249755859375,
+   "y": 248.3333282470703,
+   "tag": "BUTTON"
+  },
+  "tagsAfterAdd": [
+   "Remove zz-audit tag",
+   "Remove from zz Audit scratch"
+  ],
+  "toastAfterTag": [],
+  "tagsAfterCmdZ": [
+   "Remove zz-audit tag",
+   "Remove from zz Audit scratch"
+  ],
+  "overlayClosed": true,
+  "toastAfterDelete": [
+   "Moved 1 item to Trash"
+  ],
+  "cardGoneAfterDelete": true,
+  "cardBackAfterCmdZ": false,
+  "toastAfterCmdZ": [
+   "Moved 1 item to Trash"
+  ],
+  "phoneOverlay": {
+   "open": true,
+   "close": {
+    "top": 362,
+    "left": 338,
+    "visible": true
+   }
+  }
+ },
+ "logs": []
+}

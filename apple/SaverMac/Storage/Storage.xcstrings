@@ -1,0 +1,258 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "By collection" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "By collection"
+          }
+        }
+      }
+    },
+    "Cache" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cache"
+          }
+        }
+      }
+    },
+    "Cache is the downloaded files that the server also has and that you do not keep offline. Clear cache removes them. Saver keeps thumbnails, files that you keep offline and files that did not upload yet. When the cache is larger than the limit, Saver removes the files that you opened least recently." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cache is the downloaded files that the server also has and that you do not keep offline. Clear cache removes them. Saver keeps thumbnails, files that you keep offline and files that did not upload yet. When the cache is larger than the limit, Saver removes the files that you opened least recently."
+          }
+        }
+      }
+    },
+    "Clear cache" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Clear cache"
+          }
+        }
+      }
+    },
+    "Don't Keep Collection Offline" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Don't Keep Collection Offline"
+          }
+        }
+      }
+    },
+    "Don't Keep Offline" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Don't Keep Offline"
+          }
+        }
+      }
+    },
+    "Downloading %lld files…" : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Downloading %lld file…"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Downloading %lld files…"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Keep Collection Offline" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keep Collection Offline"
+          }
+        }
+      }
+    },
+    "Keep Offline" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keep Offline"
+          }
+        }
+      }
+    },
+    "Keep entire library offline" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keep entire library offline"
+          }
+        }
+      }
+    },
+    "Keep offline" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keep offline"
+          }
+        }
+      }
+    },
+    "Keep up to" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keep up to"
+          }
+        }
+      }
+    },
+    "Kept offline" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kept offline"
+          }
+        }
+      }
+    },
+    "Not in a collection" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Not in a collection"
+          }
+        }
+      }
+    },
+    "Not uploaded yet" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Not uploaded yet"
+          }
+        }
+      }
+    },
+    "Nothing to remove." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nothing to remove."
+          }
+        }
+      }
+    },
+    "Offline" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Offline"
+          }
+        }
+      }
+    },
+    "On this Mac" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "On this Mac"
+          }
+        }
+      }
+    },
+    "Removed %@." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Removed %@."
+          }
+        }
+      }
+    },
+    "Saver could not do this. Try again." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Saver could not do this. Try again."
+          }
+        }
+      }
+    },
+    "Saver downloads the files of every item and keeps them on this Mac. You can also keep single items and collections offline from their menus. This setting is only for this Mac." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Saver downloads the files of every item and keeps them on this Mac. You can also keep single items and collections offline from their menus. This setting is only for this Mac."
+          }
+        }
+      }
+    },
+    "The switch keeps a collection and its subcollections offline. A file in two collections counts in both." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The switch keeps a collection and its subcollections offline. A file in two collections counts in both."
+          }
+        }
+      }
+    },
+    "Thumbnails" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Thumbnails"
+          }
+        }
+      }
+    },
+    "Total on this Mac" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Total on this Mac"
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.0"
+}

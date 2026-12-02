@@ -1,0 +1,25 @@
+﻿WEBVTT - a manual track
+
+NOTE This block is a comment
+and it has two lines.
+
+STYLE
+::cue { color: lime }
+
+intro
+00:00:01.000 --> 00:00:03.500 line:90%
+<v Ann>Fish &amp; chips,
+<i>please</i>.</v>
+
+00:00:04.000 --> 00:00:05.000
+No.
+
+00:00:05.000 --> 00:00:06.000
+No.
+
+01:00:01.250 --> 01:00:03.000
+An hour later.&nbsp;Still here.
+
+01:00:04.000 --> 01:00:05.000
+ 
+

@@ -1,0 +1,5 @@
+{
+  "aps": { "alert": { "title": "S4 alert", "body": "simctl alert" }, "sound": "default" },
+  "seq": 9001,
+  "label": "simulator"
+}

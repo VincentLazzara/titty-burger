@@ -1,0 +1,202 @@
+[
+ {
+  "model": "birefnet-general-lite",
+  "variant": "default",
+  "threads": "all",
+  "intra_op_threads": 0,
+  "providers": [
+   "CPUExecutionProvider"
+  ],
+  "model_file_mb": 213.6,
+  "load_s": 0.81,
+  "warmup_s": 2.42,
+  "rss_loaded_mb": 1121,
+  "wall_median_s": 2.01,
+  "wall_p95_s": 2.09,
+  "wall_max_s": 2.13,
+  "cpu_median_s": 10.35,
+  "image_peak_rss_median_mb": 14041,
+  "image_peak_rss_max_mb": 14060,
+  "process_peak_rss_mb": 14060,
+  "guard_trips": 0,
+  "loadavg_1m_start_end": [
+   2.0,
+   6.9
+  ]
+ },
+ {
+  "model": "isnet-general-use",
+  "variant": "default",
+  "threads": "all",
+  "intra_op_threads": 0,
+  "providers": [
+   "CPUExecutionProvider"
+  ],
+  "model_file_mb": 170.4,
+  "load_s": 0.05,
+  "warmup_s": 0.92,
+  "rss_loaded_mb": 555,
+  "wall_median_s": 0.42,
+  "wall_p95_s": 0.44,
+  "wall_max_s": 0.46,
+  "cpu_median_s": 3.13,
+  "image_peak_rss_median_mb": 3265,
+  "image_peak_rss_max_mb": 3284,
+  "process_peak_rss_mb": 3284,
+  "guard_trips": 0,
+  "loadavg_1m_start_end": [
+   6.6,
+   7.3
+  ]
+ },
+ {
+  "model": "birefnet-general-lite",
+  "variant": "default",
+  "threads": 4,
+  "intra_op_threads": 4,
+  "providers": [
+   "CPUExecutionProvider"
+  ],
+  "model_file_mb": 213.6,
+  "load_s": 0.86,
+  "warmup_s": 2.77,
+  "rss_loaded_mb": 837,
+  "wall_median_s": 2.25,
+  "wall_p95_s": 2.33,
+  "wall_max_s": 2.59,
+  "cpu_median_s": 6.74,
+  "image_peak_rss_median_mb": 13670,
+  "image_peak_rss_max_mb": 13691,
+  "process_peak_rss_mb": 13691,
+  "guard_trips": 0,
+  "loadavg_1m_start_end": [
+   8.4,
+   5.6
+  ]
+ },
+ {
+  "model": "isnet-general-use",
+  "variant": "default",
+  "threads": 4,
+  "intra_op_threads": 4,
+  "providers": [
+   "CPUExecutionProvider"
+  ],
+  "model_file_mb": 170.4,
+  "load_s": 0.04,
+  "warmup_s": 0.84,
+  "rss_loaded_mb": 548,
+  "wall_median_s": 0.42,
+  "wall_p95_s": 0.43,
+  "wall_max_s": 0.45,
+  "cpu_median_s": 1.63,
+  "image_peak_rss_median_mb": 3217,
+  "image_peak_rss_max_mb": 3239,
+  "process_peak_rss_mb": 3239,
+  "guard_trips": 0,
+  "loadavg_1m_start_end": [
+   5.6,
+   5.4
+  ]
+ },
+ {
+  "model": "birefnet-general-lite",
+  "variant": "default",
+  "threads": 8,
+  "intra_op_threads": 8,
+  "providers": [
+   "CPUExecutionProvider"
+  ],
+  "model_file_mb": 213.6,
+  "load_s": 0.87,
+  "warmup_s": 2.62,
+  "rss_loaded_mb": 828,
+  "wall_median_s": 2.0,
+  "wall_p95_s": 2.05,
+  "wall_max_s": 2.38,
+  "cpu_median_s": 10.36,
+  "image_peak_rss_median_mb": 13708,
+  "image_peak_rss_max_mb": 13730,
+  "process_peak_rss_mb": 13730,
+  "guard_trips": 0,
+  "loadavg_1m_start_end": [
+   7.3,
+   7.4
+  ]
+ },
+ {
+  "model": "isnet-general-use",
+  "variant": "default",
+  "threads": 8,
+  "intra_op_threads": 8,
+  "providers": [
+   "CPUExecutionProvider"
+  ],
+  "model_file_mb": 170.4,
+  "load_s": 0.04,
+  "warmup_s": 0.87,
+  "rss_loaded_mb": 548,
+  "wall_median_s": 0.41,
+  "wall_p95_s": 0.43,
+  "wall_max_s": 0.46,
+  "cpu_median_s": 3.1,
+  "image_peak_rss_median_mb": 3267,
+  "image_peak_rss_max_mb": 3287,
+  "process_peak_rss_mb": 3287,
+  "guard_trips": 0,
+  "loadavg_1m_start_end": [
+   7.4,
+   8.4
+  ]
+ },
+ {
+  "model": "birefnet-general-lite",
+  "variant": "lean",
+  "threads": 4,
+  "intra_op_threads": 4,
+  "providers": [
+   "CPUExecutionProvider"
+  ],
+  "model_file_mb": 213.6,
+  "load_s": 0.84,
+  "warmup_s": 2.9,
+  "rss_loaded_mb": 828,
+  "wall_median_s": 2.73,
+  "wall_p95_s": 2.8,
+  "wall_max_s": 2.9,
+  "cpu_median_s": 8.02,
+  "image_peak_rss_median_mb": 11293,
+  "image_peak_rss_max_mb": 11341,
+  "process_peak_rss_mb": 11341,
+  "guard_trips": 0,
+  "loadavg_1m_start_end": [
+   5.0,
+   5.7
+  ]
+ },
+ {
+  "model": "isnet-general-use",
+  "variant": "lean",
+  "threads": 4,
+  "intra_op_threads": 4,
+  "providers": [
+   "CPUExecutionProvider"
+  ],
+  "model_file_mb": 170.4,
+  "load_s": 0.04,
+  "warmup_s": 0.84,
+  "rss_loaded_mb": 548,
+  "wall_median_s": 0.44,
+  "wall_p95_s": 0.45,
+  "wall_max_s": 0.47,
+  "cpu_median_s": 1.68,
+  "image_peak_rss_median_mb": 2604,
+  "image_peak_rss_max_mb": 2605,
+  "process_peak_rss_mb": 2605,
+  "guard_trips": 0,
+  "loadavg_1m_start_end": [
+   5.7,
+   5.9
+  ]
+ }
+]

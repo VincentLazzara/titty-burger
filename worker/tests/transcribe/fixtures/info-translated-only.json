@@ -1,0 +1,30 @@
+{
+  "id": "VIDEOID3",
+  "duration": 252,
+  "live_status": "not_live",
+  "is_live": false,
+  "age_limit": 0,
+  "availability": "public",
+  "language": "ko",
+  "subtitles": {},
+  "automatic_captions": {
+    "en": [
+      {
+        "ext": "vtt",
+        "url": "https://www.youtube.com/api/timedtext?v=VIDEOID&ei=EI&key=yt8&caps=asr&kind=asr&lang=ko&tlang=en&fmt=vtt"
+      }
+    ],
+    "ko-orig": [
+      {
+        "ext": "vtt",
+        "url": "https://www.youtube.com/api/timedtext?v=VIDEOID&ei=EI&key=yt8&caps=asr&kind=asr&lang=ko&fmt=vtt"
+      }
+    ],
+    "ko": [
+      {
+        "ext": "vtt",
+        "url": "https://www.youtube.com/api/timedtext?v=VIDEOID&ei=EI&key=yt8&caps=asr&kind=asr&lang=ko&fmt=vtt"
+      }
+    ]
+  }
+}

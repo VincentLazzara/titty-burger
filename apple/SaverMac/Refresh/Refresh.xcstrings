@@ -1,0 +1,14 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "%@ asks for a check. Saver cannot update this listing until you complete the check one time." : {},
+    "Checking a listing…" : {},
+    "Complete the Check" : {},
+    "Complete the check on the page. Then click Read Listing. Saver keeps the cookies for later checks." : {},
+    "Open in Window" : {},
+    "Read Listing" : {},
+    "Refresh Now" : {},
+    "Saver could not read the listing on this page." : {}
+  },
+  "version" : "1.0"
+}

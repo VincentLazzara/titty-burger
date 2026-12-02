@@ -1,0 +1,221 @@
+{
+ "id": 26890142,
+ "guid": "01a18818-1174-7702-82f6-9e40799c7219",
+ "external_guid": null,
+ "company_id": 45,
+ "auction_id": 172903,
+ "auction_name": "Blue Ridge Gallery #1197",
+ "online_only": true,
+ "advance_to_live": false,
+ "hide_prices": false,
+ "manual_close": false,
+ "disable_auto_accept": false,
+ "listing": false,
+ "hide_for_sale_status": false,
+ "published": true,
+ "listing_button_label": null,
+ "listing_url": null,
+ "listing_price": null,
+ "status": "accepting_bids",
+ "going": null,
+ "sequence": 262,
+ "lot_identifier": "260",
+ "name": "Jack Stands",
+ "name_with_prefix": "#260 \u2022 Jack Stands",
+ "simple_id": "#260",
+ "description": null,
+ "simple_description": "",
+ "formatted_simple_description": null,
+ "description_without_html": "",
+ "tag_line": null,
+ "details_url": null,
+ "start_amount": 5,
+ "quantity": 1,
+ "bid_button_subtext": null,
+ "images": [
+  {
+   "id": 168296077,
+   "cdn": true,
+   "ver": 3,
+   "external": false,
+   "base_url": null,
+   "xs": "https://d37cbsn538t2ha.cloudfront.net/eyJidWNrZXQiOiJid3BhcGVyY2xpcC1wcm9kdWN0aW9uIiwia2V5IjoiaXRlbV9pbWFnZXMvYXNzZXRzL2NvbXBhbnlfNDUvMTY4LzI5Ni8wNzcvb3JpZ2luYWwvMjYwXzAuanBnIiwidiI6MTc5MzI5NzI4OCwiZWRpdHMiOnsicmVzaXplIjp7InciOjI1MCwiaCI6MTU3fSwiYXZpZiI6eyJxIjo3MCwic3R5bGUiOiJ4cyJ9LCJqcGVnIjp7InEiOjg1fX19?signature=8b75f23a97f46153c6c0fc7db3817375a4acb73d6be2e025191dd1dd4bffddc8",
+   "sm": "https://d37cbsn538t2ha.cloudfront.net/eyJidWNrZXQiOiJid3BhcGVyY2xpcC1wcm9kdWN0aW9uIiwia2V5IjoiaXRlbV9pbWFnZXMvYXNzZXRzL2NvbXBhbnlfNDUvMTY4LzI5Ni8wNzcvb3JpZ2luYWwvMjYwXzAuanBnIiwidiI6MTc5MzI5NzI4OCwiZWRpdHMiOnsicmVzaXplIjp7InciOjc1MCwiaCI6NDczfSwiYXZpZiI6eyJxIjo3MCwic3R5bGUiOiJzbSJ9LCJqcGVnIjp7InEiOjg1fX19?signature=cb6242ecef4fd2e44d162c54d35885e687162f006dcd60b035b233a19885dd2a",
+   "lg": "https://d37cbsn538t2ha.cloudfront.net/eyJidWNrZXQiOiJid3BhcGVyY2xpcC1wcm9kdWN0aW9uIiwia2V5IjoiaXRlbV9pbWFnZXMvYXNzZXRzL2NvbXBhbnlfNDUvMTY4LzI5Ni8wNzcvb3JpZ2luYWwvMjYwXzAuanBnIiwidiI6MTc5MzI5NzI4OCwiZWRpdHMiOnsicmVzaXplIjp7InciOjEyMDAsImgiOjc1Nn0sImF2aWYiOnsicSI6NzAsInN0eWxlIjoibGcifSwianBlZyI6eyJxIjo4NX19fQ==?signature=d691a6bac0ae5a0a4c7363d36bbad91875566a9d1da5d5d1604fb57e07904a18",
+   "xl": "https://d37cbsn538t2ha.cloudfront.net/eyJidWNrZXQiOiJid3BhcGVyY2xpcC1wcm9kdWN0aW9uIiwia2V5IjoiaXRlbV9pbWFnZXMvYXNzZXRzL2NvbXBhbnlfNDUvMTY4LzI5Ni8wNzcvb3JpZ2luYWwvMjYwXzAuanBnIiwidiI6MTc5MzI5NzI4OCwiZWRpdHMiOnsicmVzaXplIjp7InciOjIwMDAsImgiOjEyNjB9LCJhdmlmIjp7InEiOjcwLCJzdHlsZSI6InhsIn0sImpwZWciOnsicSI6ODV9fX0=?signature=9d76547f03c9041e9569ee15339c1c74be276dab4c7d4391a3fcf09a0f2102c9"
+  },
+  {
+   "id": 168296078,
+   "cdn": true,
+   "ver": 3,
+   "external": false,
+   "base_url": null,
+   "xs": "https://d37cbsn538t2ha.cloudfront.net/eyJidWNrZXQiOiJid3BhcGVyY2xpcC1wcm9kdWN0aW9uIiwia2V5IjoiaXRlbV9pbWFnZXMvYXNzZXRzL2NvbXBhbnlfNDUvMTY4LzI5Ni8wNzgvb3JpZ2luYWwvMjYwXzEuanBnIiwidiI6MTc5MzI5NzI4OCwiZWRpdHMiOnsicmVzaXplIjp7InciOjI1MCwiaCI6MTU3fSwiYXZpZiI6eyJxIjo3MCwic3R5bGUiOiJ4cyJ9LCJqcGVnIjp7InEiOjg1fX19?signature=7c4292a106c78841da686d88ad35530baf1fa49854d0e66d7393b1f8d574ece2",
+   "sm": "https://d37cbsn538t2ha.cloudfront.net/eyJidWNrZXQiOiJid3BhcGVyY2xpcC1wcm9kdWN0aW9uIiwia2V5IjoiaXRlbV9pbWFnZXMvYXNzZXRzL2NvbXBhbnlfNDUvMTY4LzI5Ni8wNzgvb3JpZ2luYWwvMjYwXzEuanBnIiwidiI6MTc5MzI5NzI4OCwiZWRpdHMiOnsicmVzaXplIjp7InciOjc1MCwiaCI6NDczfSwiYXZpZiI6eyJxIjo3MCwic3R5bGUiOiJzbSJ9LCJqcGVnIjp7InEiOjg1fX19?signature=cbd2ea2db6dc5aa08195bd1e759dd077650a487c524bf0ebcb52e0b4e2d043c1",
+   "lg": "https://d37cbsn538t2ha.cloudfront.net/eyJidWNrZXQiOiJid3BhcGVyY2xpcC1wcm9kdWN0aW9uIiwia2V5IjoiaXRlbV9pbWFnZXMvYXNzZXRzL2NvbXBhbnlfNDUvMTY4LzI5Ni8wNzgvb3JpZ2luYWwvMjYwXzEuanBnIiwidiI6MTc5MzI5NzI4OCwiZWRpdHMiOnsicmVzaXplIjp7InciOjEyMDAsImgiOjc1Nn0sImF2aWYiOnsicSI6NzAsInN0eWxlIjoibGcifSwianBlZyI6eyJxIjo4NX19fQ==?signature=b426bda656297cc0613242f99dca5b6c75284e7f51305950a67e47a1ad70ba42",
+   "xl": "https://d37cbsn538t2ha.cloudfront.net/eyJidWNrZXQiOiJid3BhcGVyY2xpcC1wcm9kdWN0aW9uIiwia2V5IjoiaXRlbV9pbWFnZXMvYXNzZXRzL2NvbXBhbnlfNDUvMTY4LzI5Ni8wNzgvb3JpZ2luYWwvMjYwXzEuanBnIiwidiI6MTc5MzI5NzI4OCwiZWRpdHMiOnsicmVzaXplIjp7InciOjIwMDAsImgiOjEyNjB9LCJhdmlmIjp7InEiOjcwLCJzdHlsZSI6InhsIn0sImpwZWciOnsicSI6ODV9fX0=?signature=8199fc381190c5350ebcf64c3d7cd46db9eed8cc0838bf315bca10d744a1959c"
+  },
+  {
+   "id": 168296080,
+   "cdn": true,
+   "ver": 3,
+   "external": false,
+   "base_url": null,
+   "xs": "https://d37cbsn538t2ha.cloudfront.net/eyJidWNrZXQiOiJid3BhcGVyY2xpcC1wcm9kdWN0aW9uIiwia2V5IjoiaXRlbV9pbWFnZXMvYXNzZXRzL2NvbXBhbnlfNDUvMTY4LzI5Ni8wODAvb3JpZ2luYWwvMjYwXzIuanBnIiwidiI6MTc5MzI5NzI4OSwiZWRpdHMiOnsicmVzaXplIjp7InciOjI1MCwiaCI6MTU3fSwiYXZpZiI6eyJxIjo3MCwic3R5bGUiOiJ4cyJ9LCJqcGVnIjp7InEiOjg1fX19?signature=0445ae8a084bffcbf0826fef0002761476ec0fedb4e0aa29de836f5a38cf6ebe",
+   "sm": "https://d37cbsn538t2ha.cloudfront.net/eyJidWNrZXQiOiJid3BhcGVyY2xpcC1wcm9kdWN0aW9uIiwia2V5IjoiaXRlbV9pbWFnZXMvYXNzZXRzL2NvbXBhbnlfNDUvMTY4LzI5Ni8wODAvb3JpZ2luYWwvMjYwXzIuanBnIiwidiI6MTc5MzI5NzI4OSwiZWRpdHMiOnsicmVzaXplIjp7InciOjc1MCwiaCI6NDczfSwiYXZpZiI6eyJxIjo3MCwic3R5bGUiOiJzbSJ9LCJqcGVnIjp7InEiOjg1fX19?signature=a34214a490bc455cff099ddcb44abcbedc7c5050ba33ec6fbbdb2f7f0a13b273",
+   "lg": "https://d37cbsn538t2ha.cloudfront.net/eyJidWNrZXQiOiJid3BhcGVyY2xpcC1wcm9kdWN0aW9uIiwia2V5IjoiaXRlbV9pbWFnZXMvYXNzZXRzL2NvbXBhbnlfNDUvMTY4LzI5Ni8wODAvb3JpZ2luYWwvMjYwXzIuanBnIiwidiI6MTc5MzI5NzI4OSwiZWRpdHMiOnsicmVzaXplIjp7InciOjEyMDAsImgiOjc1Nn0sImF2aWYiOnsicSI6NzAsInN0eWxlIjoibGcifSwianBlZyI6eyJxIjo4NX19fQ==?signature=85927463c35d2a25e41f7c65713f0c17a3c9d3bf2d93c8bf16a8e15919a28d2d",
+   "xl": "https://d37cbsn538t2ha.cloudfront.net/eyJidWNrZXQiOiJid3BhcGVyY2xpcC1wcm9kdWN0aW9uIiwia2V5IjoiaXRlbV9pbWFnZXMvYXNzZXRzL2NvbXBhbnlfNDUvMTY4LzI5Ni8wODAvb3JpZ2luYWwvMjYwXzIuanBnIiwidiI6MTc5MzI5NzI4OSwiZWRpdHMiOnsicmVzaXplIjp7InciOjIwMDAsImgiOjEyNjB9LCJhdmlmIjp7InEiOjcwLCJzdHlsZSI6InhsIn0sImpwZWciOnsicSI6ODV9fX0=?signature=4c2dc573fe319ad9ab421cca4d748a795b8632655b5112419cbdefc6bf36c4e4"
+  },
+  {
+   "id": 168296081,
+   "cdn": true,
+   "ver": 3,
+   "external": false,
+   "base_url": null,
+   "xs": "https://d37cbsn538t2ha.cloudfront.net/eyJidWNrZXQiOiJid3BhcGVyY2xpcC1wcm9kdWN0aW9uIiwia2V5IjoiaXRlbV9pbWFnZXMvYXNzZXRzL2NvbXBhbnlfNDUvMTY4LzI5Ni8wODEvb3JpZ2luYWwvMjYwXzMuanBnIiwidiI6MTc5MzI5NzI4OSwiZWRpdHMiOnsicmVzaXplIjp7InciOjI1MCwiaCI6MTU3fSwiYXZpZiI6eyJxIjo3MCwic3R5bGUiOiJ4cyJ9LCJqcGVnIjp7InEiOjg1fX19?signature=8e0fc8d79867adc41b2eb8779fe553b51f93b1c712850f8bad7c471423ce4637",
+   "sm": "https://d37cbsn538t2ha.cloudfront.net/eyJidWNrZXQiOiJid3BhcGVyY2xpcC1wcm9kdWN0aW9uIiwia2V5IjoiaXRlbV9pbWFnZXMvYXNzZXRzL2NvbXBhbnlfNDUvMTY4LzI5Ni8wODEvb3JpZ2luYWwvMjYwXzMuanBnIiwidiI6MTc5MzI5NzI4OSwiZWRpdHMiOnsicmVzaXplIjp7InciOjc1MCwiaCI6NDczfSwiYXZpZiI6eyJxIjo3MCwic3R5bGUiOiJzbSJ9LCJqcGVnIjp7InEiOjg1fX19?signature=7abc5e60a14d413927a0787d9035d52f1ebbd6e65c81a308e813d8db3a62d456",
+   "lg": "https://d37cbsn538t2ha.cloudfront.net/eyJidWNrZXQiOiJid3BhcGVyY2xpcC1wcm9kdWN0aW9uIiwia2V5IjoiaXRlbV9pbWFnZXMvYXNzZXRzL2NvbXBhbnlfNDUvMTY4LzI5Ni8wODEvb3JpZ2luYWwvMjYwXzMuanBnIiwidiI6MTc5MzI5NzI4OSwiZWRpdHMiOnsicmVzaXplIjp7InciOjEyMDAsImgiOjc1Nn0sImF2aWYiOnsicSI6NzAsInN0eWxlIjoibGcifSwianBlZyI6eyJxIjo4NX19fQ==?signature=0feec1b318e1c1d1a915c9363c40746ef54f833b61f3fdd4e80e556884ad85d8",
+   "xl": "https://d37cbsn538t2ha.cloudfront.net/eyJidWNrZXQiOiJid3BhcGVyY2xpcC1wcm9kdWN0aW9uIiwia2V5IjoiaXRlbV9pbWFnZXMvYXNzZXRzL2NvbXBhbnlfNDUvMTY4LzI5Ni8wODEvb3JpZ2luYWwvMjYwXzMuanBnIiwidiI6MTc5MzI5NzI4OSwiZWRpdHMiOnsicmVzaXplIjp7InciOjIwMDAsImgiOjEyNjB9LCJhdmlmIjp7InEiOjcwLCJzdHlsZSI6InhsIn0sImpwZWciOnsicSI6ODV9fX0=?signature=8ed0ed2216e0998fdaec349330473168ad0cae51cdf02b78779c379ebfa3d620"
+  }
+ ],
+ "has_own_images": true,
+ "documents": [],
+ "videos": [],
+ "matterport_url": null,
+ "location_str": "",
+ "location": null,
+ "timezone": "America/New_York",
+ "estimated_begin_time": "2026-10-29T04:00:00.000Z",
+ "estimated_begin_time_unix": 1793246400,
+ "scheduled_end_time": "2026-11-10T01:52:00.000Z",
+ "scheduled_end_time_unix": 1794275520,
+ "actual_end_time": "2026-11-10T01:52:00.000Z",
+ "actual_end_time_unix": 1794275520,
+ "bidding_configuration": {
+  "start_amount": 5,
+  "reserve_amount": 5,
+  "low_estimate": null,
+  "high_estimate": null
+ },
+ "currency_symbol": "$",
+ "currency_name": "USD",
+ "main_category": null,
+ "category_object": null,
+ "sub_categories": [],
+ "first_bid_message": null,
+ "autoextend_group": null,
+ "autoextend_increment_seconds": 60,
+ "autoextensions": 0,
+ "bidding_schedule": [
+  {
+   "upto": 10,
+   "increment": 1
+  },
+  {
+   "upto": 100,
+   "increment": 2
+  },
+  {
+   "upto": 250,
+   "increment": 5
+  },
+  {
+   "upto": 1000,
+   "increment": 10
+  },
+  {
+   "upto": 5000,
+   "increment": 25
+  },
+  {
+   "upto": 10000,
+   "increment": 50
+  },
+  {
+   "upto": 25000,
+   "increment": 100
+  },
+  {
+   "upto": 50000,
+   "increment": 500
+  },
+  {
+   "upto": 100000,
+   "increment": 1000
+  },
+  {
+   "upto": 250000,
+   "increment": 2500
+  },
+  {
+   "upto": 500000,
+   "increment": 5000
+  },
+  {
+   "upto": 1000000,
+   "increment": 10000
+  },
+  {
+   "upto": 2000000,
+   "increment": 20000
+  },
+  {
+   "upto": 5000000,
+   "increment": 50000
+  }
+ ],
+ "constrain_custom_bids_to_schedule": false,
+ "api_bidding_state": {
+  "accepted_bid_count": 1,
+  "high": {
+   "item_id": 26890142,
+   "amount": 5,
+   "bid_type": "manual",
+   "status": "accepted",
+   "placed_at": "2026-11-03T15:34:11.784Z",
+   "processed_at": "2026-11-03T15:34:11.848Z"
+  },
+  "pending": null,
+  "ask_amount": 6,
+  "minimum_bid_amount": 6,
+  "next_increment": 1,
+  "custom_increment": null,
+  "bidding_version": 1793909145032004,
+  "closing_bid": null
+ },
+ "bin_state": {
+  "bin_price": null,
+  "bin_limit_percent": 80,
+  "bin_limit_time": 600,
+  "bin_end_time": "2026-11-09T15:52:00.000Z",
+  "bin_end_time_unix": 1794239520,
+  "bin_complete": null
+ },
+ "live_buyers_premium_id": null,
+ "online_buyers_premium_id": null,
+ "custom_buyers_premium_amount": null,
+ "tax_rate_id": null,
+ "custom_tax_amount": null,
+ "company": {
+  "id": 45,
+  "name": "Enlisted Auctions",
+  "logo_v2_url": "https://s3.amazonaws.com/bwpaperclip-production/brandings_v2/logos/000/000/022/x48/logoUrl.png?1664989800",
+  "default_view_all_items": false
+ },
+ "contact_name": "",
+ "contact_company": null,
+ "contact_email": null,
+ "contact_phone": null,
+ "contact_location": "",
+ "contact_location_object": null,
+ "created_at": "2026-10-29T14:37:21.000Z",
+ "updated_at": "2026-11-05T20:05:45.032Z",
+ "db_values": {
+  "name": "Jack Stands"
+ },
+ "vin": null,
+ "title_required": false,
+ "shippable": false,
+ "group_id": null,
+ "type": null
+}

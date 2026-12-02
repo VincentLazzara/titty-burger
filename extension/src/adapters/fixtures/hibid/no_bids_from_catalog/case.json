@@ -1,0 +1,101 @@
+{
+  "description": "Recorded 2026-10-12 21:19 UTC: an open lot with no bids, opened from its catalog page by a client-side move. The cache holds the catalog page's Auction but not the lot, so capture reads the lot from the markup and the auction (house, title, premium, location) from the parent page data. current_bid is unknown; bid_count is 0.",
+  "url": "https://hibid.com/lot/322565964/ceramic-bear-figurines?ref=catalog",
+  "time_zone": "America/New_York",
+  "now": "2026-10-12T21:19:34Z",
+  "expected": {
+    "site": "hibid",
+    "kind": "auction",
+    "url": "https://hibid.com/lot/322565964/ceramic-bear-figurines?ref=catalog",
+    "listing_id": "322565964",
+    "title": "Ceramic bear figurines",
+    "images": [
+      "https://cdn.hibid.com/img.axd?id=8430040262&wid=&rwl=false&p=&ext=&w=0&h=0&t=&lp=&c=true&wt=false&sz=MAX&checksum=%2bWPRqbqgQhTZx%2fOfM9wcXxC7Zn2GQf03",
+      "https://cdn.hibid.com/img.axd?id=8430040263&wid=&rwl=false&p=&ext=&w=0&h=0&t=&lp=&c=true&wt=false&sz=MAX&checksum=%2bWPRqbqgQhSlEt8XrIq%2fU9A2lyTAyvv5",
+      "https://cdn.hibid.com/img.axd?id=8430040264&wid=&rwl=false&p=&ext=&w=0&h=0&t=&lp=&c=true&wt=false&sz=MAX&checksum=%2bWPRqbqgQhRrgRlfKTqVRXaqShfdH6mj"
+    ],
+    "price": null,
+    "shop": "United Country Burke Auction and Realty",
+    "condition": null,
+    "variant": null,
+    "category": "Antiques & Collectibles > Collectibles > Figurines",
+    "auction": {
+      "kind": "timed",
+      "house": "United Country Burke Auction and Realty",
+      "auction_title": "Leffler Estate Auction",
+      "lot_number": "57",
+      "starts_at": null,
+      "ends_at": "2026-10-12T23:13:40Z",
+      "tz_assumed": false,
+      "current_bid": null,
+      "starting_bid": null,
+      "bid_count": 0,
+      "estimate_low": null,
+      "estimate_high": null,
+      "buyers_premium_pct": 12,
+      "pickup_location": "12317 N. Hwy 49, Willow Hill, IL 62480",
+      "status": "open",
+      "parent_url": "https://hibid.com/catalog/778664"
+    },
+    "source": "adapter:hibid",
+    "missing": [
+      "price",
+      "condition",
+      "variant",
+      "auction.starts_at",
+      "auction.current_bid",
+      "auction.starting_bid",
+      "auction.estimate_low",
+      "auction.estimate_high"
+    ]
+  },
+  "refresh": {
+    "now": "2026-10-12T21:19:34Z",
+    "expected": {
+      "site": "hibid",
+      "kind": "auction",
+      "url": "https://hibid.com/lot/322565964/ceramic-bear-figurines?ref=catalog",
+      "listing_id": "322565964",
+      "title": "Ceramic bear figurines",
+      "images": [
+        "https://cdn.hibid.com/img.axd?id=8430040262&wid=&rwl=false&p=&ext=&w=0&h=0&t=&lp=&c=true&wt=false&sz=MAX&checksum=%2bWPRqbqgQhTZx%2fOfM9wcXxC7Zn2GQf03",
+        "https://cdn.hibid.com/img.axd?id=8430040263&wid=&rwl=false&p=&ext=&w=0&h=0&t=&lp=&c=true&wt=false&sz=MAX&checksum=%2bWPRqbqgQhSlEt8XrIq%2fU9A2lyTAyvv5",
+        "https://cdn.hibid.com/img.axd?id=8430040264&wid=&rwl=false&p=&ext=&w=0&h=0&t=&lp=&c=true&wt=false&sz=MAX&checksum=%2bWPRqbqgQhRrgRlfKTqVRXaqShfdH6mj"
+      ],
+      "price": null,
+      "shop": "United Country Burke Auction and Realty",
+      "condition": null,
+      "variant": null,
+      "category": "Antiques & Collectibles > Collectibles > Figurines",
+      "auction": {
+        "kind": "timed",
+        "house": "United Country Burke Auction and Realty",
+        "auction_title": "Leffler Estate Auction",
+        "lot_number": "57",
+        "starts_at": null,
+        "ends_at": "2026-10-12T23:13:40Z",
+        "tz_assumed": false,
+        "current_bid": null,
+        "starting_bid": null,
+        "bid_count": 0,
+        "estimate_low": null,
+        "estimate_high": null,
+        "buyers_premium_pct": 12,
+        "pickup_location": "12317 N. Hwy 49, Willow Hill, IL 62480",
+        "status": "open",
+        "parent_url": "https://hibid.com/catalog/778664"
+      },
+      "source": "adapter:hibid",
+      "missing": [
+        "price",
+        "condition",
+        "variant",
+        "auction.starts_at",
+        "auction.current_bid",
+        "auction.starting_bid",
+        "auction.estimate_low",
+        "auction.estimate_high"
+      ]
+    }
+  }
+}

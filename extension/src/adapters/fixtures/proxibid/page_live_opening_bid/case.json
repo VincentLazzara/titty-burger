@@ -1,0 +1,64 @@
+{
+  "description": "Recorded 2026-10-12, rendered DOM. Live auction lot with no bid yet: \"Opening Bid: USD 5.00\". The CurrentBid input also says 5, but it is the opening bid, not a bid.",
+  "url": "https://www.proxibid.com/Art-Antiques-Collectibles/Art/Large-decorative-golden-Buddha-statue-with-ornate-back-plate-embellished-with-circular-mirror/lotInformation/102992936",
+  "time_zone": "America/New_York",
+  "mode": "page",
+  "now": "2026-10-12T21:30:09.896Z",
+  "response_at": "2026-10-12T21:30:02.642Z",
+  "expected": {
+    "site": "proxibid",
+    "kind": "auction",
+    "url": "https://www.proxibid.com/Art-Antiques-Collectibles/Art/Large-decorative-golden-Buddha-statue-with-ornate-back-plate-embellished-with-circular-mirror/lotInformation/102992936",
+    "listing_id": "102992936",
+    "title": "Large decorative golden Buddha statue with ornate back plate embellished with circular mirror",
+    "images": [
+      "https://images.proxibid.com/AuctionImages/2433/301528/FullSize/241-1.jpg",
+      "https://images.proxibid.com/AuctionImages/2433/301528/FullSize/241-2.jpg",
+      "https://images.proxibid.com/AuctionImages/2433/301528/FullSize/241-3.jpg",
+      "https://images.proxibid.com/AuctionImages/2433/301528/FullSize/241-4.jpg",
+      "https://images.proxibid.com/AuctionImages/2433/301528/FullSize/241-5.jpg",
+      "https://images.proxibid.com/AuctionImages/2433/301528/FullSize/241-6.jpg",
+      "https://images.proxibid.com/AuctionImages/2433/301528/FullSize/241-7.jpg",
+      "https://images.proxibid.com/AuctionImages/2433/301528/FullSize/241-8.jpg"
+    ],
+    "price": null,
+    "shop": null,
+    "condition": null,
+    "variant": null,
+    "category": null,
+    "auction": {
+      "kind": "live",
+      "house": "Joe R. Pyle Complete Auction and Realty Service",
+      "auction_title": "Antiques & Collectibles - Bridgeport, WV",
+      "lot_number": "241",
+      "starts_at": "2026-10-14T14:00:00Z",
+      "ends_at": null,
+      "tz_assumed": false,
+      "current_bid": null,
+      "starting_bid": {
+        "amount": 5,
+        "currency": "USD"
+      },
+      "bid_count": null,
+      "estimate_low": null,
+      "estimate_high": null,
+      "buyers_premium_pct": 15,
+      "pickup_location": "304 Shahady Lane, Bridgeport, WV 26330",
+      "status": "open",
+      "parent_url": null
+    },
+    "source": "adapter:proxibid",
+    "missing": [
+      "price",
+      "shop",
+      "condition",
+      "variant",
+      "category",
+      "auction.ends_at",
+      "auction.current_bid",
+      "auction.bid_count",
+      "auction.estimate_low",
+      "auction.estimate_high"
+    ]
+  }
+}

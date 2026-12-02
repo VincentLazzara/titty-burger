@@ -1,0 +1,70 @@
+{
+  "description": "Recorded 2026-10-13 02:43 UTC from the hydrated DOM of a hidden Mac WKWebView (outerHTML 10 s after didFinish, one page load, not signed in), the page the Mac app parsed on 2026-10-12 when it reported no current bid. The page has no window.__data script: the page removes it after hydration. Live auction lot before the sale. The rendered page showed 'The auction starts: Oct 18, 2026, 12:00 PM EDT', 'Viewing Lot: 0009', 'Current Bid (5 bids) $7,000', 'Estimate $8,000-$12,000', \"Buyer's Premium 28%\", 'Item located in: Stamford, CT, US', house 'ACES Gallery', catalog 'FALL ESTATES AUCTION'. The rendered page does not say whether the sale is live or timed, so kind is unknown; the starting bid is not shown once there are bids.",
+  "url": "https://www.liveauctioneers.com/item/241963564_after-alexander-calder-bon-art-tapestry-stamford-ct",
+  "time_zone": "America/New_York",
+  "expected": {
+    "site": "liveauctioneers",
+    "kind": "auction",
+    "url": "https://www.liveauctioneers.com/item/241963564_after-alexander-calder-bon-art-tapestry-stamford-ct",
+    "listing_id": "241963564",
+    "title": "AFTER ALEXANDER CALDER / BON ART TAPESTRY",
+    "images": [
+      "https://p1.liveauctioneers.com/8761/433032/241963564_1_x.jpg?quality=80&version=1790359383",
+      "https://p1.liveauctioneers.com/8761/433032/241963564_2_x.jpg?quality=80&version=1790359383",
+      "https://p1.liveauctioneers.com/8761/433032/241963564_3_x.jpg?quality=80&version=1790359383",
+      "https://p1.liveauctioneers.com/8761/433032/241963564_4_x.jpg?quality=80&version=1790359383",
+      "https://p1.liveauctioneers.com/8761/433032/241963564_5_x.jpg?quality=80&version=1790359383",
+      "https://p1.liveauctioneers.com/8761/433032/241963564_6_x.jpg?quality=80&version=1790359383",
+      "https://p1.liveauctioneers.com/8761/433032/241963564_7_x.jpg?quality=80&version=1790359383",
+      "https://p1.liveauctioneers.com/8761/433032/241963564_8_x.jpg?quality=80&version=1790359383",
+      "https://p1.liveauctioneers.com/8761/433032/241963564_9_x.jpg?quality=80&version=1790359383",
+      "https://p1.liveauctioneers.com/8761/433032/241963564_10_x.jpg?quality=80&version=1790359383",
+      "https://p1.liveauctioneers.com/8761/433032/241963564_11_x.jpg?quality=80&version=1790359383",
+      "https://p1.liveauctioneers.com/8761/433032/241963564_12_x.jpg?quality=80&version=1790359383",
+      "https://p1.liveauctioneers.com/8761/433032/241963564_13_x.jpg?quality=80&version=1790359383",
+      "https://p1.liveauctioneers.com/8761/433032/241963564_14_x.jpg?quality=80&version=1790359383",
+      "https://p1.liveauctioneers.com/8761/433032/241963564_15_x.jpg?quality=80&version=1790359383",
+      "https://p1.liveauctioneers.com/8761/433032/241963564_16_x.jpg?quality=80&version=1790359383"
+    ],
+    "shop": "ACES Gallery",
+    "condition": "used",
+    "category": "Art",
+    "auction": {
+      "kind": null,
+      "house": "ACES Gallery",
+      "auction_title": "FALL ESTATES AUCTION",
+      "lot_number": "0009",
+      "starts_at": "2026-10-18T16:00:00Z",
+      "ends_at": null,
+      "tz_assumed": false,
+      "current_bid": {
+        "amount": 7000,
+        "currency": "USD"
+      },
+      "starting_bid": null,
+      "bid_count": 5,
+      "estimate_low": {
+        "amount": 8000,
+        "currency": "USD"
+      },
+      "estimate_high": {
+        "amount": 12000,
+        "currency": "USD"
+      },
+      "buyers_premium_pct": 28,
+      "pickup_location": "Stamford, CT, US",
+      "status": "open",
+      "parent_url": "https://www.liveauctioneers.com/catalog/433032_fall-estates-auction/"
+    },
+    "price": null,
+    "variant": null,
+    "source": "adapter:liveauctioneers",
+    "missing": [
+      "price",
+      "variant",
+      "auction.kind",
+      "auction.ends_at",
+      "auction.starting_bid"
+    ]
+  }
+}

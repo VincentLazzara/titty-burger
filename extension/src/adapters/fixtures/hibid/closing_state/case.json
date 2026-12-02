@@ -1,0 +1,61 @@
+{
+  "description": "Recorded 2026-10-12 21:11 UTC: one lot of the catalog page's LotSearchLotOnly response, 14 s after its scheduled close, in HiBid's \"Internet Bidding is Closing..\" state (status CLOSED_SHOW_STATUS, isClosed false). The response has the lotOnly fragment, without the auction, so every auction-level value is missing. The test wraps the lot as a GetLotDetails response.",
+  "url": "https://hibid.com/lot/325504900/sig-p365-xmacro-tac-9mm-3-7--17rd-bl",
+  "time_zone": "America/New_York",
+  "refresh": {
+    "now": "2026-10-12T21:11:44Z",
+    "expected": {
+      "site": "hibid",
+      "kind": "auction",
+      "url": "https://hibid.com/lot/325504900/sig-p365-xmacro-tac-9mm-3-7--17rd-bl",
+      "listing_id": "325504900",
+      "title": "SIG P365 XMACRO TAC 9MM 3.7\" 17RD BL",
+      "images": [
+        "https://cdn.hibid.com/img.axd?id=8441962985&wid=&rwl=false&p=&ext=&w=0&h=0&t=&lp=&c=true&wt=false&sz=MAX&checksum=3CVz2AwK3CqFZo4KQ6FblIBNFeyQcPLR"
+      ],
+      "price": null,
+      "shop": null,
+      "condition": null,
+      "variant": null,
+      "category": "Sporting Goods > Firearms / Weapons > Pistols",
+      "auction": {
+        "kind": null,
+        "house": null,
+        "auction_title": null,
+        "lot_number": "74",
+        "starts_at": null,
+        "ends_at": "2026-10-12T21:11:30Z",
+        "tz_assumed": false,
+        "current_bid": {
+          "amount": 310,
+          "currency": null
+        },
+        "starting_bid": null,
+        "bid_count": 2,
+        "estimate_low": null,
+        "estimate_high": null,
+        "buyers_premium_pct": null,
+        "pickup_location": null,
+        "status": "closing",
+        "parent_url": null
+      },
+      "source": "adapter:hibid",
+      "missing": [
+        "price",
+        "shop",
+        "condition",
+        "variant",
+        "auction.kind",
+        "auction.house",
+        "auction.auction_title",
+        "auction.starts_at",
+        "auction.current_bid.currency",
+        "auction.starting_bid",
+        "auction.estimate_low",
+        "auction.estimate_high",
+        "auction.buyers_premium_pct",
+        "auction.pickup_location"
+      ]
+    }
+  }
+}

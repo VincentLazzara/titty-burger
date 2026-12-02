@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title data-i18n="shelfLabel"></title>
+    <link rel="stylesheet" href="./shelf.css" />
+    <script type="module" src="./shelf.ts"></script>
+  </head>
+  <body>
+    <div id="shelf" class="shelf" role="region" data-phase="shown">
+      <!-- The Saver mark (web/public/icons/icon.svg). -->
+      <svg class="mark" viewBox="0 0 32 32" aria-hidden="true">
+        <rect x="3" y="5" width="26" height="22" rx="3" fill="#16191d" />
+        <g fill="#eceef1">
+          <rect x="5.5" y="7" width="2" height="2.5" rx=".5" />
+          <rect x="5.5" y="14.75" width="2" height="2.5" rx=".5" />
+          <rect x="5.5" y="22.5" width="2" height="2.5" rx=".5" />
+          <rect x="24.5" y="7" width="2" height="2.5" rx=".5" />
+          <rect x="24.5" y="14.75" width="2" height="2.5" rx=".5" />
+          <rect x="24.5" y="22.5" width="2" height="2.5" rx=".5" />
+        </g>
+        <rect x="10" y="9" width="12" height="14" rx="1.5" fill="#e8a317" />
+      </svg>
+      <span id="label" data-i18n="shelfPrompt"></span>
+    </div>
+  </body>
+</html>

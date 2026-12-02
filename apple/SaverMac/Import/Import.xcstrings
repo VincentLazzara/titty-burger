@@ -1,0 +1,27 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "%lld saved items are in the Inbox. Saver could not add them to the collection.": {},
+    "1 saved item is in the Inbox. Saver could not add it to the collection.": {},
+    "And %lld more.": {},
+    "Choose the files to import. Saver keeps a copy of each file.": {},
+    "Dismiss": {},
+    "Dropped file": {},
+    "Import": {},
+    "Import Files…": {},
+    "Import files into your library": {},
+    "It is a folder. Import the files in it.": {},
+    "It is not an image that Saver can read.": {},
+    "Nothing was saved. These could not be imported:": {},
+    "Paste": {},
+    "Pasted image": {},
+    "Pasted text": {},
+    "Saved %lld items to your library.": {},
+    "Saved %lld of %lld. These were not saved:": {},
+    "Saved 1 item to your library.": {},
+    "Saver cannot read it. Check that it is still there and that you can open it.": {},
+    "Saver could not save it. Nothing was saved. Try again.": {},
+    "Saving %lld of %lld…": {}
+  },
+  "version": "1.0"
+}

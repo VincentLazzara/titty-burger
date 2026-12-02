@@ -1,0 +1,154 @@
+{
+  "description": "UUIDv5 namespaces (RFC 9562, section 5.5: SHA-1, version 5, RFC 4122 variant). A name is a UTF-8 string. A uuid inside a name is in lower-case hyphenated form. Every layer (SQL, Swift, TypeScript, Python) computes the same ids from these values.",
+  "namespaces": {
+    "NS_RULE_TAG": "7cd054a6-3829-4d0e-a155-3b375c11692a",
+    "NS_AUCTION": "4f3d2e1c-6b5a-4c8d-9e7f-0a1b2c3d4e5f",
+    "NS_AUCTION_LOT": "8e9f0a1b-2c3d-4e5f-8a6b-7c8d9e0f1a2b",
+    "NS_PLAN_ENTRY": "c3a1f2e4-5b6d-4e7f-9a0b-1c2d3e4f5a6b",
+    "NS_COLLECTION_PAGE": "0e49229f-0ee0-4730-85a7-a22b7a1af5bc",
+    "NS_COLLECTION_PLACE": "daf47784-4ada-40cc-9df0-c7523146c472",
+    "NS_STACK": "ac393155-b97f-4f25-9e7f-7f99915d59a3",
+    "NS_POST_STACK": "81145739-94fe-45a8-a2c0-abcb0d9d251e",
+    "NS_AI_TAG": "3fd5ca42-bd46-42b4-b912-41c4061d0839"
+  },
+  "names": {
+    "NS_RULE_TAG": {
+      "format": "<item_id>:<rule_id>",
+      "used_for": "item_tags.id of a tag that a tag rule added (docs/dev-plan/02, item_tags)"
+    },
+    "NS_AUCTION": {
+      "format": "<site>:<site_auction_id>",
+      "used_for": "auctions.id of a tracked auction catalog (docs/dev-plan/02, auctions; WP-6.1)"
+    },
+    "NS_AUCTION_LOT": {
+      "format": "<auction_id>:<site_lot_id, else lot_number>",
+      "used_for": "auction_lots.id (docs/dev-plan/02, auction_lots; WP-6.1)"
+    },
+    "NS_PLAN_ENTRY": {
+      "format": "<item|lot>:<target id>",
+      "used_for": "plan_entries.id: one tier-list entry per item or lot (docs/dev-plan/02, plan_entries; WP-7.1)"
+    },
+    "NS_COLLECTION_PAGE": {
+      "format": "<collection_id>",
+      "used_for": "page_blocks.id of the page block of a collection: one per collection on every browser (docs/dev-plan/02, page_blocks; WP-10.14, ADR-0013)"
+    },
+    "NS_COLLECTION_PLACE": {
+      "format": "<collection_id>:<item_id>",
+      "used_for": "collection_places.id: where an item sits in a collection's page, one per collection and item (docs/dev-plan/02, collection_places; WP-10.14, ADR-0013)"
+    },
+    "NS_STACK": {
+      "format": "<stack_id>",
+      "used_for": "collections.id of the collection a stack is promoted to, so two browsers that promote one stack make one collection (docs/dev-plan/02, stacks; WP-10.24, ADR-0016)"
+    },
+    "NS_POST_STACK": {
+      "format": "<user_id>:<canonical post URL>",
+      "used_for": "stacks.id of a post stack: images saved from one X, Instagram or Threads post on any device of one account land in one stack. The user id is in the name because stacks.id is global: two accounts that save from one post get two stacks. The canonical URL is https, a lower-case host (twitter.com is x.com, threads.net is www.threads.com, instagram.com is www.instagram.com), the post's path only (no query or fragment) (docs/dev-plan/02, stacks; WP-10.24, ADR-0016)"
+    },
+    "NS_AI_TAG": {
+      "format": "<item_id>:<tag_norm>",
+      "used_for": "item_tags.id of a tag the note pass added (source ai): one per item and normalized tag, so a removed AI tag is never added again (docs/dev-plan/02, item_tags; WP-10.47, ADR-0019)"
+    }
+  },
+  "cases": [
+    {
+      "namespace": "NS_RULE_TAG",
+      "name": "01920000-0000-7000-8000-0000000000a1:01920000-0000-7000-8000-0000000000b1",
+      "uuid": "cefb9299-c21f-5ffd-933b-7c72f6677e20"
+    },
+    {
+      "namespace": "NS_RULE_TAG",
+      "name": "0192f0c3-7d2e-7a10-9c4e-3f1d2b5a6c7d:0192f0c4-1a2b-7c3d-8e4f-5a6b7c8d9e0f",
+      "uuid": "f04d60a0-06d7-5460-b458-df0424ed4a2f"
+    },
+    {
+      "namespace": "NS_AUCTION",
+      "name": "hibid:701234",
+      "uuid": "7827c965-5293-5a35-8065-6ec9f9e573e1"
+    },
+    {
+      "namespace": "NS_AUCTION",
+      "name": "hibid:512398",
+      "uuid": "30320cde-b798-5877-b70b-804102b34c67"
+    },
+    {
+      "namespace": "NS_AUCTION_LOT",
+      "name": "0192f0c3-7d2e-7a10-9c4e-3f1d2b5a6c7d:280112233",
+      "uuid": "129c4b18-c138-522b-b49d-555aeec60526"
+    },
+    {
+      "namespace": "NS_AUCTION_LOT",
+      "name": "01920000-0000-7000-8000-0000000000a1:12A",
+      "uuid": "5531480e-6783-5488-a060-cfbf78451d1e"
+    },
+    {
+      "namespace": "NS_PLAN_ENTRY",
+      "name": "lot:0192f0c3-7d2e-7a10-9c4e-3f1d2b5a6c7d",
+      "uuid": "7ed4a5ac-c978-5447-9a99-917a461de16e"
+    },
+    {
+      "namespace": "NS_PLAN_ENTRY",
+      "name": "item:01920000-0000-7000-8000-0000000000a1",
+      "uuid": "03db5956-9427-504e-b514-f7e79465ad16"
+    },
+    {
+      "namespace": "NS_COLLECTION_PAGE",
+      "name": "0192f0c3-7d2e-7a10-9c4e-3f1d2b5a6c7d",
+      "uuid": "e8eca1bd-6f6a-5223-9386-562dd317c849"
+    },
+    {
+      "namespace": "NS_COLLECTION_PAGE",
+      "name": "01920000-0000-7000-8000-0000000000c1",
+      "uuid": "da6f7dd5-d824-54c7-a664-d06d12ad007b"
+    },
+    {
+      "namespace": "NS_COLLECTION_PLACE",
+      "name": "0192f0c3-7d2e-7a10-9c4e-3f1d2b5a6c7d:01920000-0000-7000-8000-0000000000a1",
+      "uuid": "6a0dbc61-92ee-5069-b1f7-b0bf27b25130"
+    },
+    {
+      "namespace": "NS_COLLECTION_PLACE",
+      "name": "01920000-0000-7000-8000-0000000000c1:0192f0c4-1a2b-7c3d-8e4f-5a6b7c8d9e0f",
+      "uuid": "85cf3f94-4820-557a-8379-55544dd7f7af"
+    },
+    {
+      "namespace": "NS_STACK",
+      "name": "0192f0c3-7d2e-7a10-9c4e-3f1d2b5a6c7d",
+      "uuid": "c7180d89-d556-532d-af0e-677ec4a9ad08"
+    },
+    {
+      "namespace": "NS_STACK",
+      "name": "01920000-0000-7000-8000-0000000000e1",
+      "uuid": "2b48c3e7-0a61-5154-adad-2c0eb977b1dc"
+    },
+    {
+      "namespace": "NS_POST_STACK",
+      "name": "0192f0c3-7d2e-7a10-9c4e-3f1d2b5a6c7d:https://x.com/nasa/status/1850000000000000001",
+      "uuid": "fee234b5-a060-53da-b28a-a456803c7331"
+    },
+    {
+      "namespace": "NS_POST_STACK",
+      "name": "01920000-0000-7000-8000-0000000000a1:https://www.instagram.com/p/C9aBcDeFgHi/",
+      "uuid": "f65c6796-91e8-5498-934e-aab2ef69a4b0"
+    },
+    {
+      "namespace": "NS_POST_STACK",
+      "name": "0192f0c3-7d2e-7a10-9c4e-3f1d2b5a6c7d:https://www.threads.com/@zuck/post/C9xYz123AbC",
+      "uuid": "ebf0ec84-f239-517d-b03e-b83eb215b7f8"
+    },
+    {
+      "namespace": "NS_POST_STACK",
+      "name": "01920000-0000-7000-8000-0000000000a1:https://x.com/nasa/status/1850000000000000001",
+      "uuid": "1f403247-09ed-5a0e-a7a1-d01a7c218ed9"
+    },
+    {
+      "namespace": "NS_AI_TAG",
+      "name": "0192f0c3-7d2e-7a10-9c4e-3f1d2b5a6c7d:lighting",
+      "uuid": "0df2cabe-19df-5103-89f5-d53ad5d6bb0b"
+    },
+    {
+      "namespace": "NS_AI_TAG",
+      "name": "01920000-0000-7000-8000-0000000000a1:art ideas",
+      "uuid": "6a579375-a4f2-517c-b1de-0a238390b17c"
+    }
+  ]
+}

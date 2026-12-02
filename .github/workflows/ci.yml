@@ -1,0 +1,88 @@
+# Every step calls a Makefile target, so CI and local runs execute the same commands.
+# Evidence ids: ci:all-suites (both jobs), ci:exclusions_grep, ci:coverage, ci:web-build.
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  linux:
+    name: Linux (local stack, Python, TypeScript, Deno, Firefox)
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v5
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22.23.3
+          cache: pnpm
+      - uses: astral-sh/setup-uv@v6
+        with:
+          version: 0.12.19
+      - uses: supabase/setup-cli@v1
+        with:
+          version: 2.119.0
+      - uses: denoland/setup-deno@v2
+        with:
+          deno-version: 2.9.7
+      - uses: browser-actions/setup-firefox@v1
+        id: firefox
+        with:
+          firefox-version: latest
+
+      - name: Install dependencies
+        run: make node_modules
+      - name: Lint
+        run: make lint
+      - name: ci:coverage
+        run: make coverage
+      - name: ci:exclusions_grep
+        run: make exclusions test-tools
+      - name: Start the local Supabase stack
+        run: make db-start
+      - name: pgTAP
+        run: make test-db
+      - name: Scenario drivers
+        run: make test-sync
+      - name: Worker tests
+        run: make test-worker
+      - name: Deno tests
+        run: make test-deno
+      - name: Extension unit tests
+        run: make test-ext
+      - name: Firefox e2e
+        run: make test-e2e
+        env:
+          FIREFOX_BIN: ${{ steps.firefox.outputs.firefox-path }}
+      - name: Web library unit tests
+        run: make test-web
+      - name: ci:web-build
+        run: make web-build
+      - name: Web library e2e
+        run: make test-web-e2e
+        env:
+          FIREFOX_BIN: ${{ steps.firefox.outputs.firefox-path }}
+
+  macos:
+    name: macOS (SaverCore and app targets)
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v5
+      - name: Install XcodeGen 2.46.0
+        run: |
+          curl -fsSL -o "$RUNNER_TEMP/xcodegen.zip" \
+            https://github.com/yonaskolb/XcodeGen/releases/download/2.46.0/xcodegen.zip
+          unzip -q "$RUNNER_TEMP/xcodegen.zip" -d "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/xcodegen/bin" >> "$GITHUB_PATH"
+      - name: Generate the Xcode project
+        run: make apple-gen
+      - name: XCTest
+        run: make test-apple

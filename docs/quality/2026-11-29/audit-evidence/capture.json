@@ -1,0 +1,63 @@
+{
+ "results": {
+  "scratchId": "01a2261e-e225-7000-b2fc-7a8c0b90b07c",
+  "itemsBefore": [],
+  "A.value": "# Groceries\n- eggs\n- milk\n  - oat milk\n- [ ] call mom\n1. first\n2. second\n\nLast line",
+  "A.valueAfterSave": "",
+  "A.toast": [
+   "Note saved"
+  ],
+  "A.items": [
+   {
+    "id": "01a2261e-e2dd-7000-9a6e-5ba18cbb6ed0",
+    "label": "Note",
+    "text": "Nov 29 · NoteGroceries• eggs• milk• oat milkcall mom• first• secondLast line"
+   }
+  ],
+  "B.status": "Draft kept in this browser",
+  "B.valueAfterEnter": "https://example.com/one\nhttps://example.org/two\n",
+  "B.items": [
+   {
+    "id": "01a2261e-edbe-7000-84b9-fa2e40930047",
+    "label": "Note",
+    "text": "Nov 29 · Notehttps://example.com/onehttps://example.org/two"
+   },
+   {
+    "id": "01a2261e-e2dd-7000-9a6e-5ba18cbb6ed0",
+    "label": "Note",
+    "text": "Nov 29 · NoteGroceries• eggs• milk• oat milkcall mom• first• secondLast line"
+   }
+  ],
+  "C.status": "Draft kept in this browser",
+  "D.valueAfterOutsidePaste": "outside paste line 1\noutside paste line 2",
+  "D.active": "TEXTAREA|Write a note, or paste a link",
+  "E.noteCard": {
+   "id": "01a2261e-e2dd-7000-9a6e-5ba18cbb6ed0",
+   "label": "Note",
+   "text": "Nov 29 · NoteGroceries• eggs• milk• oat milkcall mom• first• secondLast line"
+  },
+  "E.docOnOpen": "<h1>Groceries</h1><ul><li><p>eggs</p></li><li><p>milk</p><ul><li><p>oat milk</p></li></ul></li></ul><ul data-type=\"taskList\"><li data-type=\"taskItem\" data-checked=\"false\"><label contenteditable=\"false\" class=\"nb-check\"><input type=\"checkbox\" aria-label=\"Done\"></label><div><p>call mom</p></div></li></ul><ol><li><p>first</p></li><li><p>second</p></li></ol><p>Last line</p>",
+  "E.eggsAt": {
+   "x": 824,
+   "y": 241
+  },
+  "E.afterPlainPaste": "<h1>Groceries</h1><ul><li><p>eggs</p><ul><li><p>bread</p></li><li><p>butter</p></li><li><p># Not a heading?</p></li></ul></li><li><p>milk</p><ul><li><p>oat milk</p></li></ul></li></ul><ul data-type=\"taskList\"><li data-type=\"taskItem\" data-checked=\"false\"><label contenteditable=\"false\" class=\"nb-check\"><input type=\"checkbox\" aria-label=\"Done\"></label><div><p>call mom</p></div></li></ul><ol><li><p>first</p></li><li><p>second</p></li></ol><p>Last line</p>",
+  "E.afterOneUndo": "Grocerieseggsmilkoat milkcall momfirstsecondLast line",
+  "E.afterHtmlPaste": "<h1>Groceries</h1><ul><li><p>eggsSub heading</p><ul><li><p>alpha</p></li><li><p>beta</p><ul><li><p>beta child</p></li></ul></li></ul></li></ul><p>ab</p><ul><li><p>milk</p><ul><li><p>oat milk</p></li></ul></li></ul><ul data-type=\"taskList\"><li data-type=\"taskItem\" data-checked=\"false\"><label contenteditable=\"false\" class=\"nb-check\"><input type=\"checkbox\" aria-label=\"Done\"></label><div><p>call mom</p></div></li></ul><ol><li><p>first</p></li><li><p>second</p></li></ol><p>Last line</p>",
+  "E.afterEnterEnter": "<h1>Groceries</h1><ul><li><p>eggsSub heading</p><ul><li><p>alpha</p></li><li><p>beta</p><ul><li><p>beta child</p></li></ul></li></ul></li></ul><p>ab</p><ul><li><p>milk</p><ul><li><p>oat milk</p></li></ul></li></ul><ul data-type=\"taskList\"><li data-type=\"taskItem\" data-checked=\"false\"><label contenteditable=\"false\" class=\"nb-check\"><input type=\"checkbox\" aria-label=\"Done\"></label><div><p>call mom</p></div></li></ul><p>after list</p><ol><li><p>first</p></li><li><p>second</p></li></ol><p>Last line</p>",
+  "E.saveState": "idle",
+  "E.docOnReopen": "<h1>Groceries</h1><ul><li><p>eggsSub heading</p><ul><li><p>alpha</p></li><li><p>beta</p><ul><li><p>beta child</p></li></ul></li></ul></li></ul><p>ab</p><ul><li><p>milk</p><ul><li><p>oat milk</p></li></ul></li></ul><ul data-type=\"taskList\"><li data-type=\"taskItem\" data-checked=\"false\"><label contenteditable=\"false\" class=\"nb-check\"><input type=\"checkbox\" aria-label=\"Done\"></label><div><p>call mom</p></div></li></ul><p>after list</p><ol><li><p>first</p></li><li><p>second</p></li></ol><p>Last line</p>",
+  "F.plus": {
+   "x": 333,
+   "y": 24,
+   "w": 30,
+   "h": 30
+  },
+  "F.popoverField": {
+   "focused": false,
+   "w": 0,
+   "right": 0
+  }
+ },
+ "logs": []
+}

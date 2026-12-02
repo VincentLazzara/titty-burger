@@ -1,0 +1,136 @@
+# XcodeGen spec for Saver.xcodeproj. Run `make apple-gen` after you change it.
+# The generated project is not committed. Add the app targets here (SaverMac)
+# and link SaverCore with `dependencies: [{package: SaverCore}]`.
+name: Saver
+options:
+  bundleIdPrefix: com.saver
+  deploymentTarget:
+    macOS: "14.0"
+packages:
+  SaverCore:
+    path: Packages/SaverCore
+  # The same pin as SaverCore's Package.swift; the Mac app observes the store with GRDB.
+  GRDB:
+    url: https://github.com/groue/GRDB.swift.git
+    exactVersion: "7.11.1"
+settingGroups:
+  # WP-1.2: the local stack (its public demo anon key), for SaverMac and its UI tests.
+  saverMacStack:
+    SAVER_SUPABASE_URL: http://127.0.0.1:54321
+    SAVER_SUPABASE_ANON_KEY: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZS1kZW1vIiwicm9sZSI6ImFub24iLCJleHAiOjE5ODM4MTI5OTZ9.CRXP1A7WOeoJeXxjNni43kdQwgnWNReilDMblYTn_I0
+targets:
+  SaverMac:
+    type: application
+    platform: macOS
+    sources:
+      - path: SaverMac
+        excludes: [README.md, Push/README.md]
+    dependencies:
+      - package: SaverCore
+      - package: GRDB
+    # WP-3.1: the adapter bundle (make ext-adapters) into the app resources, for AdapterBridge.
+    postCompileScripts:
+      - name: Copy adapters.bundle.js
+        inputFiles: [$(SRCROOT)/../extension/dist-adapters/adapters.bundle.js]
+        outputFiles: [$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/adapters.bundle.js]
+        script: |
+          if [ ! -f "$SCRIPT_INPUT_FILE_0" ]; then
+            echo "error: $SCRIPT_INPUT_FILE_0 is missing. Run: make ext-adapters"
+            exit 1
+          fi
+          mkdir -p "$(dirname "$SCRIPT_OUTPUT_FILE_0")"
+          cp "$SCRIPT_INPUT_FILE_0" "$SCRIPT_OUTPUT_FILE_0"
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.saver.mac
+        PRODUCT_NAME: Saver
+        PRODUCT_MODULE_NAME: SaverMac
+        SWIFT_VERSION: "6.0"
+        MARKETING_VERSION: "0.1.0"
+        CURRENT_PROJECT_VERSION: "1"
+        CODE_SIGN_STYLE: Manual
+        CODE_SIGN_IDENTITY: "-"
+        ENABLE_HARDENED_RUNTIME: YES
+        SWIFT_EMIT_LOC_STRINGS: YES
+        # WP-2.28: APNs host for register_device and the aps-environment entitlement. The entitlement
+        # (SaverMac/Push/SaverMac.entitlements) is applied only by the Developer ID build: macOS kills
+        # an ad hoc signed app that has it (SaverMac/Push/README.md).
+        SAVER_APNS_ENV: development
+      groups: [saverMacStack]
+      configs:
+        # Hosted unit tests load the test bundle into the app; ad hoc signatures fail library validation.
+        Debug:
+          ENABLE_HARDENED_RUNTIME: NO
+        Release:
+          SAVER_APNS_ENV: production
+          # The email form stays until the hosted Google client exists.
+          SWIFT_ACTIVE_COMPILATION_CONDITIONS: $(inherited) SAVER_EMAIL_SIGN_IN
+    info:
+      path: SaverMac/Info.plist
+      properties:
+        CFBundleDisplayName: Saver
+        # register_device sends app_version (WP-2.28).
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        LSApplicationCategoryType: public.app-category.productivity
+        NSAppTransportSecurity:
+          NSAllowsLocalNetworking: true
+        SaverSupabaseURL: $(SAVER_SUPABASE_URL)
+        SaverSupabaseAnonKey: $(SAVER_SUPABASE_ANON_KEY)
+        SaverAPNsEnvironment: $(SAVER_APNS_ENV)
+        # WP-9.6: a card dragged from the grid onto the pinned strip carries its item id.
+        UTExportedTypeDeclarations:
+          - UTTypeIdentifier: com.saver.library-item
+            UTTypeDescription: Saver item
+            UTTypeConformsTo: [public.data]
+  SaverMacTests:
+    type: bundle.unit-test
+    platform: macOS
+    sources:
+      - SaverMacTests
+      # Bundled: the hosted app may not read files under the repository (TCC).
+      - path: ../tools/fixtures/status-cases.json
+        buildPhase: resources
+      # WP-2.8: ImportTests runs the source_domain cases.
+      - path: ../tools/fixtures/url-normalization.json
+        buildPhase: resources
+    dependencies:
+      - target: SaverMac
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.saver.mac.tests
+        TEST_HOST: $(BUILT_PRODUCTS_DIR)/Saver.app/Contents/MacOS/Saver
+        BUNDLE_LOADER: $(TEST_HOST)
+        SWIFT_VERSION: "6.0"
+        CODE_SIGN_STYLE: Manual
+        CODE_SIGN_IDENTITY: "-"
+        GENERATE_INFOPLIST_FILE: YES
+  SaverMacUITests:
+    type: bundle.ui-testing
+    platform: macOS
+    sources:
+      - SaverMacUITests
+      - SaverMacTests/Support
+    dependencies:
+      - target: SaverMac
+      - package: SaverCore
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.saver.mac.uitests
+        SWIFT_VERSION: "6.0"
+        CODE_SIGN_STYLE: Manual
+        CODE_SIGN_IDENTITY: "-"
+      groups: [saverMacStack]
+    info:
+      path: SaverMacUITests/Info.plist
+      properties:
+        SaverSupabaseURL: $(SAVER_SUPABASE_URL)
+        SaverSupabaseAnonKey: $(SAVER_SUPABASE_ANON_KEY)
+schemes:
+  SaverMac:
+    build:
+      targets:
+        SaverMac: all
+    test:
+      config: Debug
+      targets: [SaverMacTests, SaverMacUITests]

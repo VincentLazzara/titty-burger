@@ -1,0 +1,38 @@
+{
+  "id": "cursor_below_floor",
+  "covers": ["SYS-03", "SYS-04"],
+  "description": "A device is offline while the change log is compacted past its cursor. Its next sync gets full_resync_required and runs a full resync: updates, deletes and creates arrive, the children of a purged item are removed locally, and its own offline write is kept and pushed. A device that was caught up needs no resync.",
+  "users": ["A"],
+  "devices": [{ "name": "mac1", "user": "A", "platform": "mac" }, { "name": "iphone", "user": "A", "platform": "ios" }],
+  "steps": [
+    { "device": "mac1", "do": "create", "entity": "items", "ref": "item1", "fields": { "type": "note", "title": "One" } },
+    { "device": "mac1", "do": "create", "entity": "items", "ref": "item2", "fields": { "type": "note", "title": "Two" } },
+    { "device": "mac1", "do": "add_tag", "item": "item2", "tag": "temp", "ref": "tag2" },
+    { "device": "mac1", "do": "create", "entity": "items", "ref": "item3", "fields": { "type": "note", "title": "Three" } },
+    { "device": "mac1", "do": "sync" },
+    { "device": "iphone", "do": "sync" },
+    { "device": "iphone", "do": "offline" },
+    { "device": "mac1", "do": "update", "entity": "items", "ref": "item1", "fields": { "title": "One, edited" } },
+    { "device": "mac1", "do": "delete", "entity": "items", "ref": "item3" },
+    { "device": "mac1", "do": "purge", "ref": "item2" },
+    { "device": "mac1", "do": "create", "entity": "items", "ref": "item4", "fields": { "type": "note", "title": "Four" } },
+    { "device": "mac1", "do": "sync" },
+    { "do": "run_cron", "name": "compact_change_log", "at": "+31d" },
+    { "device": "iphone", "do": "create", "entity": "items", "ref": "item5", "fields": { "type": "note", "title": "Five, written offline" } },
+    { "device": "iphone", "do": "online" },
+    { "device": "iphone", "do": "sync" },
+    { "device": "mac1", "do": "sync" }
+  ],
+  "expect": [
+    { "device": "iphone", "full_resyncs": 2 },
+    { "device": "mac1", "full_resyncs": 1 },
+    { "device": "*", "entity": "items", "ref": "item1", "fields": { "title": "One, edited" } },
+    { "device": "*", "entity": "items", "ref": "item2", "purged": true },
+    { "device": "*", "entity": "item_tags", "ref": "tag2", "absent": true },
+    { "device": "*", "entity": "items", "ref": "item3", "deleted": true, "purged": false },
+    { "device": "*", "entity": "items", "ref": "item4", "deleted": false },
+    { "device": "*", "entity": "items", "ref": "item5", "deleted": false, "fields": { "title": "Five, written offline" } },
+    { "server_row": true, "entity": "items", "ref": "item5", "deleted": false },
+    { "device": "*", "outbox_empty": true, "needs_attention": 0 }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "id": "clock_skew",
+  "covers": ["SYS-03"],
+  "description": "02 §6: one device's clock runs an hour fast, another an hour slow. Each gets a clock warning from its first push and keeps working. The fast device's versions are clamped, the slow device advances its clock from server_time, and each later edit wins: no edit is lost silently.",
+  "users": ["A"],
+  "devices": [{ "name": "mac1", "user": "A", "platform": "mac" }, { "name": "iphone", "user": "A", "platform": "ios" }],
+  "steps": [
+    { "device": "mac1", "do": "clock_offset", "seconds": 3600 },
+    { "device": "iphone", "do": "clock_offset", "seconds": -3600 },
+    { "device": "mac1", "do": "create", "entity": "items", "ref": "item1", "fields": { "type": "note", "title": "Clock test", "favorite": false } },
+    { "device": "mac1", "do": "sync" },
+    { "device": "iphone", "do": "sync" },
+    { "do": "check", "expect": [{ "device": "mac1", "clock_skew_warning": true }, { "device": "iphone", "clock_skew_warning": false }, { "device": "iphone", "entity": "items", "ref": "item1", "fields": { "title": "Clock test" } }] },
+    { "device": "iphone", "do": "update", "entity": "items", "ref": "item1", "fields": { "title": "Set on the slow device" } },
+    { "device": "iphone", "do": "sync" },
+    { "device": "mac1", "do": "sync" },
+    { "do": "check", "expect": [{ "device": "*", "entity": "items", "ref": "item1", "fields": { "title": "Set on the slow device" } }, { "device": "iphone", "clock_skew_warning": true }] },
+    { "device": "mac1", "do": "update", "entity": "items", "ref": "item1", "fields": { "title": "Set on the fast device" } },
+    { "device": "iphone", "do": "update", "entity": "items", "ref": "item1", "fields": { "favorite": true } },
+    { "device": "mac1", "do": "sync" },
+    { "device": "iphone", "do": "sync" },
+    { "device": "mac1", "do": "sync" }
+  ],
+  "expect": [
+    { "device": "*", "entity": "items", "ref": "item1", "fields": { "title": "Set on the fast device", "favorite": true } },
+    { "server_row": true, "entity": "items", "ref": "item1", "fields": { "title": "Set on the fast device", "favorite": true } },
+    { "device": "*", "clock_skew_warning": true },
+    { "device": "*", "outbox_empty": true, "needs_attention": 0 }
+  ]
+}

@@ -1,0 +1,98 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "Another device": {},
+    "Bold (Command-B)": {},
+    "Bulleted list": {},
+    "Cancel": {},
+    "Code block": {},
+    "Combine versions": {},
+    "Combined note": {},
+    "Combine…": {},
+    "Discard this note": {},
+    "Draft on this Mac until you save it": {},
+    "Heading": {},
+    "Italic (Command-I)": {},
+    "Keep %@": {},
+    "Link (Command-K)": {},
+    "New Note": {},
+    "Note": {},
+    "Nothing was saved. Try again.": {},
+    "Numbered list": {},
+    "Open the notes you have not saved or cancelled": {},
+    "Save": {},
+    "Save Combined Note": {},
+    "Saver could not save the combined note. Every version is still kept. Try again.": {},
+    "Saver could not save the note. Your draft is kept. Try again.": {},
+    "Saver could not save your choice. Every version is still kept. Try again.": {},
+    "Saver could not save your last change. The text stays here, and Saver tries again when you type.": {},
+    "Saver could not start a new note": {},
+    "Saver keeps every version until you choose. Keep one, or combine them into one note.": {},
+    "This Mac": {},
+    "This note was changed on more than one device": {},
+    "Unfinished notes: %lld": {},
+    "Version %@ · %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Version %1$@ · %2$@"
+          }
+        }
+      }
+    },
+    "Write a new note": {},
+    "Write the note you want to keep. You can copy text from each version.": {},
+    "Write a note…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Write a note…"
+          }
+        }
+      }
+    },
+    "Not saved. Your draft is kept. Try again.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not saved. Your draft is kept. Try again."
+          }
+        }
+      }
+    },
+    "Draft on this Mac": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Draft on this Mac"
+          }
+        }
+      }
+    },
+    "⌘↩ to save": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⌘↩ to save"
+          }
+        }
+      }
+    },
+    "Quick note": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quick note"
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

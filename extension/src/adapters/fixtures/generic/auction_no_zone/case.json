@@ -1,0 +1,49 @@
+{
+  "description": "Live auction whose times have no zone: they are read in the host zone (America/Chicago here) and tz_assumed is set. The page names USD, which resolves the bare $. Status is unknown: no bid button and no closed text.",
+  "url": "https://prairieauction.example/catalog/lot-88",
+  "time_zone": "America/Chicago",
+  "expected": {
+    "site": "generic",
+    "kind": "auction",
+    "url": "https://prairieauction.example/catalog/lot-88",
+    "listing_id": null,
+    "title": "Oak Rolltop Desk",
+    "images": ["https://prairieauction.example/img/lot88-front.jpg", "https://prairieauction.example/img/lot88-open.jpg"],
+    "price": null,
+    "shop": null,
+    "condition": null,
+    "variant": null,
+    "category": null,
+    "auction": {
+      "kind": "live",
+      "house": "Prairie Auction Co.",
+      "auction_title": null,
+      "lot_number": "88",
+      "starts_at": "2026-10-05T14:00:00Z",
+      "ends_at": "2026-10-12T23:30:00Z",
+      "tz_assumed": true,
+      "current_bid": null,
+      "starting_bid": { "amount": 50, "currency": "USD" },
+      "bid_count": 0,
+      "estimate_low": { "amount": 200, "currency": "USD" },
+      "estimate_high": { "amount": 400, "currency": "USD" },
+      "buyers_premium_pct": 15,
+      "pickup_location": null,
+      "status": null,
+      "parent_url": null
+    },
+    "missing": [
+      "listing_id",
+      "price",
+      "shop",
+      "condition",
+      "variant",
+      "category",
+      "auction.auction_title",
+      "auction.current_bid",
+      "auction.pickup_location",
+      "auction.status"
+    ],
+    "source": "adapter:generic"
+  }
+}

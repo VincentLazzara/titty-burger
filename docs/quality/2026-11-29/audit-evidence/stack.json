@@ -1,0 +1,51 @@
+{
+ "results": {
+  "ids": {
+   "audit D": "01a2262d-156f-7000-a878-35480943399f",
+   "audit C": "01a2262d-120d-7000-93a3-443ca120a41d",
+   "audit B": "01a2262d-0f02-7000-8ffd-c78a1c24bbac",
+   "audit A": "01a2262d-05ee-7000-a689-bfb20c7a43c9"
+  },
+  "selected": 4,
+  "createStack": true,
+  "tile": true,
+  "1.order": [
+   "audit D",
+   "audit C",
+   "audit B",
+   "audit A"
+  ],
+  "2.cover": true,
+  "2.orderAfterCover": [
+   "audit B",
+   "audit D",
+   "audit C",
+   "audit A"
+  ],
+  "3.focused": "01a2262d-05ee-7000-a689-bfb20c7a43c9",
+  "3.orderRightAfter": [
+   "audit B",
+   "audit D",
+   "audit A",
+   "audit C"
+  ],
+  "3.orderSettled": [
+   "audit B",
+   "audit D",
+   "audit C",
+   "audit A"
+  ],
+  "3.lastWas": "01a2262d-05ee-7000-a689-bfb20c7a43c9",
+  "4.orderAfterSecondMove": [
+   "audit B",
+   "audit D",
+   "audit C",
+   "audit A"
+  ],
+  "5.unstack": true,
+  "6.trashed": [
+   "Moved 4 items to Trash"
+  ]
+ },
+ "logs": []
+}

@@ -1,0 +1,25 @@
+{
+  "description": "No structured data: price from the one price element that is not struck through or in related items; gallery images (largest source) resolved against <base>; SKU, condition and breadcrumb from the page.",
+  "url": "https://makers.example/item/walnut-board",
+  "time_zone": "America/Chicago",
+  "expected": {
+    "site": "generic",
+    "kind": "product",
+    "url": "https://makers.example/item/walnut-board",
+    "listing_id": "WB-221",
+    "title": "Walnut End-Grain Board",
+    "images": [
+      "https://static.makers.example/catalog/photos/board-1-large.jpg",
+      "https://static.makers.example/catalog/photos/board-2-large.jpg",
+      "https://static.makers.example/catalog/photos/board-3-1280.jpg"
+    ],
+    "price": { "amount": 89, "currency": "EUR" },
+    "shop": null,
+    "condition": "New",
+    "variant": null,
+    "category": "Kitchen > Cutting boards",
+    "auction": null,
+    "missing": ["shop", "variant"],
+    "source": "adapter:generic"
+  }
+}

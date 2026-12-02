@@ -1,0 +1,468 @@
+/* The sidebar's collection tree (ADR-0018 §2): a chevron in the indent of a collection with
+   children, turned down while open; drop marks for a dragged collection (a line before or after
+   a row, a ring inside it, a wash on the "Collections" head for the top level). */
+.sb-tree-chevron {
+  position: absolute;
+  top: 7px;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 16px;
+  height: 16px;
+  border-radius: 4px;
+  color: color-mix(in srgb, var(--muted) 90%, transparent);
+  transition:
+    color var(--dur-fast, 120ms) var(--ease-out),
+    background-color var(--dur-fast, 120ms) var(--ease-out);
+}
+.sb-tree-chevron:hover {
+  color: var(--ink);
+  background: var(--sb-hover);
+}
+.sb-tree-chevron:focus-visible {
+  outline: 2px solid var(--accent, var(--ink));
+  outline-offset: 1px;
+}
+.sb-tree-chevron svg {
+  transition: transform var(--dur, 200ms) var(--ease-out);
+}
+.sb-tree-chevron[aria-expanded='true'] svg {
+  transform: rotate(90deg);
+}
+
+[data-tree-drop='before']::before,
+[data-tree-drop='after']::after {
+  content: '';
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  z-index: 2;
+  height: 2px;
+  border-radius: 1px;
+  background: var(--accent, var(--ink));
+  pointer-events: none;
+}
+[data-tree-drop='before']::before {
+  top: -1px;
+}
+[data-tree-drop='after']::after {
+  bottom: -1px;
+}
+[data-tree-drop='inside'] > .sb-row {
+  box-shadow: inset 0 0 0 1.5px var(--accent, var(--ink));
+}
+.sb-section-link[data-tree-drop='top'] {
+  color: var(--ink);
+  background: var(--sb-hover);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sb-tree-chevron,
+  .sb-tree-chevron svg {
+    transition: none;
+  }
+}
+
+/* A page's path (ADR-0018 §6). */
+.page-crumbs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px;
+  margin-bottom: 4px;
+}
+.page-crumbs .page-parent {
+  margin-bottom: 0;
+}
+.page-crumb-sep {
+  font-size: 12.5px;
+  color: color-mix(in srgb, var(--muted) 60%, transparent);
+}
+.page-crumb-more {
+  padding: 0 2px;
+  border-radius: 4px;
+}
+.page-crumbs a:focus-visible,
+.page-crumb-more:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* A parent page's read-down sections and children strip (ADR-0018 §3, §4): quiet headings that
+   open the child, the cards in the page's "Everything else" look. */
+.page-down {
+  display: grid;
+  gap: 28px;
+  margin-top: 36px;
+}
+.page-down-head {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin-bottom: 10px;
+  padding-top: 14px;
+  border-top: 1px solid color-mix(in srgb, var(--page-ink, var(--ink)) 9%, transparent);
+}
+.page-down-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  font-size: 15px;
+  font-weight: 560;
+  color: var(--page-ink, var(--ink));
+  text-decoration: none;
+  border-radius: 6px;
+}
+.page-down-arrow {
+  opacity: 0.45;
+  transition:
+    opacity var(--dur-fast, 120ms) var(--ease-out),
+    transform var(--dur-fast, 120ms) var(--ease-out);
+}
+.page-down-title:hover .page-down-arrow,
+.page-down-title:focus-visible .page-down-arrow {
+  opacity: 1;
+  transform: translate(1px, -1px);
+}
+.page-down-title:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+.page-children {
+  margin: 4px 0 24px;
+}
+.page-children-title {
+  margin: 0 0 10px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+/* The subcollections as a bento (2026-11-29, the user: "subcollections should not scroll. should
+   be bento layout, resize to fit. other stuff should resize too to optimal layout"): the cards
+   fill the page's width at any count, never a sideways scroll. The section is the container, so
+   the bento follows the page's own width (the sidebar and the inspector change it), not the
+   window's. Rows have fixed heights; a card fills its cell (a cover is cropped, a theme surface
+   scales) and its name and prints scale with it (container units on the card). No dense packing:
+   the cards' visual order is their tab order, the sidebar's (Nested.tsx bentoCount). */
+.page-children:not(.is-folders) {
+  container: page-children / inline-size;
+}
+.page-children-bento {
+  --bento-gap: 14px;
+  --bento-row: clamp(132px, 15cqi, 200px);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-auto-rows: clamp(120px, 36cqi, 172px);
+  gap: var(--bento-gap);
+  /* Room for the hover lift and the drop ring. */
+  padding-top: 4px;
+}
+/* Narrow: two columns; an odd count's first card spans both, so every row is full. */
+@container page-children (width < 520px) {
+  .page-children-bento[data-odd] > :first-child {
+    grid-column: 1 / -1;
+  }
+}
+@container page-children (width < 300px) {
+  .page-children-bento {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+/* Wide: a template per count for one to six; seven and more in four columns under a 2×2 hero
+   (on twelve tracks, so the last row is closed by spans: data-rem, what is left after the
+   first five, in fours). */
+@container page-children (width >= 520px) {
+  .page-children-bento:not([data-count='many']) > :nth-child(1) {
+    grid-area: a;
+  }
+  .page-children-bento:not([data-count='many']) > :nth-child(2) {
+    grid-area: b;
+  }
+  .page-children-bento:not([data-count='many']) > :nth-child(3) {
+    grid-area: c;
+  }
+  .page-children-bento:not([data-count='many']) > :nth-child(4) {
+    grid-area: d;
+  }
+  .page-children-bento:not([data-count='many']) > :nth-child(5) {
+    grid-area: e;
+  }
+  .page-children-bento:not([data-count='many']) > :nth-child(6) {
+    grid-area: f;
+  }
+  /* One: a banner about 3:1, not a giant square. */
+  .page-children-bento[data-count='1'] {
+    grid-template: 'a' clamp(150px, calc(100cqi / 3), 300px) / minmax(0, 1fr);
+  }
+  .page-children-bento[data-count='2'] {
+    grid-template: 'a b' calc(var(--bento-row) * 1.6) / minmax(0, 3fr) minmax(0, 2fr);
+  }
+  .page-children-bento[data-count='3'] {
+    grid-template:
+      'a b' var(--bento-row)
+      'a c' var(--bento-row) / minmax(0, 3fr) minmax(0, 2fr);
+  }
+  .page-children-bento[data-count='4'] {
+    grid-template:
+      'a b c' var(--bento-row)
+      'a d d' var(--bento-row) / minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr);
+  }
+  .page-children-bento[data-count='5'] {
+    grid-template:
+      'a b c' var(--bento-row)
+      'a d e' var(--bento-row) / minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr);
+  }
+  .page-children-bento[data-count='6'] {
+    grid-template:
+      'a a b' var(--bento-row)
+      'a a c' var(--bento-row)
+      'd e f' var(--bento-row) / minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr);
+  }
+  .page-children-bento[data-count='many'] {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    grid-auto-rows: var(--bento-row);
+  }
+  .page-children-bento[data-count='many'] > * {
+    grid-column: span 3;
+  }
+  .page-children-bento[data-count='many'] > :first-child {
+    grid-column: span 6;
+    grid-row: span 2;
+  }
+  /* Two left over: halves. Three: thirds. One (ten, fourteen, …): the last five make a row of
+     three and a row of two, never a lone strip. */
+  .page-children-bento[data-rem='2'] > :nth-last-child(-n + 2) {
+    grid-column: span 6;
+  }
+  .page-children-bento[data-rem='3'] > :nth-last-child(-n + 3),
+  .page-children-bento[data-rem='1'] > :nth-last-child(-n + 5) {
+    grid-column: span 4;
+  }
+  .page-children-bento[data-rem='1'] > :nth-last-child(-n + 2) {
+    grid-column: span 6;
+  }
+}
+/* Without container queries (older browsers): cards of a fixed height in as many columns as
+   fit, an odd count's first card across them, still no sideways scroll. */
+@supports not (container-type: inline-size) {
+  .page-children-bento {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+    grid-auto-rows: 176px;
+  }
+  .page-children-bento[data-odd] > :first-child {
+    grid-column: 1 / -1;
+  }
+}
+/* A card fills its cell; its words and prints scale with it (cq units of the card). A collection
+   card block's card does too (below). */
+.page-children-bento > .home-card {
+  container: bento-card / size;
+  flex: none;
+  width: auto;
+  height: auto;
+  min-width: 0;
+  min-height: 0;
+}
+:is(.page-children-bento, .page-collection-block) .home-card-mast {
+  top: clamp(12px, 7cqb, 24px);
+  left: clamp(14px, 4cqi, 26px);
+  right: clamp(14px, 4cqi, 26px);
+  font-size: clamp(16px, 3cqi + 8cqb, 44px);
+}
+:is(.page-children-bento, .page-collection-block) .home-card-name {
+  font-size: clamp(15px, 2.6cqi + 7cqb, 36px);
+}
+:is(.page-children-bento, .page-collection-block) .home-card-count {
+  font-size: clamp(10px, 0.5cqi + 2.5cqb, 12px);
+}
+:is(.page-children-bento, .page-collection-block) .home-card.is-cover .home-card-count {
+  left: clamp(14px, 4cqi, 26px);
+  bottom: clamp(12px, 7cqb, 22px);
+}
+:is(.page-children-bento, .page-collection-block) .home-card.is-theme .home-card-print {
+  max-height: none;
+}
+:is(.page-children-bento, .page-collection-block) .home-card-print[data-i='1'] {
+  transform: translateX(-6cqb) rotate(3deg);
+}
+:is(.page-children-bento, .page-collection-block) .home-card-print[data-i='2'] {
+  transform: translateX(-12cqb) rotate(-6deg);
+}
+/* A touch screen keeps the prints still: its sticky :hover would leave them fanned. */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  :is(.page-children-bento, .page-collection-block) .home-card:hover .home-card-print[data-i='1'],
+  :is(.page-children-bento, .page-collection-block)
+    .home-card:focus-visible
+    .home-card-print[data-i='1'] {
+    transform: translateX(-13cqb) translateY(-1cqb) rotate(6deg);
+  }
+  :is(.page-children-bento, .page-collection-block) .home-card:hover .home-card-print[data-i='2'],
+  :is(.page-children-bento, .page-collection-block)
+    .home-card:focus-visible
+    .home-card-print[data-i='2'] {
+    transform: translateX(-24cqb) translateY(1cqb) rotate(-11deg);
+  }
+}
+/* A child collection's card block fills its line (round 2, 2026-11-29, the user: "other stuff
+   should resize too to optimal layout"): its 196, 248 or 320 px card left most of a wide line
+   empty. The card takes the block's width, as the bento's lone card does, and its size sets its
+   height, a share of that width within limits, so it is never a thin strip: S a quarter (120 to
+   200 px), M a third (150 to 300 px, the bento's banner), L 2.4ths (190 to 400 px). Its words
+   and prints scale with it, as in the bento. */
+.page-collection-block {
+  container: collection-block / inline-size;
+  margin: 8px 0;
+}
+.page-collection-block > .home-card {
+  container: bento-card / size;
+  flex: none;
+  width: 100%;
+  height: clamp(150px, calc(100cqi / 3), 300px);
+}
+.page-collection-block[data-size='s'] > .home-card {
+  height: clamp(120px, calc(100cqi / 4), 200px);
+}
+.page-collection-block[data-size='l'] > .home-card {
+  height: clamp(190px, calc(100cqi / 2.4), 400px);
+}
+/* Without container queries (older browsers): the line's width, the old heights. */
+@supports not (container-type: inline-size) {
+  .page-collection-block > .home-card {
+    height: 176px;
+  }
+  .page-collection-block[data-size='s'] > .home-card {
+    height: 140px;
+  }
+  .page-collection-block[data-size='l'] > .home-card {
+    height: 224px;
+  }
+}
+
+/* A card's home tag (ADR-0018 §5, batch 3 B4): the collection it lives in, small, top left. */
+.home-tag {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  max-width: calc(100% - 52px);
+  height: 20px;
+  padding: 0 7px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 550;
+  line-height: 20px;
+  color: var(--ink);
+  background: color-mix(in srgb, var(--surface) 86%, transparent);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--ink) 8%, transparent);
+  backdrop-filter: blur(8px);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.home-tag-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.home-tag-more {
+  color: var(--muted);
+}
+a.home-tag:hover {
+  background: var(--surface);
+}
+.home-tag:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+.home-tag[data-link]::before {
+  content: '';
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+/* The corner row takes the top left while the pointer is on the card. */
+.card-host:hover .home-tag:not(:hover),
+.card-host:focus-within .home-tag:not(:focus-visible) {
+  opacity: 0;
+}
+.home-tag {
+  transition: opacity var(--dur-fast, 120ms) var(--ease-out);
+}
+
+/* Touch targets on a phone (AU-10, round 2, 2026-11-29; WCAG 2.5.8 Target Size, Minimum): every
+   control a finger can tap is at least 24 × 24 px at phone width or on a screen that cannot hover.
+   The audit measured "Insert a block here" 15 × 15 and the "In UI Inspo" chips 55 × 20 at 390 px;
+   e2e:web_touch_targets measures every control of the main routes, a block in use and the
+   sidebar's drawer. These rules only grow a hit area that was smaller, so the desktop (a pointer
+   that hovers, wider than a phone) keeps its look. They come last in this file, and the ones for
+   classes styled in styles.css name a parent too, so they win whatever order the files load in. */
+@media (max-width: 767px), (hover: none) {
+  /* A card's home tag ("In UI Inspo"): 20 px high on the desktop. */
+  .home-tag {
+    min-width: 24px;
+    height: 24px;
+    line-height: 24px;
+  }
+  /* A page's path above its title, and the "…" of a long one: words of 12.5 px. */
+  .page-crumbs .page-parent {
+    display: inline-flex;
+    align-items: center;
+    min-width: 24px;
+    min-height: 24px;
+  }
+  /* A read-down section's heading link, to the child's page. */
+  .page-down-title {
+    min-height: 24px;
+  }
+  /* A row's subtitle field (and the words that size it): one line of 13.5 px. */
+  .page-row-subtitle-wrap .page-row-subtitle {
+    min-height: 24px;
+  }
+  /* The sidebar's fold chevron (16 px on the desktop): 24 px about the same centre, in the
+     indent before the collection's icon. */
+  .sb-tree-chevron {
+    top: 3px;
+    width: 24px;
+    height: 24px;
+    margin-left: -4px;
+  }
+  /* The "+" between a page's blocks (22 px, drawn at 0.7 while hidden). */
+  .page-gap .page-gap-plus {
+    width: 24px;
+    height: 24px;
+  }
+  /* What the first walk missed (its review, 2026-11-29): a to-do's box (18 px), a size slider's
+     thumb (14 px; the audit's "Library 14 × 14"), a chip's "×" (an open item's tags and
+     collections 20 px, a search chip's 18 px) and name link (18 px high), and the open item's
+     source link (18 px high). They keep their look and take a tap 24 × 24 px about their centre
+     (a hit area, as Switch draws one), in the room around them. */
+  .page-todo-box,
+  [data-chip] :is(a, button),
+  [data-overlay-meta] a {
+    position: relative;
+  }
+  .page-todo-box::after,
+  [role='slider']::after,
+  [data-chip] :is(a, button)::after,
+  [data-overlay-meta] a::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: max(100%, 24px);
+    height: max(100%, 24px);
+    translate: -50% -50%;
+  }
+}
+/* A screen that cannot hover never shows the "+" between blocks (it shows under the pointer), so
+   there it takes no taps while hidden: a tap between two lines opened a menu from nothing. The
+   block in use offers Insert above and below in its menu, and the page's Insert button stays. */
+@media (hover: none) {
+  .page-gap:not([data-open]) .page-gap-plus:not(:focus-visible) {
+    pointer-events: none;
+  }
+}

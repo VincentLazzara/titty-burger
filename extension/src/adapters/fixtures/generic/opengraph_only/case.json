@@ -1,0 +1,21 @@
+{
+  "description": "OpenGraph product tags only.",
+  "url": "https://kiln.example/products/pour-over-set",
+  "time_zone": "America/Chicago",
+  "expected": {
+    "site": "generic",
+    "kind": "product",
+    "url": "https://kiln.example/products/pour-over-set",
+    "listing_id": "KG-PO-2",
+    "title": "Ceramic Pour-Over Set",
+    "images": ["https://kiln.example/media/pourover-front.jpg", "https://kiln.example/media/pourover-side.jpg"],
+    "price": { "amount": 64.5, "currency": "CAD" },
+    "shop": "Kiln Goods",
+    "condition": "new",
+    "variant": "Speckled white",
+    "category": "Kitchen",
+    "auction": null,
+    "missing": [],
+    "source": "adapter:generic"
+  }
+}

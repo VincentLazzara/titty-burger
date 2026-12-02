@@ -1,0 +1,38 @@
+{
+  "id": "stale_device_after_purge",
+  "covers": ["SYS-03", "SYS-05"],
+  "description": "02 §10: a device returns after its item was deleted, purged by the Trash sweep and the change log compacted. Its pending edit gets target_deleted and waits under Needs attention; the full resync turns the item into its tombstone. Nothing resurrects.",
+  "users": ["A"],
+  "devices": [{ "name": "mac1", "user": "A", "platform": "mac" }, { "name": "iphone", "user": "A", "platform": "ios" }],
+  "steps": [
+    { "device": "mac1", "do": "create", "entity": "items", "ref": "item1", "fields": { "type": "note", "title": "Old idea" } },
+    { "device": "mac1", "do": "create", "entity": "items", "ref": "item2", "fields": { "type": "note", "title": "Keeper" } },
+    { "device": "mac1", "do": "sync" },
+    { "device": "iphone", "do": "sync" },
+    { "device": "iphone", "do": "offline" },
+    { "device": "iphone", "do": "update", "entity": "items", "ref": "item1", "fields": { "title": "Old idea, edited offline" } },
+    { "device": "mac1", "do": "delete", "entity": "items", "ref": "item1" },
+    { "device": "mac1", "do": "sync" },
+    { "do": "run_cron", "name": "sweep_trash", "at": "+31d" },
+    { "do": "run_cron", "name": "compact_change_log", "at": "+31d" },
+    { "device": "iphone", "do": "online" },
+    { "device": "iphone", "do": "sync" },
+    { "device": "mac1", "do": "sync" },
+    {
+      "do": "check",
+      "expect": [
+        { "device": "*", "entity": "items", "ref": "item1", "purged": true, "deleted": true, "fields": { "title": null } },
+        { "device": "*", "entity": "items", "ref": "item2", "deleted": false, "fields": { "title": "Keeper" } },
+        { "device": "iphone", "needs_attention": ["target_deleted"], "outbox_status": { "pending": 0, "paused": 1 }, "full_resyncs": 2 },
+        { "device": "mac1", "needs_attention": 0 },
+        { "server_row": true, "entity": "items", "ref": "item1", "purged": true, "fields": { "title": null } }
+      ]
+    },
+    { "device": "iphone", "do": "discard" },
+    { "device": "iphone", "do": "sync" }
+  ],
+  "expect": [
+    { "device": "*", "entity": "items", "ref": "item1", "purged": true },
+    { "device": "*", "outbox_empty": true, "needs_attention": 0 }
+  ]
+}

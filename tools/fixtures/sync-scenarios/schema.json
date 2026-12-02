@@ -1,0 +1,1025 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://saver.local/tools/fixtures/sync-scenarios/schema.json",
+  "title": "Sync scenario",
+  "description": "One sync scenario (docs/dev-plan/02 'Scenario fixtures'). Drivers: Python tools/syncsim (reference), Swift SaverCore (WP-0.8c), TypeScript extension (WP-0.9). How a driver runs a scenario: (1) Create one confirmed email and password Auth user per name in 'users' through the Auth admin API (unique emails). (2) For each entry in 'devices', create an empty install (its own local databases) that is online, has clock offset 0, and is signed in to its 'user'. An install generates one device id (UUIDv7) per account the first time that account signs in on it; it calls register_device before its first push. (3) Run 'steps' in order, one at a time; a step finishes before the next starts (no background sync, timers or Realtime pulls). (4) Evaluate 'expect'. Every 'check' step and the final 'expect' must hold; any other error fails the scenario. (5) Delete the scenario's users afterwards. Refs: a ref is a scenario-wide name for one uuid; the first step that names a ref binds it to a new UUIDv7, and every later use, on any device or in any expectation, means that uuid. Detail rows (product_details, auction_details, reading_content, transcripts) use their item's ref because their id is the item id. Placeholders inside 'fields', 'where' and expectation values: {\"$ref\": name} is the ref's uuid, {\"$user\": name} the user's id ({\"$user\": name, \"suffix\": s} that id followed by s, such as a storage path '/<sha256>'), {\"$device\": name} the device id of that install's active account ({\"$device\": name, \"user\": U} for account U), {\"$not_null\": true} matches any non-null value. Network steps (sync, push, pull, full_resync, upload, interrupt_upload, download) on a device that is offline, has no valid session, or has stopped syncing (upgrade_required, account_deleted) send nothing and are not errors; a session the server refuses (HTTP 401 after a failed refresh) marks the session expired and ends the step. Server reads use the service role; job states come from the test-only RPC test_jobs, cron runs from test_run_cron (both in supabase/seed.sql, local stack only).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "covers",
+    "description",
+    "users",
+    "devices",
+    "steps",
+    "expect"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9_]+$",
+      "description": "Equals the file name without .json."
+    },
+    "covers": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Spec and TEST ids this scenario covers."
+    },
+    "drivers": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "enum": [
+          "python",
+          "swift",
+          "typescript"
+        ]
+      },
+      "default": [
+        "python",
+        "swift",
+        "typescript"
+      ],
+      "description": "The drivers that run this scenario. A scenario about tables a client does not store (the Mac ignores page_blocks and collection_places, ADR-0013) leaves that client's driver out; the others run it."
+    },
+    "description": {
+      "type": "string"
+    },
+    "users": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/name"
+      }
+    },
+    "devices": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "name",
+          "user"
+        ],
+        "properties": {
+          "name": {
+            "$ref": "#/$defs/name"
+          },
+          "user": {
+            "$ref": "#/$defs/name",
+            "description": "The account the install is signed in to at the start."
+          },
+          "platform": {
+            "enum": [
+              "mac",
+              "ios",
+              "ipad",
+              "firefox",
+              "web"
+            ],
+            "default": "mac",
+            "description": "register_device platform. A new item gets captured_by mac, ios, ios, extension or web unless 'fields' sets it."
+          }
+        }
+      }
+    },
+    "steps": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/step"
+      }
+    },
+    "expect": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/expectation"
+      }
+    }
+  },
+  "$defs": {
+    "name": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_]+$"
+    },
+    "entity": {
+      "enum": [
+        "items",
+        "assets",
+        "collections",
+        "item_collections",
+        "item_tags",
+        "tag_rules",
+        "note_revisions",
+        "item_links",
+        "product_details",
+        "auction_details",
+        "price_observations",
+        "reminders",
+        "reminder_deliveries",
+        "reading_content",
+        "transcripts",
+        "devices",
+        "user_settings",
+        "reminder_schedule_state",
+        "auctions",
+        "auction_lots",
+        "item_attributes",
+        "assistant_calls",
+        "research_reports",
+        "plan_entries",
+        "assistant_profile",
+        "past_purchases",
+        "page_blocks",
+        "collection_places",
+        "stacks",
+        "collection_media"
+      ]
+    },
+    "fields": {
+      "type": "object",
+      "description": "Column values as on the wire (02). Values may hold placeholders. Map fields (user_overrides, polish_params, hover_save_sites, attributes, user_flags, block_props, web_prefs, ai_features) hold only the keys that change; null removes a key. Fields added for round 11: items.stack_id and items.stack_key (WP-10.24, ADR-0016; last-writer-wins), stacks {name, origin, source_url, cover_item_id} (origin and source_url create-only), user_settings.web_prefs (WP-10.28, a map field). Round 12: collection_media {collection_id, role, mime, width, height, bytes, sha256, bucket, storage_path} create-only and state last-writer-wins (WP-10.35, ADR-0018 §7); collection_places.featured last-writer-wins (WP-10.34, ADR-0018 §5). Round 13: user_settings.ai_features (WP-10.52, a map field of the AI switches)."
+    },
+    "device": {
+      "type": "string",
+      "description": "A name from 'devices'."
+    },
+    "step": {
+      "type": "object",
+      "required": [
+        "do"
+      ],
+      "oneOf": [
+        {
+          "description": "create, update: a local write of 'fields' on the device's active account, then one outbox upsert. Every field (every key for a map field) gets one new hlc version. create on a new items row adds captured_by from the platform; a new item_collections or item_tags row gets added_at = the device clock; item_tags gets tag_norm computed from tag. update of a row the device does not hold writes it anyway (used to send ids that are not the user's).",
+          "additionalProperties": false,
+          "required": [
+            "do",
+            "device",
+            "entity",
+            "ref",
+            "fields"
+          ],
+          "properties": {
+            "do": {
+              "enum": [
+                "create",
+                "update"
+              ]
+            },
+            "device": {
+              "$ref": "#/$defs/device"
+            },
+            "entity": {
+              "$ref": "#/$defs/entity"
+            },
+            "ref": {
+              "$ref": "#/$defs/name"
+            },
+            "fields": {
+              "$ref": "#/$defs/fields"
+            }
+          }
+        },
+        {
+          "description": "delete: tombstone the row locally (deleted_at = device clock) and queue op delete with versions.deleted_at.",
+          "additionalProperties": false,
+          "required": [
+            "do",
+            "device",
+            "entity",
+            "ref"
+          ],
+          "properties": {
+            "do": {
+              "const": "delete"
+            },
+            "device": {
+              "$ref": "#/$defs/device"
+            },
+            "entity": {
+              "$ref": "#/$defs/entity"
+            },
+            "ref": {
+              "$ref": "#/$defs/name"
+            }
+          }
+        },
+        {
+          "description": "restore: clear deleted_at of an item locally and queue op restore. purge ('Delete now'): the local item becomes its tombstone {id, seq, deleted_at, purged_at}, its local child rows go, and op purge is queued.",
+          "additionalProperties": false,
+          "required": [
+            "do",
+            "device",
+            "ref"
+          ],
+          "properties": {
+            "do": {
+              "enum": [
+                "restore",
+                "purge"
+              ]
+            },
+            "device": {
+              "$ref": "#/$defs/device"
+            },
+            "entity": {
+              "const": "items"
+            },
+            "ref": {
+              "$ref": "#/$defs/name"
+            }
+          }
+        },
+        {
+          "description": "add_to_collection: create an item_collections row (new add id; 'ref' names it). remove_from_collection: delete every live item_collections row for the pair that the device holds.",
+          "additionalProperties": false,
+          "required": [
+            "do",
+            "device",
+            "item",
+            "collection"
+          ],
+          "properties": {
+            "do": {
+              "enum": [
+                "add_to_collection",
+                "remove_from_collection"
+              ]
+            },
+            "device": {
+              "$ref": "#/$defs/device"
+            },
+            "item": {
+              "$ref": "#/$defs/name"
+            },
+            "collection": {
+              "$ref": "#/$defs/name"
+            },
+            "ref": {
+              "$ref": "#/$defs/name"
+            }
+          }
+        },
+        {
+          "description": "add_tag: create an item_tags row {item_id, tag, tag_norm, source: user, added_at} ('ref' names it). remove_tag: delete every live item_tags row of the item whose tag_norm equals tag_norm(tag), rule rows included.",
+          "additionalProperties": false,
+          "required": [
+            "do",
+            "device",
+            "item",
+            "tag"
+          ],
+          "properties": {
+            "do": {
+              "enum": [
+                "add_tag",
+                "remove_tag"
+              ]
+            },
+            "device": {
+              "$ref": "#/$defs/device"
+            },
+            "item": {
+              "$ref": "#/$defs/name"
+            },
+            "tag": {
+              "type": "string"
+            },
+            "ref": {
+              "$ref": "#/$defs/name"
+            }
+          }
+        },
+        {
+          "description": "edit_note: the editor writes 'body'. If the outbox holds an unpushed note_revisions create of this item by this device, that revision's body changes in place (the newest one); otherwise a new revision {item_id, parent_rev_id: the displayed leaf or null, resolves: [], device_id, body_md}. 'ref' is bound to the revision written; naming a ref bound to another revision is an error. The displayed leaf is the leaf with the highest field_versions.body_md, then the higher id.",
+          "additionalProperties": false,
+          "required": [
+            "do",
+            "device",
+            "item",
+            "body"
+          ],
+          "properties": {
+            "do": {
+              "const": "edit_note"
+            },
+            "device": {
+              "$ref": "#/$defs/device"
+            },
+            "item": {
+              "$ref": "#/$defs/name"
+            },
+            "body": {
+              "type": "string"
+            },
+            "ref": {
+              "$ref": "#/$defs/name"
+            }
+          }
+        },
+        {
+          "description": "resolve_conflict: one new revision over the item's current local leaves. keep (a revision ref): body of that leaf, parent_rev_id = it, resolves = every other leaf (sorted). combine (text): body = text, parent_rev_id = the displayed leaf, resolves = every other leaf (sorted).",
+          "additionalProperties": false,
+          "required": [
+            "do",
+            "device",
+            "item"
+          ],
+          "oneOf": [
+            {
+              "required": [
+                "keep"
+              ]
+            },
+            {
+              "required": [
+                "combine"
+              ]
+            }
+          ],
+          "properties": {
+            "do": {
+              "const": "resolve_conflict"
+            },
+            "device": {
+              "$ref": "#/$defs/device"
+            },
+            "item": {
+              "$ref": "#/$defs/name"
+            },
+            "keep": {
+              "$ref": "#/$defs/name"
+            },
+            "combine": {
+              "type": "string"
+            },
+            "ref": {
+              "$ref": "#/$defs/name"
+            }
+          }
+        },
+        {
+          "description": "attach_asset: local bytes for an item. bytes = UTF-8 of 'content'; sha256 = hex of those bytes. The asset row {item_id, role, acquisition (screenshot for screenshot, page_local_reencoded for thumbnail, else page_local), mime (text/html for snapshot and article_html, application/json for transcript, else image/jpeg), bytes, sha256, bucket (originals for original, screenshot, snapshot; else derived), storage_path '<user_id>/<sha256>', state pending_upload, origin_device_id} is written and queued, the bytes are stored, and the asset joins the upload queue. 'fields' overrides columns. cover: then an items update of cover_asset_id, queued after the asset.",
+          "additionalProperties": false,
+          "required": [
+            "do",
+            "device",
+            "item",
+            "ref",
+            "role",
+            "content"
+          ],
+          "properties": {
+            "do": {
+              "const": "attach_asset"
+            },
+            "device": {
+              "$ref": "#/$defs/device"
+            },
+            "item": {
+              "$ref": "#/$defs/name"
+            },
+            "ref": {
+              "$ref": "#/$defs/name"
+            },
+            "role": {
+              "enum": [
+                "original",
+                "screenshot",
+                "thumbnail",
+                "snapshot"
+              ]
+            },
+            "content": {
+              "type": "string"
+            },
+            "cover": {
+              "type": "boolean",
+              "default": false
+            },
+            "fields": {
+              "$ref": "#/$defs/fields"
+            }
+          }
+        },
+        {
+          "description": "upload: for each upload queue entry (or only 'asset') whose asset create is no longer in the outbox: upload the bytes to <bucket>/<storage_path> (an object that exists counts as success), then asset_mark_uploaded. applied removes the entry and applies the returned row; target_deleted and forbidden_reference remove it; other statuses keep it. interrupt_upload: the same entries start and the connection drops before the transfer completes: no object is written, the entries stay with attempts + 1, asset_mark_uploaded is not called.",
+          "additionalProperties": false,
+          "required": [
+            "do",
+            "device"
+          ],
+          "properties": {
+            "do": {
+              "enum": [
+                "upload",
+                "interrupt_upload"
+              ]
+            },
+            "device": {
+              "$ref": "#/$defs/device"
+            },
+            "asset": {
+              "$ref": "#/$defs/name"
+            }
+          }
+        },
+        {
+          "description": "download: fetch every uploaded asset row the account holds without local bytes (or only 'asset', or only the assets of 'item') through a signed URL, and check its sha256.",
+          "additionalProperties": false,
+          "required": [
+            "do",
+            "device"
+          ],
+          "properties": {
+            "do": {
+              "const": "download"
+            },
+            "device": {
+              "$ref": "#/$defs/device"
+            },
+            "asset": {
+              "$ref": "#/$defs/name"
+            },
+            "item": {
+              "$ref": "#/$defs/name"
+            }
+          }
+        },
+        {
+          "description": "sync: register if needed; resume an unfinished full resync; push; run a full resync when the push answered full_resync_required or the account has no cursor yet (first sign-in); then pull until has_more is false (a pull that answers full_resync_required runs a full resync and pulls on). push: register if needed, then push every op that is not paused, in FIFO batches. pull: pull until has_more is false. full_resync: 02 §5 with pages of 'page_limit' rows (default 500), then pull; with stop_after_pages it stops after that many pages and keeps its progress, and the next sync or full_resync resumes it with the same snapshot_seq.",
+          "additionalProperties": false,
+          "required": [
+            "do",
+            "device"
+          ],
+          "properties": {
+            "do": {
+              "enum": [
+                "sync",
+                "push",
+                "pull",
+                "full_resync"
+              ]
+            },
+            "device": {
+              "$ref": "#/$defs/device"
+            },
+            "page_limit": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "stop_after_pages": {
+              "type": "integer",
+              "minimum": 1
+            }
+          }
+        },
+        {
+          "description": "drop_next_ack: the device's next sync_push reaches the server and applies, but its response is lost: the outbox keeps the ops (attempts + 1) and that step ends there. offline, online: network off or on for the install. expire_session: the server stops accepting the active session (refresh token revoked, access token unusable); the client learns it on its next request. sign_out: the active account signs out and keeps its databases and pending work. restart: the app quits and starts again; memory is lost, databases and the stored session stay. retry: every paused op of the active account is unpaused and goes with the next push.",
+          "additionalProperties": false,
+          "required": [
+            "do",
+            "device"
+          ],
+          "properties": {
+            "do": {
+              "enum": [
+                "drop_next_ack",
+                "offline",
+                "online",
+                "expire_session",
+                "sign_out",
+                "restart",
+                "retry"
+              ]
+            },
+            "device": {
+              "$ref": "#/$defs/device"
+            }
+          }
+        },
+        {
+          "description": "discard: drop the Needs attention entries of 'kind' (an ack status, purged or asset_failed), or all. Each affected row returns to the server's last row with the remaining pending ops on top; a row the server never had goes.",
+          "additionalProperties": false,
+          "required": [
+            "do",
+            "device"
+          ],
+          "properties": {
+            "do": {
+              "const": "discard"
+            },
+            "device": {
+              "$ref": "#/$defs/device"
+            },
+            "kind": {
+              "type": "string"
+            }
+          }
+        },
+        {
+          "description": "clock_offset: the install's clock = real time + seconds. It moves new hlc versions and client_now.",
+          "additionalProperties": false,
+          "required": [
+            "do",
+            "device",
+            "seconds"
+          ],
+          "properties": {
+            "do": {
+              "const": "clock_offset"
+            },
+            "device": {
+              "$ref": "#/$defs/device"
+            },
+            "seconds": {
+              "type": "number"
+            }
+          }
+        },
+        {
+          "description": "sign_in: sign in to 'user' and make that account active (its own databases; opened, or created empty). switch_account: sign_out, then sign_in. The other account's databases, outbox and upload queue stay as they are.",
+          "additionalProperties": false,
+          "required": [
+            "do",
+            "device",
+            "user"
+          ],
+          "properties": {
+            "do": {
+              "enum": [
+                "sign_in",
+                "switch_account"
+              ]
+            },
+            "device": {
+              "$ref": "#/$defs/device"
+            },
+            "user": {
+              "$ref": "#/$defs/name"
+            }
+          }
+        },
+        {
+          "description": "run_cron: test_run_cron({name, now: at, users}) with the service role. 'at' is passed through: an ISO 8601 time or '[+-]<n>(s|m|h|d)' from the server's now; absent = now. users = every scenario user, so per-user sweeps (also archive_auctions and prune_archived_lots, WP-6.1, and enqueue_ai_titles, WP-10.38) touch only this scenario; schedule_storage_gc, schedule_mirror and dispatch_due_reminders take no users.",
+          "additionalProperties": false,
+          "required": [
+            "do",
+            "name"
+          ],
+          "properties": {
+            "do": {
+              "const": "run_cron"
+            },
+            "name": {
+              "enum": [
+                "sweep_trash",
+                "compact_change_log",
+                "prune_receipts",
+                "expire_waiting_jobs",
+                "dispatch_due_reminders",
+                "schedule_storage_gc",
+                "schedule_mirror",
+                "archive_auctions",
+                "prune_archived_lots",
+                "enqueue_ai_titles"
+              ]
+            },
+            "at": {
+              "type": "string",
+              "pattern": "^([+-][0-9]+[smhd]|[0-9]{4}-.+)$"
+            }
+          }
+        },
+        {
+          "description": "worker (service role). claim: call job_claim({queue, vt_seconds: 600, max: 10}) until it returns a job of a scenario user or no job (at most 20 calls); that one job (the oldest message) joins the worker's claimed list, and every other job handed out (other users on the shared stack, or a second scenario job) is handed back with test_release_claim after the search, so the search does not read it twice. complete: take the oldest claimed job of the queue (of 'item' when given), upload its outputs to derived/<user_id>/<sha256>, then job_complete({job_id, claim_token, input_key, outputs}). Outputs are fixed so every driver writes the same rows: polish -> asset {role polished, mime image/png, bytes of 'polished:' + the cover's sha256}; archive -> asset article_html with bytes '<html><body>archived <input_key></body></html>' and reading_content {state available, extracted_by extension_dom for a snapshot input else server_fetch, word_count 2, html_asset_id, content_text 'archived <input_key>'}; transcribe -> asset transcript with bytes '{\"segments\": [{\"start\": 0, \"text\": \"transcript\"}]}' and transcripts {state available, source captions, language en, segments_asset_id, text 'transcript'}; title (WP-10.38) -> item_attributes {ai_title 'Scenario Name', ai_facts {details: ['Signed']}, ai_basis = inputs.item.title, ai_model 'scenario'} with no object; other kinds -> none. fail: job_fail({job_id, claim_token, error, retryable, outcome}). result: keys the answer must have ({claimed: 0 or 1} for claim; status for complete and fail). Without result, complete and fail must answer done, queued or failed.",
+          "additionalProperties": false,
+          "required": [
+            "do",
+            "queue",
+            "action"
+          ],
+          "properties": {
+            "do": {
+              "const": "worker"
+            },
+            "queue": {
+              "enum": [
+                "polish",
+                "archive",
+                "transcribe",
+                "maintenance",
+                "title"
+              ]
+            },
+            "action": {
+              "enum": [
+                "claim",
+                "complete",
+                "fail"
+              ]
+            },
+            "item": {
+              "$ref": "#/$defs/name"
+            },
+            "retryable": {
+              "type": "boolean",
+              "default": true
+            },
+            "outcome": {
+              "const": "unsupported"
+            },
+            "error": {
+              "type": "string"
+            },
+            "result": {
+              "type": "object"
+            }
+          }
+        },
+        {
+          "description": "check: expectations that must hold at this point.",
+          "additionalProperties": false,
+          "required": [
+            "do",
+            "expect"
+          ],
+          "properties": {
+            "do": {
+              "const": "check"
+            },
+            "expect": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/expectation"
+              }
+            }
+          }
+        },
+        {
+          "description": "assistant (WP-7.1): public.assistant_apply({protocol_version: 2, changes: [{client_change_id: new uuid, entity, id: the ref's uuid, op: upsert, fields}]}) with the access token of 'user' (a fresh password sign-in, not a device). The single ack must be applied.",
+          "additionalProperties": false,
+          "required": [
+            "do",
+            "user",
+            "entity",
+            "ref",
+            "fields"
+          ],
+          "properties": {
+            "do": {
+              "const": "assistant"
+            },
+            "user": {
+              "$ref": "#/$defs/name"
+            },
+            "entity": {
+              "$ref": "#/$defs/entity"
+            },
+            "ref": {
+              "$ref": "#/$defs/name"
+            },
+            "fields": {
+              "$ref": "#/$defs/fields"
+            }
+          }
+        }
+      ]
+    },
+    "rowChecks": {
+      "description": "Checks on the selected rows. fields: each listed column equals the value (numbers compare by value; objects and arrays compare whole). deleted: deleted_at is (not) null. purged: purged_at is (not) null. absent: no row was selected. count: the number of selected rows. asset_state: assets.state. With 'where', every check applies to every selected row.",
+      "properties": {
+        "fields": {
+          "$ref": "#/$defs/fields"
+        },
+        "deleted": {
+          "type": "boolean"
+        },
+        "purged": {
+          "type": "boolean"
+        },
+        "absent": {
+          "type": "boolean"
+        },
+        "count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "asset_state": {
+          "enum": [
+            "pending_upload",
+            "uploaded",
+            "failed"
+          ]
+        }
+      }
+    },
+    "expectation": {
+      "type": "object",
+      "oneOf": [
+        {
+          "description": "Device: the local state of an install. A client that does not store an entity or column cannot hold it locally: SaverCore keeps neither stacks rows nor items.stack_id and items.stack_key (ADR-0016, the Mac shows stacked items one by one), so the Swift driver skips device row checks of entity stacks and leaves stack_id and stack_key out of the fields it compares on a device; server row checks hold in every driver. device: a name, a list of names, or '*' (every install). account: the user whose databases to read (default: the install's active account). Row checks select rows of 'entity' (default assets when asset_state or local_bytes is given) by 'ref' or by 'where' (column equality; {} selects every row) from the local database. local_bytes: the install holds the asset's bytes. Item checks ('item' ref): leaves (count of leaves over the revisions the install holds), leaf_bodies (their bodies, any order), conflict (items.conflict as held), tags (distinct tag_norm of live item_tags rows, any order), collections (collection refs with a live item_collections row, any order), sync, content and available_offline (02 status derivation over local state: pending = unpaused outbox ops of the item and its child rows, in_flight = 0, paused_error = the first paused op's status, origin_here = origin_device_id equals the account's device id, local = bytes held, reading = reading_content.state, or transcripts.state for a video). Account checks: outbox_empty (no ops, paused included), outbox_status {pending: unpaused ops, paused: paused ops}, needs_attention (a count, or the exact list of kinds in any order: the ack status of each paused op, purged for each dropped restore, asset_failed for each asset row in state failed whose role is not preview or icon, tools/fixtures/attention-asset-cases.json), clock_skew_warning (the last sync_push answered a non-null clock_skew_seconds), upload_queue (entries left), full_resyncs (finished full resyncs since the install started, the first sign-in one included), active_account (the user name, or null), session (valid, expired or none).",
+          "additionalProperties": false,
+          "required": [
+            "device"
+          ],
+          "allOf": [
+            {
+              "$ref": "#/$defs/rowChecks"
+            }
+          ],
+          "properties": {
+            "device": {
+              "oneOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "minItems": 1
+                }
+              ]
+            },
+            "account": {
+              "$ref": "#/$defs/name"
+            },
+            "entity": {
+              "$ref": "#/$defs/entity"
+            },
+            "ref": {
+              "$ref": "#/$defs/name"
+            },
+            "where": {
+              "type": "object"
+            },
+            "fields": true,
+            "deleted": true,
+            "purged": true,
+            "absent": true,
+            "count": true,
+            "asset_state": true,
+            "local_bytes": {
+              "type": "boolean"
+            },
+            "item": {
+              "$ref": "#/$defs/name"
+            },
+            "leaves": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "leaf_bodies": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "conflict": {
+              "type": "boolean"
+            },
+            "tags": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "collections": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/name"
+              }
+            },
+            "sync": {
+              "enum": [
+                "needs_attention",
+                "waiting",
+                "syncing",
+                "saved_here",
+                "synced"
+              ]
+            },
+            "content": {
+              "enum": [
+                "missing",
+                "arriving",
+                "not_downloaded",
+                "complete_here"
+              ]
+            },
+            "available_offline": {
+              "type": "boolean"
+            },
+            "outbox_empty": {
+              "type": "boolean"
+            },
+            "outbox_status": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "pending": {
+                  "type": "integer"
+                },
+                "paused": {
+                  "type": "integer"
+                }
+              }
+            },
+            "needs_attention": {
+              "oneOf": [
+                {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              ]
+            },
+            "clock_skew_warning": {
+              "type": "boolean"
+            },
+            "upload_queue": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "full_resyncs": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "active_account": {
+              "oneOf": [
+                {
+                  "$ref": "#/$defs/name"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "session": {
+              "enum": [
+                "valid",
+                "expired",
+                "none"
+              ]
+            }
+          }
+        },
+        {
+          "description": "Server row: rows of 'entity' (default assets) read with the service role through PostgREST, selected by 'ref' or by 'where' (column equality; null means IS NULL; scope by user with {\"user_id\": {\"$user\": name}}).",
+          "additionalProperties": false,
+          "required": [
+            "server_row"
+          ],
+          "oneOf": [
+            {
+              "required": [
+                "ref"
+              ]
+            },
+            {
+              "required": [
+                "where"
+              ]
+            }
+          ],
+          "allOf": [
+            {
+              "$ref": "#/$defs/rowChecks"
+            }
+          ],
+          "properties": {
+            "server_row": {
+              "const": true
+            },
+            "entity": {
+              "$ref": "#/$defs/entity"
+            },
+            "ref": {
+              "$ref": "#/$defs/name"
+            },
+            "where": {
+              "type": "object"
+            },
+            "fields": true,
+            "deleted": true,
+            "purged": true,
+            "absent": true,
+            "count": true,
+            "asset_state": true
+          }
+        },
+        {
+          "description": "Visibility: exactly these users can SELECT the row through PostgREST with their own session (RLS).",
+          "additionalProperties": false,
+          "required": [
+            "entity",
+            "ref",
+            "visible_to"
+          ],
+          "properties": {
+            "entity": {
+              "$ref": "#/$defs/entity"
+            },
+            "ref": {
+              "$ref": "#/$defs/name"
+            },
+            "visible_to": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/name"
+              }
+            }
+          }
+        },
+        {
+          "description": "Jobs of one item and kind from test_jobs, oldest first. job_states: every state in that order. job_state: the newest job's state. job_attempts: the newest job's attempts.",
+          "additionalProperties": false,
+          "required": [
+            "job"
+          ],
+          "properties": {
+            "job": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "item",
+                "kind"
+              ],
+              "properties": {
+                "item": {
+                  "$ref": "#/$defs/name"
+                },
+                "kind": {
+                  "enum": [
+                    "polish",
+                    "archive",
+                    "transcribe"
+                  ]
+                }
+              }
+            },
+            "job_states": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "job_state": {
+              "type": "string"
+            },
+            "job_attempts": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
+        },
+        {
+          "description": "Storage objects directly under '<user_id>/' in the bucket (service role list).",
+          "additionalProperties": false,
+          "required": [
+            "objects",
+            "count"
+          ],
+          "properties": {
+            "objects": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "user",
+                "bucket"
+              ],
+              "properties": {
+                "user": {
+                  "$ref": "#/$defs/name"
+                },
+                "bucket": {
+                  "enum": [
+                    "originals",
+                    "derived"
+                  ]
+                }
+              }
+            },
+            "count": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,756 @@
+/*
+ * The notebook (WP-10.25, R-29 to R-33, 07 §4.7): a note on a sheet of paper. The sheet is --paper
+ * with --paper-ink text, 720 px wide at most, 56 px of air above a Newsreader 32 px title, the body
+ * in Newsreader 17/28 px, a faint margin line and a static grain. The drag grip sits in the left
+ * gutter. The compact editor in the overlay's details column is the same editor on a ruled sheet. Tokens
+ * carry their light value as a fallback (07 §3). Reduced motion keeps every change, without motion.
+ */
+
+/* -- The notebook and its header ------------------------------------------------------------ */
+.nb {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  color: var(--paper-ink, #3d3a31);
+}
+.nb-is-sheet {
+  height: 100%;
+  background: var(--paper, #fbf8f1);
+  isolation: isolate;
+}
+/* The static grain over the paper (R-46). */
+.nb-is-sheet::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: var(--grain-opacity, 0.035);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  mix-blend-mode: multiply;
+}
+:root[data-theme='dark'] .nb-is-sheet::before {
+  mix-blend-mode: screen;
+  filter: invert(1);
+}
+
+.nb-head {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 8px;
+  height: 52px;
+  padding: 0 12px 0 20px;
+  font-family: var(--font-ui);
+  font-size: 12px;
+  color: var(--paper-muted, #a39e86);
+}
+.nb-head-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+}
+.nb-save {
+  display: inline-flex;
+  min-width: 64px;
+  font-variant-numeric: tabular-nums;
+}
+.nb-head-button {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 999px;
+  color: color-mix(in srgb, var(--paper-ink, #3d3a31) 72%, transparent);
+}
+.nb-head-button:hover {
+  background: color-mix(in srgb, var(--paper-ink, #3d3a31) 7%, transparent);
+  color: var(--paper-ink, #3d3a31);
+}
+.nb-head-button svg {
+  width: 17px;
+  height: 17px;
+}
+.nb-head-button:focus-visible,
+.nb-open:focus-visible,
+.nb-handle:focus-visible,
+.nb-sketch-edit:focus-visible,
+.nb-pad button:focus-visible,
+.nb-pad-resize:focus-visible,
+.nb-title:focus-visible {
+  outline: 2px solid var(--accent, #ec5b2a);
+  outline-offset: 2px;
+}
+
+/* -- The sheet ------------------------------------------------------------------------------ */
+.nb-scroll {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.nb-sheet {
+  position: relative;
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 56px 64px 160px 72px;
+}
+/* The sheet runs the height of the pane, so the margin line does too. */
+.nb-is-sheet .nb-sheet {
+  min-height: 100%;
+}
+/* The faint margin line of a notepad. */
+.nb-is-sheet .nb-sheet::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 52px;
+  width: 1px;
+  background: var(--paper-rule, #ece6d3);
+  opacity: 0.7;
+  pointer-events: none;
+}
+.nb[data-expanded] .nb-sheet {
+  padding-top: 72px;
+}
+.nb-title {
+  display: block;
+  width: 100%;
+  margin: 0 0 18px;
+  padding: 0;
+  overflow: hidden;
+  resize: none;
+  border: 0;
+  background: transparent;
+  font-family: var(--font-display);
+  font-size: 32px;
+  font-weight: 500;
+  line-height: 1.22;
+  letter-spacing: -0.012em;
+  color: var(--paper-ink, #3d3a31);
+  outline: none;
+  border-radius: 4px;
+}
+.nb-title::placeholder {
+  color: var(--paper-muted, #a39e86);
+}
+
+/* -- The text ------------------------------------------------------------------------------- */
+.nb-prose {
+  min-height: 40vh;
+  font-family: var(--font-display);
+  font-size: 17px;
+  line-height: 28px;
+  color: var(--paper-ink, #3d3a31);
+  outline: none;
+  caret-color: var(--accent, #ec5b2a);
+  overflow-wrap: anywhere;
+}
+.nb-prose > * + * {
+  margin-top: 10px;
+}
+.nb-prose p {
+  margin: 0;
+}
+.nb-prose h1,
+.nb-prose h2,
+.nb-prose h3,
+.nb-prose h4,
+.nb-prose h5,
+.nb-prose h6 {
+  margin: 0;
+  color: var(--paper-ink, #3d3a31);
+  letter-spacing: -0.01em;
+}
+.nb-prose > :is(h1, h2, h3, h4, h5, h6):not(:first-child) {
+  margin-top: 26px;
+}
+.nb-prose h1 {
+  font-size: 30px;
+  line-height: 38px;
+  font-weight: 500;
+}
+.nb-prose h2 {
+  font-size: 24px;
+  line-height: 32px;
+  font-weight: 500;
+}
+.nb-prose h3 {
+  font-size: 20px;
+  line-height: 28px;
+  font-weight: 600;
+}
+.nb-prose :is(h4, h5, h6) {
+  font-size: 17px;
+  line-height: 28px;
+  font-weight: 650;
+}
+.nb-prose strong {
+  font-weight: 650;
+}
+.nb-prose :is(ul, ol) {
+  margin: 0;
+  padding-left: 1.5em;
+}
+.nb-prose ul {
+  list-style: disc;
+}
+.nb-prose ol {
+  list-style: decimal;
+}
+.nb-prose li::marker {
+  color: var(--paper-muted, #a39e86);
+}
+.nb-prose li > :is(ul, ol) {
+  margin-top: 2px;
+}
+.nb-prose ul[data-type='taskList'] {
+  list-style: none;
+  padding-left: 0;
+}
+.nb-prose ul[data-type='taskList'] ul[data-type='taskList'] {
+  padding-left: 1.6em;
+}
+.nb-prose li[data-type='taskItem'] {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+.nb-prose li[data-type='taskItem'] > div {
+  flex: 1;
+  min-width: 0;
+}
+.nb-check {
+  display: grid;
+  place-items: center;
+  height: 28px;
+  user-select: none;
+}
+.nb-check input {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  border-radius: 4px;
+  accent-color: var(--accent, #ec5b2a);
+  cursor: pointer;
+}
+.nb-prose li[data-checked='true'] > div > p {
+  color: var(--paper-muted, #a39e86);
+  text-decoration: line-through;
+  text-decoration-color: color-mix(in srgb, var(--paper-muted, #a39e86) 70%, transparent);
+  transition: color var(--dur, 200ms) var(--ease-out);
+}
+.nb-prose blockquote {
+  margin: 0;
+  padding-left: 16px;
+  border-left: 2px solid var(--paper-rule, #ece6d3);
+  font-style: italic;
+  color: color-mix(in srgb, var(--paper-ink, #3d3a31) 82%, transparent);
+}
+.nb-prose .nb-code {
+  padding: 1px 4px;
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--paper-ink, #3d3a31) 7%, transparent);
+  font-family: var(--font-mono);
+  font-size: 0.84em;
+}
+.nb-prose .nb-code-block {
+  margin-top: 14px;
+  padding: 14px 16px;
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--paper-ink, #3d3a31) 6%, transparent);
+  font-family: var(--font-mono);
+  font-size: 13.5px;
+  line-height: 22px;
+  overflow-x: auto;
+  white-space: pre;
+}
+.nb-prose .nb-rule {
+  height: 1px;
+  margin: 24px 0;
+  border: 0;
+  background: var(--paper-rule, #ece6d3);
+}
+.nb-prose .nb-rule.ProseMirror-selectednode {
+  outline: 2px solid color-mix(in srgb, var(--accent, #ec5b2a) 45%, transparent);
+  outline-offset: 6px;
+}
+.nb-prose a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--accent, #ec5b2a) 55%, transparent);
+  text-underline-offset: 3px;
+}
+.nb-prose .nb-empty::before {
+  content: attr(data-placeholder);
+  float: left;
+  height: 0;
+  color: var(--paper-muted, #a39e86);
+  pointer-events: none;
+}
+.nb-prose ::selection {
+  background: color-mix(in srgb, var(--accent, #ec5b2a) 22%, transparent);
+}
+.nb-dropcursor {
+  border-radius: 2px;
+}
+
+/* -- Pictures and sketches ------------------------------------------------------------------ */
+.nb-prose .nb-figure {
+  margin: 18px 0;
+}
+.nb-media {
+  position: relative;
+  border-radius: 10px;
+}
+.nb-image,
+.nb-sketch-image {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  border-radius: 8px;
+}
+.nb-image {
+  box-shadow:
+    0 1px 2px rgb(30 25 15 / 0.06),
+    0 8px 24px -12px rgb(30 25 15 / 0.24);
+}
+.nb-media[data-selected] :is(.nb-image, .nb-sketch-image, .nb-media-placeholder) {
+  outline: 2px solid var(--accent, #ec5b2a);
+  outline-offset: 3px;
+}
+.nb-media-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 96px;
+  padding: 18px;
+  border: 1px dashed var(--paper-rule, #ece6d3);
+  border-radius: 10px;
+  font-family: var(--font-ui);
+  font-size: 13px;
+  color: var(--paper-muted, #a39e86);
+}
+.nb-sketch-edit {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 30px;
+  padding: 0 11px;
+  border-radius: 999px;
+  background: var(--key-bg, #ffffff);
+  box-shadow: var(--key-shadow, 0 0 0 1px rgb(15 23 42 / 0.08), 0 1px 2px rgb(15 23 42 / 0.1));
+  font-family: var(--font-ui);
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--ink, #17191c);
+  opacity: 0;
+  transition: opacity var(--dur-fast, 120ms) var(--ease-out);
+}
+.nb-sketch:hover .nb-sketch-edit,
+.nb-sketch[data-selected] .nb-sketch-edit,
+.nb-sketch-edit:focus-visible {
+  opacity: 1;
+}
+@media (hover: none) {
+  .nb-sketch-edit {
+    opacity: 1;
+  }
+}
+
+/* -- The drawing pad (R-33) ----------------------------------------------------------------- */
+.nb-pad {
+  overflow: hidden;
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--paper, #fbf8f1) 70%, var(--surface, #ffffff));
+  box-shadow:
+    0 0 0 1px var(--paper-rule, #ece6d3),
+    0 10px 28px -16px rgb(30 25 15 / 0.3);
+  outline: none;
+  font-family: var(--font-ui);
+}
+.nb-pad-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 8px;
+  border-bottom: 1px solid var(--paper-rule, #ece6d3);
+}
+.nb-pad-group {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+.nb-pad-rule {
+  width: 1px;
+  height: 18px;
+  margin: 0 4px;
+  background: var(--paper-rule, #ece6d3);
+}
+.nb-pad-tool,
+.nb-pad-ink {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  color: color-mix(in srgb, var(--paper-ink, #3d3a31) 68%, transparent);
+}
+.nb-pad-tool:hover:not(:disabled),
+.nb-pad-ink:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--paper-ink, #3d3a31) 6%, transparent);
+  color: var(--paper-ink, #3d3a31);
+}
+.nb-pad-tool[aria-checked='true'] {
+  background: color-mix(in srgb, var(--paper-ink, #3d3a31) 10%, transparent);
+  color: var(--paper-ink, #3d3a31);
+}
+.nb-pad-tool:disabled,
+.nb-pad-ink:disabled {
+  opacity: 0.35;
+}
+.nb-pad-ink span {
+  width: 14px;
+  height: 14px;
+  border-radius: 999px;
+  transition: box-shadow var(--dur-fast, 120ms) var(--ease-out);
+}
+.nb-pad-ink[aria-checked='true'] span {
+  box-shadow:
+    0 0 0 2px var(--paper, #fbf8f1),
+    0 0 0 3.5px color-mix(in srgb, var(--paper-ink, #3d3a31) 55%, transparent);
+}
+.nb-pad-text,
+.nb-pad-done {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 30px;
+  padding: 0 12px;
+  border-radius: 8px;
+  font-size: 12.5px;
+  font-weight: 500;
+}
+.nb-pad-text {
+  color: color-mix(in srgb, var(--paper-ink, #3d3a31) 75%, transparent);
+}
+.nb-pad-text:hover {
+  background: color-mix(in srgb, var(--paper-ink, #3d3a31) 6%, transparent);
+}
+.nb-pad-done {
+  background: var(--ink, #17191c);
+  color: var(--surface, #ffffff);
+}
+.nb-pad-done:hover {
+  background: color-mix(in srgb, var(--ink, #17191c) 86%, transparent);
+}
+.nb-pad-surface {
+  display: block;
+  width: 100%;
+  height: auto;
+  touch-action: none;
+  cursor: crosshair;
+  background-image: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--paper-muted, #a39e86) 38%, transparent) 0.8px,
+    transparent 1.2px
+  );
+  background-size: 20px 20px;
+  background-position: 10px 10px;
+}
+.nb-pad-surface.is-erasing {
+  cursor: cell;
+}
+.nb-pad-resize {
+  display: grid;
+  place-items: center;
+  height: 14px;
+  cursor: ns-resize;
+  touch-action: none;
+  border-top: 1px solid var(--paper-rule, #ece6d3);
+}
+.nb-pad-resize span {
+  width: 36px;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--paper-rule, #ece6d3);
+  transition: background-color var(--dur-fast, 120ms) var(--ease-out);
+}
+.nb-pad-resize:hover span {
+  background: var(--paper-muted, #a39e86);
+}
+
+/* -- The drag grip -------------------------------------------------------------------------- */
+.nb-handle {
+  position: absolute;
+  left: 22px;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 28px;
+  border-radius: 6px;
+  color: var(--paper-muted, #a39e86);
+  cursor: grab;
+  transform: translateY(-50%);
+  animation: nb-handle-in var(--dur-fast, 120ms) var(--ease-out);
+}
+.nb-handle:hover {
+  background: color-mix(in srgb, var(--paper-ink, #3d3a31) 7%, transparent);
+  color: var(--paper-ink, #3d3a31);
+}
+.nb-handle:active {
+  cursor: grabbing;
+}
+@keyframes nb-handle-in {
+  from {
+    opacity: 0;
+  }
+}
+
+/* -- The compact editor: the note sheet of the details column (Direction A) ------------------ */
+/* The item's own ideas, not speaker notes: a paper sheet of its own (--paper, --paper-ink), ruled
+   every line (--paper-rule at the 28 px line height, scrolling with the text), a soft ring and
+   shadow, "Your note" in a warm mono label. It grows to fill the column (230 px at least) and
+   scrolls inside. */
+.nb-is-compact {
+  --nb-label: color-mix(
+    in oklab,
+    var(--urge-day, #b7791f) 55%,
+    color-mix(in oklab, var(--paper-ink, #3d3a31) 70%, var(--paper, #fbf8f1))
+  );
+  --nb-ring: color-mix(in oklab, var(--paper-rule, #ece6d3) 70%, var(--paper-ink, #3d3a31));
+  flex: 1 1 auto;
+  min-height: 230px;
+  overflow: hidden;
+  border-radius: 14px;
+  background: var(--paper, #fbf8f1);
+  box-shadow:
+    0 1px 2px rgb(0 0 0 / 0.05),
+    0 16px 32px -20px rgb(0 0 0 / 0.45);
+}
+/* On a light theme the paper is near the column's own white: a firmer ring and a deeper shadow
+   keep the sheet distinct (the dark paper already stands apart from its surface). */
+:root:not([data-theme='dark']) .nb-is-compact {
+  --nb-ring: color-mix(in oklab, var(--paper-rule, #ece6d3) 45%, var(--paper-ink, #3d3a31));
+  box-shadow:
+    0 1px 2px rgb(60 50 30 / 0.08),
+    0 18px 36px -20px rgb(60 50 30 / 0.35);
+}
+/* The ring is drawn over the ruled lines, so they stop at the sheet's edge. */
+.nb-is-compact::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  border-radius: inherit;
+  pointer-events: none;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--nb-ring) 60%, transparent);
+  transition: box-shadow var(--dur, 200ms) var(--ease-out);
+}
+.nb-is-compact:focus-within::after {
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--nb-label) 55%, transparent);
+}
+.nb-compact-head {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 8px;
+  min-height: 28px;
+  padding: 12px 10px 0 16px;
+  font-family: var(--font-ui);
+  font-size: 11.5px;
+  color: var(--paper-muted, #a39e86);
+}
+.nb-compact-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--nb-label);
+}
+.nb-compact-label svg {
+  width: 13px;
+  height: 13px;
+  flex: none;
+}
+.nb-is-compact .nb-save {
+  min-width: 0;
+  color: var(--paper-muted, #a39e86);
+}
+.nb-open {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 28px;
+  padding: 0 7px;
+  border-radius: 7px;
+  font-size: 12px;
+  font-weight: 500;
+  color: color-mix(in srgb, var(--paper-ink, #3d3a31) 68%, var(--paper, #fbf8f1));
+}
+.nb-open:hover {
+  background: color-mix(in srgb, var(--paper-ink, #3d3a31) 7%, transparent);
+  color: var(--paper-ink, #3d3a31);
+}
+.nb-is-compact .nb-scroll {
+  overflow-y: auto;
+  /* The rules sit under each 28 px line of text (the sheet's 8 px top padding, then 27 + 1);
+     the plain strip on top hides the one the repeat would draw above the first line. */
+  background-image:
+    linear-gradient(var(--paper, #fbf8f1), var(--paper, #fbf8f1)),
+    repeating-linear-gradient(transparent 0 27px, var(--paper-rule, #ece6d3) 27px 28px);
+  background-size:
+    100% 9px,
+    auto;
+  background-repeat: no-repeat, repeat;
+  background-attachment: local;
+  background-position:
+    0 0,
+    0 9px;
+}
+.nb-is-compact .nb-sheet {
+  max-width: none;
+  min-height: 100%;
+  padding: 8px 18px 16px 28px;
+}
+.nb-is-compact .nb-prose {
+  min-height: 168px;
+  font-size: 17px;
+  line-height: 28px;
+}
+/* One line per block, so the text sits on the rules. */
+.nb-is-compact .nb-prose > * + * {
+  margin-top: 0;
+}
+.nb-is-compact .nb-prose h1 {
+  font-size: 22px;
+  line-height: 28px;
+}
+.nb-is-compact .nb-prose h2 {
+  font-size: 19px;
+  line-height: 28px;
+}
+.nb-is-compact .nb-prose :is(h3, h4, h5, h6) {
+  font-size: 17px;
+  line-height: 28px;
+}
+.nb-is-compact .nb-prose > :is(h1, h2, h3, h4, h5, h6):not(:first-child) {
+  margin-top: 28px;
+}
+.nb-is-compact .nb-prose .nb-empty::before {
+  font-style: italic;
+}
+.nb-is-compact .nb-handle {
+  left: 4px;
+}
+/* The note pass's line under the sheet (organize/NotePass.tsx TidiedNote). */
+.nb-tidied {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-width: 0;
+  margin: -8px 0 0;
+  font-size: 12.5px;
+  color: var(--muted);
+}
+
+/* -- Conflicts ------------------------------------------------------------------------------ */
+.nb-conflict {
+  padding: 12px;
+  border-radius: 10px;
+  border: 1px solid color-mix(in srgb, var(--mark, #ec5b2a) 60%, transparent);
+  background: color-mix(in srgb, var(--mark, #ec5b2a) 10%, transparent);
+  font-family: var(--font-ui);
+  color: var(--ink, #17191c);
+}
+.nb-conflict-version {
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid var(--line, #e1e4e8);
+  background: var(--surface, #ffffff);
+}
+.nb-conflict-body {
+  font-size: 13px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.nb-conflict-combine {
+  width: 100%;
+  height: 160px;
+  padding: 8px;
+  border-radius: 8px;
+  border: 1px solid var(--line, #e1e4e8);
+  background: var(--surface, #ffffff);
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  line-height: 1.55;
+  resize: vertical;
+  outline: none;
+}
+
+/* -- Phones (F16: nothing scrolls sideways) ------------------------------------------------- */
+@media (max-width: 767px) {
+  .nb-head {
+    padding: 0 8px 0 16px;
+  }
+  .nb-head-button {
+    width: 40px;
+    height: 40px;
+  }
+  .nb-sheet {
+    padding: 28px 16px 96px 20px;
+  }
+  .nb-is-sheet .nb-sheet::before,
+  .nb-handle {
+    display: none;
+  }
+  .nb-title {
+    font-size: 28px;
+  }
+  .nb-pad-tool,
+  .nb-pad-ink {
+    width: 36px;
+    height: 36px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nb-handle {
+    animation: none;
+  }
+  .nb-sketch-edit,
+  .nb-is-compact::after,
+  .nb-pad-ink span,
+  .nb-prose li[data-checked='true'] > div > p {
+    transition: none;
+  }
+}
+
+/* -- Open in a newer editor (review 2026-11-29): read-only here, saying where it is edited ---- */
+.nb-elsewhere {
+  margin: 8px 16px 0;
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--paper-ink, #3d3a31) 6%, transparent);
+  font-family: var(--font-ui);
+  font-size: 12.5px;
+  color: var(--paper-muted, #a39e86);
+}

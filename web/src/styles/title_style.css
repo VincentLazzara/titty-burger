@@ -1,0 +1,1052 @@
+/* A collection's styled title (2026-11-21, mockups E, F, G): the page title's styled copy and its
+   intros, the same style on small surfaces (cards, piles, the rail flyout), the "Aa" button, and
+   the title style editor. Its own classes and variables (--ts-*): it never reuses
+   --page-title-font, so body text and headings keep the page's font. Colours come inline as
+   `color` (solid) or `background-image` (gradient) and --ts-color (the solid, or the first stop);
+   ui/page/style/title_looks.ts sets them. */
+
+/* -- paint and effects (any surface) ------------------------------------------------------- */
+[data-title-styled][data-paint='gradient'] {
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  text-shadow: none;
+}
+/* Only the fill is hidden: `color` stays the inherited ink (or the solid paint), so an outline
+   with no colour of its own (paint 'inherit') strokes in the surface's ink. --ts-amt (0-1, the
+   effect's strength; 0.5 is WP-10.72's look) scales every effect. */
+[data-title-styled][data-effect='outline'] {
+  -webkit-text-fill-color: transparent;
+  -webkit-text-stroke: max(1px, calc(0.01em + 0.036em * var(--ts-amt, 0.5)))
+    var(--ts-color, var(--page-heading, currentColor));
+  text-shadow: none;
+}
+/* An outline has no fill: a gradient outlines in its first stop. */
+[data-title-styled][data-effect='outline'][data-paint='gradient'] {
+  background-image: none !important;
+}
+/* Extrude and the soft shadow are drop-shadows of the drawn title, so they sit under a gradient
+   too (a text-shadow would paint over it). Page only. */
+[data-title-styled][data-effect='extrude'] {
+  --ts-deep: color-mix(in oklab, var(--ts-color, currentColor) 42%, #000);
+  --ts-step: calc(0.004em + 0.028em * var(--ts-amt, 0.5));
+  filter: drop-shadow(var(--ts-step) var(--ts-step) 0 var(--ts-deep))
+    drop-shadow(var(--ts-step) var(--ts-step) 0 var(--ts-deep))
+    drop-shadow(var(--ts-step) var(--ts-step) 0 var(--ts-deep))
+    drop-shadow(var(--ts-step) var(--ts-step) 0 var(--ts-deep));
+}
+[data-title-styled][data-effect='shadow'] {
+  --ts-k: calc(0.25 + 1.5 * var(--ts-amt, 0.5));
+  filter: drop-shadow(
+    0 calc(0.09em * var(--ts-k)) calc(0.32em * var(--ts-k))
+      color-mix(in oklab, var(--ts-color, currentColor) 38%, transparent)
+  );
+}
+/* Ink: Fraunces' Soft and Wonk axes (inline); any face also bleeds a little. */
+[data-title-styled][data-effect='ink'] {
+  filter: drop-shadow(
+    0 0 calc(0.004em + 0.028em * var(--ts-amt, 0.5))
+      color-mix(in oklab, var(--ts-color, currentColor) 70%, transparent)
+  );
+}
+
+/* -- the page title ------------------------------------------------------------------------ */
+/* The title's size (--ts-fs: TitleDisplay sets it from the style's size and fit; absent, the
+   page title as before) and its first line, which the icon and the "Aa" button line up with
+   (WP-10.73: they centred on the whole block, so beside a long title they floated by line two). */
+.ts-row {
+  --ts-fs: clamp(32px, 4.6vw, 48px);
+  --ts-line: calc(var(--ts-fs) * 1.08);
+  display: flex;
+  align-items: flex-start;
+  gap: 2px 6px;
+  min-width: 0;
+}
+.ts-row .page-title {
+  font-size: var(--ts-fs);
+  line-height: 1.08;
+}
+.ts-row > .page-title-wrap {
+  align-items: flex-start;
+}
+/* All three layers (the sizing copy, the textarea, the styled copy) balance alike, so a click
+   lands on the word it is over. */
+.ts-row[data-balance] .page-title {
+  text-wrap: balance;
+}
+/* A gradient spans the words, not the column: the copy is only as wide as its text, and the
+   gradient as wide as its longest line (--ts-text-w, measured by TitleDisplay). */
+.ts-overlay[data-paint='gradient'] {
+  justify-self: start;
+  width: fit-content;
+  max-width: 100%;
+  background-size: var(--ts-text-w, 100%) 100%;
+  background-repeat: no-repeat;
+}
+.ts-row > .page-title-wrap {
+  flex: 0 1 auto;
+}
+.page-title-icon {
+  display: inline-grid;
+  flex: none;
+  align-self: flex-start;
+  margin-top: max(0px, calc((var(--ts-line, 52px) - 30px) / 2));
+  cursor: pointer;
+  border-radius: 9px;
+  transition: transform var(--dur-fast) var(--ease-out);
+}
+.page-title-icon:hover {
+  transform: scale(1.06);
+}
+@media (prefers-reduced-motion: reduce) {
+  .page-title-icon:hover {
+    transform: none;
+  }
+}
+/* The textarea keeps the caret, selection and typing; its text shows only while it has focus,
+   in the title's face and one plain colour. Otherwise the styled copy over it shows. The fill
+   colour hides it (it wins over `color`, which the page's heading rule also sets). */
+/* (The colour while editing comes inline on the textarea: TitleDisplay's PageTitle.) */
+.ts-row .ts-field > textarea:not(:focus) {
+  -webkit-text-fill-color: transparent;
+}
+.ts-row .ts-field > textarea:focus {
+  -webkit-text-fill-color: currentColor;
+}
+.ts-field:focus-within > .ts-overlay {
+  visibility: hidden;
+}
+.ts-overlay {
+  position: relative;
+  overflow-wrap: break-word;
+}
+
+/* The underline intro's stroke (it stays: its last frame is the drawn line). */
+.ts-underline {
+  position: absolute;
+  left: 0;
+  bottom: -0.2em;
+  width: var(--ts-text-w, min(100%, 14em));
+  height: 0.3em;
+  overflow: visible;
+  pointer-events: none;
+}
+.ts-underline path {
+  fill: none;
+  stroke: var(--ts-color, var(--page-heading, var(--ink)));
+  stroke-width: 3.2;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+}
+.ts-overlay[data-intro-state='playing'] .ts-underline path {
+  animation: ts-draw 900ms 350ms cubic-bezier(0.6, 0, 0.2, 1) both;
+}
+
+/* While an intro plays the title is in pieces; a gradient moves onto each piece (placed by
+   TitleDisplay so it lines up with the whole). */
+.ts-overlay[data-intro-state='playing'][data-paint='gradient'] {
+  background-image: none !important;
+}
+.ts-overlay[data-paint='gradient'] .ts-piece {
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  background-repeat: no-repeat;
+}
+.ts-defs {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+.ts-bleed,
+.ts-mask,
+.ts-letter {
+  display: inline-block;
+}
+.ts-word {
+  display: inline;
+  white-space: nowrap;
+}
+.ts-mask {
+  overflow: hidden;
+  vertical-align: bottom;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+}
+.ts-rise {
+  display: inline-block;
+  animation: ts-rise 900ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+.ts-letter {
+  animation: ts-blur-in 700ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+.ts-dry {
+  display: block;
+  animation: ts-dry 1800ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+/* On a title that rests soft (the Ink effect: Ink soft), the ink still dries: wet to crisp, the
+   Soft and Wonk axes running 100 to 0 as on any Fraunces title, then it settles back into the
+   look's soft rest, so the axes move and the last frame is the title as it stays. */
+.ts-overlay[data-effect='ink'] .ts-dry {
+  animation-name: ts-dry-soft;
+}
+
+@keyframes ts-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes ts-rise {
+  from {
+    transform: translateY(108%);
+  }
+  to {
+    transform: none;
+  }
+}
+@keyframes ts-blur-in {
+  from {
+    opacity: 0;
+    filter: blur(10px);
+    transform: translateY(0.12em);
+  }
+  to {
+    opacity: 1;
+    filter: none;
+    transform: none;
+  }
+}
+@keyframes ts-dry {
+  from {
+    font-variation-settings:
+      'SOFT' 100,
+      'WONK' 1;
+    font-weight: 300;
+    opacity: 0.15;
+    filter: blur(4px);
+  }
+  to {
+    font-variation-settings:
+      'SOFT' 0,
+      'WONK' 0;
+    opacity: 1;
+    filter: none;
+  }
+}
+@keyframes ts-dry-soft {
+  from {
+    font-variation-settings:
+      'SOFT' 100,
+      'WONK' 1;
+    font-weight: 300;
+    opacity: 0.15;
+    filter: blur(4px);
+  }
+  62% {
+    font-variation-settings:
+      'SOFT' 0,
+      'WONK' 0;
+    opacity: 1;
+    filter: none;
+  }
+  to {
+    font-variation-settings:
+      'SOFT' 100,
+      'WONK' 1;
+    opacity: 1;
+    filter: none;
+  }
+}
+
+/* Reduced motion: every intro is its last frame (TitleDisplay does not start one either). */
+@media (prefers-reduced-motion: reduce) {
+  .ts-rise,
+  .ts-letter,
+  .ts-dry,
+  .ts-overlay .ts-underline path {
+    animation: none !important;
+    opacity: 1;
+    filter: none;
+    transform: none;
+    stroke-dashoffset: 0;
+  }
+}
+
+@media (forced-colors: active) {
+  [data-title-styled] {
+    background-image: none !important;
+    color: CanvasText;
+    -webkit-text-fill-color: CanvasText;
+    -webkit-text-stroke: 0;
+    filter: none;
+  }
+}
+
+/* -- the "Aa" button ----------------------------------------------------------------------- */
+.ts-aa {
+  display: inline-grid;
+  flex: none;
+  margin-top: max(0px, calc((var(--ts-line, 52px) - 30px) / 2));
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--muted);
+  background: transparent;
+  opacity: 0;
+  transition:
+    opacity var(--dur-fast),
+    background-color var(--dur-fast),
+    color var(--dur-fast);
+}
+.ts-row:hover .ts-aa,
+.ts-row:focus-within .ts-aa,
+.ts-aa[aria-expanded='true'],
+.ts-aa:focus-visible {
+  opacity: 1;
+}
+.ts-aa:hover,
+.ts-aa[aria-expanded='true'] {
+  color: var(--ink);
+  background: color-mix(in srgb, var(--ink) 7%, transparent);
+}
+@media (hover: none) {
+  .ts-aa {
+    opacity: 0.75;
+  }
+}
+
+/* -- the editor (WP-10.73) --------------------------------------------------------------------- */
+.ts-panel {
+  --ts-soft: color-mix(in srgb, var(--ink) 74%, var(--surface));
+  --ts-well: color-mix(in srgb, var(--ink) 5%, var(--surface));
+  --ts-hit: 32px;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  flex: 1;
+}
+.ts-panel[data-phone] {
+  --ts-hit: 44px;
+}
+.ts-head {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 12px 10px 12px 16px;
+  border-bottom: 1px solid var(--line);
+  flex: none;
+}
+.ts-head-text {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  flex: 1;
+  min-width: 0;
+}
+.ts-head-line {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+  min-width: 0;
+}
+.ts-look-title {
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+.ts-pill {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  padding: 3px 7px;
+  border-radius: 999px;
+  color: var(--ink);
+  background: color-mix(in srgb, var(--accent) 18%, transparent);
+}
+.ts-cap {
+  margin: 0;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ts-soft);
+}
+.ts-hint {
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--ts-soft);
+}
+p.ts-hint {
+  margin: 0;
+}
+.ts-label {
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--ts-soft);
+}
+.ts-value {
+  font-size: 12.5px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+}
+.ts-scroll {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.ts-row-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+.ts-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+.ts-icon-btn {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: max(34px, var(--ts-hit));
+  height: max(34px, var(--ts-hit));
+  border-radius: 9px;
+  color: var(--ts-soft);
+}
+.ts-icon-btn:hover {
+  color: var(--ink);
+  background: color-mix(in srgb, var(--ink) 7%, transparent);
+}
+.ts-icon-btn:disabled {
+  opacity: 0.4;
+  pointer-events: none;
+}
+.ts-icon-btn > svg {
+  width: 16px;
+  height: 16px;
+}
+.ts-link-btn {
+  font-size: 12.5px;
+  font-weight: 500;
+  padding: 4px 2px;
+  align-self: flex-start;
+  color: var(--accent);
+  white-space: nowrap;
+}
+.ts-link-btn:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* Looks: four by two, each its own name in that look on the page's ground. */
+.ts-looks-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  padding: 14px 16px 2px;
+}
+.ts-looks {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+}
+.ts-look {
+  display: grid;
+  place-items: center;
+  height: calc(var(--ts-hit) + 18px);
+  min-width: 0;
+  padding: 0 4px;
+  overflow: hidden;
+  border-radius: 10px;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ink) 10%, transparent);
+}
+.ts-look:hover {
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ink) 28%, transparent);
+}
+.ts-look[aria-pressed='true'] {
+  box-shadow:
+    0 0 0 2px var(--surface),
+    0 0 0 4px var(--accent);
+}
+.ts-look[aria-pressed='true'][data-edited] {
+  box-shadow:
+    0 0 0 2px var(--surface),
+    0 0 0 4px color-mix(in srgb, var(--accent) 45%, transparent);
+}
+.ts-look-sample {
+  display: inline-block;
+  max-width: 100%;
+  font-size: 17px;
+  line-height: 1.15;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: clip;
+  padding: 0 0.06em 0.06em;
+}
+
+/* Tabs: Type, Color, Effect, Motion. */
+.ts-tabs-root {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+.ts-tabs {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 2px;
+  margin: 14px 16px 0;
+  padding: 3px;
+  border-radius: 11px;
+  background: var(--ts-well);
+}
+.ts-panel[data-phone] .ts-tabs {
+  margin: 0;
+  padding: 10px 16px;
+  border-radius: 0;
+  background: var(--surface);
+  box-shadow: 0 1px 0 var(--line);
+}
+.ts-tab,
+.ts-seg-btn,
+.ts-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: max(30px, calc(var(--ts-hit) - 2px));
+  padding: 0 10px;
+  font-size: 13px;
+  font-weight: 500;
+  border-radius: 8px;
+  color: var(--ts-soft);
+  transition:
+    background-color var(--dur-fast),
+    color var(--dur-fast);
+}
+.ts-tab:hover,
+.ts-seg-btn:hover,
+.ts-toggle:hover {
+  color: var(--ink);
+}
+.ts-tab[data-state='active'],
+.ts-seg-btn[aria-pressed='true'],
+.ts-toggle[aria-pressed='true'] {
+  color: var(--ink);
+  background: var(--surface);
+  box-shadow:
+    0 1px 2px rgb(0 0 0 / 0.12),
+    inset 0 0 0 1px color-mix(in srgb, var(--accent) 50%, transparent);
+}
+.ts-pane {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 16px 16px 18px;
+}
+.ts-seg {
+  display: inline-flex;
+  gap: 2px;
+  padding: 2px;
+  border-radius: 10px;
+  background: var(--ts-well);
+}
+.ts-seg .ts-seg-btn {
+  min-width: max(34px, var(--ts-hit));
+  padding: 0 8px;
+}
+.ts-seg-wide {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+/* Type */
+.ts-size-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+}
+.ts-fit {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: var(--ts-hit);
+  font-size: 12.5px;
+  font-weight: 500;
+  cursor: pointer;
+}
+.ts-fit-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.ts-fit-text .ts-hint {
+  font-size: 11.5px;
+  font-weight: 400;
+  line-height: 1.2;
+}
+.ts-fonts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4px;
+}
+.ts-font {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  height: max(34px, var(--ts-hit));
+  min-width: 0;
+  padding: 0 10px 0 12px;
+  text-align: left;
+  border-radius: 8px;
+  background: var(--ts-well);
+}
+.ts-font:hover {
+  background: color-mix(in srgb, var(--ink) 9%, var(--surface));
+}
+.ts-font[aria-pressed='true'] {
+  background: color-mix(in srgb, var(--accent) 14%, var(--surface));
+  box-shadow: inset 0 0 0 1.5px var(--accent);
+}
+.ts-font-name {
+  min-width: 0;
+  font-size: 15.5px;
+  line-height: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ts-font[data-font-row='caveat'] .ts-font-name {
+  font-size: 19px;
+}
+.ts-font-check {
+  flex: none;
+  width: 14px;
+  height: 14px;
+  color: var(--accent);
+}
+.ts-sliders {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+.ts-case-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.ts-divider {
+  width: 1px;
+  height: 24px;
+  background: var(--line);
+}
+.ts-toggle {
+  background: var(--ts-well);
+  border-radius: 9px;
+  padding: 0 12px;
+}
+.ts-italic-mark {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 16px;
+  line-height: 1;
+}
+
+/* Color */
+.ts-swatches {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.ts-swatch {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: max(30px, calc(var(--ts-hit) - 4px));
+  height: max(30px, calc(var(--ts-hit) - 4px));
+  border-radius: 999px;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ink) 14%, transparent);
+}
+.ts-swatch[aria-pressed='true'] {
+  box-shadow:
+    0 0 0 2px var(--surface),
+    0 0 0 4px var(--ink);
+}
+.ts-swatch-auto {
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--ts-soft);
+  background: var(--ts-well);
+  border: 1px dashed color-mix(in srgb, var(--ink) 35%, transparent);
+  box-shadow: none;
+}
+.ts-swatch-add {
+  color: var(--ts-soft);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ink) 22%, transparent);
+}
+.ts-swatch-add[aria-expanded='true'] {
+  background: var(--ts-well);
+}
+.ts-swatch-add > svg {
+  width: 16px;
+  height: 16px;
+}
+.ts-custom {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px;
+  border-radius: 10px;
+  background: var(--ts-well);
+}
+.ts-color-input {
+  flex: none;
+  inline-size: 36px;
+  block-size: 36px;
+  padding: 0;
+  border: none;
+  background: none;
+  cursor: pointer;
+}
+.ts-hex {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+.ts-hex .ts-hint {
+  font-size: 11px;
+  line-height: 1;
+}
+.ts-hex input {
+  height: 34px;
+  width: 100%;
+  padding: 0 10px;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--ink);
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+}
+.ts-hex input:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+.ts-grad-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.ts-grad-bar {
+  position: relative;
+  flex: 1;
+  height: 30px;
+  margin: 0 9px;
+  border-radius: 8px;
+}
+.ts-grad-stop {
+  position: absolute;
+  top: 50%;
+  width: 18px;
+  height: 18px;
+  margin: -9px 0 0 -9px;
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 2px var(--surface),
+    0 0 0 3.5px var(--ink);
+}
+.ts-combos {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 6px;
+}
+.ts-panel[data-phone] .ts-combos {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.ts-combo {
+  height: max(32px, var(--ts-hit));
+  border-radius: 8px;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ink) 12%, transparent);
+}
+.ts-combo[aria-pressed='true'] {
+  box-shadow:
+    0 0 0 2px var(--surface),
+    0 0 0 4px var(--ink);
+}
+.ts-combo-blocks {
+  display: flex;
+  gap: 2px;
+  overflow: hidden;
+  box-shadow: none;
+  background: var(--surface);
+}
+.ts-combo-block {
+  flex: 1;
+  height: 100%;
+}
+.ts-combo-block[aria-pressed='true'] {
+  box-shadow:
+    inset 0 0 0 2px var(--surface),
+    inset 0 0 0 4px var(--ink);
+}
+.ts-contrast {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--ts-well);
+}
+.ts-contrast[data-fails] {
+  background: color-mix(in srgb, #e8a33b 14%, var(--surface));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, #e8a33b 45%, transparent);
+}
+.ts-ratio {
+  flex: none;
+  padding: 5px 7px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  border-radius: 6px;
+  color: #173d22;
+  background: #bfe3c6;
+}
+.ts-contrast[data-fails] .ts-ratio {
+  color: #1a1614;
+  background: #e8c37a;
+}
+.ts-contrast-text {
+  flex: 1;
+  font-size: 12.5px;
+  line-height: 1.35;
+}
+.ts-fix,
+.ts-replay {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: max(30px, calc(var(--ts-hit) - 2px));
+  padding: 0 12px;
+  font-size: 12.5px;
+  font-weight: 600;
+  border-radius: 8px;
+  color: var(--accent-ink);
+  background: var(--accent);
+}
+.ts-replay:disabled {
+  opacity: 0.45;
+  pointer-events: none;
+}
+.ts-replay > svg {
+  width: 14px;
+  height: 14px;
+}
+
+/* Effect and Motion tiles */
+.ts-tiles {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+}
+.ts-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-height: 74px;
+  min-width: 0;
+  padding: 6px 4px;
+  overflow: hidden;
+  border-radius: 10px;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ink) 10%, transparent);
+}
+.ts-tile[aria-pressed='true'] {
+  box-shadow:
+    0 0 0 2px var(--surface),
+    0 0 0 4px var(--accent);
+}
+.ts-tile-sample {
+  display: inline-block;
+  font-size: 30px;
+  line-height: 1.05;
+  white-space: nowrap;
+  padding: 0 0.08em 0.06em;
+}
+.ts-tile-name {
+  font-size: 11.5px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.ts-pv-stage {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: 40px;
+  width: 100%;
+  overflow: hidden;
+}
+.ts-pv {
+  display: inline-block;
+  font-size: 28px;
+  line-height: 1;
+}
+.ts-pv[data-pv='none'] {
+  opacity: 0.55;
+}
+.ts-pv-line {
+  position: absolute;
+  left: 32%;
+  right: 32%;
+  bottom: 4px;
+  height: 2px;
+  border-radius: 2px;
+  transform: scaleX(1);
+  transform-origin: left;
+}
+.ts-intro-tile:is(:hover, :focus-visible) .ts-pv[data-pv='ink-bleed'] {
+  animation: ts-pv-bleed 1.3s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+.ts-intro-tile:is(:hover, :focus-visible) .ts-pv[data-pv='ink-drying'] {
+  animation: ts-pv-dry 1.5s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+.ts-intro-tile:is(:hover, :focus-visible) .ts-pv[data-pv='word-rise'] {
+  animation: ts-rise 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+.ts-intro-tile:is(:hover, :focus-visible) .ts-pv[data-pv='blur-in'] {
+  animation: ts-blur-in 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+.ts-intro-tile:is(:hover, :focus-visible) .ts-pv-line {
+  animation: ts-pv-line 0.8s 0.15s cubic-bezier(0.6, 0, 0.2, 1) both;
+}
+@keyframes ts-pv-bleed {
+  from {
+    filter: blur(9px);
+    opacity: 0.2;
+    letter-spacing: 0.12em;
+  }
+  to {
+    filter: none;
+    opacity: 1;
+    letter-spacing: 0;
+  }
+}
+@keyframes ts-pv-dry {
+  from {
+    font-variation-settings:
+      'SOFT' 100,
+      'WONK' 1;
+    opacity: 0.2;
+    filter: blur(3px);
+  }
+  to {
+    font-variation-settings:
+      'SOFT' 0,
+      'WONK' 0;
+    opacity: 1;
+    filter: none;
+  }
+}
+@keyframes ts-pv-line {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ts-intro-tile .ts-pv,
+  .ts-intro-tile .ts-pv-line {
+    animation: none !important;
+  }
+}
+.ts-amount {
+  padding: 12px;
+  border-radius: 10px;
+  background: var(--ts-well);
+}
+
+/* A phone: the editor is a bottom sheet under the title, which stays in view above it. Targets
+   are 44 px; the tab bar stays while the panes scroll. */
+.ts-sheet-scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  background: color-mix(in srgb, #000 18%, transparent);
+}
+.ts-sheet {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  height: 66vh;
+  height: 66dvh;
+  color: var(--ink);
+  background: var(--surface);
+  border-top-left-radius: 20px;
+  border-top-right-radius: 20px;
+  box-shadow: var(--panel-shadow);
+  padding-bottom: env(safe-area-inset-bottom);
+  outline: none;
+  animation: ts-sheet-in var(--dur, 200ms) var(--ease-out, ease-out) both;
+}
+.ts-grabber {
+  align-self: center;
+  flex: none;
+  width: 40px;
+  height: 5px;
+  margin: 8px 0 0;
+  border-radius: 3px;
+  background: color-mix(in srgb, var(--ink) 22%, transparent);
+}
+.ts-sheet .ts-looks-wrap {
+  padding-bottom: 12px;
+}
+.ts-panel[data-phone] .ts-label,
+.ts-panel[data-phone] .ts-hint {
+  font-size: 13px;
+}
+@keyframes ts-sheet-in {
+  from {
+    transform: translateY(24px);
+    opacity: 0;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ts-sheet {
+    animation: none;
+  }
+}

@@ -1,0 +1,229 @@
+{
+ "id": 26868172,
+ "guid": "01a17f5a-db7d-7133-bfa1-9d31ec91b797",
+ "external_guid": null,
+ "company_id": 295,
+ "auction_id": 172562,
+ "auction_name": "ESTATE OF MR. & MRS. HAROLD EDWARDS- LEXINGTON, VA",
+ "online_only": true,
+ "advance_to_live": false,
+ "hide_prices": false,
+ "manual_close": false,
+ "disable_auto_accept": false,
+ "listing": false,
+ "hide_for_sale_status": false,
+ "published": true,
+ "listing_button_label": null,
+ "listing_url": null,
+ "listing_price": null,
+ "status": "accepting_bids",
+ "going": null,
+ "sequence": 560,
+ "lot_identifier": "560",
+ "name": "Altec Lansing 846A Valencia Speaker Cabinets",
+ "name_with_prefix": "#560 \u2022 Altec Lansing 846A Valencia Speaker Cabinets",
+ "simple_id": "#560",
+ "description": "<p>Pair of Altec Lansing 846A The Valencia speaker cabinets, labeled \"846A SPEAKER SYSTEM THE VALENCIA\", \"N-800F NETWORK\", \"416A\", \"806A\", and serial number \"344\", with high-frequency attenuator controls marked \"H.F. ATT. ALTEC LANSING\", fretwork lattice grilles, and side handles, measuring 25.75 x 18 x 29.5 in. Drivers appear intact but boxes need replaced.</p>",
+ "simple_description": "Pair of Altec Lansing 846A The Valencia speaker cabinets, labeled \"846A SPEAKER SYSTEM THE VALENCIA\", \"N-800F NETWORK\", \"416A\", \"806A\", and serial number \"344\", with high-frequency attenuator controls marked \"H.F. ATT. ALTEC LANSING\", fretwork lattice grilles, and side handles, measuring 25.75 x 18 x 29.5 in. Drivers appear intact but boxes need replaced.",
+ "formatted_simple_description": null,
+ "description_without_html": "Pair of Altec Lansing 846A The Valencia speaker cabinets, labeled \"846A SPEAKER SYSTEM THE VALENCIA\", \"N-800F NETWORK\", \"416A\", \"806A\", and serial number \"344\", with high-frequency attenuator controls marked \"H.F. ATT. ALTEC LANSING\", fretwork lattice grilles, and side handles, measuring 25.75 x 18 x 29.5 in. Drivers appear intact but boxes need replaced.",
+ "tag_line": null,
+ "details_url": null,
+ "start_amount": 1.0,
+ "quantity": 1,
+ "bid_button_subtext": null,
+ "images": [
+  {
+   "id": 168112411,
+   "cdn": true,
+   "ver": 3,
+   "external": false,
+   "base_url": null,
+   "xs": "https://d37cbsn538t2ha.cloudfront.net/eyJidWNrZXQiOiJid3BhcGVyY2xpcC1wcm9kdWN0aW9uIiwia2V5IjoiaXRlbV9pbWFnZXMvYXNzZXRzL2NvbXBhbnlfMjk1LzE2OC8xMTIvNDExL29yaWdpbmFsL1JhY2tNdWx0aXBhcnQyMDI2MTAyNy02NDYwMTcteWlkZTBpLmpwZyIsInYiOjE3OTMxMzc5NTksImVkaXRzIjp7InJlc2l6ZSI6eyJ3IjoyNTAsImgiOjE1N30sImF2aWYiOnsicSI6NzAsInN0eWxlIjoieHMifSwianBlZyI6eyJxIjo4NX19fQ==?signature=6a786fb5aaba186374e36bf24cdb486989569ce36b7ee0e9737147577a493ac1",
+   "sm": "https://d37cbsn538t2ha.cloudfront.net/eyJidWNrZXQiOiJid3BhcGVyY2xpcC1wcm9kdWN0aW9uIiwia2V5IjoiaXRlbV9pbWFnZXMvYXNzZXRzL2NvbXBhbnlfMjk1LzE2OC8xMTIvNDExL29yaWdpbmFsL1JhY2tNdWx0aXBhcnQyMDI2MTAyNy02NDYwMTcteWlkZTBpLmpwZyIsInYiOjE3OTMxMzc5NTksImVkaXRzIjp7InJlc2l6ZSI6eyJ3Ijo3NTAsImgiOjQ3M30sImF2aWYiOnsicSI6NzAsInN0eWxlIjoic20ifSwianBlZyI6eyJxIjo4NX19fQ==?signature=b4ceb90b70124c58bd7b2147306e8fdb1f4e55120fd6726454ef557e026e0e0f",
+   "lg": "https://d37cbsn538t2ha.cloudfront.net/eyJidWNrZXQiOiJid3BhcGVyY2xpcC1wcm9kdWN0aW9uIiwia2V5IjoiaXRlbV9pbWFnZXMvYXNzZXRzL2NvbXBhbnlfMjk1LzE2OC8xMTIvNDExL29yaWdpbmFsL1JhY2tNdWx0aXBhcnQyMDI2MTAyNy02NDYwMTcteWlkZTBpLmpwZyIsInYiOjE3OTMxMzc5NTksImVkaXRzIjp7InJlc2l6ZSI6eyJ3IjoxMjAwLCJoIjo3NTZ9LCJhdmlmIjp7InEiOjcwLCJzdHlsZSI6ImxnIn0sImpwZWciOnsicSI6ODV9fX0=?signature=baad99e6a5a7ef4a87c02fdb446afef4ed2f93752a6e681d445ca282ab477ec2",
+   "xl": "https://d37cbsn538t2ha.cloudfront.net/eyJidWNrZXQiOiJid3BhcGVyY2xpcC1wcm9kdWN0aW9uIiwia2V5IjoiaXRlbV9pbWFnZXMvYXNzZXRzL2NvbXBhbnlfMjk1LzE2OC8xMTIvNDExL29yaWdpbmFsL1JhY2tNdWx0aXBhcnQyMDI2MTAyNy02NDYwMTcteWlkZTBpLmpwZyIsInYiOjE3OTMxMzc5NTksImVkaXRzIjp7InJlc2l6ZSI6eyJ3IjoyMDAwLCJoIjoxMjYwfSwiYXZpZiI6eyJxIjo3MCwic3R5bGUiOiJ4bCJ9LCJqcGVnIjp7InEiOjg1fX19?signature=955c07de6c6ba318312df1dd13dc67e8f84898e1b82ad3c46fae1e01eea62bf9"
+  },
+  {
+   "id": 168112424,
+   "cdn": true,
+   "ver": 3,
+   "external": false,
+   "base_url": null,
+   "xs": "https://d37cbsn538t2ha.cloudfront.net/eyJidWNrZXQiOiJid3BhcGVyY2xpcC1wcm9kdWN0aW9uIiwia2V5IjoiaXRlbV9pbWFnZXMvYXNzZXRzL2NvbXBhbnlfMjk1LzE2OC8xMTIvNDI0L29yaWdpbmFsL1JhY2tNdWx0aXBhcnQyMDI2MTAyNy02MTg4OTQtYjQ0MG11LmpwZyIsInYiOjE3OTMxMzc5NzYsImVkaXRzIjp7InJlc2l6ZSI6eyJ3IjoyNTAsImgiOjE1N30sImF2aWYiOnsicSI6NzAsInN0eWxlIjoieHMifSwianBlZyI6eyJxIjo4NX19fQ==?signature=4c0f3ba8fb694b3c84246906af438c839f583edf287d826802cefe19b37ba22b",
+   "sm": "https://d37cbsn538t2ha.cloudfront.net/eyJidWNrZXQiOiJid3BhcGVyY2xpcC1wcm9kdWN0aW9uIiwia2V5IjoiaXRlbV9pbWFnZXMvYXNzZXRzL2NvbXBhbnlfMjk1LzE2OC8xMTIvNDI0L29yaWdpbmFsL1JhY2tNdWx0aXBhcnQyMDI2MTAyNy02MTg4OTQtYjQ0MG11LmpwZyIsInYiOjE3OTMxMzc5NzYsImVkaXRzIjp7InJlc2l6ZSI6eyJ3Ijo3NTAsImgiOjQ3M30sImF2aWYiOnsicSI6NzAsInN0eWxlIjoic20ifSwianBlZyI6eyJxIjo4NX19fQ==?signature=6361e09bb22f94498781ee676cdff69b15172c63411de60a3ed1e624fe29f836",
+   "lg": "https://d37cbsn538t2ha.cloudfront.net/eyJidWNrZXQiOiJid3BhcGVyY2xpcC1wcm9kdWN0aW9uIiwia2V5IjoiaXRlbV9pbWFnZXMvYXNzZXRzL2NvbXBhbnlfMjk1LzE2OC8xMTIvNDI0L29yaWdpbmFsL1JhY2tNdWx0aXBhcnQyMDI2MTAyNy02MTg4OTQtYjQ0MG11LmpwZyIsInYiOjE3OTMxMzc5NzYsImVkaXRzIjp7InJlc2l6ZSI6eyJ3IjoxMjAwLCJoIjo3NTZ9LCJhdmlmIjp7InEiOjcwLCJzdHlsZSI6ImxnIn0sImpwZWciOnsicSI6ODV9fX0=?signature=6e3f4c599a542b52f136caf997b1d339eba97e602c26efff8eaa118e29036024",
+   "xl": "https://d37cbsn538t2ha.cloudfront.net/eyJidWNrZXQiOiJid3BhcGVyY2xpcC1wcm9kdWN0aW9uIiwia2V5IjoiaXRlbV9pbWFnZXMvYXNzZXRzL2NvbXBhbnlfMjk1LzE2OC8xMTIvNDI0L29yaWdpbmFsL1JhY2tNdWx0aXBhcnQyMDI2MTAyNy02MTg4OTQtYjQ0MG11LmpwZyIsInYiOjE3OTMxMzc5NzYsImVkaXRzIjp7InJlc2l6ZSI6eyJ3IjoyMDAwLCJoIjoxMjYwfSwiYXZpZiI6eyJxIjo3MCwic3R5bGUiOiJ4bCJ9LCJqcGVnIjp7InEiOjg1fX19?signature=ccec4283464589c4648f0d7198cf772836538242e48ef2c91bef21c3924f86fb"
+  },
+  {
+   "id": 168112427,
+   "cdn": true,
+   "ver": 3,
+   "external": false,
+   "base_url": null,
+   "xs": "https://d37cbsn538t2ha.cloudfront.net/eyJidWNrZXQiOiJid3BhcGVyY2xpcC1wcm9kdWN0aW9uIiwia2V5IjoiaXRlbV9pbWFnZXMvYXNzZXRzL2NvbXBhbnlfMjk1LzE2OC8xMTIvNDI3L29yaWdpbmFsL1JhY2tNdWx0aXBhcnQyMDI2MTAyNy00MDU1MzgtYzczbnRsLmpwZyIsInYiOjE3OTMxMzc5NzksImVkaXRzIjp7InJlc2l6ZSI6eyJ3IjoyNTAsImgiOjE1N30sImF2aWYiOnsicSI6NzAsInN0eWxlIjoieHMifSwianBlZyI6eyJxIjo4NX19fQ==?signature=5947e2ed1fad31e95973f760fe9684fb3628acfb976ae75617b6168ad393ed27",
+   "sm": "https://d37cbsn538t2ha.cloudfront.net/eyJidWNrZXQiOiJid3BhcGVyY2xpcC1wcm9kdWN0aW9uIiwia2V5IjoiaXRlbV9pbWFnZXMvYXNzZXRzL2NvbXBhbnlfMjk1LzE2OC8xMTIvNDI3L29yaWdpbmFsL1JhY2tNdWx0aXBhcnQyMDI2MTAyNy00MDU1MzgtYzczbnRsLmpwZyIsInYiOjE3OTMxMzc5NzksImVkaXRzIjp7InJlc2l6ZSI6eyJ3Ijo3NTAsImgiOjQ3M30sImF2aWYiOnsicSI6NzAsInN0eWxlIjoic20ifSwianBlZyI6eyJxIjo4NX19fQ==?signature=417df121924c1556f6c8eb85e7df9406fcab30557b40c047a16c09280206a6f2",
+   "lg": "https://d37cbsn538t2ha.cloudfront.net/eyJidWNrZXQiOiJid3BhcGVyY2xpcC1wcm9kdWN0aW9uIiwia2V5IjoiaXRlbV9pbWFnZXMvYXNzZXRzL2NvbXBhbnlfMjk1LzE2OC8xMTIvNDI3L29yaWdpbmFsL1JhY2tNdWx0aXBhcnQyMDI2MTAyNy00MDU1MzgtYzczbnRsLmpwZyIsInYiOjE3OTMxMzc5NzksImVkaXRzIjp7InJlc2l6ZSI6eyJ3IjoxMjAwLCJoIjo3NTZ9LCJhdmlmIjp7InEiOjcwLCJzdHlsZSI6ImxnIn0sImpwZWciOnsicSI6ODV9fX0=?signature=57bb604b76807874a12e12afdaba5a25f37514be4e98f3ca3f50e016ed0b5355",
+   "xl": "https://d37cbsn538t2ha.cloudfront.net/eyJidWNrZXQiOiJid3BhcGVyY2xpcC1wcm9kdWN0aW9uIiwia2V5IjoiaXRlbV9pbWFnZXMvYXNzZXRzL2NvbXBhbnlfMjk1LzE2OC8xMTIvNDI3L29yaWdpbmFsL1JhY2tNdWx0aXBhcnQyMDI2MTAyNy00MDU1MzgtYzczbnRsLmpwZyIsInYiOjE3OTMxMzc5NzksImVkaXRzIjp7InJlc2l6ZSI6eyJ3IjoyMDAwLCJoIjoxMjYwfSwiYXZpZiI6eyJxIjo3MCwic3R5bGUiOiJ4bCJ9LCJqcGVnIjp7InEiOjg1fX19?signature=44328066cfbe9a57e7f65f68b8acb2e46d32a5c34b5367748e029032011852d8"
+  },
+  {
+   "id": 168112433,
+   "cdn": true,
+   "ver": 3,
+   "external": false,
+   "base_url": null,
+   "xs": "https://d37cbsn538t2ha.cloudfront.net/eyJidWNrZXQiOiJid3BhcGVyY2xpcC1wcm9kdWN0aW9uIiwia2V5IjoiaXRlbV9pbWFnZXMvYXNzZXRzL2NvbXBhbnlfMjk1LzE2OC8xMTIvNDMzL29yaWdpbmFsL1JhY2tNdWx0aXBhcnQyMDI2MTAyNy02NjU2OTYtbmtvMzhrLmpwZyIsInYiOjE3OTMxMzc5ODUsImVkaXRzIjp7InJlc2l6ZSI6eyJ3IjoyNTAsImgiOjE1N30sImF2aWYiOnsicSI6NzAsInN0eWxlIjoieHMifSwianBlZyI6eyJxIjo4NX19fQ==?signature=b286f3e79cadc1f7f3d2e9e49667ba443d924ead6c68f26fbea07a0efa3ff2a2",
+   "sm": "https://d37cbsn538t2ha.cloudfront.net/eyJidWNrZXQiOiJid3BhcGVyY2xpcC1wcm9kdWN0aW9uIiwia2V5IjoiaXRlbV9pbWFnZXMvYXNzZXRzL2NvbXBhbnlfMjk1LzE2OC8xMTIvNDMzL29yaWdpbmFsL1JhY2tNdWx0aXBhcnQyMDI2MTAyNy02NjU2OTYtbmtvMzhrLmpwZyIsInYiOjE3OTMxMzc5ODUsImVkaXRzIjp7InJlc2l6ZSI6eyJ3Ijo3NTAsImgiOjQ3M30sImF2aWYiOnsicSI6NzAsInN0eWxlIjoic20ifSwianBlZyI6eyJxIjo4NX19fQ==?signature=9d27cbc01a96fdee2119f18bbbf6b9b3692e1dfd36f17af1a5e987bff74bd973",
+   "lg": "https://d37cbsn538t2ha.cloudfront.net/eyJidWNrZXQiOiJid3BhcGVyY2xpcC1wcm9kdWN0aW9uIiwia2V5IjoiaXRlbV9pbWFnZXMvYXNzZXRzL2NvbXBhbnlfMjk1LzE2OC8xMTIvNDMzL29yaWdpbmFsL1JhY2tNdWx0aXBhcnQyMDI2MTAyNy02NjU2OTYtbmtvMzhrLmpwZyIsInYiOjE3OTMxMzc5ODUsImVkaXRzIjp7InJlc2l6ZSI6eyJ3IjoxMjAwLCJoIjo3NTZ9LCJhdmlmIjp7InEiOjcwLCJzdHlsZSI6ImxnIn0sImpwZWciOnsicSI6ODV9fX0=?signature=ea05dc044220ade280d1f4455e37a04b95c4602ad5a534a899dae8da21a50246",
+   "xl": "https://d37cbsn538t2ha.cloudfront.net/eyJidWNrZXQiOiJid3BhcGVyY2xpcC1wcm9kdWN0aW9uIiwia2V5IjoiaXRlbV9pbWFnZXMvYXNzZXRzL2NvbXBhbnlfMjk1LzE2OC8xMTIvNDMzL29yaWdpbmFsL1JhY2tNdWx0aXBhcnQyMDI2MTAyNy02NjU2OTYtbmtvMzhrLmpwZyIsInYiOjE3OTMxMzc5ODUsImVkaXRzIjp7InJlc2l6ZSI6eyJ3IjoyMDAwLCJoIjoxMjYwfSwiYXZpZiI6eyJxIjo3MCwic3R5bGUiOiJ4bCJ9LCJqcGVnIjp7InEiOjg1fX19?signature=78f1948516cdb416527930911afa56fe996e6863bb27c00bce52f2146e775189"
+  },
+  {
+   "id": 168112443,
+   "cdn": true,
+   "ver": 3,
+   "external": false,
+   "base_url": null,
+   "xs": "https://d37cbsn538t2ha.cloudfront.net/eyJidWNrZXQiOiJid3BhcGVyY2xpcC1wcm9kdWN0aW9uIiwia2V5IjoiaXRlbV9pbWFnZXMvYXNzZXRzL2NvbXBhbnlfMjk1LzE2OC8xMTIvNDQzL29yaWdpbmFsL1JhY2tNdWx0aXBhcnQyMDI2MTAyNy02NDYwMTctdjU0ZG81LmpwZyIsInYiOjE3OTMxMzgwMTAsImVkaXRzIjp7InJlc2l6ZSI6eyJ3IjoyNTAsImgiOjE1N30sImF2aWYiOnsicSI6NzAsInN0eWxlIjoieHMifSwianBlZyI6eyJxIjo4NX19fQ==?signature=56c8a127b38b6876e28fc7cbef54d21f3b6a546e195c6a6515c0cdb3f46a27a4",
+   "sm": "https://d37cbsn538t2ha.cloudfront.net/eyJidWNrZXQiOiJid3BhcGVyY2xpcC1wcm9kdWN0aW9uIiwia2V5IjoiaXRlbV9pbWFnZXMvYXNzZXRzL2NvbXBhbnlfMjk1LzE2OC8xMTIvNDQzL29yaWdpbmFsL1JhY2tNdWx0aXBhcnQyMDI2MTAyNy02NDYwMTctdjU0ZG81LmpwZyIsInYiOjE3OTMxMzgwMTAsImVkaXRzIjp7InJlc2l6ZSI6eyJ3Ijo3NTAsImgiOjQ3M30sImF2aWYiOnsicSI6NzAsInN0eWxlIjoic20ifSwianBlZyI6eyJxIjo4NX19fQ==?signature=116aa5abf7ca3aa32cc33ba08e41fed6499fc8e24fad413d17ec19c0ef9cca1d",
+   "lg": "https://d37cbsn538t2ha.cloudfront.net/eyJidWNrZXQiOiJid3BhcGVyY2xpcC1wcm9kdWN0aW9uIiwia2V5IjoiaXRlbV9pbWFnZXMvYXNzZXRzL2NvbXBhbnlfMjk1LzE2OC8xMTIvNDQzL29yaWdpbmFsL1JhY2tNdWx0aXBhcnQyMDI2MTAyNy02NDYwMTctdjU0ZG81LmpwZyIsInYiOjE3OTMxMzgwMTAsImVkaXRzIjp7InJlc2l6ZSI6eyJ3IjoxMjAwLCJoIjo3NTZ9LCJhdmlmIjp7InEiOjcwLCJzdHlsZSI6ImxnIn0sImpwZWciOnsicSI6ODV9fX0=?signature=7f212bd37daf202da8baef5620f652e43f0aa6f30f02fddfdd860868fd887705",
+   "xl": "https://d37cbsn538t2ha.cloudfront.net/eyJidWNrZXQiOiJid3BhcGVyY2xpcC1wcm9kdWN0aW9uIiwia2V5IjoiaXRlbV9pbWFnZXMvYXNzZXRzL2NvbXBhbnlfMjk1LzE2OC8xMTIvNDQzL29yaWdpbmFsL1JhY2tNdWx0aXBhcnQyMDI2MTAyNy02NDYwMTctdjU0ZG81LmpwZyIsInYiOjE3OTMxMzgwMTAsImVkaXRzIjp7InJlc2l6ZSI6eyJ3IjoyMDAwLCJoIjoxMjYwfSwiYXZpZiI6eyJxIjo3MCwic3R5bGUiOiJ4bCJ9LCJqcGVnIjp7InEiOjg1fX19?signature=8eee52717c40382c3b0a5d54c3e0b679bc8b0bc872e5fc7a73d344b4a00de602"
+  }
+ ],
+ "has_own_images": true,
+ "documents": [],
+ "videos": [],
+ "matterport_url": null,
+ "location_str": "",
+ "location": null,
+ "timezone": "America/New_York",
+ "estimated_begin_time": "2026-11-01T17:00:00.000Z",
+ "estimated_begin_time_unix": 1793552400,
+ "scheduled_end_time": "2026-11-13T02:19:00.000Z",
+ "scheduled_end_time_unix": 1794536340,
+ "actual_end_time": "2026-11-13T02:19:00.000Z",
+ "actual_end_time_unix": 1794536340,
+ "bidding_configuration": {
+  "start_amount": 1.0,
+  "reserve_amount": 1.0,
+  "low_estimate": null,
+  "high_estimate": null
+ },
+ "currency_symbol": "$",
+ "currency_name": "USD",
+ "main_category": null,
+ "category_object": null,
+ "sub_categories": [],
+ "first_bid_message": null,
+ "autoextend_group": null,
+ "autoextend_increment_seconds": 60,
+ "autoextensions": 0,
+ "bidding_schedule": [
+  {
+   "upto": 10,
+   "increment": 1
+  },
+  {
+   "upto": 25,
+   "increment": 2
+  },
+  {
+   "upto": 100,
+   "increment": 5
+  },
+  {
+   "upto": 500,
+   "increment": 10
+  },
+  {
+   "upto": 1000,
+   "increment": 25
+  },
+  {
+   "upto": 5000,
+   "increment": 50
+  },
+  {
+   "upto": 10000,
+   "increment": 100
+  },
+  {
+   "upto": 25000,
+   "increment": 250
+  },
+  {
+   "upto": 50000,
+   "increment": 500
+  },
+  {
+   "upto": 100000,
+   "increment": 1000
+  },
+  {
+   "upto": 250000,
+   "increment": 2500
+  },
+  {
+   "upto": 500000,
+   "increment": 5000
+  },
+  {
+   "upto": 1000000,
+   "increment": 10000
+  },
+  {
+   "upto": 2000000,
+   "increment": 20000
+  },
+  {
+   "upto": 5000000,
+   "increment": 50000
+  }
+ ],
+ "constrain_custom_bids_to_schedule": true,
+ "api_bidding_state": {
+  "accepted_bid_count": 0,
+  "high": null,
+  "pending": null,
+  "ask_amount": 1.0,
+  "minimum_bid_amount": 1.0,
+  "next_increment": 1.0,
+  "custom_increment": null,
+  "bidding_version": 1794008180078214,
+  "closing_bid": null
+ },
+ "bin_state": {
+  "bin_price": null,
+  "bin_limit_percent": null,
+  "bin_limit_time": null,
+  "bin_end_time": null,
+  "bin_end_time_unix": 0,
+  "bin_complete": null
+ },
+ "live_buyers_premium_id": null,
+ "online_buyers_premium_id": null,
+ "custom_buyers_premium_amount": null,
+ "tax_rate_id": null,
+ "custom_tax_amount": null,
+ "company": {
+  "id": 295,
+  "name": "Circle C Auction Company",
+  "logo_v2_url": "https://s3.amazonaws.com/bwpaperclip-production/brandings_v2/logos/000/000/235/x48/icon-full.png?1555584917",
+  "default_view_all_items": false
+ },
+ "contact_name": "",
+ "contact_company": null,
+ "contact_email": null,
+ "contact_phone": null,
+ "contact_location": "",
+ "contact_location_object": null,
+ "created_at": "2026-10-27T21:53:43.000Z",
+ "updated_at": "2026-11-06T23:36:20.078Z",
+ "db_values": {
+  "name": "Altec Lansing 846A Valencia Speaker Cabinets"
+ },
+ "vin": null,
+ "title_required": false,
+ "shippable": false,
+ "group_id": null,
+ "type": null
+}

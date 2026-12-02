@@ -1,0 +1,156 @@
+{
+ "results": {
+  "0.blocks": [],
+  "0.emptyLine": {
+   "x": 811,
+   "y": 171.83333587646484,
+   "w": 1033.86669921875,
+   "h": 38.30000305175781
+  },
+  "1.typed": [
+   "text:todo[false]:one",
+   "text:todo[false]:two",
+   "text:todo[false]:three",
+   "text:body:after"
+  ],
+  "2.afterEnterTab.active": "div|To-do text|editor|childwo",
+  "2.afterEnterTab": [
+   "text:todo[false]:one",
+   "text:todo[false]:t",
+   "text:todo[false]:childwo",
+   "text:todo[false]:three",
+   "text:body:after"
+  ],
+  "3.afterEnterBackspace": [
+   "text:todo[false]:one",
+   "text:todo[false]:t",
+   "text:todo[false]:childwo",
+   "text:todo[false]:t",
+   "text:body:hree",
+   "text:body:after"
+  ],
+  "3.afterSecondBackspace": [
+   "text:todo[false]:one",
+   "text:todo[false]:t",
+   "text:todo[false]:childwo",
+   "text:todo[false]:three",
+   "text:body:after"
+  ],
+  "4.afterPaste": [
+   "text:todo[false]:x1",
+   "text:body:x2",
+   "text:todo[false]:t",
+   "text:body:x3one",
+   "text:todo[false]:childwo",
+   "text:todo[false]:three",
+   "text:body:after"
+  ],
+  "6.undo1": [
+   "text:todo[false]:one",
+   "text:todo[false]:t",
+   "text:todo[false]:childwo",
+   "text:todo[false]:three",
+   "text:body:after"
+  ],
+  "6.undo2": [
+   "text:todo[false]:one",
+   "text:todo[false]:t",
+   "text:todo[false]:childwo",
+   "text:todo[false]:t",
+   "text:body:hree",
+   "text:body:after"
+  ],
+  "6.undo3": [
+   "text:todo[false]:one",
+   "text:todo[false]:t",
+   "text:todo[false]:childwo",
+   "text:todo[false]:t",
+   "text:todo[false]:hree",
+   "text:body:after"
+  ],
+  "6.redo": [
+   "text:todo[false]:one",
+   "text:todo[false]:t",
+   "text:todo[false]:childwo",
+   "text:todo[false]:t",
+   "text:body:hree",
+   "text:body:after"
+  ],
+  "7.afterUrlPaste": [
+   "text:todo[false]:one",
+   "text:todo[false]:t",
+   "text:todo[false]:childwo",
+   "text:todo[false]:t",
+   "text:body:hree",
+   "text:body:a",
+   "text:body:https://example.com/fter"
+  ],
+  "7.linkKinds": [
+   "text",
+   "text",
+   "text",
+   "text",
+   "text",
+   "text",
+   "text"
+  ],
+  "8.afterTick": [
+   "text:todo[true]:one",
+   "text:todo[false]:t",
+   "text:todo[false]:childwo",
+   "text:todo[false]:t",
+   "text:body:hree",
+   "text:body:a",
+   "text:body:https://example.com/fter"
+  ],
+  "8.activeAfterTick": "button|To-do||",
+  "8.afterTickUndo": [
+   "text:todo[false]:one",
+   "text:todo[false]:t",
+   "text:todo[false]:childwo",
+   "text:todo[false]:t",
+   "text:body:hree",
+   "text:body:a",
+   "text:body:https://example.com/fter"
+  ],
+  "9.handles": 7,
+  "9.afterDrag": [
+   "text:todo[false]:t",
+   "text:todo[false]:childwo",
+   "text:todo[false]:t",
+   "text:todo[false]:one",
+   "text:body:hree",
+   "text:body:a",
+   "text:body:https://example.com/fter"
+  ],
+  "10.selection": "one",
+  "11.tabs": [
+   "Overview",
+   "To Do",
+   "Notes",
+   "Bottom Closet"
+  ],
+  "11.blocks": [
+   "text:title:Phase 1",
+   "text:todo[false]:Under Sink",
+   "text:todo[false]:Top Cabinet",
+   "text:todo[false]:Drawers",
+   "text:todo[false]:Dish Cabinet",
+   "text:todo[false]:Pantry Closet"
+  ],
+  "11.cards": 19,
+  "11.tabsAt390": [
+   "Overview 16-101",
+   "To Do 103-186",
+   "Notes 188-251",
+   "Bottom Closet 253-370"
+  ]
+ },
+ "logs": [
+  "[warn] linkifyjs: already initialized - will not register custom scheme \"mailto\" until manual call of linkify.init(). Register all schemes and plugins before invoking linkify the first time.",
+  "[warn] linkifyjs: already initialized - will not register custom scheme \"mailto\" until manual call of linkify.init(). Register all schemes and plugins before invoking linkify the first time.",
+  "[warn] linkifyjs: already initialized - will not register custom scheme \"mailto\" until manual call of linkify.init(). Register all schemes and plugins before invoking linkify the first time.",
+  "[warn] linkifyjs: already initialized - will not register custom scheme \"mailto\" until manual call of linkify.init(). Register all schemes and plugins before invoking linkify the first time.",
+  "[warn] linkifyjs: already initialized - will not register custom scheme \"mailto\" until manual call of linkify.init(). Register all schemes and plugins before invoking linkify the first time."
+ ]
+}

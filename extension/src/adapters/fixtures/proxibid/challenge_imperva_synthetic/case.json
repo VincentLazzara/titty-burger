@@ -1,0 +1,13 @@
+{
+  "description": "Synthetic, not recorded: no challenge was seen on 2026-10-12 or in S5. Imperva incident page (iframe to /_Incapsula_Resource, \"Request unsuccessful\"), the WAF in front of proxibid.com.",
+  "url": "https://www.proxibid.com/Heavy-Construction-Equipment/Excavators/Takeuchi-Tb235-2-Mini-Excavator-R-k/lotInformation/103133704",
+  "time_zone": "America/New_York",
+  "mode": "refresh",
+  "now": "2026-10-12T21:30:00Z",
+  "response_url": "https://www.proxibid.com/Heavy-Construction-Equipment/Excavators/Takeuchi-Tb235-2-Mini-Excavator-R-k/lotInformation/103133704",
+  "status": 200,
+  "expected_error": {
+    "code": "challenge",
+    "adapter": "proxibid"
+  }
+}

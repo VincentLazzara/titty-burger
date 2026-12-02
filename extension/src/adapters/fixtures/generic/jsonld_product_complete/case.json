@@ -1,0 +1,25 @@
+{
+  "description": "JSON-LD Product with one Offer gives every product field; gallery zoom images join the JSON-LD images.",
+  "url": "https://shop.example/products/oak-side-table",
+  "time_zone": "America/Chicago",
+  "expected": {
+    "site": "generic",
+    "kind": "product",
+    "url": "https://shop.example/products/oak-side-table",
+    "listing_id": "NW-4410",
+    "title": "Oak Side Table",
+    "images": [
+      "https://shop.example/img/table-1.jpg",
+      "https://shop.example/img/table-2.jpg",
+      "https://shop.example/img/table-3.jpg"
+    ],
+    "price": { "amount": 129, "currency": "EUR" },
+    "shop": "Nordwood Store",
+    "condition": "new",
+    "variant": "Natural oak / 45 cm",
+    "category": "Furniture > Tables",
+    "auction": null,
+    "missing": [],
+    "source": "adapter:generic"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "description": "SYNTHETIC until the user records a catalog (WP-6.2 is blocked on that recording): page.html is the recorded no_bids_from_catalog page, whose cache holds the catalog's Auction:778664 (Leffler Estate Auction, pickup 'Thursday, October 15th from 1-6PM', 1003 lots). responses.json is three LotSearchLotOnly pages (250 lots) built from the lot recorded in closing_state with new ids, lot numbers, titles and bids. Every tenth lot is a box of linens. Lots with a lot number divisible by 3 have no bids.",
+  "synthetic": true,
+  "url": "https://hibid.com/catalog/778664/leffler-estate-auction",
+  "time_zone": "America/New_York",
+  "now": "2026-10-11T12:00:00Z",
+  "expected_auction": {
+    "title": "Leffler Estate Auction",
+    "house": "United Country Burke Auction and Realty",
+    "kind": "timed",
+    "starts_at": "2026-08-18T18:09:00Z",
+    "ends_at": "2026-10-12T23:00:00Z",
+    "tz_assumed": true,
+    "pickup_text": "Thursday, October 15th from 1-6PM",
+    "pickup_location": "12317 N. Hwy 49, Willow Hill, IL 62480",
+    "lot_count": 1003,
+    "currency": "USD",
+    "buyers_premium_pct": 12
+  },
+  "total": 250
+}

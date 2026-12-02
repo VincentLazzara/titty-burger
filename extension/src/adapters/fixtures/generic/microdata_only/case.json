@@ -1,0 +1,21 @@
+{
+  "description": "Microdata Product with a nested Offer and seller; relative image URL resolved against the page URL.",
+  "url": "https://attic.example/shop/lamps/vintage-brass-desk-lamp",
+  "time_zone": "America/Chicago",
+  "expected": {
+    "site": "generic",
+    "kind": "product",
+    "url": "https://attic.example/shop/lamps/vintage-brass-desk-lamp",
+    "listing_id": "LMP-0098",
+    "title": "Vintage Brass Desk Lamp",
+    "images": ["https://attic.example/shop/lamps/images/lamp-main.jpg"],
+    "price": { "amount": 85, "currency": "GBP" },
+    "shop": "Attic Finds",
+    "condition": "used",
+    "variant": null,
+    "category": null,
+    "auction": null,
+    "missing": ["variant", "category"],
+    "source": "adapter:generic"
+  }
+}

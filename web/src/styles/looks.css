@@ -1,0 +1,687 @@
+/*
+ * Collection looks (WP-10.27, R-42 to R-50; owned by track G, imported by ui/look and the page
+ * style pieces): live backdrops and their still frames, textures, theme surfaces (the sidebar
+ * row's wash, Home's collection card base, gallery swatches) and the Customize panel's new rows.
+ * Motion uses the round-11 tokens with their values as fallbacks (07 §3).
+ */
+
+/* A live backdrop over its own CSS gradient: the canvas or still frame fades in on top. */
+.shader-canvas {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+/* Filling its parent: a page's backdrop layer, a surface's layer. */
+.shader-canvas.shader-fill,
+.shader-canvas.theme-surface-layer {
+  position: absolute;
+  inset: 0;
+}
+.shader-canvas-live,
+.shader-canvas-still {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity var(--shader-fade, 600ms) var(--ease-out);
+}
+.shader-canvas-still {
+  object-fit: cover;
+  pointer-events: none;
+  user-select: none;
+}
+.shader-canvas[data-ready] > .shader-canvas-live,
+.shader-canvas[data-ready] > .shader-canvas-still {
+  opacity: 1;
+}
+@media (prefers-reduced-motion: reduce) {
+  .shader-canvas-live,
+  .shader-canvas-still {
+    transition: none;
+  }
+}
+
+/* A look as a surface (ThemeSurface): the wash, a picture blurred, a still or live shader, the
+   texture. It fills its positioned parent and takes its corners. */
+.theme-surface {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  border-radius: inherit;
+  pointer-events: none;
+  isolation: isolate;
+}
+.theme-surface-layer {
+  position: absolute;
+  inset: 0;
+}
+.theme-surface-picture {
+  background-position: center;
+  background-size: cover;
+  filter: blur(24px) saturate(1.15);
+  transform: scale(1.25);
+}
+.theme-surface[data-variant='card'] {
+  --shader-fade: 240ms;
+}
+.theme-surface[data-variant='swatch'] {
+  --shader-fade: 200ms;
+}
+/* The selected sidebar row (R-49): the wash comes in from the left, the label stays ink. */
+.theme-surface[data-variant='row'] {
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 100%);
+  mask-image: linear-gradient(90deg, transparent 0%, #000 100%);
+  opacity: 0.5;
+  animation: theme-surface-in var(--dur-fast, 120ms) var(--ease-out);
+  transition: opacity var(--dur) var(--ease-out);
+}
+:root[data-theme='dark'] .theme-surface[data-variant='row'] {
+  opacity: 0.55;
+}
+.theme-surface[data-variant='row'][data-strength='hint'] {
+  opacity: 0.16;
+}
+.theme-surface[data-variant='row'][data-strength='drop'] {
+  opacity: 1;
+}
+@keyframes theme-surface-in {
+  from {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .theme-surface[data-variant='row'] {
+    animation: none;
+  }
+}
+
+/* A page's texture over its backdrop (R-46): static grain, paper or film. */
+.page-texture {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.theme-texture,
+.page-texture > span {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+/* A style in miniature with its shader or texture (StylePreview). */
+.shader-canvas.style-preview-shader,
+.style-preview-texture {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+.style-preview-texture > i {
+  position: absolute;
+  inset: 0;
+}
+
+/* -- Customize (07 §4.9) ------------------------------------------------------------------- */
+
+/* Every control presses in (R-56): the shared `.pressable` (styles.css) scales and inks the
+   buttons; the Style panel's other hand-rolled buttons press the same way here. */
+.style-none-choice:active,
+.style-gradient-preview:active,
+.style-link-button:active,
+.style-warning-fix:active,
+.style-gallery-card:active .style-preview {
+  transform: scale(0.97);
+}
+@media (prefers-reduced-motion: reduce) {
+  .style-none-choice:active,
+  .style-gradient-preview:active,
+  .style-link-button:active,
+  .style-warning-fix:active,
+  .style-strip-item:active .style-preview,
+  .style-gallery-card:active .style-preview {
+    transform: none;
+  }
+}
+
+.look-hint {
+  margin: -4px 2px 12px;
+  color: var(--muted);
+  font-size: 11.5px;
+  line-height: 1.4;
+}
+.look-subheading {
+  margin: 16px 2px 8px;
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+/* "Live": a quiet tracked-mono pill, and a spark on live-capable gradients. */
+.look-live-pill {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 3px;
+  height: 16px;
+  padding: 0 6px 0 5px;
+  border-radius: 999px;
+  background: color-mix(in oklab, var(--mark) 13%, transparent);
+  color: var(--mark);
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.look-live-badge {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  display: grid;
+  place-items: center;
+  width: 16px;
+  height: 16px;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.78);
+  color: #17191c;
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.18);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+
+/* The presets' strip, edge to edge of the panel, inside the shared EdgeScroller. */
+.style-strip-wrap {
+  margin: 4px -16px 0;
+}
+.style-strip-wrap .edge-scroller-track {
+  padding-inline: 16px;
+  scroll-padding-inline: 16px;
+}
+.style-strip-wrap .edge-arrow[data-side='start'] {
+  left: 6px;
+}
+.style-strip-wrap .edge-arrow[data-side='end'] {
+  right: 6px;
+}
+.style-strip-wrap .style-strip-item {
+  flex: 0 0 82px;
+  width: 82px;
+}
+
+/* A texture's sample. */
+.look-texture-art {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  width: 34px;
+  height: 24px;
+  border-radius: 6px;
+  background: color-mix(in oklab, var(--surface) 70%, var(--bg));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ink) 9%, transparent);
+}
+.look-texture-art > i {
+  position: absolute;
+  inset: 0;
+}
+
+/* Cards: a row per kind, its faces in miniature. */
+.face-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 16px;
+}
+.face-row-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 0 2px 6px;
+}
+.face-row-kind {
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 500;
+}
+.face-row-current {
+  overflow: hidden;
+  color: var(--muted);
+  font-size: 11px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.face-row-choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.face-choice {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 50px;
+  border-radius: 11px;
+  background: color-mix(in oklab, var(--ink) 3.5%, transparent);
+}
+.face-choice:hover {
+  background: color-mix(in oklab, var(--ink) 7%, transparent);
+}
+.face-choice:hover .face-thumb {
+  transform: translateY(-1px);
+}
+.face-choice[aria-checked='true'] {
+  background: var(--surface);
+  box-shadow:
+    0 0 0 1.5px var(--ink),
+    0 6px 14px -6px rgb(0 0 0 / 0.22);
+}
+.face-choice:focus-visible,
+.look-texture-choice:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+/* "Library default" carries a small house mark. */
+.face-choice-home {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  width: 6px;
+  height: 6px;
+  border-radius: 1px 1px 2px 2px;
+  background: var(--muted);
+  clip-path: polygon(50% 0, 100% 45%, 100% 100%, 0 100%, 0 45%);
+}
+
+/* A face in miniature: three marks (a, b, c) on a frame, drawn per face. */
+.face-thumb {
+  --pic: linear-gradient(160deg, #9cc3e6 0%, #bdd3c4 52%, #e6c79b 100%);
+  --ink-line: rgb(40 38 32 / 0.55);
+  position: relative;
+  display: block;
+  overflow: hidden;
+  width: 28px;
+  height: 36px;
+  border-radius: 4px;
+  background: var(--surface);
+  box-shadow:
+    0 0 0 0.5px rgb(0 0 0 / 0.1),
+    0 1px 2px rgb(0 0 0 / 0.12);
+  transition: transform var(--dur, 200ms) var(--ease-out);
+}
+.face-thumb > i {
+  position: absolute;
+  display: block;
+}
+.face-thumb[data-face='plain'] {
+  background: var(--pic);
+}
+.face-thumb[data-face='polaroid'],
+.face-thumb[data-face='slow_polaroid'] {
+  border-radius: 2px;
+  background: #ffffff;
+}
+.face-thumb[data-face='slow_polaroid'] {
+  background: #f7f3ea;
+}
+.face-thumb[data-face='polaroid'] .face-thumb-a,
+.face-thumb[data-face='slow_polaroid'] .face-thumb-a {
+  inset: 3px 3px 10px;
+  background: var(--pic);
+}
+.face-thumb[data-face='polaroid'] .face-thumb-b {
+  bottom: 4px;
+  left: 5px;
+  width: 13px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--ink-line);
+  transform: rotate(-4deg);
+}
+.face-thumb[data-face='slow_polaroid'] .face-thumb-b {
+  bottom: 5px;
+  left: 4px;
+  width: 11px;
+  height: 1.5px;
+  background: var(--ink-line);
+  transform: skewX(-20deg);
+}
+.face-thumb[data-face='slow_polaroid'] .face-thumb-c {
+  right: 4px;
+  bottom: 5px;
+  width: 5px;
+  height: 1px;
+  background: rgb(40 38 32 / 0.35);
+}
+.face-thumb[data-face='postcard'] {
+  background: #fbf7ef;
+}
+.face-thumb[data-face='postcard'] .face-thumb-a {
+  inset: 0 0 45%;
+  background: var(--pic);
+}
+.face-thumb[data-face='postcard'] .face-thumb-b {
+  bottom: 4px;
+  left: 3px;
+  width: 9px;
+  height: 9px;
+  background:
+    linear-gradient(var(--ink-line), var(--ink-line)) 0 1px / 100% 1px no-repeat,
+    linear-gradient(var(--ink-line), var(--ink-line)) 0 5px / 80% 1px no-repeat;
+  border-right: 0.5px solid rgb(0 0 0 / 0.18);
+}
+.face-thumb[data-face='postcard'] .face-thumb-c {
+  right: 3px;
+  bottom: 9px;
+  width: 6px;
+  height: 7px;
+  border: 1px dashed rgb(180 70 60 / 0.65);
+  border-radius: 1px;
+}
+.face-thumb[data-face='glass'] {
+  background: var(--pic);
+}
+.face-thumb[data-face='glass'] .face-thumb-a {
+  right: 2px;
+  bottom: 2px;
+  left: 2px;
+  height: 10px;
+  border-radius: 3px;
+  background: rgb(18 18 20 / 0.34);
+  box-shadow: inset 0 0 0 0.5px rgb(255 255 255 / 0.35);
+}
+.face-thumb[data-face='glass'] .face-thumb-b {
+  bottom: 6px;
+  left: 5px;
+  width: 12px;
+  height: 1.5px;
+  border-radius: 2px;
+  background: rgb(255 255 255 / 0.9);
+}
+.face-thumb[data-face='placard'] {
+  background: var(--placard, #faf8f5);
+}
+.face-thumb[data-face='placard'] .face-thumb-a {
+  top: 6px;
+  left: 4px;
+  width: 14px;
+  height: 1px;
+  background: repeating-linear-gradient(90deg, rgb(110 106 98 / 0.8) 0 1px, transparent 1px 2px);
+}
+.face-thumb[data-face='placard'] .face-thumb-b {
+  top: 11px;
+  left: 4px;
+  width: 17px;
+  height: 2.5px;
+  border-radius: 2px;
+  background: var(--placard-ink, #262626);
+  opacity: 0.75;
+  transform: skewX(-14deg);
+}
+.face-thumb[data-face='placard'] .face-thumb-c {
+  top: 18px;
+  right: 4px;
+  left: 4px;
+  height: 9px;
+  border-top: 1px solid var(--placard-line, #e6e3dd);
+  background:
+    linear-gradient(rgb(110 106 98 / 0.45), rgb(110 106 98 / 0.45)) 0 3px / 100% 1px no-repeat,
+    linear-gradient(rgb(110 106 98 / 0.45), rgb(110 106 98 / 0.45)) 0 6px / 70% 1px no-repeat;
+}
+.face-thumb[data-face='editorial'] .face-thumb-a {
+  top: 1px;
+  left: 3px;
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: 17px;
+  line-height: 1;
+}
+.face-thumb[data-face='editorial'] .face-thumb-a::before {
+  content: '\201C';
+}
+.face-thumb[data-face='editorial'] .face-thumb-b {
+  top: 14px;
+  right: 4px;
+  left: 4px;
+  height: 10px;
+  background:
+    linear-gradient(currentColor, currentColor) 0 0 / 100% 2px no-repeat,
+    linear-gradient(currentColor, currentColor) 0 4px / 100% 2px no-repeat,
+    linear-gradient(currentColor, currentColor) 0 8px / 60% 2px no-repeat;
+  color: color-mix(in srgb, var(--ink) 60%, transparent);
+}
+.face-thumb[data-face='editorial'] .face-thumb-c {
+  bottom: 4px;
+  left: 4px;
+  width: 9px;
+  height: 1px;
+  background: var(--muted);
+}
+.face-thumb[data-face='notepad'],
+.face-thumb[data-face='journal'] {
+  background:
+    repeating-linear-gradient(180deg, transparent 0 5px, var(--paper-rule, #ece6d3) 5px 6px) 0 9px /
+      100% 100% no-repeat,
+    var(--paper, #fbf8f1);
+}
+.face-thumb[data-face='notepad'] .face-thumb-a {
+  top: 4px;
+  left: 3px;
+  width: 11px;
+  height: 1px;
+  background: var(--paper-muted, #a39e86);
+}
+.face-thumb[data-face='journal'] .face-thumb-a {
+  inset: 0 0 auto;
+  height: 7px;
+  background: #f0e9dc;
+}
+.face-thumb[data-face='journal'] .face-thumb-b {
+  top: 7px;
+  bottom: 0;
+  left: 6px;
+  width: 1px;
+  background: rgb(214 112 132 / 0.55);
+}
+.face-thumb[data-face='sticky'] {
+  overflow: visible;
+  width: 26px;
+  height: 26px;
+  margin-top: 4px;
+  border-radius: 2px;
+  background: var(--sticky-lemon, #f7e27a);
+  transform: rotate(-3deg);
+}
+.face-choice:hover .face-thumb[data-face='sticky'] {
+  transform: rotate(-3deg) translateY(-1px);
+}
+.face-thumb[data-face='sticky'] .face-thumb-a {
+  top: -3px;
+  left: 9px;
+  width: 4px;
+  height: 8px;
+  border: 1px solid rgb(120 120 120 / 0.85);
+  border-radius: 2px;
+}
+.face-thumb[data-face='sticky'] .face-thumb-b {
+  top: 9px;
+  left: 4px;
+  width: 15px;
+  height: 7px;
+  background:
+    linear-gradient(rgb(27 27 20 / 0.6), rgb(27 27 20 / 0.6)) 0 0 / 100% 1.5px no-repeat,
+    linear-gradient(rgb(27 27 20 / 0.6), rgb(27 27 20 / 0.6)) 0 4px / 70% 1.5px no-repeat;
+  transform: skewX(-12deg);
+}
+.face-thumb[data-face='catalog'],
+.face-thumb[data-face='countdown'] {
+  background: var(--surface-2);
+}
+.face-thumb[data-face='catalog'] .face-thumb-a,
+.face-thumb[data-face='countdown'] .face-thumb-a {
+  top: 4px;
+  left: 7px;
+  width: 14px;
+  height: 14px;
+  border-radius: 40% 40% 30% 30%;
+  background: radial-gradient(circle at 35% 30%, #e3b36a, #9a6b2e);
+  box-shadow: 0 2px 2px -1px rgb(0 0 0 / 0.3);
+}
+.face-thumb[data-face='catalog'] .face-thumb-b,
+.face-thumb[data-face='countdown'] .face-thumb-b {
+  top: 23px;
+  left: 4px;
+  width: 16px;
+  height: 1.5px;
+  background: var(--ink-line);
+}
+.face-thumb[data-face='catalog'] .face-thumb-c {
+  top: 28px;
+  left: 4px;
+  width: 8px;
+  height: 2.5px;
+  border-radius: 1px;
+  background: var(--ink);
+}
+.face-thumb[data-face='countdown'] .face-thumb-c {
+  top: 27px;
+  left: 4px;
+  width: 13px;
+  height: 5px;
+  border-radius: 999px;
+  background: var(--urge-day, #b7791f);
+}
+.face-thumb[data-face='ticket'] {
+  /* Two notches at the stub's line. */
+  -webkit-mask:
+    radial-gradient(circle 2.5px at 0 25px, transparent 98%, #000) left / 51% 100% no-repeat,
+    radial-gradient(circle 2.5px at 100% 25px, transparent 98%, #000) right / 51% 100% no-repeat;
+  mask:
+    radial-gradient(circle 2.5px at 0 25px, transparent 98%, #000) left / 51% 100% no-repeat,
+    radial-gradient(circle 2.5px at 100% 25px, transparent 98%, #000) right / 51% 100% no-repeat;
+}
+.face-thumb[data-face='ticket'] .face-thumb-a {
+  inset: 0 0 auto;
+  height: 22px;
+  background: var(--pic);
+}
+.face-thumb[data-face='ticket'] .face-thumb-b {
+  top: 25px;
+  right: 3px;
+  left: 3px;
+  height: 0;
+  border-top: 1px dashed rgb(0 0 0 / 0.28);
+}
+.face-thumb[data-face='ticket'] .face-thumb-c {
+  top: 29px;
+  left: 4px;
+  width: 12px;
+  height: 2px;
+  background: repeating-linear-gradient(90deg, var(--ink-line) 0 2px, transparent 2px 3px);
+}
+:root[data-theme='dark'] .face-thumb {
+  --ink-line: rgb(236 235 232 / 0.55);
+  box-shadow:
+    0 0 0 0.5px rgb(255 255 255 / 0.1),
+    0 1px 2px rgb(0 0 0 / 0.4);
+}
+:root[data-theme='dark'] .face-thumb[data-face='polaroid'],
+:root[data-theme='dark'] .face-thumb[data-face='slow_polaroid'],
+:root[data-theme='dark'] .face-thumb[data-face='postcard'],
+:root[data-theme='dark'] .face-thumb[data-face='sticky'] {
+  --ink-line: rgb(40 38 32 / 0.55);
+}
+
+/* Captions: a picture and how its words sit on it. */
+.caption-art {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  width: 30px;
+  height: 24px;
+  border-radius: 5px;
+  background: linear-gradient(160deg, #9cc3e6 0%, #bdd3c4 52%, #e6c79b 100%);
+  box-shadow: 0 0 0 0.5px rgb(0 0 0 / 0.12);
+}
+.caption-art > i {
+  position: absolute;
+  display: block;
+}
+.caption-art[data-caption='auto'] > i {
+  right: 3px;
+  bottom: 3px;
+  left: 3px;
+  height: 6px;
+  border: 1px dashed rgb(255 255 255 / 0.9);
+  border-radius: 3px;
+}
+.caption-art[data-caption='plain'] {
+  background:
+    linear-gradient(160deg, #9cc3e6 0%, #bdd3c4 52%, #e6c79b 100%) 0 0 / 100% 15px no-repeat,
+    var(--surface);
+}
+.caption-art[data-caption='plain'] > i {
+  bottom: 4px;
+  left: 3px;
+  width: 16px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--ink);
+  opacity: 0.6;
+}
+.caption-art[data-caption='glass'] > i {
+  right: 2px;
+  bottom: 2px;
+  left: 2px;
+  height: 8px;
+  border-radius: 3px;
+  background: rgb(18 18 20 / 0.34);
+  box-shadow: inset 0 0 0 0.5px rgb(255 255 255 / 0.4);
+}
+.caption-art[data-caption='placard'] > i {
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 10px;
+  background:
+    linear-gradient(rgb(38 38 38 / 0.55), rgb(38 38 38 / 0.55)) 3px 3px / 14px 1.5px no-repeat,
+    linear-gradient(rgb(38 38 38 / 0.3), rgb(38 38 38 / 0.3)) 3px 6.5px / 9px 1px no-repeat,
+    var(--placard, #faf8f5);
+}
+.caption-art[data-caption='sticky'] > i {
+  right: 3px;
+  bottom: 2px;
+  width: 11px;
+  height: 11px;
+  border-radius: 1px;
+  background: var(--sticky-lemon, #f7e27a);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.25);
+  transform: rotate(6deg);
+}
+
+/* Spacing: three cards that sit closer or wider apart. */
+.spacing-art {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--gap, 3px);
+  height: 22px;
+}
+.spacing-art > i {
+  display: block;
+  width: 7px;
+  height: 18px;
+  border-radius: 2px;
+  background: color-mix(in srgb, currentColor 32%, transparent);
+  transition: margin var(--dur, 200ms) var(--ease-out);
+}
+
+/* Five captions share a row: a long name wraps to a second line instead of being cut. */
+.look-caption-choices .style-choice-label {
+  line-height: 1.15;
+  text-align: center;
+  text-wrap: balance;
+  white-space: normal;
+}

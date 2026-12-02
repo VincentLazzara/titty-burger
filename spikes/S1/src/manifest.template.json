@@ -1,0 +1,19 @@
+{
+  "manifest_version": 3,
+  "name": "Saver S1 spike",
+  "version": "0.0.1",
+  "description": "Spike S1: Supabase PKCE sign-in with identity.launchWebAuthFlow. Not shipped.",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "REPLACED_BY_BUILD",
+      "strict_min_version": "140.0",
+      "data_collection_permissions": {
+        "required": ["authenticationInfo", "personallyIdentifyingInfo"]
+      }
+    }
+  },
+  "permissions": ["identity", "storage"],
+  "host_permissions": [],
+  "background": { "scripts": ["background.js"] },
+  "action": { "default_title": "S1 spike" }
+}

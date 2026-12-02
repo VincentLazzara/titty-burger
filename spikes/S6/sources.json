@@ -1,0 +1,402 @@
+[
+  {
+    "id": "furn-01-leather-chair",
+    "category": "furniture",
+    "background": "studio",
+    "title": "File:Leather chair MET 85D ACF133R5.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File%3ALeather_chair_MET_85D_ACF133R5.jpg",
+    "licence": "CC0",
+    "author": "",
+    "credit": "This file was donated to Wikimedia Commons as part of a project by the Metropolitan Museum of Art. See the Image and Data Resources Open Access Policy",
+    "original_px": [
+      2911,
+      3721
+    ],
+    "original_sha1": "d2fe16eea0d8f1365bed577391a89c0589feaf0f",
+    "fetched": "thumbnail 1920px",
+    "benchmark_px": [
+      1252,
+      1600
+    ]
+  },
+  {
+    "id": "furn-02-easy-chair",
+    "category": "furniture",
+    "background": "gallery",
+    "title": "File:Easy chair, probably Boston, Massachusetts, 1750-1790, mahogany, maple, pine, replacement wool upholstery- Dallas Museum of Art - DSC04896.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File%3AEasy_chair%2C_probably_Boston%2C_Massachusetts%2C_1750-1790%2C_mahogany%2C_maple%2C_pine%2C_replacement_wool_upholstery-_Dallas_Museum_of_Art_-_DSC04896.jpg",
+    "licence": "Public domain",
+    "author": "Daderot",
+    "credit": "Own work",
+    "original_px": [
+      3628,
+      5172
+    ],
+    "original_sha1": "5d185e358950cf42b58d044ae8310c9084c0525c",
+    "fetched": "thumbnail 1920px",
+    "benchmark_px": [
+      1122,
+      1600
+    ]
+  },
+  {
+    "id": "furn-03-coffee-table",
+    "category": "furniture",
+    "background": "carpet",
+    "title": "File:Shabby chic coffee table.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File%3AShabby_chic_coffee_table.jpg",
+    "licence": "CC0",
+    "author": "Slothedit",
+    "credit": "https://www.planete-cocoon.com/bois-recycle-vintage-681",
+    "original_px": [
+      2041,
+      1021
+    ],
+    "original_sha1": "606ce7d85efe805187b232c6de3f1360467be5c3",
+    "fetched": "thumbnail 1920px",
+    "benchmark_px": [
+      1600,
+      800
+    ]
+  },
+  {
+    "id": "furn-04-side-chair",
+    "category": "furniture",
+    "background": "studio",
+    "title": "File:Side Chair MET 178348.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File%3ASide_Chair_MET_178348.jpg",
+    "licence": "CC0",
+    "author": "",
+    "credit": "This file was donated to Wikimedia Commons as part of a project by the Metropolitan Museum of Art. See the Image and Data Resources Open Access Policy",
+    "original_px": [
+      1727,
+      2323
+    ],
+    "original_sha1": "618a95064d55a0a71cabee5ee01a8c429204a912",
+    "fetched": "original",
+    "benchmark_px": [
+      1189,
+      1600
+    ]
+  },
+  {
+    "id": "shoe-01-puma-suede",
+    "category": "shoes",
+    "background": "table",
+    "title": "File:Puma Suede.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File%3APuma_Suede.jpg",
+    "licence": "CC0",
+    "author": "LeDroider",
+    "credit": "Own work",
+    "original_px": [
+      3432,
+      1932
+    ],
+    "original_sha1": "d8decb20cba6ec6db9a2d8f0c6a5799555fa618a",
+    "fetched": "thumbnail 1920px",
+    "benchmark_px": [
+      1600,
+      901
+    ]
+  },
+  {
+    "id": "shoe-02-adidas-sl72",
+    "category": "shoes",
+    "background": "reflective table",
+    "title": "File:Adidas SL 72 OG.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File%3AAdidas_SL_72_OG.jpg",
+    "licence": "CC0",
+    "author": "LeDroider",
+    "credit": "Own work",
+    "original_px": [
+      3846,
+      2636
+    ],
+    "original_sha1": "01aad3587d3edbf29f130753923c364a5b8b08ae",
+    "fetched": "thumbnail 1920px",
+    "benchmark_px": [
+      1600,
+      1097
+    ]
+  },
+  {
+    "id": "shoe-03-white-boots",
+    "category": "shoes",
+    "background": "vignette",
+    "title": "File:Boots-WhiteLeather-6cmHeel.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File%3ABoots-WhiteLeather-6cmHeel.jpg",
+    "licence": "Public domain",
+    "author": "SoHome Jacaranda Lilau",
+    "credit": "Own work",
+    "original_px": [
+      1200,
+      1600
+    ],
+    "original_sha1": "eca46b83d6af6681ae32047c22b4cd78681b2772",
+    "fetched": "original",
+    "benchmark_px": [
+      1200,
+      1600
+    ]
+  },
+  {
+    "id": "cloth-01-mink-jacket",
+    "category": "clothing",
+    "background": "plain",
+    "title": "File:Demibuff Nerzjacke mit Kragen aus Fischermarder (1).jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File%3ADemibuff_Nerzjacke_mit_Kragen_aus_Fischermarder_%281%29.jpg",
+    "licence": "CC0",
+    "author": "Kürschner (talk) 11:01, 8 December 2023 (UTC)",
+    "credit": "Self-photographed",
+    "original_px": [
+      987,
+      1451
+    ],
+    "original_sha1": "1daf2835932b741bf5ef0acb3767adcfb2d41bb9",
+    "fetched": "original",
+    "benchmark_px": [
+      987,
+      1451
+    ]
+  },
+  {
+    "id": "cloth-02-silk-jacket",
+    "category": "clothing",
+    "background": "gallery",
+    "title": "File:Chinese embroidered silk lady's jacket and pleated skirt, c. 1900, East-West Center.JPG",
+    "page_url": "https://commons.wikimedia.org/wiki/File%3AChinese_embroidered_silk_lady%27s_jacket_and_pleated_skirt%2C_c._1900%2C_East-West_Center.JPG",
+    "licence": "Public domain",
+    "author": "Haa900",
+    "credit": "Own work",
+    "original_px": [
+      1295,
+      2460
+    ],
+    "original_sha1": "b894403da365ccf551a5fb1d272aa215b8d910ab",
+    "fetched": "original",
+    "benchmark_px": [
+      842,
+      1600
+    ]
+  },
+  {
+    "id": "cloth-03-fox-jacket",
+    "category": "clothing",
+    "background": "dark",
+    "title": "File:Blue fox jacket, taped (front side).jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File%3ABlue_fox_jacket%2C_taped_%28front_side%29.jpg",
+    "licence": "CC0",
+    "author": "Kürschner (talk) 08:13, 20 July 2023 (UTC)",
+    "credit": "Self-photographed",
+    "original_px": [
+      992,
+      1316
+    ],
+    "original_sha1": "1f604c59b5f7fae4f919d95150ea5fd28dbd0d9f",
+    "fetched": "original",
+    "benchmark_px": [
+      992,
+      1316
+    ]
+  },
+  {
+    "id": "small-01-silver-teapot",
+    "category": "small objects",
+    "background": "studio",
+    "title": "File:Teapot MET DP164196.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File%3ATeapot_MET_DP164196.jpg",
+    "licence": "CC0",
+    "author": "Creator:Peter Van Dyck",
+    "credit": "This file was donated to Wikimedia Commons as part of a project by the Metropolitan Museum of Art. See the Image and Data Resources Open Access Policy",
+    "original_px": [
+      2000,
+      1500
+    ],
+    "original_sha1": "1748c9d0642506a399d700cb5c9c7c8ccceb867e",
+    "fetched": "thumbnail 1920px",
+    "benchmark_px": [
+      1600,
+      1200
+    ]
+  },
+  {
+    "id": "small-02-painted-teapot",
+    "category": "small objects",
+    "background": "studio",
+    "title": "File:Teapot 2010 G1.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File%3ATeapot_2010_G1.jpg",
+    "licence": "Public domain",
+    "author": "George Chernilevsky",
+    "credit": "Own work",
+    "original_px": [
+      3300,
+      2200
+    ],
+    "original_sha1": "0cd910c56ee8a90a5434e7da37c27667b8ea00a1",
+    "fetched": "thumbnail 1920px",
+    "benchmark_px": [
+      1600,
+      1067
+    ]
+  },
+  {
+    "id": "small-03-watch",
+    "category": "small objects",
+    "background": "plain",
+    "title": "File:Mondaine Classic A669.30008.16SBO watch.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File%3AMondaine_Classic_A669.30008.16SBO_watch.jpg",
+    "licence": "CC0",
+    "author": "DimiTalen",
+    "credit": "Own work",
+    "original_px": [
+      3249,
+      3254
+    ],
+    "original_sha1": "b77a600934054c4d69b29a8566cda22cd2b7a096",
+    "fetched": "thumbnail 1920px",
+    "benchmark_px": [
+      1598,
+      1600
+    ]
+  },
+  {
+    "id": "small-04-duck-mug",
+    "category": "small objects",
+    "background": "plain",
+    "title": "File:Entenbecher.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File%3AEntenbecher.jpg",
+    "licence": "CC0",
+    "author": "Tetzemann",
+    "credit": "Own work",
+    "original_px": [
+      3668,
+      4139
+    ],
+    "original_sha1": "3c12a028113e76439035e7d6f11471a3b660a6af",
+    "fetched": "thumbnail 1920px",
+    "benchmark_px": [
+      1418,
+      1600
+    ]
+  },
+  {
+    "id": "small-05-vase",
+    "category": "small objects",
+    "background": "studio",
+    "title": "File:Vase MET L.2009.22.233 (cropped).jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File%3AVase_MET_L.2009.22.233_%28cropped%29.jpg",
+    "licence": "CC0",
+    "author": "Saturday Evening Girls",
+    "credit": "This file was donated to Wikimedia Commons as part of a project by the Metropolitan Museum of Art. See the Image and Data Resources Open Access Policy",
+    "original_px": [
+      2357,
+      2784
+    ],
+    "original_sha1": "51b67ffe2d092dd481b08060fd7c0118ab4291d6",
+    "fetched": "thumbnail 1920px",
+    "benchmark_px": [
+      1354,
+      1600
+    ]
+  },
+  {
+    "id": "clutter-01-nike-hightops",
+    "category": "cluttered",
+    "background": "wood floor",
+    "title": "File:Nike Terminator.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File%3ANike_Terminator.jpg",
+    "licence": "CC0",
+    "author": "LeDroider",
+    "credit": "Own work",
+    "original_px": [
+      3024,
+      3154
+    ],
+    "original_sha1": "96317bd302f01692fe3a4de6cc8c416f77b3ad1d",
+    "fetched": "thumbnail 1920px",
+    "benchmark_px": [
+      1534,
+      1600
+    ]
+  },
+  {
+    "id": "clutter-02-sneakers-rug",
+    "category": "cluttered",
+    "background": "rug and room",
+    "title": "File:Panam Bota Meztli.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File%3APanam_Bota_Meztli.jpg",
+    "licence": "CC0",
+    "author": "LeDroider",
+    "credit": "Own work",
+    "original_px": [
+      1440,
+      1078
+    ],
+    "original_sha1": "ab990304ec028b453dce98e187f0b5e6d47c669b",
+    "fetched": "original",
+    "benchmark_px": [
+      1440,
+      1078
+    ]
+  },
+  {
+    "id": "clutter-03-red-chair",
+    "category": "cluttered",
+    "background": "crowded room",
+    "title": "File:HK Ikea furniture wooden chairs seats August 2024 002.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File%3AHK_Ikea_furniture_wooden_chairs_seats_August_2024_002.jpg",
+    "licence": "CC0",
+    "author": "WuodeaJier Boa",
+    "credit": "Own work",
+    "original_px": [
+      1152,
+      2048
+    ],
+    "original_sha1": "aefa2cfc9c5f6683a5cf957881b79fef05a20e33",
+    "fetched": "original",
+    "benchmark_px": [
+      900,
+      1600
+    ]
+  },
+  {
+    "id": "clutter-04-market-bag",
+    "category": "cluttered",
+    "background": "market stall",
+    "title": "File:Counterfeit Christian Dior purse - August 2026 - Sarah Stierch 01.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File%3ACounterfeit_Christian_Dior_purse_-_August_2026_-_Sarah_Stierch_01.jpg",
+    "licence": "CC0",
+    "author": "Missvain",
+    "credit": "Own work",
+    "original_px": [
+      4284,
+      3843
+    ],
+    "original_sha1": "1453dffbe987844e27bc8d9e2a8c066499e1a840",
+    "fetched": "thumbnail 1920px",
+    "benchmark_px": [
+      1600,
+      1435
+    ]
+  },
+  {
+    "id": "clutter-05-library-lamp",
+    "category": "cluttered",
+    "background": "furnished room",
+    "title": "File:Table lamp in The Library, Nymans House 2026-07-31.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File%3ATable_lamp_in_The_Library%2C_Nymans_House_2026-07-31.jpg",
+    "licence": "CC0",
+    "author": "Andy Li",
+    "credit": "Own work",
+    "original_px": [
+      6144,
+      8160
+    ],
+    "original_sha1": "20fd664e33032db44126c822edfaeb7fb727f729",
+    "fetched": "thumbnail 1920px",
+    "benchmark_px": [
+      1205,
+      1600
+    ]
+  }
+]

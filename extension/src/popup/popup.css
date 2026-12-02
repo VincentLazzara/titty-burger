@@ -1,0 +1,406 @@
+/* The toolbar popup, in the web library's look (web/src/styles.css tokens): the quick note first,
+   on the note sheet of the item view (warm paper, faint 28 px rules, serif text), then the saved
+   bookmark's line, then Recent saves. The extension ships no web fonts, so the interface is
+   system-ui and the sheet a system serif. */
+:root {
+  --bg: #ffffff;
+  --surface-2: #f6f7f8;
+  --ink: #17191c;
+  --muted: #676d76;
+  --line: #e1e4e8;
+  --accent: #ec5b2a;
+  /* A deeper step of the accent under white text, so the button label keeps AA contrast. */
+  --accent-fill: #c8451a;
+  --accent-ink: #ffffff;
+  --danger: #b3261e;
+  --paper: #fbf8f1;
+  --paper-ink: #3d3a31;
+  --paper-rule: #ece6d3;
+  --paper-muted: #6f6955;
+  --paper-ring: color-mix(in oklab, #ece6d3 45%, #3d3a31);
+  --radius: 8px;
+  --font-ui: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-serif: 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif;
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #1d1f22;
+    --surface-2: #26292d;
+    --ink: #ecebe8;
+    --muted: #9aa0a7;
+    --line: #2e3135;
+    --accent: #f2683a;
+    --accent-fill: #f2683a;
+    --accent-ink: #160b06;
+    --danger: #ff8a80;
+    --paper: #26241f;
+    --paper-ink: #e9e4d6;
+    --paper-rule: #34312a;
+    --paper-muted: #a29d8b;
+    --paper-ring: color-mix(in oklab, #34312a 70%, #e9e4d6);
+  }
+}
+body {
+  width: 22rem;
+  margin: 0;
+  padding: 12px;
+  box-sizing: border-box;
+  background: var(--bg);
+  color: var(--ink);
+  font: 13.5px/1.45 var(--font-ui);
+}
+button,
+select,
+input[type='text'] {
+  font: inherit;
+  color: inherit;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--bg);
+  padding: 4px 10px;
+  min-height: 30px;
+  box-sizing: border-box;
+}
+button {
+  cursor: pointer;
+}
+button:hover:not(:disabled) {
+  background: var(--surface-2);
+}
+button:disabled {
+  cursor: default;
+  opacity: 0.5;
+}
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+button.quiet {
+  border-color: transparent;
+  background: transparent;
+  color: var(--muted);
+  padding: 2px 6px;
+  min-height: 26px;
+}
+button.quiet:hover:not(:disabled) {
+  background: var(--surface-2);
+  color: var(--ink);
+}
+.notice {
+  margin: 0 0 10px;
+}
+.help {
+  color: var(--muted);
+}
+
+/* -- The quick note ------------------------------------------------------------------------- */
+.quick-note > *,
+.bookmark > * {
+  margin-top: 0;
+}
+.quick-note {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.sheet {
+  position: relative;
+  border-radius: 14px;
+  background: var(--paper);
+  box-shadow:
+    inset 0 0 0 1px color-mix(in srgb, var(--paper-ring) 60%, transparent),
+    0 1px 2px rgb(60 50 30 / 0.08),
+    0 14px 28px -20px rgb(60 50 30 / 0.35);
+  transition: box-shadow 200ms;
+}
+.sheet:focus-within {
+  box-shadow:
+    inset 0 0 0 1px color-mix(in srgb, var(--accent) 60%, transparent),
+    0 1px 2px rgb(60 50 30 / 0.08),
+    0 14px 28px -20px rgb(60 50 30 / 0.35);
+}
+.sheet-label {
+  margin: 0;
+  padding: 10px 16px 4px;
+  font:
+    600 11px/16px ui-monospace,
+    SFMono-Regular,
+    Menlo,
+    monospace;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--paper-muted);
+}
+#quick-note-editor {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  min-height: calc(4 * 28px + 6px);
+  max-height: calc(9 * 28px + 6px);
+  margin: 0;
+  padding: 0 16px 6px;
+  border: 0;
+  border-radius: 0 0 14px 14px;
+  resize: vertical;
+  outline: none;
+  color: var(--paper-ink);
+  font: 16.5px/28px var(--font-serif);
+  /* A rule under each 28 px line; the rules scroll with the text. */
+  background: repeating-linear-gradient(transparent 0 27px, var(--paper-rule) 27px 28px) local;
+}
+#quick-note-editor::placeholder {
+  color: var(--paper-muted);
+}
+.quick-note .attach {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 4px;
+}
+.quick-note .attach input {
+  margin: 0;
+  accent-color: var(--accent);
+}
+.quick-note .page {
+  color: var(--muted);
+  font-size: 12.5px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  padding-inline-start: 22px;
+  margin-top: -4px;
+}
+.quick-note .actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.quick-note .status {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  color: var(--muted);
+  font-size: 12.5px;
+  line-height: 1.35;
+}
+.quick-note .status.error {
+  color: var(--danger);
+}
+button.primary {
+  flex: none;
+  margin-inline-start: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border-color: transparent;
+  background: var(--accent-fill);
+  color: var(--accent-ink);
+  font-weight: 600;
+  padding: 4px 8px 4px 12px;
+}
+button.primary:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--accent-fill) 88%, var(--ink));
+}
+button.primary kbd {
+  font: 500 11.5px/1 var(--font-ui);
+  padding: 3px 5px;
+  border-radius: 5px;
+  background: color-mix(in srgb, var(--accent-ink) 18%, transparent);
+}
+
+/* -- The saved bookmark: its line, its controls folded under "More" --------------------------
+   The status and the buttons on one row, the status giving way (an ellipsis) to a long collection
+   name; the page title on the row under them, the whole width (about 40 characters at the popup's
+   22rem: the status and two buttons leave a title on their row too few); an error on its own line
+   under the controls. */
+.bookmark {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+}
+.bookmark-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 6px;
+  min-width: 0;
+}
+#bookmark-status {
+  flex: 0 1 auto;
+  min-width: 0;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.saved-title {
+  order: 1;
+  flex: 1 0 100%;
+  min-width: 0;
+  color: var(--muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.bookmark-line button {
+  flex: none;
+}
+#bookmark-more {
+  margin-inline-start: auto;
+}
+button.more {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+}
+.chevron {
+  width: 14px;
+  height: 14px;
+  transition: transform 160ms;
+}
+button.more[hidden] {
+  display: none;
+}
+button.more[aria-expanded='true'] .chevron {
+  transform: rotate(180deg);
+}
+.bookmark-error {
+  margin: 4px 0 0;
+  color: var(--danger);
+  font-size: 12.5px;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+.bookmark-error[hidden] {
+  display: none;
+}
+/* The bookmark's own note, read-only: what the quick note is added after. */
+.bookmark-note > span {
+  display: block;
+  color: var(--muted);
+  font-size: 12.5px;
+  margin-bottom: 2px;
+}
+#bookmark-note {
+  margin: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  overflow: hidden;
+  line-height: 1.4;
+}
+.bookmark-note[hidden] {
+  display: none;
+}
+.bookmark .bookmark-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 8px;
+}
+.bookmark-actions[hidden] {
+  display: none;
+}
+.bookmark-actions label > span {
+  display: block;
+  color: var(--muted);
+  font-size: 12.5px;
+  margin-bottom: 2px;
+}
+#bookmark-collection {
+  width: 100%;
+}
+#bookmark-tag {
+  flex: 1;
+  min-width: 0;
+}
+#bookmark-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin: 0;
+}
+#bookmark-tags:empty {
+  display: none;
+}
+#bookmark-tags li {
+  padding: 0 8px;
+  border-radius: 1em;
+  background: var(--surface-2);
+  font-size: 12.5px;
+}
+#reading-status {
+  margin: 0;
+  font-size: 12.5px;
+}
+
+/* -- Recent saves -------------------------------------------------------------------------- */
+header {
+  justify-content: space-between;
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+}
+h1 {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+#recent {
+  margin: 4px 0 0;
+}
+#recent li {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr);
+  gap: 10px;
+  align-items: center;
+  padding: 6px 0;
+}
+#recent li + li {
+  border-top: 1px solid var(--line);
+}
+#recent img,
+#recent .placeholder {
+  width: 40px;
+  height: 40px;
+  object-fit: cover;
+  border-radius: 6px;
+  background: var(--surface-2);
+}
+#recent li > div:last-child {
+  min-width: 0;
+}
+/* At most two lines, broken between words, then an ellipsis. */
+#recent .title {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+  overflow-wrap: break-word;
+  font-weight: 600;
+  line-height: 1.3;
+}
+#recent .meta {
+  color: var(--muted);
+  font-size: 12px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+#recent-empty {
+  margin: 6px 0 0;
+}
+@media (prefers-reduced-motion: reduce) {
+  .sheet,
+  .chevron {
+    transition: none;
+  }
+}

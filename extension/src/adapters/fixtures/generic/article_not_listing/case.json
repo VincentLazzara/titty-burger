@@ -1,0 +1,21 @@
+{
+  "description": "A blog post saved with Save item: a product with title, page image and site name; the $30 in the text is not a price.",
+  "url": "https://notes.example/2026/season-cast-iron",
+  "time_zone": "America/Chicago",
+  "expected": {
+    "site": "generic",
+    "kind": "product",
+    "url": "https://notes.example/2026/season-cast-iron",
+    "listing_id": null,
+    "title": "How to Season Cast Iron",
+    "images": ["https://notes.example/images/seasoning-hero.jpg"],
+    "price": null,
+    "shop": "Kitchen Notes",
+    "condition": null,
+    "variant": null,
+    "category": null,
+    "auction": null,
+    "missing": ["listing_id", "price", "condition", "variant", "category"],
+    "source": "adapter:generic"
+  }
+}

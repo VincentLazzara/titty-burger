@@ -1,0 +1,33 @@
+{
+  "id": "ai_title_user_edit_wins",
+  "covers": ["TEST-22", "SYS-03"],
+  "drivers": ["python", "typescript"],
+  "description": "WP-10.38, ADR-0019: an image saved on the Mac with a hash file name gets an AI title from a title job (server-written item_attributes.ai_*). It reaches the web by delta pull; the web's Undo (user_overrides.ai_title = false, the user's own map key) and the Mac's later title edit both sync without touching the AI fields, and items.title is only ever what a device wrote.",
+  "users": ["A"],
+  "devices": [{ "name": "mac1", "user": "A", "platform": "mac" }, { "name": "web1", "user": "A", "platform": "web" }],
+  "steps": [
+    { "device": "mac1", "do": "create", "entity": "items", "ref": "item1", "fields": { "type": "image", "title": "caf2421abbea00f89e0eba367fd0caf2421abbea00f89e0eba367fd0caf24210.jpg" } },
+    { "device": "mac1", "do": "attach_asset", "item": "item1", "ref": "orig1", "role": "original", "content": "ink poem original", "cover": true },
+    { "device": "mac1", "do": "attach_asset", "item": "item1", "ref": "thumb1", "role": "thumbnail", "content": "ink poem thumbnail" },
+    { "device": "mac1", "do": "sync" },
+    { "device": "mac1", "do": "upload" },
+    { "do": "run_cron", "name": "enqueue_ai_titles", "at": "+1m" },
+    { "do": "worker", "queue": "title", "action": "claim", "result": { "claimed": 1 } },
+    { "do": "worker", "queue": "title", "action": "complete", "item": "item1", "result": { "status": "done" } },
+    { "device": "web1", "do": "sync" },
+    { "do": "check", "expect": [{ "device": "web1", "entity": "item_attributes", "ref": "item1", "fields": { "ai_title": "Scenario Name", "ai_basis": "caf2421abbea00f89e0eba367fd0caf2421abbea00f89e0eba367fd0caf24210.jpg", "ai_model": "scenario", "ai_named_at": { "$not_null": true } } }] },
+    { "device": "mac1", "do": "sync" },
+    { "device": "web1", "do": "update", "entity": "item_attributes", "ref": "item1", "fields": { "user_overrides": { "ai_title": false } } },
+    { "device": "web1", "do": "sync" },
+    { "device": "mac1", "do": "sync" },
+    { "device": "mac1", "do": "update", "entity": "items", "ref": "item1", "fields": { "title": "Ink poem from Grandma" } },
+    { "device": "mac1", "do": "sync" },
+    { "device": "web1", "do": "sync" }
+  ],
+  "expect": [
+    { "device": "*", "entity": "item_attributes", "ref": "item1", "fields": { "ai_title": "Scenario Name", "ai_facts": { "details": ["Signed"] }, "ai_basis": "caf2421abbea00f89e0eba367fd0caf2421abbea00f89e0eba367fd0caf24210.jpg", "user_overrides": { "ai_title": false }, "attributes": null } },
+    { "device": "*", "entity": "items", "ref": "item1", "fields": { "title": "Ink poem from Grandma" } },
+    { "device": "*", "full_resyncs": 1 },
+    { "device": "*", "outbox_empty": true, "needs_attention": 0 }
+  ]
+}

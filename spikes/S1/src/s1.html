@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>S1 spike</title>
+    <style>
+      body { font: 14px/1.4 system-ui, sans-serif; margin: 1.5rem; max-width: 60rem; }
+      button { margin: 0 0.5rem 0.5rem 0; padding: 0.4rem 0.8rem; }
+      pre { background: #f4f4f4; padding: 0.75rem; overflow: auto; white-space: pre-wrap; }
+      #log { max-height: 24rem; }
+    </style>
+  </head>
+  <body>
+    <h1>S1: Firefox Google sign-in</h1>
+    <div>
+      <button id="info">Show redirect URL</button>
+      <button id="signin">Sign in with Google</button>
+      <button id="session">Show session</button>
+      <button id="refresh">Refresh now</button>
+      <button id="signout">Sign out</button>
+      <button id="clear">Clear log</button>
+    </div>
+    <h2>Last result</h2>
+    <pre id="result">-</pre>
+    <h2>Log (newest last; kept in storage.local)</h2>
+    <pre id="log">-</pre>
+    <script src="s1.js"></script>
+  </body>
+</html>

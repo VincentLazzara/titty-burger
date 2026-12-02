@@ -1,0 +1,68 @@
+{
+  "id": "note_markdown_mac",
+  "covers": ["TEST-41", "TEST-18", "SYS-03", "LIB-17"],
+  "description": "WP-10.25 (ADR-0017, R-31, R-32): a notebook note made in the web library is Markdown the Mac edits as source. The web device writes a note with a heading, to-dos, a picture and a sketch reference, and attaches the picture (role note_image, bucket originals) and the sketch's PNG and strokes (roles sketch and sketch_data, bucket derived; each attach names its role and type in 'fields'). The Mac edits another line, the way NoteTextView does, and both edits arrive with the reference lines byte for byte. Then both edit different lines offline: both versions are kept, and Combine on the web keeps both edits. The reference ids are text the devices carry unchanged; the asset rows are checked by role and bucket.",
+  "users": ["A"],
+  "devices": [{ "name": "web1", "user": "A", "platform": "web" }, { "name": "mac1", "user": "A", "platform": "mac" }],
+  "steps": [
+    { "device": "web1", "do": "create", "entity": "items", "ref": "garden", "fields": { "type": "note", "title": "Garden plan" } },
+    { "device": "web1", "do": "attach_asset", "item": "garden", "ref": "photo", "role": "original", "content": "a photo of the beds", "fields": { "role": "note_image" } },
+    { "device": "web1", "do": "attach_asset", "item": "garden", "ref": "sketch_png", "role": "thumbnail", "content": "a 2x png of the sketch", "fields": { "role": "sketch", "mime": "image/png", "acquisition": "page_local" } },
+    { "device": "web1", "do": "attach_asset", "item": "garden", "ref": "sketch_json", "role": "thumbnail", "content": "{\"v\":1,\"width\":640,\"height\":320,\"strokes\":[]}", "fields": { "role": "sketch_data", "mime": "application/json", "acquisition": "page_local" } },
+    { "device": "web1", "do": "edit_note", "item": "garden", "ref": "rev_web", "body": "# Garden plan\n\n- [ ] buy seeds\n- [x] dig beds\n\n![Photo](saver-asset:0190f0a0-1c2d-7e3f-8a4b-5c6d7e8f9a01)\n\n![Sketch](saver-asset:0190f0a0-1c2d-7e3f-8a4b-5c6d7e8f9a02 \"saver-sketch:0190f0a0-1c2d-7e3f-8a4b-5c6d7e8f9a03\")\n\nwater on Sundays" },
+    { "device": "web1", "do": "sync" },
+    { "device": "web1", "do": "upload" },
+    { "device": "mac1", "do": "sync" },
+    {
+      "do": "check",
+      "expect": [
+        { "device": "mac1", "entity": "items", "ref": "garden", "fields": { "type": "note", "captured_by": "web", "body_md": "# Garden plan\n\n- [ ] buy seeds\n- [x] dig beds\n\n![Photo](saver-asset:0190f0a0-1c2d-7e3f-8a4b-5c6d7e8f9a01)\n\n![Sketch](saver-asset:0190f0a0-1c2d-7e3f-8a4b-5c6d7e8f9a02 \"saver-sketch:0190f0a0-1c2d-7e3f-8a4b-5c6d7e8f9a03\")\n\nwater on Sundays" } },
+        { "device": "mac1", "entity": "assets", "ref": "photo", "fields": { "role": "note_image", "bucket": "originals", "state": "uploaded" } },
+        { "device": "mac1", "entity": "assets", "ref": "sketch_png", "fields": { "role": "sketch", "bucket": "derived", "mime": "image/png", "state": "uploaded" } },
+        { "device": "mac1", "entity": "assets", "ref": "sketch_json", "fields": { "role": "sketch_data", "bucket": "derived", "mime": "application/json", "state": "uploaded" } },
+        { "server_row": true, "ref": "photo", "asset_state": "uploaded" },
+        { "server_row": true, "ref": "sketch_png", "asset_state": "uploaded" },
+        { "server_row": true, "ref": "sketch_json", "asset_state": "uploaded" }
+      ]
+    },
+    { "device": "mac1", "do": "edit_note", "item": "garden", "ref": "rev_mac", "body": "# Garden plan\n\n- [ ] buy seeds\n- [x] dig beds\n\n![Photo](saver-asset:0190f0a0-1c2d-7e3f-8a4b-5c6d7e8f9a01)\n\n![Sketch](saver-asset:0190f0a0-1c2d-7e3f-8a4b-5c6d7e8f9a02 \"saver-sketch:0190f0a0-1c2d-7e3f-8a4b-5c6d7e8f9a03\")\n\nwater on Sundays\nand Wednesdays" },
+    { "device": "mac1", "do": "sync" },
+    { "device": "web1", "do": "sync" },
+    {
+      "do": "check",
+      "expect": [
+        { "device": "*", "item": "garden", "leaves": 1, "leaf_bodies": ["# Garden plan\n\n- [ ] buy seeds\n- [x] dig beds\n\n![Photo](saver-asset:0190f0a0-1c2d-7e3f-8a4b-5c6d7e8f9a01)\n\n![Sketch](saver-asset:0190f0a0-1c2d-7e3f-8a4b-5c6d7e8f9a02 \"saver-sketch:0190f0a0-1c2d-7e3f-8a4b-5c6d7e8f9a03\")\n\nwater on Sundays\nand Wednesdays"], "conflict": false },
+        { "device": "*", "entity": "note_revisions", "ref": "rev_mac", "fields": { "parent_rev_id": { "$ref": "rev_web" } } }
+      ]
+    },
+    { "device": "web1", "do": "offline" },
+    { "device": "mac1", "do": "offline" },
+    { "device": "web1", "do": "edit_note", "item": "garden", "ref": "rev_web2", "body": "# Garden plan\n\n- [x] buy seeds\n- [x] dig beds\n\n![Photo](saver-asset:0190f0a0-1c2d-7e3f-8a4b-5c6d7e8f9a01)\n\n![Sketch](saver-asset:0190f0a0-1c2d-7e3f-8a4b-5c6d7e8f9a02 \"saver-sketch:0190f0a0-1c2d-7e3f-8a4b-5c6d7e8f9a03\")\n\nwater on Sundays\nand Wednesdays" },
+    { "device": "mac1", "do": "edit_note", "item": "garden", "ref": "rev_mac2", "body": "# Garden plan\n\n- [ ] buy seeds\n- [x] dig beds\n\n![Photo](saver-asset:0190f0a0-1c2d-7e3f-8a4b-5c6d7e8f9a01)\n\n![Sketch](saver-asset:0190f0a0-1c2d-7e3f-8a4b-5c6d7e8f9a02 \"saver-sketch:0190f0a0-1c2d-7e3f-8a4b-5c6d7e8f9a03\")\n\nwater on Sundays\nand Wednesdays, early" },
+    { "device": "web1", "do": "online" },
+    { "device": "mac1", "do": "online" },
+    { "device": "web1", "do": "sync" },
+    { "device": "mac1", "do": "sync" },
+    { "device": "web1", "do": "sync" },
+    {
+      "do": "check",
+      "expect": [
+        { "device": "*", "item": "garden", "leaves": 2, "conflict": true, "leaf_bodies": [
+          "# Garden plan\n\n- [ ] buy seeds\n- [x] dig beds\n\n![Photo](saver-asset:0190f0a0-1c2d-7e3f-8a4b-5c6d7e8f9a01)\n\n![Sketch](saver-asset:0190f0a0-1c2d-7e3f-8a4b-5c6d7e8f9a02 \"saver-sketch:0190f0a0-1c2d-7e3f-8a4b-5c6d7e8f9a03\")\n\nwater on Sundays\nand Wednesdays, early",
+          "# Garden plan\n\n- [x] buy seeds\n- [x] dig beds\n\n![Photo](saver-asset:0190f0a0-1c2d-7e3f-8a4b-5c6d7e8f9a01)\n\n![Sketch](saver-asset:0190f0a0-1c2d-7e3f-8a4b-5c6d7e8f9a02 \"saver-sketch:0190f0a0-1c2d-7e3f-8a4b-5c6d7e8f9a03\")\n\nwater on Sundays\nand Wednesdays"
+        ] },
+        { "server_row": true, "entity": "items", "ref": "garden", "fields": { "conflict": true } }
+      ]
+    },
+    { "device": "web1", "do": "resolve_conflict", "item": "garden", "ref": "rev_both", "combine": "# Garden plan\n\n- [x] buy seeds\n- [x] dig beds\n\n![Photo](saver-asset:0190f0a0-1c2d-7e3f-8a4b-5c6d7e8f9a01)\n\n![Sketch](saver-asset:0190f0a0-1c2d-7e3f-8a4b-5c6d7e8f9a02 \"saver-sketch:0190f0a0-1c2d-7e3f-8a4b-5c6d7e8f9a03\")\n\nwater on Sundays\nand Wednesdays, early" },
+    { "device": "web1", "do": "sync" },
+    { "device": "mac1", "do": "sync" }
+  ],
+  "expect": [
+    { "device": "*", "item": "garden", "leaves": 1, "conflict": false, "leaf_bodies": ["# Garden plan\n\n- [x] buy seeds\n- [x] dig beds\n\n![Photo](saver-asset:0190f0a0-1c2d-7e3f-8a4b-5c6d7e8f9a01)\n\n![Sketch](saver-asset:0190f0a0-1c2d-7e3f-8a4b-5c6d7e8f9a02 \"saver-sketch:0190f0a0-1c2d-7e3f-8a4b-5c6d7e8f9a03\")\n\nwater on Sundays\nand Wednesdays, early"] },
+    { "device": "*", "entity": "items", "ref": "garden", "fields": { "body_md": "# Garden plan\n\n- [x] buy seeds\n- [x] dig beds\n\n![Photo](saver-asset:0190f0a0-1c2d-7e3f-8a4b-5c6d7e8f9a01)\n\n![Sketch](saver-asset:0190f0a0-1c2d-7e3f-8a4b-5c6d7e8f9a02 \"saver-sketch:0190f0a0-1c2d-7e3f-8a4b-5c6d7e8f9a03\")\n\nwater on Sundays\nand Wednesdays, early" } },
+    { "device": "*", "entity": "assets", "where": { "item_id": { "$ref": "garden" } }, "count": 3 },
+    { "server_row": true, "entity": "items", "ref": "garden", "fields": { "conflict": false, "body_md": "# Garden plan\n\n- [x] buy seeds\n- [x] dig beds\n\n![Photo](saver-asset:0190f0a0-1c2d-7e3f-8a4b-5c6d7e8f9a01)\n\n![Sketch](saver-asset:0190f0a0-1c2d-7e3f-8a4b-5c6d7e8f9a02 \"saver-sketch:0190f0a0-1c2d-7e3f-8a4b-5c6d7e8f9a03\")\n\nwater on Sundays\nand Wednesdays, early" } },
+    { "device": "*", "outbox_empty": true, "needs_attention": 0 }
+  ]
+}

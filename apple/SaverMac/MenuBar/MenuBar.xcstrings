@@ -1,0 +1,14 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "A shortcut does not work. Open Shortcuts…" : {},
+    "Open Library" : {},
+    "Quit Saver" : {},
+    "Recent saves" : {},
+    "Saver" : {},
+    "Shortcuts" : {},
+    "Shortcuts…" : {},
+    "Sign in to see this item" : {}
+  },
+  "version" : "1.0"
+}

@@ -1,0 +1,59 @@
+{
+  "description": "Recorded 2026-10-12, rendered DOM. Open timed lot with a day left: the page shows only \"1 Day 1 Hour\", too coarse for an end time, so ends_at is unknown.",
+  "url": "https://www.proxibid.com/estate-personal-property/clothing-shoes-accessories/closet-full-of-old-luggage-and-Fans/lotInformation/103142762",
+  "time_zone": "America/New_York",
+  "mode": "page",
+  "now": "2026-10-12T21:16:55.683Z",
+  "response_at": null,
+  "expected": {
+    "site": "proxibid",
+    "kind": "auction",
+    "url": "https://www.proxibid.com/estate-personal-property/clothing-shoes-accessories/closet-full-of-old-luggage-and-Fans/lotInformation/103142762",
+    "listing_id": "103142762",
+    "title": "closet, full of old luggage and Fans",
+    "images": [
+      "https://images.proxibid.com/AuctionImages/794/301460/FullSize/134-1.jpg",
+      "https://images.proxibid.com/AuctionImages/794/301460/FullSize/134-2.jpg"
+    ],
+    "price": null,
+    "shop": null,
+    "condition": null,
+    "variant": null,
+    "category": null,
+    "auction": {
+      "kind": "timed",
+      "house": "Kiko Auctioneers",
+      "auction_title": "Lawn Mower, Jukeboxes, Furniture, Etc 26135 - Tina",
+      "lot_number": "134",
+      "starts_at": null,
+      "ends_at": null,
+      "tz_assumed": false,
+      "current_bid": {
+        "amount": 1.25,
+        "currency": "USD"
+      },
+      "starting_bid": null,
+      "bid_count": null,
+      "estimate_low": null,
+      "estimate_high": null,
+      "buyers_premium_pct": 15,
+      "pickup_location": "7569 Market Ave. N., Canton, OH 44721",
+      "status": "open",
+      "parent_url": null
+    },
+    "source": "adapter:proxibid",
+    "missing": [
+      "price",
+      "shop",
+      "condition",
+      "variant",
+      "category",
+      "auction.starts_at",
+      "auction.ends_at",
+      "auction.starting_bid",
+      "auction.bid_count",
+      "auction.estimate_low",
+      "auction.estimate_high"
+    ]
+  }
+}

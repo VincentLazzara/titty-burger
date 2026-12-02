@@ -1,0 +1,28 @@
+{
+  "id": "plan_assistant_edit",
+  "covers": ["SHOP-12"],
+  "description": "WP-7.1: a lot in the priority list. mac1 puts it in tier B with a max bid; the assistant (assistant_apply, server versions) moves it to tier S. Both devices show S, set_by assistant, and the max bid that the assistant did not touch. mac2 then sets it back to B; that later edit wins everywhere.",
+  "users": ["A"],
+  "devices": [{ "name": "mac1", "user": "A", "platform": "mac" }, { "name": "mac2", "user": "A", "platform": "mac" }],
+  "steps": [
+    { "device": "mac1", "do": "create", "entity": "auctions", "ref": "auc1", "fields": { "site": "hibid", "url": "https://laughlin.hibid.com/catalog/701234", "site_auction_id": "701234" } },
+    { "device": "mac1", "do": "create", "entity": "auction_lots", "ref": "lot1", "fields": { "auction_id": { "$ref": "auc1" }, "lot_number": "12", "title": "Brass floor lamp" } },
+    { "device": "mac1", "do": "create", "entity": "plan_entries", "ref": "entry1", "fields": { "target_kind": "lot", "lot_id": { "$ref": "lot1" }, "tier": "B", "sort_key": "a0", "max_bid": 60, "currency": "USD", "set_by": "user" } },
+    { "device": "mac1", "do": "sync" },
+    { "device": "mac2", "do": "sync" },
+    { "do": "assistant", "user": "A", "entity": "plan_entries", "ref": "entry1", "fields": { "tier": "S", "note": "Rare finish" } },
+    { "device": "mac1", "do": "sync" },
+    { "device": "mac2", "do": "sync" },
+    { "do": "check", "expect": [
+      { "device": "*", "entity": "plan_entries", "ref": "entry1", "fields": { "tier": "S", "set_by": "assistant", "max_bid": 60, "note": "Rare finish" } }
+    ] },
+    { "device": "mac2", "do": "update", "entity": "plan_entries", "ref": "entry1", "fields": { "tier": "B", "set_by": "user" } },
+    { "device": "mac2", "do": "sync" },
+    { "device": "mac1", "do": "sync" }
+  ],
+  "expect": [
+    { "device": "*", "entity": "plan_entries", "ref": "entry1", "fields": { "tier": "B", "set_by": "user", "max_bid": 60 } },
+    { "server_row": true, "entity": "plan_entries", "ref": "entry1", "fields": { "tier": "B", "set_by": "user" } },
+    { "device": "*", "outbox_empty": true, "needs_attention": 0 }
+  ]
+}

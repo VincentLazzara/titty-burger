@@ -1,0 +1,333 @@
+[
+  {
+    "file": "web_capture.spec.ts",
+    "kind": "DragEvent",
+    "count": 3,
+    "why": "Files and links dropped on the window come from another app (Finder, a browser tab), which WebDriver can't drag from, and headless Firefox never finishes a native drop: dragstart, dragenter and dragover fire, drop never does (audit dnd.json A, C). Native drop not run; vitest:capture_drop covers the drop handler."
+  },
+  {
+    "file": "web_video.spec.ts",
+    "kind": "DragEvent",
+    "count": 1,
+    "why": "An mp4 dropped from Finder comes from another app, which WebDriver can't drag from, and headless Firefox never finishes a native drop (audit dnd.json A, C). Native drop not run."
+  },
+  {
+    "file": "web_nested_sidebar.spec.ts",
+    "kind": "DragEvent",
+    "count": 5,
+    "why": "Sidebar rows are native HTML5 drag sources and targets: a real pointer starts the drag session in headless Firefox but drop and dragend never fire (audit dnd.json A, C). Native drop not run."
+  },
+  {
+    "file": "web_folders.spec.ts",
+    "kind": "DragEvent",
+    "count": 3,
+    "why": "Folders take native HTML5 drops: a real pointer starts the drag session in headless Firefox but drop never fires (audit dnd.json A, C). Native drop not run."
+  },
+  {
+    "file": "web_stacks.spec.ts",
+    "kind": "DragEvent",
+    "count": 2,
+    "why": "A card dropped on a card makes a stack through a native HTML5 drop: headless Firefox never fires it (audit dnd.json A, C). Native drop not run."
+  },
+  {
+    "file": "web_app_shell.spec.ts",
+    "kind": "Event('focus')",
+    "count": 1,
+    "why": "A synthetic window focus makes the app pull. Debt, not a blind spot: another tab brought to the front and then this one (page.bringToFront()) fires blur, visibilitychange and focus in headless Firefox (round 2 probe).",
+    "debt": "Open a second tab, bringToFront() it, then bringToFront() this page."
+  },
+  {
+    "file": "web_collection_page.spec.ts",
+    "kind": "Event('focus')",
+    "count": 1,
+    "why": "A synthetic window focus makes the app pull. Debt, not a blind spot: another tab brought to the front and then this one (page.bringToFront()) fires blur, visibilitychange and focus in headless Firefox (round 2 probe).",
+    "debt": "Open a second tab, bringToFront() it, then bringToFront() this page."
+  },
+  {
+    "file": "web_page_cards_tab.spec.ts",
+    "kind": "MouseEvent",
+    "count": 1,
+    "why": "A synthetic dblclick renames the Cards tab. Debt, not a blind spot: a real double click works (e2e:web_journeys renames it so).",
+    "debt": "press(page, tab, { count: 2 }) from harness.ts."
+  },
+  {
+    "file": "web_page_cards_tab.spec.ts",
+    "kind": "PointerEvent",
+    "count": 1,
+    "why": "A synthetic pointerdown opens a Radix menu. Debt, not a blind spot: a real click opens it (harness press() or click(), e2e:web_harness).",
+    "debt": "press(page, trigger) from harness.ts."
+  },
+  {
+    "file": "web_video.spec.ts",
+    "kind": "MouseEvent",
+    "count": 2,
+    "why": "Synthetic dblclicks open the overlay. Debt, not a blind spot: a real double click works (harness openCard, e2e:web_harness).",
+    "debt": "press(page, card, { count: 2 }) or openCard() from harness.ts."
+  },
+  {
+    "file": "web_featured_links.spec.ts",
+    "kind": "MouseEvent",
+    "count": 1,
+    "why": "A synthetic contextmenu opens a card's menu. Debt, not a blind spot: a real right-click works (e2e:web_harness, e2e:web_journeys).",
+    "debt": "press(page, card, { button: 'right' }) from harness.ts."
+  },
+  {
+    "file": "web_read_later.spec.ts",
+    "kind": "MouseEvent",
+    "count": 1,
+    "why": "A synthetic contextmenu opens a card's menu. Debt, not a blind spot: a real right-click works (e2e:web_harness, e2e:web_journeys).",
+    "debt": "press(page, card, { button: 'right' }) from harness.ts."
+  },
+  {
+    "file": "web_pages.spec.ts",
+    "kind": "MouseEvent",
+    "count": 3,
+    "why": "Synthetic mousedown, mouseup and click press a card, with modifiers. Debt, not a blind spot: a real click with keys held works.",
+    "debt": "keyboard.down(key), press(page, card), keyboard.up(key)."
+  },
+  {
+    "file": "web_pages.spec.ts",
+    "kind": "PointerEvent",
+    "count": 3,
+    "why": "Synthetic pointerdowns open the sort menu (Radix opens on pointerdown). Debt, not a blind spot: a real click opens it (e2e:web_harness).",
+    "debt": "press(page, trigger) from harness.ts."
+  },
+  {
+    "file": "web_stacks.spec.ts",
+    "kind": "MouseEvent",
+    "count": 3,
+    "why": "Synthetic mousedown, mouseup and click press a card with modifiers. Debt, not a blind spot: a real click with keys held works.",
+    "debt": "keyboard.down(key), press(page, card), keyboard.up(key)."
+  },
+  {
+    "file": "web_effects.spec.ts",
+    "kind": "PointerEvent",
+    "count": 1,
+    "why": "A synthetic pointerdown opens a Radix menu. Debt, not a blind spot: a real click opens it (e2e:web_harness).",
+    "debt": "press(page, trigger) from harness.ts."
+  },
+  {
+    "file": "web_versions.spec.ts",
+    "kind": "PointerEvent",
+    "count": 1,
+    "why": "A synthetic pointerdown opens a Radix menu. Debt, not a blind spot: a real click opens it (e2e:web_harness).",
+    "debt": "press(page, trigger) from harness.ts."
+  },
+  {
+    "file": "web_display.spec.ts",
+    "kind": "KeyboardEvent",
+    "count": 1,
+    "why": "A synthetic keydown of + sizes the grid. Debt, not a blind spot: a real key press works once a card has the focus (a real click on it).",
+    "debt": "press(page, card), then page.keyboard.press('+')."
+  },
+  {
+    "file": "web_auctions.spec.ts",
+    "kind": "el.click()",
+    "count": 2,
+    "why": "HTMLElement.click() in the page: an untrusted click with no pointerdown, no pointer path and no focus change (round 2's review of the harness's click(), which was one). It presses a lot's bid tier by its label and the Ended section's header.",
+    "debt": "press(page, { selector: 'button', text: label }) inside the lot's row; press() on the section header."
+  },
+  {
+    "file": "web_auctions.spec.ts",
+    "kind": "el.focus()",
+    "count": 1,
+    "why": "focus() puts the caret in the lot's Max bid field to type a bid, with no press or Tab.",
+    "debt": "press() on the Max bid field, then type."
+  },
+  {
+    "file": "web_board_tools.spec.ts",
+    "kind": "el.click()",
+    "count": 1,
+    "why": "HTMLElement.click() in the page: an untrusted click with no pointerdown, no pointer path and no focus change (round 2's review of the harness's click(), which was one). It closes the inspector by its visible Close button.",
+    "debt": "press() on the visible Close button (aimAt skips hidden ones)."
+  },
+  {
+    "file": "web_collection_icons.spec.ts",
+    "kind": "el.click()",
+    "count": 2,
+    "why": "HTMLElement.click() in the page: an untrusted click with no pointerdown, no pointer path and no focus change (round 2's review of the harness's click(), which was one). It picks the first colour combo and a row of the rail's flyout.",
+    "debt": "press() on '[data-combos] button'; press() on the flyout's menuitem (a stepped path, as Radix needs)."
+  },
+  {
+    "file": "web_display.spec.ts",
+    "kind": "el.click()",
+    "count": 2,
+    "why": "HTMLElement.click() in the page: an untrusted click with no pointerdown, no pointer path and no focus change (round 2's review of the harness's click(), which was one). It picks a layout tile and the Random sort in the Display panel.",
+    "debt": "press() on '[data-layout-tile=…]' and on '[data-sort=\"random\"]', as web_living_cards does."
+  },
+  {
+    "file": "web_featured_links.spec.ts",
+    "kind": "el.click()",
+    "count": 1,
+    "why": "HTMLElement.click() in the page: an untrusted click with no pointerdown, no pointer path and no focus change (round 2's review of the harness's click(), which was one). It picks Move to Trash in a card's context menu.",
+    "debt": "press() on the menuitem: a stepped path, as a Radix menu needs."
+  },
+  {
+    "file": "web_folders.spec.ts",
+    "kind": "el.click()",
+    "count": 3,
+    "why": "HTMLElement.click() in the page: an untrusted click with no pointerdown, no pointer path and no focus change (round 2's review of the harness's click(), which was one). It picks the Folders look in Customize and opens a folder's chip and its link.",
+    "debt": "press() on each."
+  },
+  {
+    "file": "web_folders.spec.ts",
+    "kind": "el.blur()",
+    "count": 3,
+    "why": "blur() drops the focus in the page before Escape and before checking that no folder is lifted by focus, with no click elsewhere.",
+    "debt": "A real click on an empty spot of the page, then check document.activeElement."
+  },
+  {
+    "file": "web_home.spec.ts",
+    "kind": "el.click()",
+    "count": 3,
+    "why": "HTMLElement.click() in the page: an untrusted click with no pointerdown, no pointer path and no focus change (round 2's review of the harness's click(), which was one). It picks the feed bar's Everything and Not in a collection radios and the sidebar's Home link.",
+    "debt": "press() on the radio by its text and on 'nav a[aria-label=\"Saver, go Home\"]'."
+  },
+  {
+    "file": "web_nested_page.spec.ts",
+    "kind": "el.click()",
+    "count": 2,
+    "why": "HTMLElement.click() in the page: an untrusted click with no pointerdown, no pointer path and no focus change (round 2's review of the harness's click(), which was one). It flips the read-down switch in Customize, on and off.",
+    "debt": "press() on '[data-read-down-switch] [role=\"switch\"]'."
+  },
+  {
+    "file": "web_nested_sidebar.spec.ts",
+    "kind": "el.click()",
+    "count": 1,
+    "why": "HTMLElement.click() in the page: an untrusted click with no pointerdown, no pointer path and no focus change (round 2's review of the harness's click(), which was one). It opens All collections from the Collections section's head.",
+    "debt": "press() on '[data-section=\"collections\"] .sb-section-head'."
+  },
+  {
+    "file": "web_pages.spec.ts",
+    "kind": "el.click()",
+    "count": 1,
+    "why": "HTMLElement.click() in the page: an untrusted click with no pointerdown, no pointer path and no focus change (round 2's review of the harness's click(), which was one). It follows a collection's link on Home.",
+    "debt": "press() on 'main a[href=\"#/c/<id>\"]'."
+  },
+  {
+    "file": "web_polish.spec.ts",
+    "kind": "el.blur()",
+    "count": 1,
+    "why": "blur() drops the focus in the page so Escape comes from the page, not the inspector panel, with no click elsewhere.",
+    "debt": "A real click on an empty spot of the page outside the panel."
+  },
+  {
+    "file": "web_read_later.spec.ts",
+    "kind": "el.click()",
+    "count": 1,
+    "why": "HTMLElement.click() in the page: an untrusted click with no pointerdown, no pointer path and no focus change (round 2's review of the harness's click(), which was one). It picks the Read side of Read later's switch.",
+    "debt": "click(page, 'Read', '[role=\"radio\"]') if its text is exactly Read, or press() on it."
+  },
+  {
+    "file": "web_stack_cover.spec.ts",
+    "kind": "el.focus()",
+    "count": 1,
+    "why": "focus() puts the focus on a stack member before ⌥← / ⌥→; the key press, the gesture under test, is real.",
+    "debt": "press() on the member (or Tab to it), then the keys."
+  },
+  {
+    "file": "web_stacks.spec.ts",
+    "kind": "el.click()",
+    "count": 7,
+    "why": "HTMLElement.click() in the page: an untrusted click with no pointerdown, no pointer path and no focus change (round 2's review of the harness's click(), which was one). It opens a stack from its card (3), and presses Unstack, Clear the selection, the Layout button and a layout tile.",
+    "debt": "press() on the stack's card and on each button; openCard-style aim on the card."
+  },
+  {
+    "file": "web_stacks.spec.ts",
+    "kind": "el.focus()",
+    "count": 1,
+    "why": "focus() puts the focus on the sheet's first member before the reorder keys; the keys are real.",
+    "debt": "press() on the member (or Tab to it), then the keys."
+  },
+  {
+    "file": "web_title_style.spec.ts",
+    "kind": "el.focus()",
+    "count": 1,
+    "why": "focus() and select() put the caret in the title's textbox to rename it, with no press.",
+    "debt": "press() on the title, then ⌘A, then type."
+  },
+  {
+    "file": "web_versions.spec.ts",
+    "kind": "el.click()",
+    "count": 1,
+    "why": "HTMLElement.click() in the page: an untrusted click with no pointerdown, no pointer path and no focus change (round 2's review of the harness's click(), which was one). It picks a version in the version strip by its label.",
+    "debt": "press() on the version's button."
+  },
+  {
+    "file": "web_page_cards_tab.spec.ts",
+    "kind": "page.focus()",
+    "count": 1,
+    "why": "Puppeteer's page.focus(selector) runs el.focus() in the page: the focus gets there with no press and no Tab (round 2's second review). Debt, not a blind spot. It puts the focus on the selected tab before the arrow keys.",
+    "debt": "press(page, '[role=\"tab\"][aria-selected=\"true\"]') from harness.ts (the tab is already selected), then the keys."
+  },
+  {
+    "file": "web_page_cards_tab.spec.ts",
+    "kind": "page.type()",
+    "count": 1,
+    "why": "Puppeteer's page.type(selector, text) runs el.focus() in the page before it types: the keys are real, the focus is not (round 2's second review). Debt, not a blind spot. The tab's name field already has the focus after the rename opens.",
+    "debt": "page.keyboard.type('Pins'): the field has the focus."
+  },
+  {
+    "file": "web_report.spec.ts",
+    "kind": "page.focus()",
+    "count": 1,
+    "why": "Puppeteer's page.focus(selector) runs el.focus() in the page: the focus gets there with no press and no Tab (round 2's second review). Debt, not a blind spot. It focuses the sidebar's quick-note field before the ⌥⇧B gesture under test.",
+    "debt": "press(page, '[data-quick-note]') from harness.ts."
+  },
+  {
+    "file": "web_capture.spec.ts",
+    "kind": "page.type()",
+    "count": 1,
+    "why": "Puppeteer's page.type(selector, text) runs el.focus() in the page before it types: the keys are real, the focus is not (round 2's second review). Debt, not a blind spot. The quick-note field of the open capture bar.",
+    "debt": "press(page, '[data-quick-note]') from harness.ts, then page.keyboard.type()."
+  },
+  {
+    "file": "web_collection_icons.spec.ts",
+    "kind": "page.type()",
+    "count": 1,
+    "why": "Puppeteer's page.type(selector, text) runs el.focus() in the page before it types: the keys are real, the focus is not (round 2's second review). Debt, not a blind spot. The icon picker's search field.",
+    "debt": "press(page, '[role=\"dialog\"] input[data-icon-search]') from harness.ts, then page.keyboard.type()."
+  },
+  {
+    "file": "web_collection_icons.spec.ts",
+    "kind": "page.focus()",
+    "count": 2,
+    "why": "Puppeteer's page.focus(selector) runs el.focus() in the page: the focus gets there with no press and no Tab (round 2's second review). Debt, not a blind spot. It puts the focus on a rail tile before the arrow keys; a click on the tile opens the icon picker instead.",
+    "debt": "Tab presses from the rail's first stop to the tile (the keyboard path a person takes)."
+  },
+  {
+    "file": "web_library.spec.ts",
+    "kind": "page.type()",
+    "count": 1,
+    "why": "Puppeteer's page.type(selector, text) runs el.focus() in the page before it types: the keys are real, the focus is not (round 2's second review). Debt, not a blind spot. The sidebar search field, which a real click just focused.",
+    "debt": "page.keyboard.type('azulejo'): the click before it put the focus there."
+  },
+  {
+    "file": "web_organize.spec.ts",
+    "kind": "page.type()",
+    "count": 1,
+    "why": "Puppeteer's page.type(selector, text) runs el.focus() in the page before it types: the keys are real, the focus is not (round 2's second review). Debt, not a blind spot. The tag field that the \"+ Tag\" chip opens.",
+    "debt": "press(page, 'input[placeholder=\"Add a tag\"]') from harness.ts, or page.keyboard.type() if the chip focuses it."
+  },
+  {
+    "file": "web_signup_gate.spec.ts",
+    "kind": "page.focus()",
+    "count": 1,
+    "why": "Puppeteer's page.focus(selector) runs el.focus() in the page: the focus gets there with no press and no Tab (round 2's second review). Debt, not a blind spot. The gate's answer field, before each answer is typed.",
+    "debt": "press(page, 'input[aria-label=\"Your answer\"]') from harness.ts."
+  },
+  {
+    "file": "web_stacks.spec.ts",
+    "kind": "page.type()",
+    "count": 1,
+    "why": "Puppeteer's page.type(selector, text) runs el.focus() in the page before it types: the keys are real, the focus is not (round 2's second review). Debt, not a blind spot. The stack's name field, which a real click just focused.",
+    "debt": "page.keyboard.type('Reds'): the click before it put the focus there."
+  },
+  {
+    "file": "web_stacks.spec.ts",
+    "kind": "page.focus()",
+    "count": 1,
+    "why": "Puppeteer's page.focus(selector) runs el.focus() in the page: the focus gets there with no press and no Tab (round 2's second review). Debt, not a blind spot. It puts the focus on a stack member before Enter opens it.",
+    "debt": "Tab presses into the sheet to the member, or press(page, member) if a click there should open it."
+  }
+]

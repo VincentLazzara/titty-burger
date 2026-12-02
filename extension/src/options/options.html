@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title data-i18n="optionsTitle"></title>
+    <link rel="stylesheet" href="../ui/ui.css" />
+    <script type="module" src="./options.ts"></script>
+  </head>
+  <body>
+    <main>
+      <h1 data-i18n="optionsTitle"></h1>
+
+      <section aria-labelledby="server-heading">
+        <h2 id="server-heading" data-i18n="serverHeading"></h2>
+        <p class="help" data-i18n="serverHelp"></p>
+        <form id="server-form">
+          <fieldset id="server-fields">
+            <div>
+              <label for="server-url" data-i18n="serverUrlLabel"></label>
+              <input id="server-url" type="url" autocomplete="off" spellcheck="false" />
+            </div>
+            <div>
+              <label for="server-key" data-i18n="serverKeyLabel"></label>
+              <input id="server-key" type="text" autocomplete="off" spellcheck="false" />
+            </div>
+            <div class="row">
+              <button id="server-save" type="submit" data-i18n="serverSave"></button>
+              <button id="server-default" type="button" data-i18n="serverDefault"></button>
+            </div>
+          </fieldset>
+        </form>
+        <p id="server-status" role="status"></p>
+        <p id="server-error" class="notice" role="alert" hidden></p>
+      </section>
+
+      <section aria-labelledby="account-heading">
+        <h2 id="account-heading" data-i18n="accountHeading"></h2>
+        <p id="account-status" role="status"></p>
+        <p id="account-notice" class="notice" role="alert" hidden></p>
+        <div id="signed-out" class="row" hidden>
+          <button id="sign-in-google" type="button" data-i18n="signInGoogle"></button>
+        </div>
+        <div id="password-sign-in"></div>
+        <div id="signed-in" class="row" hidden>
+          <button id="sync-now" type="button" data-i18n="syncNow"></button>
+          <button id="sign-out" type="button" data-i18n="signOut"></button>
+        </div>
+        <p id="sync-status" role="status"></p>
+        <div id="unassigned" class="notice" hidden>
+          <p id="unassigned-text"></p>
+          <div class="row">
+            <button id="unassigned-add" type="button" data-i18n="unassignedAdd"></button>
+            <button id="unassigned-later" type="button" data-i18n="unassignedLater"></button>
+          </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="settings-heading">
+        <h2 id="settings-heading" data-i18n="settingsHeading"></h2>
+        <p id="settings-sign-in" data-i18n="settingsSignInFirst" hidden></p>
+        <fieldset id="settings">
+          <div>
+            <label for="min-size" data-i18n="minSizeLabel"></label>
+            <input id="min-size" type="number" min="0" max="10000" step="10" />
+            <p class="help" data-i18n="minSizeHelp"></p>
+          </div>
+          <div>
+            <label for="default-collection" data-i18n="defaultCollectionLabel"></label>
+            <select id="default-collection"></select>
+          </div>
+          <div>
+            <div class="row">
+              <input id="refresh-enabled" type="checkbox" />
+              <label for="refresh-enabled" data-i18n="refreshLabel"></label>
+            </div>
+            <p class="help" data-i18n="refreshHelp"></p>
+          </div>
+          <div>
+            <div class="row">
+              <input id="page-screenshots" type="checkbox" />
+              <label for="page-screenshots" data-i18n="pageScreenshotsLabel"></label>
+            </div>
+            <p class="help" data-i18n="pageScreenshotsHelp"></p>
+          </div>
+          <div>
+            <div class="row">
+              <input id="drop-shelf" type="checkbox" />
+              <label for="drop-shelf" data-i18n="dropShelfLabel"></label>
+            </div>
+            <p class="help" data-i18n="dropShelfHelp"></p>
+            <p id="drop-shelf-access" class="help" role="status"></p>
+          </div>
+          <div>
+            <div class="row">
+              <input id="amazon-visits" type="checkbox" />
+              <label for="amazon-visits" data-i18n="amazonVisitsLabel"></label>
+            </div>
+            <p class="help" data-i18n="amazonVisitsHelp"></p>
+            <p id="amazon-visits-denied" class="notice" role="alert" hidden></p>
+          </div>
+          <div>
+            <h3 data-i18n="hoverHeading"></h3>
+            <p class="help" data-i18n="hoverHelp"></p>
+            <ul id="hover-sites" class="plain"></ul>
+            <form id="hover-add" class="row">
+              <label for="hover-site" data-i18n="hoverSiteLabel"></label>
+              <input id="hover-site" type="text" data-i18n-placeholder="hoverSitePlaceholder" />
+              <button type="submit" data-i18n="hoverAddSite"></button>
+            </form>
+            <p id="hover-error" role="alert" data-i18n="hoverBadSite" hidden></p>
+            <p id="hover-denied" class="notice" role="alert" hidden></p>
+          </div>
+        </fieldset>
+        <p id="settings-saved" role="status"></p>
+      </section>
+
+      <section aria-labelledby="permissions-heading">
+        <h2 id="permissions-heading" data-i18n="permissionsHeading"></h2>
+        <p id="permission-status" role="status"></p>
+        <p class="help" data-i18n="permissionWhy"></p>
+        <div class="row">
+          <button id="permission-grant" type="button" data-i18n="permissionGrant"></button>
+          <button id="permission-revoke" type="button" data-i18n="permissionRevoke"></button>
+        </div>
+        <p
+          id="permission-denied"
+          class="notice"
+          role="alert"
+          data-i18n="permissionDenied"
+          hidden
+        ></p>
+      </section>
+
+      <section aria-labelledby="diagnostics-heading">
+        <h2 id="diagnostics-heading" data-i18n="diagnosticsHeading"></h2>
+        <p class="help" data-i18n="diagnosticsHelp"></p>
+        <div class="row">
+          <button id="diagnostics-export" type="button" data-i18n="diagnosticsExport"></button>
+        </div>
+        <p id="diagnostics-status" role="status"></p>
+      </section>
+    </main>
+  </body>
+</html>

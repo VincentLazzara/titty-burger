@@ -1,0 +1,151 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://saver.invalid/schemas/listing-result.json",
+  "title": "ListingResult",
+  "description": "Output of every listing adapter (docs/dev-plan/05-listing-refresh.md). A value that the page does not give is null (images: empty array) and its path is in `missing`. `missing` lists exactly the paths of `missing.items.enum` whose value is null; a non-null value is never in `missing`. `auction.*` paths apply only when kind is auction. `auction.parent_url` and `auction.tz_assumed` are never in `missing`. Times are ISO 8601 with Z or an offset. `tz_assumed` is true when a reported time had no zone on the page and the parser used the host zone.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "site",
+    "kind",
+    "url",
+    "listing_id",
+    "title",
+    "images",
+    "price",
+    "shop",
+    "condition",
+    "variant",
+    "category",
+    "auction",
+    "missing",
+    "source"
+  ],
+  "properties": {
+    "site": { "enum": ["amazon", "hibid", "liveauctioneers", "proxibid", "bidsquare", "bidwrangler", "generic"] },
+    "kind": { "enum": ["product", "auction"] },
+    "url": { "$ref": "#/definitions/url" },
+    "listing_id": { "$ref": "#/definitions/text" },
+    "title": { "$ref": "#/definitions/text" },
+    "images": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": { "$ref": "#/definitions/url" }
+    },
+    "price": { "$ref": "#/definitions/money_or_null" },
+    "shop": { "$ref": "#/definitions/text" },
+    "condition": { "$ref": "#/definitions/text" },
+    "variant": { "$ref": "#/definitions/text" },
+    "category": { "$ref": "#/definitions/text" },
+    "auction": {
+      "oneOf": [{ "type": "null" }, { "$ref": "#/definitions/auction" }]
+    },
+    "missing": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "enum": [
+          "listing_id",
+          "title",
+          "images",
+          "price",
+          "price.currency",
+          "shop",
+          "condition",
+          "variant",
+          "category",
+          "auction.kind",
+          "auction.house",
+          "auction.auction_title",
+          "auction.lot_number",
+          "auction.starts_at",
+          "auction.ends_at",
+          "auction.current_bid",
+          "auction.current_bid.currency",
+          "auction.starting_bid",
+          "auction.starting_bid.currency",
+          "auction.bid_count",
+          "auction.estimate_low",
+          "auction.estimate_low.currency",
+          "auction.estimate_high",
+          "auction.estimate_high.currency",
+          "auction.buyers_premium_pct",
+          "auction.pickup_location",
+          "auction.status"
+        ]
+      }
+    },
+    "source": { "type": "string", "pattern": "^adapter:[a-z]+$" }
+  },
+  "if": { "properties": { "kind": { "const": "auction" } } },
+  "then": { "properties": { "auction": { "$ref": "#/definitions/auction" } } },
+  "else": {
+    "properties": {
+      "auction": { "type": "null" },
+      "missing": { "items": { "not": { "pattern": "^auction\\." } } }
+    }
+  },
+  "definitions": {
+    "url": { "type": "string", "pattern": "^https?://" },
+    "text": { "type": ["string", "null"], "minLength": 1 },
+    "instant": {
+      "type": ["string", "null"],
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}(:[0-9]{2}(\\.[0-9]+)?)?(Z|[+-][0-9]{2}:[0-9]{2})$"
+    },
+    "money": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["amount", "currency"],
+      "properties": {
+        "amount": { "type": "number", "minimum": 0 },
+        "currency": { "type": ["string", "null"], "pattern": "^[A-Z]{3}$" }
+      }
+    },
+    "money_or_null": {
+      "oneOf": [{ "type": "null" }, { "$ref": "#/definitions/money" }]
+    },
+    "auction": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "house",
+        "auction_title",
+        "lot_number",
+        "starts_at",
+        "ends_at",
+        "tz_assumed",
+        "current_bid",
+        "starting_bid",
+        "bid_count",
+        "estimate_low",
+        "estimate_high",
+        "buyers_premium_pct",
+        "pickup_location",
+        "status",
+        "parent_url"
+      ],
+      "properties": {
+        "kind": { "enum": ["timed", "live", null] },
+        "house": { "$ref": "#/definitions/text" },
+        "house_color": { "oneOf": [{ "type": "null" }, { "type": "string", "pattern": "^#[0-9a-f]{6}$" }] },
+        "auction_title": { "$ref": "#/definitions/text" },
+        "lot_number": { "$ref": "#/definitions/text" },
+        "starts_at": { "$ref": "#/definitions/instant" },
+        "ends_at": { "$ref": "#/definitions/instant" },
+        "tz_assumed": { "type": "boolean" },
+        "current_bid": { "$ref": "#/definitions/money_or_null" },
+        "starting_bid": { "$ref": "#/definitions/money_or_null" },
+        "bid_count": { "type": ["integer", "null"], "minimum": 0 },
+        "estimate_low": { "$ref": "#/definitions/money_or_null" },
+        "estimate_high": { "$ref": "#/definitions/money_or_null" },
+        "buyers_premium_pct": { "type": ["number", "null"], "minimum": 0, "maximum": 100 },
+        "pickup_location": { "$ref": "#/definitions/text" },
+        "status": { "enum": ["open", "closing", "closed", null] },
+        "parent_url": {
+          "oneOf": [{ "type": "null" }, { "$ref": "#/definitions/url" }]
+        }
+      }
+    }
+  }
+}

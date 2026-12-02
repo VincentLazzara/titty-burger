@@ -1,0 +1,86 @@
+{
+  "id": "stack_two_devices",
+  "covers": ["LIB-16", "SYS-03", "TEST-40"],
+  "description": "WP-10.24 (ADR-0016): stacks sync between browsers and leave the Mac's items alone. The first browser stacks the lamp and the chair as \"Lamps\". Offline, it adds the rug at the end and renames the stack, while the second browser moves the lamp after the chair and renames it later; after both sync, every browser and the server hold the same members, keys and the newer name. Two Firefox installs save images of one X post: each writes the post stack under its uuidv5 id (one ref here; vitest:post_stack checks the id), the second sending its image before the stack, and the server holds one stack with both images. A Mac pulls the stacks and the stacked items without error, tags the lamp, and every item keeps its stack_id. SaverCore stores neither stacks nor the two item fields, so the Swift driver checks those on the server only (schema.json, device expectations).",
+  "users": ["A"],
+  "devices": [
+    { "name": "web1", "user": "A", "platform": "web" },
+    { "name": "web2", "user": "A", "platform": "web" },
+    { "name": "fx1", "user": "A", "platform": "firefox" },
+    { "name": "fx2", "user": "A", "platform": "firefox" },
+    { "name": "mac", "user": "A", "platform": "mac" }
+  ],
+  "steps": [
+    { "device": "web1", "do": "create", "entity": "items", "ref": "lamp", "fields": { "type": "image", "title": "Lamp" } },
+    { "device": "web1", "do": "create", "entity": "items", "ref": "chair", "fields": { "type": "image", "title": "Chair" } },
+    { "device": "web1", "do": "create", "entity": "items", "ref": "rug", "fields": { "type": "image", "title": "Rug" } },
+    { "device": "web1", "do": "create", "entity": "stacks", "ref": "lamps", "fields": { "origin": "manual", "name": "Lamps" } },
+    { "device": "web1", "do": "update", "entity": "items", "ref": "lamp", "fields": { "stack_id": { "$ref": "lamps" }, "stack_key": "V" } },
+    { "device": "web1", "do": "update", "entity": "items", "ref": "chair", "fields": { "stack_id": { "$ref": "lamps" }, "stack_key": "k" } },
+    { "device": "web1", "do": "sync" },
+    { "device": "web2", "do": "sync" },
+    { "do": "check", "expect": [
+      { "device": "web2", "entity": "stacks", "ref": "lamps", "fields": { "origin": "manual", "name": "Lamps" } },
+      { "device": "web2", "entity": "items", "ref": "chair", "fields": { "stack_id": { "$ref": "lamps" }, "stack_key": "k" } },
+      { "server_row": true, "entity": "items", "where": { "stack_id": { "$ref": "lamps" } }, "count": 2 }
+    ] },
+    { "device": "web1", "do": "offline" },
+    { "device": "web2", "do": "offline" },
+    { "device": "web1", "do": "update", "entity": "items", "ref": "rug", "fields": { "stack_id": { "$ref": "lamps" }, "stack_key": "t" } },
+    { "device": "web1", "do": "update", "entity": "stacks", "ref": "lamps", "fields": { "name": "Lamps and rugs" } },
+    { "device": "web2", "do": "update", "entity": "items", "ref": "lamp", "fields": { "stack_key": "z" } },
+    { "device": "web2", "do": "update", "entity": "stacks", "ref": "lamps", "fields": { "name": "Living room" } },
+    { "device": "web1", "do": "online" },
+    { "device": "web1", "do": "sync" },
+    { "device": "web2", "do": "online" },
+    { "device": "web2", "do": "sync" },
+    { "device": "web1", "do": "sync" },
+    { "do": "check", "expect": [
+      { "device": ["web1", "web2"], "entity": "stacks", "ref": "lamps", "fields": { "name": "Living room" } },
+      { "device": ["web1", "web2"], "entity": "items", "ref": "lamp", "fields": { "stack_id": { "$ref": "lamps" }, "stack_key": "z" } },
+      { "device": ["web1", "web2"], "entity": "items", "ref": "chair", "fields": { "stack_id": { "$ref": "lamps" }, "stack_key": "k" } },
+      { "device": ["web1", "web2"], "entity": "items", "ref": "rug", "fields": { "stack_id": { "$ref": "lamps" }, "stack_key": "t" } },
+      { "server_row": true, "entity": "stacks", "ref": "lamps", "fields": { "name": "Living room" } },
+      { "server_row": true, "entity": "items", "where": { "stack_id": { "$ref": "lamps" } }, "count": 3 }
+    ] },
+    { "device": "fx1", "do": "create", "entity": "stacks", "ref": "post", "fields": { "origin": "post", "name": "@nasa", "source_url": "https://x.com/nasa/status/1850000000000000001" } },
+    { "device": "fx1", "do": "create", "entity": "items", "ref": "photo1", "fields": { "type": "image", "source_url": "https://x.com/nasa/status/1850000000000000001", "stack_id": { "$ref": "post" }, "stack_key": "V" } },
+    { "device": "fx2", "do": "create", "entity": "items", "ref": "photo2", "fields": { "type": "image", "source_url": "https://x.com/nasa/status/1850000000000000001", "stack_id": { "$ref": "post" }, "stack_key": "k" } },
+    { "device": "fx2", "do": "create", "entity": "stacks", "ref": "post", "fields": { "origin": "post", "name": "@nasa", "source_url": "https://x.com/nasa/status/1850000000000000001" } },
+    { "device": "fx2", "do": "sync" },
+    { "device": "fx1", "do": "sync" },
+    { "device": "fx2", "do": "sync" },
+    { "do": "check", "expect": [
+      { "server_row": true, "entity": "stacks", "where": { "source_url": "https://x.com/nasa/status/1850000000000000001" }, "count": 1 },
+      { "server_row": true, "entity": "items", "where": { "stack_id": { "$ref": "post" } }, "count": 2 },
+      { "device": ["fx1", "fx2"], "entity": "stacks", "ref": "post", "fields": { "origin": "post", "name": "@nasa" } },
+      { "device": ["fx1", "fx2"], "entity": "items", "ref": "photo1", "fields": { "stack_id": { "$ref": "post" } } },
+      { "device": ["fx1", "fx2"], "entity": "items", "ref": "photo2", "fields": { "stack_id": { "$ref": "post" } } }
+    ] },
+    { "device": "mac", "do": "sync" },
+    { "do": "check", "expect": [
+      { "device": "mac", "entity": "items", "where": {}, "count": 5 },
+      { "device": "mac", "outbox_empty": true, "needs_attention": 0 }
+    ] },
+    { "device": "mac", "do": "add_tag", "item": "lamp", "tag": "brass", "ref": "lamp_brass" },
+    { "device": "mac", "do": "update", "entity": "items", "ref": "chair", "fields": { "title": "Reading chair" } },
+    { "device": "mac", "do": "sync" },
+    { "device": "web1", "do": "sync" },
+    { "device": "web2", "do": "sync" },
+    { "device": "fx1", "do": "sync" },
+    { "device": "fx2", "do": "sync" }
+  ],
+  "expect": [
+    { "device": "*", "item": "lamp", "tags": ["brass"] },
+    { "device": "*", "entity": "items", "ref": "chair", "deleted": false, "fields": { "title": "Reading chair", "stack_id": { "$ref": "lamps" }, "stack_key": "k" } },
+    { "device": "*", "entity": "items", "ref": "lamp", "deleted": false, "fields": { "stack_id": { "$ref": "lamps" }, "stack_key": "z" } },
+    { "device": "*", "entity": "items", "ref": "photo2", "deleted": false, "fields": { "stack_id": { "$ref": "post" } } },
+    { "device": "*", "entity": "stacks", "ref": "lamps", "deleted": false, "fields": { "name": "Living room" } },
+    { "server_row": true, "entity": "items", "ref": "chair", "fields": { "title": "Reading chair", "stack_id": { "$ref": "lamps" }, "stack_key": "k" } },
+    { "server_row": true, "entity": "items", "ref": "lamp", "fields": { "stack_id": { "$ref": "lamps" }, "stack_key": "z" } },
+    { "server_row": true, "entity": "items", "where": { "stack_id": { "$ref": "lamps" } }, "count": 3, "deleted": false },
+    { "server_row": true, "entity": "items", "where": { "stack_id": { "$ref": "post" } }, "count": 2, "deleted": false },
+    { "server_row": true, "entity": "stacks", "ref": "lamps", "deleted": false },
+    { "device": "*", "outbox_empty": true, "needs_attention": 0 }
+  ]
+}

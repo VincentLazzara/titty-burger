@@ -1,0 +1,4232 @@
+{
+  "description": "WP-10.2: organize actions (tags, collections, membership, pins, favorites, Trash) as end states. Each case starts from the same server rows, runs its actions on one device, and reads the local state. SaverCore's SyncEngine is the reference (xctest:WebFixtureTests); web/src/core/organize.ts must agree (vitest:organize). Ids are UUIDv5(id_namespace, ref); new collections take the id of the ref their action names. New tag and membership rows get random ids, so the state compares names, refs and order, not row ids; an item's tags are sorted by tag_norm. An action that fails names its error code and changes nothing.",
+  "id_namespace": "0f3a9c2e-6b1d-4e8f-a7c5-2d9e4b6f8a10",
+  "user": "me",
+  "now": "2026-10-21T19:00:00.000Z",
+  "row_defaults": {
+    "created_at": "2026-10-01T00:00:00.000Z",
+    "seq": 1
+  },
+  "rows": [
+    {
+      "entity": "collections",
+      "ref": "home",
+      "fields": {
+        "name": "Home",
+        "sort_key": "V"
+      }
+    },
+    {
+      "entity": "collections",
+      "ref": "kitchen",
+      "fields": {
+        "name": "Kitchen",
+        "sort_key": "V",
+        "parent_id": {
+          "$ref": "home"
+        }
+      }
+    },
+    {
+      "entity": "collections",
+      "ref": "garden",
+      "fields": {
+        "name": "Garden",
+        "sort_key": "k"
+      }
+    },
+    {
+      "entity": "collections",
+      "ref": "office",
+      "fields": {
+        "name": "Office",
+        "sort_key": "t"
+      }
+    },
+    {
+      "entity": "items",
+      "ref": "lamp",
+      "fields": {
+        "type": "image",
+        "title": "Lamp",
+        "pin_key": "V",
+        "created_at": "2026-10-02T00:00:00.000Z"
+      }
+    },
+    {
+      "entity": "items",
+      "ref": "chair",
+      "fields": {
+        "type": "product",
+        "title": "Chair",
+        "pin_key": "k",
+        "created_at": "2026-10-03T00:00:00.000Z"
+      }
+    },
+    {
+      "entity": "items",
+      "ref": "rug",
+      "fields": {
+        "type": "image",
+        "title": "Rug",
+        "created_at": "2026-10-04T00:00:00.000Z"
+      }
+    },
+    {
+      "entity": "items",
+      "ref": "note1",
+      "fields": {
+        "type": "note",
+        "title": "Ideas",
+        "created_at": "2026-10-05T00:00:00.000Z"
+      }
+    },
+    {
+      "entity": "items",
+      "ref": "old",
+      "fields": {
+        "type": "image",
+        "title": "Old",
+        "deleted_at": "2026-10-10T00:00:00.000Z",
+        "created_at": "2026-10-06T00:00:00.000Z"
+      }
+    },
+    {
+      "entity": "item_collections",
+      "ref": "m_lamp",
+      "fields": {
+        "item_id": {
+          "$ref": "lamp"
+        },
+        "collection_id": {
+          "$ref": "home"
+        },
+        "added_at": "2026-10-02T01:00:00.000Z"
+      }
+    },
+    {
+      "entity": "item_collections",
+      "ref": "m_chair",
+      "fields": {
+        "item_id": {
+          "$ref": "chair"
+        },
+        "collection_id": {
+          "$ref": "kitchen"
+        },
+        "added_at": "2026-10-03T01:00:00.000Z"
+      }
+    },
+    {
+      "entity": "item_collections",
+      "ref": "m_rug",
+      "fields": {
+        "item_id": {
+          "$ref": "rug"
+        },
+        "collection_id": {
+          "$ref": "garden"
+        },
+        "added_at": "2026-10-04T01:00:00.000Z"
+      }
+    },
+    {
+      "entity": "tag_rules",
+      "ref": "r_wood",
+      "fields": {
+        "match_kind": "type",
+        "match_value": "product",
+        "tag": "Wood",
+        "enabled": true,
+        "created_at": "2026-09-01T00:00:00.000Z"
+      }
+    },
+    {
+      "entity": "tag_rules",
+      "ref": "r_brass",
+      "fields": {
+        "match_kind": "domain",
+        "match_value": "brass.example",
+        "tag": "Brass",
+        "enabled": true,
+        "created_at": "2026-09-02T00:00:00.000Z"
+      }
+    },
+    {
+      "entity": "tag_rules",
+      "ref": "r_garden",
+      "fields": {
+        "match_kind": "collection",
+        "match_value": {
+          "$ref": "garden"
+        },
+        "tag": "Outdoor",
+        "enabled": true,
+        "created_at": "2026-09-03T00:00:00.000Z"
+      }
+    },
+    {
+      "entity": "item_tags",
+      "ref": "t_lamp",
+      "fields": {
+        "item_id": {
+          "$ref": "lamp"
+        },
+        "tag": "Brass",
+        "source": "user",
+        "added_at": "2026-10-02T02:00:00.000Z"
+      }
+    },
+    {
+      "entity": "item_tags",
+      "ref": "t_chair_brass",
+      "fields": {
+        "item_id": {
+          "$ref": "chair"
+        },
+        "tag": "brass",
+        "source": "user",
+        "added_at": "2026-10-03T02:00:00.000Z"
+      }
+    },
+    {
+      "entity": "item_tags",
+      "ref": "t_chair_wood",
+      "fields": {
+        "item_id": {
+          "$ref": "chair"
+        },
+        "tag": "Wood",
+        "source": "rule",
+        "rule_id": {
+          "$ref": "r_wood"
+        },
+        "added_at": "2026-10-03T00:00:01.000Z"
+      }
+    },
+    {
+      "entity": "item_tags",
+      "ref": "t_rug",
+      "fields": {
+        "item_id": {
+          "$ref": "rug"
+        },
+        "tag": "Wool",
+        "source": "user",
+        "added_at": "2026-10-04T02:00:00.000Z"
+      }
+    },
+    {
+      "entity": "user_settings",
+      "ref": "me",
+      "fields": {
+        "default_collection_id": {
+          "$ref": "garden"
+        }
+      }
+    }
+  ],
+  "cases": [
+    {
+      "name": "Nothing done: the start state",
+      "actions": [],
+      "error": null,
+      "state": {
+        "collections": [
+          {
+            "ref": "home",
+            "name": "Home",
+            "parent": null
+          },
+          {
+            "ref": "kitchen",
+            "name": "Kitchen",
+            "parent": "home"
+          },
+          {
+            "ref": "garden",
+            "name": "Garden",
+            "parent": null
+          },
+          {
+            "ref": "office",
+            "name": "Office",
+            "parent": null
+          }
+        ],
+        "items": {
+          "chair": {
+            "deleted": false,
+            "favorite": false,
+            "archived": false,
+            "tags": [
+              {
+                "name": "brass",
+                "rule": false
+              },
+              {
+                "name": "Wood",
+                "rule": true
+              }
+            ],
+            "collections": [
+              "kitchen"
+            ]
+          },
+          "lamp": {
+            "deleted": false,
+            "favorite": false,
+            "archived": false,
+            "tags": [
+              {
+                "name": "Brass",
+                "rule": false
+              }
+            ],
+            "collections": [
+              "home"
+            ]
+          },
+          "note1": {
+            "deleted": false,
+            "favorite": false,
+            "archived": false,
+            "tags": [],
+            "collections": []
+          },
+          "old": {
+            "deleted": true,
+            "favorite": false,
+            "archived": false,
+            "tags": [],
+            "collections": []
+          },
+          "rug": {
+            "deleted": false,
+            "favorite": false,
+            "archived": false,
+            "tags": [
+              {
+                "name": "Wool",
+                "rule": false
+              }
+            ],
+            "collections": [
+              "garden"
+            ]
+          }
+        },
+        "pins": [
+          "lamp",
+          "chair"
+        ],
+        "rules": {
+          "r_brass": {
+            "tag": "Brass",
+            "match_value": "brass.example",
+            "deleted": false
+          },
+          "r_garden": {
+            "tag": "Outdoor",
+            "match_value": "garden",
+            "deleted": false
+          },
+          "r_wood": {
+            "tag": "Wood",
+            "match_value": "product",
+            "deleted": false
+          }
+        },
+        "default_collection": "garden"
+      }
+    },
+    {
+      "name": "Batch tags: add to items without the name, remove every row of a name",
+      "actions": [
+        {
+          "do": "update_tags",
+          "items": [
+            "lamp",
+            "rug"
+          ],
+          "add": [
+            " Mid Century ",
+            "brass",
+            "mid  century",
+            ""
+          ],
+          "remove": [
+            "WOOL"
+          ]
+        }
+      ],
+      "error": null,
+      "state": {
+        "collections": [
+          {
+            "ref": "home",
+            "name": "Home",
+            "parent": null
+          },
+          {
+            "ref": "kitchen",
+            "name": "Kitchen",
+            "parent": "home"
+          },
+          {
+            "ref": "garden",
+            "name": "Garden",
+            "parent": null
+          },
+          {
+            "ref": "office",
+            "name": "Office",
+            "parent": null
+          }
+        ],
+        "items": {
+          "chair": {
+            "deleted": false,
+            "favorite": false,
+            "archived": false,
+            "tags": [
+              {
+                "name": "brass",
+                "rule": false
+              },
+              {
+                "name": "Wood",
+                "rule": true
+              }
+            ],
+            "collections": [
+              "kitchen"
+            ]
+          },
+          "lamp": {
+            "deleted": false,
+            "favorite": false,
+            "archived": false,
+            "tags": [
+              {
+                "name": "Brass",
+                "rule": false
+              },
+              {
+                "name": "Mid Century",
+                "rule": false
+              }
+            ],
+            "collections": [
+              "home"
+            ]
+          },
+          "note1": {
+            "deleted": false,
+            "favorite": false,
+            "archived": false,
+            "tags": [],
+            "collections": []
+          },
+          "old": {
+            "deleted": true,
+            "favorite": false,
+            "archived": false,
+            "tags": [],
+            "collections": []
+          },
+          "rug": {
+            "deleted": false,
+            "favorite": false,
+            "archived": false,
+            "tags": [
+              {
+                "name": "brass",
+                "rule": false
+              },
+              {
+                "name": "Mid Century",
+                "rule": false
+              }
+            ],
+            "collections": [
+              "garden"
+            ]
+          }
+        },
+        "pins": [
+          "lamp",
+          "chair"
+        ],
+        "rules": {
+          "r_brass": {
+            "tag": "Brass",
+            "match_value": "brass.example",
+            "deleted": false
+          },
+          "r_garden": {
+            "tag": "Outdoor",
+            "match_value": "garden",
+            "deleted": false
+          },
+          "r_wood": {
+            "tag": "Wood",
+            "match_value": "product",
+            "deleted": false
+          }
+        },
+        "default_collection": "garden"
+      }
+    },
+    {
+      "name": "Rename a tag: user rows replace rule rows; rules adding it follow",
+      "actions": [
+        {
+          "do": "rename_tag",
+          "norm": "brass",
+          "to": "Bronze"
+        }
+      ],
+      "error": null,
+      "state": {
+        "collections": [
+          {
+            "ref": "home",
+            "name": "Home",
+            "parent": null
+          },
+          {
+            "ref": "kitchen",
+            "name": "Kitchen",
+            "parent": "home"
+          },
+          {
+            "ref": "garden",
+            "name": "Garden",
+            "parent": null
+          },
+          {
+            "ref": "office",
+            "name": "Office",
+            "parent": null
+          }
+        ],
+        "items": {
+          "chair": {
+            "deleted": false,
+            "favorite": false,
+            "archived": false,
+            "tags": [
+              {
+                "name": "Bronze",
+                "rule": false
+              },
+              {
+                "name": "Wood",
+                "rule": true
+              }
+            ],
+            "collections": [
+              "kitchen"
+            ]
+          },
+          "lamp": {
+            "deleted": false,
+            "favorite": false,
+            "archived": false,
+            "tags": [
+              {
+                "name": "Bronze",
+                "rule": false
+              }
+            ],
+            "collections": [
+              "home"
+            ]
+          },
+          "note1": {
+            "deleted": false,
+            "favorite": false,
+            "archived": false,
+            "tags": [],
+            "collections": []
+          },
+          "old": {
+            "deleted": true,
+            "favorite": false,
+            "archived": false,
+            "tags": [],
+            "collections": []
+          },
+          "rug": {
+            "deleted": false,
+            "favorite": false,
+            "archived": false,
+            "tags": [
+              {
+                "name": "Wool",
+                "rule": false
+              }
+            ],
+            "collections": [
+              "garden"
+            ]
+          }
+        },
+        "pins": [
+          "lamp",
+          "chair"
+        ],
+        "rules": {
+          "r_brass": {
+            "tag": "Bronze",
+            "match_value": "brass.example",
+            "deleted": false
+          },
+          "r_garden": {
+            "tag": "Outdoor",
+            "match_value": "garden",
+            "deleted": false
+          },
+          "r_wood": {
+            "tag": "Wood",
+            "match_value": "product",
+            "deleted": false
+          }
+        },
+        "default_collection": "garden"
+      }
+    },
+    {
+      "name": "Merge tags into a new name",
+      "actions": [
+        {
+          "do": "merge_tags",
+          "norms": [
+            "brass",
+            "wood"
+          ],
+          "into": "Metal"
+        }
+      ],
+      "error": null,
+      "state": {
+        "collections": [
+          {
+            "ref": "home",
+            "name": "Home",
+            "parent": null
+          },
+          {
+            "ref": "kitchen",
+            "name": "Kitchen",
+            "parent": "home"
+          },
+          {
+            "ref": "garden",
+            "name": "Garden",
+            "parent": null
+          },
+          {
+            "ref": "office",
+            "name": "Office",
+            "parent": null
+          }
+        ],
+        "items": {
+          "chair": {
+            "deleted": false,
+            "favorite": false,
+            "archived": false,
+            "tags": [
+              {
+                "name": "Metal",
+                "rule": false
+              }
+            ],
+            "collections": [
+              "kitchen"
+            ]
+          },
+          "lamp": {
+            "deleted": false,
+            "favorite": false,
+            "archived": false,
+            "tags": [
+              {
+                "name": "Metal",
+                "rule": false
+              }
+            ],
+            "collections": [
+              "home"
+            ]
+          },
+          "note1": {
+            "deleted": false,
+            "favorite": false,
+            "archived": false,
+            "tags": [],
+            "collections": []
+          },
+          "old": {
+            "deleted": true,
+            "favorite": false,
+            "archived": false,
+            "tags": [],
+            "collections": []
+          },
+          "rug": {
+            "deleted": false,
+            "favorite": false,
+            "archived": false,
+            "tags": [
+              {
+                "name": "Wool",
+                "rule": false
+              }
+            ],
+            "collections": [
+              "garden"
+            ]
+          }
+        },
+        "pins": [
+          "lamp",
+          "chair"
+        ],
+        "rules": {
+          "r_brass": {
+            "tag": "Metal",
+            "match_value": "brass.example",
+            "deleted": false
+          },
+          "r_garden": {
+            "tag": "Outdoor",
+            "match_value": "garden",
+            "deleted": false
+          },
+          "r_wood": {
+            "tag": "Metal",
+            "match_value": "product",
+            "deleted": false
+          }
+        },
+        "default_collection": "garden"
+      }
+    },
+    {
+      "name": "Rename into a name an item already has",
+      "actions": [
+        {
+          "do": "rename_tag",
+          "norm": "wool",
+          "to": "brass"
+        }
+      ],
+      "error": null,
+      "state": {
+        "collections": [
+          {
+            "ref": "home",
+            "name": "Home",
+            "parent": null
+          },
+          {
+            "ref": "kitchen",
+            "name": "Kitchen",
+            "parent": "home"
+          },
+          {
+            "ref": "garden",
+            "name": "Garden",
+            "parent": null
+          },
+          {
+            "ref": "office",
+            "name": "Office",
+            "parent": null
+          }
+        ],
+        "items": {
+          "chair": {
+            "deleted": false,
+            "favorite": false,
+            "archived": false,
+            "tags": [
+              {
+                "name": "brass",
+                "rule": false
+              },
+              {
+                "name": "Wood",
+                "rule": true
+              }
+            ],
+            "collections": [
+              "kitchen"
+            ]
+          },
+          "lamp": {
+            "deleted": false,
+            "favorite": false,
+            "archived": false,
+            "tags": [
+              {
+                "name": "Brass",
+                "rule": false
+              }
+            ],
+            "collections": [
+              "home"
+            ]
+          },
+          "note1": {
+            "deleted": false,
+            "favorite": false,
+            "archived": false,
+            "tags": [],
+            "collections": []
+          },
+          "old": {
+            "deleted": true,
+            "favorite": false,
+            "archived": false,
+            "tags": [],
+            "collections": []
+          },
+          "rug": {
+            "deleted": false,
+            "favorite": false,
+            "archived": false,
+            "tags": [
+              {
+                "name": "brass",
+                "rule": false
+              }
+            ],
+            "collections": [
+              "garden"
+            ]
+          }
+        },
+        "pins": [
+          "lamp",
+          "chair"
+        ],
+        "rules": {
+          "r_brass": {
+            "tag": "Brass",
+            "match_value": "brass.example",
+            "deleted": false
+          },
+          "r_garden": {
+            "tag": "Outdoor",
+            "match_value": "garden",
+            "deleted": false
+          },
+          "r_wood": {
+            "tag": "Wood",
+            "match_value": "product",
+            "deleted": false
+          }
+        },
+        "default_collection": "garden"
+      }
+    },
+    {
+      "name": "Rename to an empty name fails",
+      "actions": [
+        {
+          "do": "rename_tag",
+          "norm": "brass",
+          "to": "  "
+        }
+      ],
+      "error": "empty_tag",
+      "state": {
+        "collections": [
+          {
+            "ref": "home",
+            "name": "Home",
+            "parent": null
+          },
+          {
+            "ref": "kitchen",
+            "name": "Kitchen",
+            "parent": "home"
+          },
+          {
+            "ref": "garden",
+            "name": "Garden",
+            "parent": null
+          },
+          {
+            "ref": "office",
+            "name": "Office",
+            "parent": null
+          }
+        ],
+        "items": {
+          "chair": {
+            "deleted": false,
+            "favorite": false,
+            "archived": false,
+            "tags": [
+              {
+                "name": "brass",
+                "rule": false
+              },
+              {
+                "name": "Wood",
+                "rule": true
+              }
+            ],
+            "collections": [
+              "kitchen"
+            ]
+          },
+          "lamp": {
+            "deleted": false,
+            "favorite": false,
+            "archived": false,
+            "tags": [
+              {
+                "name": "Brass",
+                "rule": false
+              }
+            ],
+            "collections": [
+              "home"
+            ]
+          },
+          "note1": {
+            "deleted": false,
+            "favorite": false,
+            "archived": false,
+            "tags": [],
+            "collections": []
+          },
+          "old": {
+            "deleted": true,
+            "favorite": false,
+            "archived": false,
+            "tags": [],
+            "collections": []
+          },
+          "rug": {
+            "deleted": false,
+            "favorite": false,
+            "archived": false,
+            "tags": [
+              {
+                "name": "Wool",
+                "rule": false
+              }
+            ],
+            "collections": [
+              "garden"
+            ]
+          }
+        },
+        "pins": [
+          "lamp",
+          "chair"
+        ],
+        "rules": {
+          "r_brass": {
+            "tag": "Brass",
+            "match_value": "brass.example",
+            "deleted": false
+          },
+          "r_garden": {
+            "tag": "Outdoor",
+            "match_value": "garden",
+            "deleted": false
+          },
+          "r_wood": {
+            "tag": "Wood",
+            "match_value": "product",
+            "deleted": false
+          }
+        },
+        "default_collection": "garden"
+      }
+    },
+    {
+      "name": "Delete a tag and the rules that add it",
+      "actions": [
+        {
+          "do": "delete_tag",
+          "norm": "wood",
+          "deleting_rules": true
+        }
+      ],
+      "error": null,
+      "state": {
+        "collections": [
+          {
+            "ref": "home",
+            "name": "Home",
+            "parent": null
+          },
+          {
+            "ref": "kitchen",
+            "name": "Kitchen",
+            "parent": "home"
+          },
+          {
+            "ref": "garden",
+            "name": "Garden",
+            "parent": null
+          },
+          {
+            "ref": "office",
+            "name": "Office",
+            "parent": null
+          }
+        ],
+        "items": {
+          "chair": {
+            "deleted": false,
+            "favorite": false,
+            "archived": false,
+            "tags": [
+              {
+                "name": "brass",
+                "rule": false
+              }
+            ],
+            "collections": [
+              "kitchen"
+            ]
+          },
+          "lamp": {
+            "deleted": false,
+            "favorite": false,
+            "archived": false,
+            "tags": [
+              {
+                "name": "Brass",
+                "rule": false
+              }
+            ],
+            "collections": [
+              "home"
+            ]
+          },
+          "note1": {
+            "deleted": false,
+            "favorite": false,
+            "archived": false,
+            "tags": [],
+            "collections": []
+          },
+          "old": {
+            "deleted": true,
+            "favorite": false,
+            "archived": false,
+            "tags": [],
+            "collections": []
+          },
+          "rug": {
+            "deleted": false,
+            "favorite": false,
+            "archived": false,
+            "tags": [
+              {
+                "name": "Wool",
+                "rule": false
+              }
+            ],
+            "collections": [
+              "garden"
+            ]
+          }
+        },
+        "pins": [
+          "lamp",
+          "chair"
+        ],
+        "rules": {
+          "r_brass": {
+            "tag": "Brass",
+            "match_value": "brass.example",
+            "deleted": false
+          },
+          "r_garden": {
+            "tag": "Outdoor",
+            "match_value": "garden",
+            "deleted": false
+          },
+          "r_wood": {
+            "tag": "Wood",
+            "match_value": "product",
+            "deleted": true
+          }
+        },
+        "default_collection": "garden"
+      }
+    },
+    {
+      "name": "Delete a tag, keep its rules",
+      "actions": [
+        {
+          "do": "delete_tag",
+          "norm": "brass",
+          "deleting_rules": false
+        }
+      ],
+      "error": null,
+      "state": {
+        "collections": [
+          {
+            "ref": "home",
+            "name": "Home",
+            "parent": null
+          },
+          {
+            "ref": "kitchen",
+            "name": "Kitchen",
+            "parent": "home"
+          },
+          {
+            "ref": "garden",
+            "name": "Garden",
+            "parent": null
+          },
+          {
+            "ref": "office",
+            "name": "Office",
+            "parent": null
+          }
+        ],
+        "items": {
+          "chair": {
+            "deleted": false,
+            "favorite": false,
+            "archived": false,
+            "tags": [
+              {
+                "name": "Wood",
+                "rule": true
+              }
+            ],
+            "collections": [
+              "kitchen"
+            ]
+          },
+          "lamp": {
+            "deleted": false,
+            "favorite": false,
+            "archived": false,
+            "tags": [],
+            "collections": [
+              "home"
+            ]
+          },
+          "note1": {
+            "deleted": false,
+            "favorite": false,
+            "archived": false,
+            "tags": [],
+            "collections": []
+          },
+          "old": {
+            "deleted": true,
+            "favorite": false,
+            "archived": false,
+            "tags": [],
+            "collections": []
+          },
+          "rug": {
+            "deleted": false,
+            "favorite": false,
+            "archived": false,
+            "tags": [
+              {
+                "name": "Wool",
+                "rule": false
+              }
+            ],
+            "collections": [
+              "garden"
+            ]
+          }
+        },
+        "pins": [
+          "lamp",
+          "chair"
+        ],
+        "rules": {
+          "r_brass": {
+            "tag": "Brass",
+            "match_value": "brass.example",
+            "deleted": false
+          },
+          "r_garden": {
+            "tag": "Outdoor",
+            "match_value": "garden",
+            "deleted": false
+          },
+          "r_wood": {
+            "tag": "Wood",
+            "match_value": "product",
+            "deleted": false
+          }
+        },
+        "default_collection": "garden"
+      }
+    },
+    {
+      "name": "Create a subcollection after its siblings",
+      "actions": [
+        {
+          "do": "create_collection",
+          "ref": "bath",
+          "name": " Bath ",
+          "parent": "home"
+        }
+      ],
+      "error": null,
+      "state": {
+        "collections": [
+          {
+            "ref": "home",
+            "name": "Home",
+            "parent": null
+          },
+          {
+            "ref": "kitchen",
+            "name": "Kitchen",
+            "parent": "home"
+          },
+          {
+            "ref": "bath",
+            "name": "Bath",
+            "parent": "home"
+          },
+          {
+            "ref": "garden",
+            "name": "Garden",
+            "parent": null
+          },
+          {
+            "ref": "office",
+            "name": "Office",
+            "parent": null
+          }
+        ],
+        "items": {
+          "chair": {
+            "deleted": false,
+            "favorite": false,
+            "archived": false,
+            "tags": [
+              {
+                "name": "brass",
+                "rule": false
+              },
+              {
+                "name": "Wood",
+                "rule": true
+              }
+            ],
+            "collections": [
+              "kitchen"
+            ]
+          },
+          "lamp": {
+            "deleted": false,
+            "favorite": false,
+            "archived": false,
+            "tags": [
+              {
+                "name": "Brass",
+                "rule": false
+              }
+            ],
+            "collections": [
+              "home"
+            ]
+          },
+          "note1": {
+            "deleted": false,
+            "favorite": false,
+            "archived": false,
+            "tags": [],
+            "collections": []
+          },
+          "old": {
+            "deleted": true,
+            "favorite": false,
+            "archived": false,
+            "tags": [],
+            "collections": []
+          },
+          "rug": {
+            "deleted": false,
+            "favorite": false,
+            "archived": false,
+            "tags": [
+              {
+                "name": "Wool",
+                "rule": false
+              }
+            ],
+            "collections": [
+              "garden"
+            ]
+          }
+        },
+        "pins": [
+          "lamp",
+          "chair"
+        ],
+        "rules": {
+          "r_brass": {
+            "tag": "Brass",
+            "match_value": "brass.example",
+            "deleted": false
+          },
+          "r_garden": {
+            "tag": "Outdoor",
+            "match_value": "garden",
+            "deleted": false
+          },
+          "r_wood": {
+            "tag": "Wood",
+            "match_value": "product",
+            "deleted": false
+          }
+        },
+        "default_collection": "garden"
+      }
+    },
+    {
+      "name": "Create a top-level collection",
+      "actions": [
+        {
+          "do": "create_collection",
+          "ref": "attic",
+          "name": "Attic",
+          "parent": null
+        }
+      ],
+      "error": null,
+      "state": {
+        "collections": [
+          {
+            "ref": "home",
+            "name": "Home",
+            "parent": null
+          },
+          {
+            "ref": "kitchen",
+            "name": "Kitchen",
+            "parent": "home"
+          },
+          {
+            "ref": "garden",
+            "name": "Garden",
+            "parent": null
+          },
+          {
+            "ref": "office",
+            "name": "Office",
+            "parent": null
+          },
+          {
+            "ref": "attic",
+            "name": "Attic",
+            "parent": null
+          }
+        ],
+        "items": {
+          "chair": {
+            "deleted": false,
+            "favorite": false,
+            "archived": false,
+            "tags": [
+              {
+                "name": "brass",
+                "rule": false
+              },
+              {
+                "name": "Wood",
+                "rule": true
+              }
+            ],
+            "collections": [
+              "kitchen"
+            ]
+          },
+          "lamp": {
+            "deleted": false,
+            "favorite": false,
+            "archived": false,
+            "tags": [
+              {
+                "name": "Brass",
+                "rule": false
+              }
+            ],
+            "collections": [
+              "home"
+            ]
+          },
+          "note1": {
+            "deleted": false,
+            "favorite": false,
+            "archived": false,
+            "tags": [],
+            "collections": []
+          },
+          "old": {
+            "deleted": true,
+            "favorite": false,
+            "archived": false,
+            "tags": [],
+            "collections": []
+          },
+          "rug": {
+            "deleted": false,
+            "favorite": false,
+            "archived": false,
+            "tags": [
+              {
+                "name": "Wool",
+                "rule": false
+              }
+            ],
+            "collections": [
+              "garden"
+            ]
+          }
+        },
+        "pins": [
+          "lamp",
+          "chair"
+        ],
+        "rules": {
+          "r_brass": {
+            "tag": "Brass",
+            "match_value": "brass.example",
+            "deleted": false
+          },
+          "r_garden": {
+            "tag": "Outdoor",
+            "match_value": "garden",
+            "deleted": false
+          },
+          "r_wood": {
+            "tag": "Wood",
+            "match_value": "product",
+            "deleted": false
+          }
+        },
+        "default_collection": "garden"
+      }
+    },
+    {
+      "name": "An empty collection name fails",
+      "actions": [
+        {
+          "do": "create_collection",
+          "ref": "blank",
+          "name": "   ",
+          "parent": null
+        }
+      ],
+      "error": "empty_name",
+      "state": {
+        "collections": [
+          {
+            "ref": "home",
+            "name": "Home",
+            "parent": null
+          },
+          {
+            "ref": "kitchen",
+            "name": "Kitchen",
+            "parent": "home"
+          },
+          {
+            "ref": "garden",
+            "name": "Garden",
+            "parent": null
+          },
+          {
+            "ref": "office",
+            "name": "Office",
+            "parent": null
+          }
+        ],
+        "items": {
+          "chair": {
+            "deleted": false,
+            "favorite": false,
+            "archived": false,
+            "tags": [
+              {
+                "name": "brass",
+                "rule": false
+              },
+              {
+                "name": "Wood",
+                "rule": true
+              }
+            ],
+            "collections": [
+              "kitchen"
+            ]
+          },
+          "lamp": {
+            "deleted": false,
+            "favorite": false,
+            "archived": false,
+            "tags": [
+              {
+                "name": "Brass",
+                "rule": false
+              }
+            ],
+            "collections": [
+              "home"
+            ]
+          },
+          "note1": {
+            "deleted": false,
+            "favorite": false,
+            "archived": false,
+            "tags": [],
+            "collections": []
+          },
+          "old": {
+            "deleted": true,
+            "favorite": false,
+            "archived": false,
+            "tags": [],
+            "collections": []
+          },
+          "rug": {
+            "deleted": false,
+            "favorite": false,
+            "archived": false,
+            "tags": [
+              {
+                "name": "Wool",
+                "rule": false
+              }
+            ],
+            "collections": [
+              "garden"
+            ]
+          }
+        },
+        "pins": [
+          "lamp",
+          "chair"
+        ],
+        "rules": {
+          "r_brass": {
+            "tag": "Brass",
+            "match_value": "brass.example",
+            "deleted": false
+          },
+          "r_garden": {
+            "tag": "Outdoor",
+            "match_value": "garden",
+            "deleted": false
+          },
+          "r_wood": {
+            "tag": "Wood",
+            "match_value": "product",
+            "deleted": false
+          }
+        },
+        "default_collection": "garden"
+      }
+    },
+    {
+      "name": "Collections nest one level",
+      "actions": [
+        {
+          "do": "create_collection",
+          "ref": "drawer",
+          "name": "Drawer",
+          "parent": "kitchen"
+        }
+      ],
+      "error": "nesting_too_deep",
+      "state": {
+        "collections": [
+          {
+            "ref": "home",
+            "name": "Home",
+            "parent": null
+          },
+          {
+            "ref": "kitchen",
+            "name": "Kitchen",
+            "parent": "home"
+          },
+          {
+            "ref": "garden",
+            "name": "Garden",
+            "parent": null
+          },
+          {
+            "ref": "office",
+            "name": "Office",
+            "parent": null
+          }
+        ],
+        "items": {
+          "chair": {
+            "deleted": false,
+            "favorite": false,
+            "archived": false,
+            "tags": [
+              {
+                "name": "brass",
+                "rule": false
+              },
+              {
+                "name": "Wood",
+                "rule": true
+              }
+            ],
+            "collections": [
+              "kitchen"
+            ]
+          },
+          "lamp": {
+            "deleted": false,
+            "favorite": false,
+            "archived": false,
+            "tags": [
+              {
+                "name": "Brass",
+                "rule": false
+              }
+            ],
+            "collections": [
+              "home"
+            ]
+          },
+          "note1": {
+            "deleted": false,
+            "favorite": false,
+            "archived": false,
+            "tags": [],
+            "collections": []
+          },
+          "old": {
+            "deleted": true,
+            "favorite": false,
+            "archived": false,
+            "tags": [],
+            "collections": []
+          },
+          "rug": {
+            "deleted": false,
+            "favorite": false,
+            "archived": false,
+            "tags": [
+              {
+                "name": "Wool",
+                "rule": false
+              }
+            ],
+            "collections": [
+              "garden"
+            ]
+          }
+        },
+        "pins": [
+          "lamp",
+          "chair"
+        ],
+        "rules": {
+          "r_brass": {
+            "tag": "Brass",
+            "match_value": "brass.example",
+            "deleted": false
+          },
+          "r_garden": {
+            "tag": "Outdoor",
+            "match_value": "garden",
+            "deleted": false
+          },
+          "r_wood": {
+            "tag": "Wood",
+            "match_value": "product",
+            "deleted": false
+          }
+        },
+        "default_collection": "garden"
+      },
+      "only": "apple"
+    },
+    {
+      "name": "Collections nest any depth (web)",
+      "actions": [
+        {
+          "do": "create_collection",
+          "ref": "drawer",
+          "name": "Drawer",
+          "parent": "kitchen"
+        }
+      ],
+      "error": null,
+      "state": {
+        "collections": [
+          {
+            "ref": "home",
+            "name": "Home",
+            "parent": null
+          },
+          {
+            "ref": "kitchen",
+            "name": "Kitchen",
+            "parent": "home"
+          },
+          {
+            "ref": "drawer",
+            "name": "Drawer",
+            "parent": "kitchen"
+          },
+          {
+            "ref": "garden",
+            "name": "Garden",
+            "parent": null
+          },
+          {
+            "ref": "office",
+            "name": "Office",
+            "parent": null
+          }
+        ],
+        "items": {
+          "chair": {
+            "deleted": false,
+            "favorite": false,
+            "archived": false,
+            "tags": [
+              {
+                "name": "brass",
+                "rule": false
+              },
+              {
+                "name": "Wood",
+                "rule": true
+              }
+            ],
+            "collections": [
+              "kitchen"
+            ]
+          },
+          "lamp": {
+            "deleted": false,
+            "favorite": false,
+            "archived": false,
+            "tags": [
+              {
+                "name": "Brass",
+                "rule": false
+              }
+            ],
+            "collections": [
+              "home"
+            ]
+          },
+          "note1": {
+            "deleted": false,
+            "favorite": false,
+            "archived": false,
+            "tags": [],
+            "collections": []
+          },
+          "old": {
+            "deleted": true,
+            "favorite": false,
+            "archived": false,
+            "tags": [],
+            "collections": []
+          },
+          "rug": {
+            "deleted": false,
+            "favorite": false,
+            "archived": false,
+            "tags": [
+              {
+                "name": "Wool",
+                "rule": false
+              }
+            ],
+            "collections": [
+              "garden"
+            ]
+          }
+        },
+        "pins": [
+          "lamp",
+          "chair"
+        ],
+        "rules": {
+          "r_brass": {
+            "tag": "Brass",
+            "match_value": "brass.example",
+            "deleted": false
+          },
+          "r_garden": {
+            "tag": "Outdoor",
+            "match_value": "garden",
+            "deleted": false
+          },
+          "r_wood": {
+            "tag": "Wood",
+            "match_value": "product",
+            "deleted": false
+          }
+        },
+        "default_collection": "garden"
+      },
+      "only": "web"
+    },
+    {
+      "name": "Rename a collection",
+      "actions": [
+        {
+          "do": "rename_collection",
+          "ref": "garden",
+          "name": "Yard"
+        }
+      ],
+      "error": null,
+      "state": {
+        "collections": [
+          {
+            "ref": "home",
+            "name": "Home",
+            "parent": null
+          },
+          {
+            "ref": "kitchen",
+            "name": "Kitchen",
+            "parent": "home"
+          },
+          {
+            "ref": "garden",
+            "name": "Yard",
+            "parent": null
+          },
+          {
+            "ref": "office",
+            "name": "Office",
+            "parent": null
+          }
+        ],
+        "items": {
+          "chair": {
+            "deleted": false,
+            "favorite": false,
+            "archived": false,
+            "tags": [
+              {
+                "name": "brass",
+                "rule": false
+              },
+              {
+                "name": "Wood",
+                "rule": true
+              }
+            ],
+            "collections": [
+              "kitchen"
+            ]
+          },
+          "lamp": {
+            "deleted": false,
+            "favorite": false,
+            "archived": false,
+            "tags": [
+              {
+                "name": "Brass",
+                "rule": false
+              }
+            ],
+            "collections": [
+              "home"
+            ]
+          },
+          "note1": {
+            "deleted": false,
+            "favorite": false,
+            "archived": false,
+            "tags": [],
+            "collections": []
+          },
+          "old": {
+            "deleted": true,
+            "favorite": false,
+            "archived": false,
+            "tags": [],
+            "collections": []
+          },
+          "rug": {
+            "deleted": false,
+            "favorite": false,
+            "archived": false,
+            "tags": [
+              {
+                "name": "Wool",
+                "rule": false
+              }
+            ],
+            "collections": [
+              "garden"
+            ]
+          }
+        },
+        "pins": [
+          "lamp",
+          "chair"
+        ],
+        "rules": {
+          "r_brass": {
+            "tag": "Brass",
+            "match_value": "brass.example",
+            "deleted": false
+          },
+          "r_garden": {
+            "tag": "Outdoor",
+            "match_value": "garden",
+            "deleted": false
+          },
+          "r_wood": {
+            "tag": "Wood",
+            "match_value": "product",
+            "deleted": false
+          }
+        },
+        "default_collection": "garden"
+      }
+    },
+    {
+      "name": "Move a collection to the front",
+      "actions": [
+        {
+          "do": "move_collection",
+          "ref": "office",
+          "index": 0
+        }
+      ],
+      "error": null,
+      "state": {
+        "collections": [
+          {
+            "ref": "office",
+            "name": "Office",
+            "parent": null
+          },
+          {
+            "ref": "home",
+            "name": "Home",
+            "parent": null
+          },
+          {
+            "ref": "kitchen",
+            "name": "Kitchen",
+            "parent": "home"
+          },
+          {
+            "ref": "garden",
+            "name": "Garden",
+            "parent": null
+          }
+        ],
+        "items": {
+          "chair": {
+            "deleted": false,
+            "favorite": false,
+            "archived": false,
+            "tags": [
+              {
+                "name": "brass",
+                "rule": false
+              },
+              {
+                "name": "Wood",
+                "rule": true
+              }
+            ],
+            "collections": [
+              "kitchen"
+            ]
+          },
+          "lamp": {
+            "deleted": false,
+            "favorite": false,
+            "archived": false,
+            "tags": [
+              {
+                "name": "Brass",
+                "rule": false
+              }
+            ],
+            "collections": [
+              "home"
+            ]
+          },
+          "note1": {
+            "deleted": false,
+            "favorite": false,
+            "archived": false,
+            "tags": [],
+            "collections": []
+          },
+          "old": {
+            "deleted": true,
+            "favorite": false,
+            "archived": false,
+            "tags": [],
+            "collections": []
+          },
+          "rug": {
+            "deleted": false,
+            "favorite": false,
+            "archived": false,
+            "tags": [
+              {
+                "name": "Wool",
+                "rule": false
+              }
+            ],
+            "collections": [
+              "garden"
+            ]
+          }
+        },
+        "pins": [
+          "lamp",
+          "chair"
+        ],
+        "rules": {
+          "r_brass": {
+            "tag": "Brass",
+            "match_value": "brass.example",
+            "deleted": false
+          },
+          "r_garden": {
+            "tag": "Outdoor",
+            "match_value": "garden",
+            "deleted": false
+          },
+          "r_wood": {
+            "tag": "Wood",
+            "match_value": "product",
+            "deleted": false
+          }
+        },
+        "default_collection": "garden"
+      }
+    },
+    {
+      "name": "Move a collection to the end",
+      "actions": [
+        {
+          "do": "move_collection",
+          "ref": "home",
+          "index": 9
+        }
+      ],
+      "error": null,
+      "state": {
+        "collections": [
+          {
+            "ref": "garden",
+            "name": "Garden",
+            "parent": null
+          },
+          {
+            "ref": "office",
+            "name": "Office",
+            "parent": null
+          },
+          {
+            "ref": "home",
+            "name": "Home",
+            "parent": null
+          },
+          {
+            "ref": "kitchen",
+            "name": "Kitchen",
+            "parent": "home"
+          }
+        ],
+        "items": {
+          "chair": {
+            "deleted": false,
+            "favorite": false,
+            "archived": false,
+            "tags": [
+              {
+                "name": "brass",
+                "rule": false
+              },
+              {
+                "name": "Wood",
+                "rule": true
+              }
+            ],
+            "collections": [
+              "kitchen"
+            ]
+          },
+          "lamp": {
+            "deleted": false,
+            "favorite": false,
+            "archived": false,
+            "tags": [
+              {
+                "name": "Brass",
+                "rule": false
+              }
+            ],
+            "collections": [
+              "home"
+            ]
+          },
+          "note1": {
+            "deleted": false,
+            "favorite": false,
+            "archived": false,
+            "tags": [],
+            "collections": []
+          },
+          "old": {
+            "deleted": true,
+            "favorite": false,
+            "archived": false,
+            "tags": [],
+            "collections": []
+          },
+          "rug": {
+            "deleted": false,
+            "favorite": false,
+            "archived": false,
+            "tags": [
+              {
+                "name": "Wool",
+                "rule": false
+              }
+            ],
+            "collections": [
+              "garden"
+            ]
+          }
+        },
+        "pins": [
+          "lamp",
+          "chair"
+        ],
+        "rules": {
+          "r_brass": {
+            "tag": "Brass",
+            "match_value": "brass.example",
+            "deleted": false
+          },
+          "r_garden": {
+            "tag": "Outdoor",
+            "match_value": "garden",
+            "deleted": false
+          },
+          "r_wood": {
+            "tag": "Wood",
+            "match_value": "product",
+            "deleted": false
+          }
+        },
+        "default_collection": "garden"
+      }
+    },
+    {
+      "name": "Nest a collection",
+      "actions": [
+        {
+          "do": "set_parent",
+          "ref": "garden",
+          "parent": "home"
+        }
+      ],
+      "error": null,
+      "state": {
+        "collections": [
+          {
+            "ref": "home",
+            "name": "Home",
+            "parent": null
+          },
+          {
+            "ref": "kitchen",
+            "name": "Kitchen",
+            "parent": "home"
+          },
+          {
+            "ref": "garden",
+            "name": "Garden",
+            "parent": "home"
+          },
+          {
+            "ref": "office",
+            "name": "Office",
+            "parent": null
+          }
+        ],
+        "items": {
+          "chair": {
+            "deleted": false,
+            "favorite": false,
+            "archived": false,
+            "tags": [
+              {
+                "name": "brass",
+                "rule": false
+              },
+              {
+                "name": "Wood",
+                "rule": true
+              }
+            ],
+            "collections": [
+              "kitchen"
+            ]
+          },
+          "lamp": {
+            "deleted": false,
+            "favorite": false,
+            "archived": false,
+            "tags": [
+              {
+                "name": "Brass",
+                "rule": false
+              }
+            ],
+            "collections": [
+              "home"
+            ]
+          },
+          "note1": {
+            "deleted": false,
+            "favorite": false,
+            "archived": false,
+            "tags": [],
+            "collections": []
+          },
+          "old": {
+            "deleted": true,
+            "favorite": false,
+            "archived": false,
+            "tags": [],
+            "collections": []
+          },
+          "rug": {
+            "deleted": false,
+            "favorite": false,
+            "archived": false,
+            "tags": [
+              {
+                "name": "Wool",
+                "rule": false
+              }
+            ],
+            "collections": [
+              "garden"
+            ]
+          }
+        },
+        "pins": [
+          "lamp",
+          "chair"
+        ],
+        "rules": {
+          "r_brass": {
+            "tag": "Brass",
+            "match_value": "brass.example",
+            "deleted": false
+          },
+          "r_garden": {
+            "tag": "Outdoor",
+            "match_value": "garden",
+            "deleted": false
+          },
+          "r_wood": {
+            "tag": "Wood",
+            "match_value": "product",
+            "deleted": false
+          }
+        },
+        "default_collection": "garden"
+      }
+    },
+    {
+      "name": "A collection with subcollections cannot get a parent",
+      "actions": [
+        {
+          "do": "set_parent",
+          "ref": "home",
+          "parent": "office"
+        }
+      ],
+      "error": "nesting_too_deep",
+      "state": {
+        "collections": [
+          {
+            "ref": "home",
+            "name": "Home",
+            "parent": null
+          },
+          {
+            "ref": "kitchen",
+            "name": "Kitchen",
+            "parent": "home"
+          },
+          {
+            "ref": "garden",
+            "name": "Garden",
+            "parent": null
+          },
+          {
+            "ref": "office",
+            "name": "Office",
+            "parent": null
+          }
+        ],
+        "items": {
+          "chair": {
+            "deleted": false,
+            "favorite": false,
+            "archived": false,
+            "tags": [
+              {
+                "name": "brass",
+                "rule": false
+              },
+              {
+                "name": "Wood",
+                "rule": true
+              }
+            ],
+            "collections": [
+              "kitchen"
+            ]
+          },
+          "lamp": {
+            "deleted": false,
+            "favorite": false,
+            "archived": false,
+            "tags": [
+              {
+                "name": "Brass",
+                "rule": false
+              }
+            ],
+            "collections": [
+              "home"
+            ]
+          },
+          "note1": {
+            "deleted": false,
+            "favorite": false,
+            "archived": false,
+            "tags": [],
+            "collections": []
+          },
+          "old": {
+            "deleted": true,
+            "favorite": false,
+            "archived": false,
+            "tags": [],
+            "collections": []
+          },
+          "rug": {
+            "deleted": false,
+            "favorite": false,
+            "archived": false,
+            "tags": [
+              {
+                "name": "Wool",
+                "rule": false
+              }
+            ],
+            "collections": [
+              "garden"
+            ]
+          }
+        },
+        "pins": [
+          "lamp",
+          "chair"
+        ],
+        "rules": {
+          "r_brass": {
+            "tag": "Brass",
+            "match_value": "brass.example",
+            "deleted": false
+          },
+          "r_garden": {
+            "tag": "Outdoor",
+            "match_value": "garden",
+            "deleted": false
+          },
+          "r_wood": {
+            "tag": "Wood",
+            "match_value": "product",
+            "deleted": false
+          }
+        },
+        "default_collection": "garden"
+      },
+      "only": "apple"
+    },
+    {
+      "name": "A collection with subcollections can get a parent (web)",
+      "actions": [
+        {
+          "do": "set_parent",
+          "ref": "home",
+          "parent": "office"
+        }
+      ],
+      "error": null,
+      "state": {
+        "collections": [
+          {
+            "ref": "garden",
+            "name": "Garden",
+            "parent": null
+          },
+          {
+            "ref": "office",
+            "name": "Office",
+            "parent": null
+          },
+          {
+            "ref": "home",
+            "name": "Home",
+            "parent": "office"
+          },
+          {
+            "ref": "kitchen",
+            "name": "Kitchen",
+            "parent": "home"
+          }
+        ],
+        "items": {
+          "chair": {
+            "deleted": false,
+            "favorite": false,
+            "archived": false,
+            "tags": [
+              {
+                "name": "brass",
+                "rule": false
+              },
+              {
+                "name": "Wood",
+                "rule": true
+              }
+            ],
+            "collections": [
+              "kitchen"
+            ]
+          },
+          "lamp": {
+            "deleted": false,
+            "favorite": false,
+            "archived": false,
+            "tags": [
+              {
+                "name": "Brass",
+                "rule": false
+              }
+            ],
+            "collections": [
+              "home"
+            ]
+          },
+          "note1": {
+            "deleted": false,
+            "favorite": false,
+            "archived": false,
+            "tags": [],
+            "collections": []
+          },
+          "old": {
+            "deleted": true,
+            "favorite": false,
+            "archived": false,
+            "tags": [],
+            "collections": []
+          },
+          "rug": {
+            "deleted": false,
+            "favorite": false,
+            "archived": false,
+            "tags": [
+              {
+                "name": "Wool",
+                "rule": false
+              }
+            ],
+            "collections": [
+              "garden"
+            ]
+          }
+        },
+        "pins": [
+          "lamp",
+          "chair"
+        ],
+        "rules": {
+          "r_brass": {
+            "tag": "Brass",
+            "match_value": "brass.example",
+            "deleted": false
+          },
+          "r_garden": {
+            "tag": "Outdoor",
+            "match_value": "garden",
+            "deleted": false
+          },
+          "r_wood": {
+            "tag": "Wood",
+            "match_value": "product",
+            "deleted": false
+          }
+        },
+        "default_collection": "garden"
+      },
+      "only": "web"
+    },
+    {
+      "name": "A subcollection moves to the top level",
+      "actions": [
+        {
+          "do": "set_parent",
+          "ref": "kitchen",
+          "parent": null
+        }
+      ],
+      "error": null,
+      "state": {
+        "collections": [
+          {
+            "ref": "home",
+            "name": "Home",
+            "parent": null
+          },
+          {
+            "ref": "garden",
+            "name": "Garden",
+            "parent": null
+          },
+          {
+            "ref": "office",
+            "name": "Office",
+            "parent": null
+          },
+          {
+            "ref": "kitchen",
+            "name": "Kitchen",
+            "parent": null
+          }
+        ],
+        "items": {
+          "chair": {
+            "deleted": false,
+            "favorite": false,
+            "archived": false,
+            "tags": [
+              {
+                "name": "brass",
+                "rule": false
+              },
+              {
+                "name": "Wood",
+                "rule": true
+              }
+            ],
+            "collections": [
+              "kitchen"
+            ]
+          },
+          "lamp": {
+            "deleted": false,
+            "favorite": false,
+            "archived": false,
+            "tags": [
+              {
+                "name": "Brass",
+                "rule": false
+              }
+            ],
+            "collections": [
+              "home"
+            ]
+          },
+          "note1": {
+            "deleted": false,
+            "favorite": false,
+            "archived": false,
+            "tags": [],
+            "collections": []
+          },
+          "old": {
+            "deleted": true,
+            "favorite": false,
+            "archived": false,
+            "tags": [],
+            "collections": []
+          },
+          "rug": {
+            "deleted": false,
+            "favorite": false,
+            "archived": false,
+            "tags": [
+              {
+                "name": "Wool",
+                "rule": false
+              }
+            ],
+            "collections": [
+              "garden"
+            ]
+          }
+        },
+        "pins": [
+          "lamp",
+          "chair"
+        ],
+        "rules": {
+          "r_brass": {
+            "tag": "Brass",
+            "match_value": "brass.example",
+            "deleted": false
+          },
+          "r_garden": {
+            "tag": "Outdoor",
+            "match_value": "garden",
+            "deleted": false
+          },
+          "r_wood": {
+            "tag": "Wood",
+            "match_value": "product",
+            "deleted": false
+          }
+        },
+        "default_collection": "garden"
+      }
+    },
+    {
+      "name": "Merge: members, rules and the remembered destination move",
+      "actions": [
+        {
+          "do": "merge_collection",
+          "source": "garden",
+          "target": "office"
+        }
+      ],
+      "error": null,
+      "state": {
+        "collections": [
+          {
+            "ref": "home",
+            "name": "Home",
+            "parent": null
+          },
+          {
+            "ref": "kitchen",
+            "name": "Kitchen",
+            "parent": "home"
+          },
+          {
+            "ref": "office",
+            "name": "Office",
+            "parent": null
+          }
+        ],
+        "items": {
+          "chair": {
+            "deleted": false,
+            "favorite": false,
+            "archived": false,
+            "tags": [
+              {
+                "name": "brass",
+                "rule": false
+              },
+              {
+                "name": "Wood",
+                "rule": true
+              }
+            ],
+            "collections": [
+              "kitchen"
+            ]
+          },
+          "lamp": {
+            "deleted": false,
+            "favorite": false,
+            "archived": false,
+            "tags": [
+              {
+                "name": "Brass",
+                "rule": false
+              }
+            ],
+            "collections": [
+              "home"
+            ]
+          },
+          "note1": {
+            "deleted": false,
+            "favorite": false,
+            "archived": false,
+            "tags": [],
+            "collections": []
+          },
+          "old": {
+            "deleted": true,
+            "favorite": false,
+            "archived": false,
+            "tags": [],
+            "collections": []
+          },
+          "rug": {
+            "deleted": false,
+            "favorite": false,
+            "archived": false,
+            "tags": [
+              {
+                "name": "Wool",
+                "rule": false
+              }
+            ],
+            "collections": [
+              "office"
+            ]
+          }
+        },
+        "pins": [
+          "lamp",
+          "chair"
+        ],
+        "rules": {
+          "r_brass": {
+            "tag": "Brass",
+            "match_value": "brass.example",
+            "deleted": false
+          },
+          "r_garden": {
+            "tag": "Outdoor",
+            "match_value": "office",
+            "deleted": false
+          },
+          "r_wood": {
+            "tag": "Wood",
+            "match_value": "product",
+            "deleted": false
+          }
+        },
+        "default_collection": "office"
+      }
+    },
+    {
+      "name": "Merge a collection into its own subcollection",
+      "actions": [
+        {
+          "do": "merge_collection",
+          "source": "home",
+          "target": "kitchen"
+        }
+      ],
+      "error": null,
+      "state": {
+        "collections": [
+          {
+            "ref": "kitchen",
+            "name": "Kitchen",
+            "parent": null
+          },
+          {
+            "ref": "garden",
+            "name": "Garden",
+            "parent": null
+          },
+          {
+            "ref": "office",
+            "name": "Office",
+            "parent": null
+          }
+        ],
+        "items": {
+          "chair": {
+            "deleted": false,
+            "favorite": false,
+            "archived": false,
+            "tags": [
+              {
+                "name": "brass",
+                "rule": false
+              },
+              {
+                "name": "Wood",
+                "rule": true
+              }
+            ],
+            "collections": [
+              "kitchen"
+            ]
+          },
+          "lamp": {
+            "deleted": false,
+            "favorite": false,
+            "archived": false,
+            "tags": [
+              {
+                "name": "Brass",
+                "rule": false
+              }
+            ],
+            "collections": [
+              "kitchen"
+            ]
+          },
+          "note1": {
+            "deleted": false,
+            "favorite": false,
+            "archived": false,
+            "tags": [],
+            "collections": []
+          },
+          "old": {
+            "deleted": true,
+            "favorite": false,
+            "archived": false,
+            "tags": [],
+            "collections": []
+          },
+          "rug": {
+            "deleted": false,
+            "favorite": false,
+            "archived": false,
+            "tags": [
+              {
+                "name": "Wool",
+                "rule": false
+              }
+            ],
+            "collections": [
+              "garden"
+            ]
+          }
+        },
+        "pins": [
+          "lamp",
+          "chair"
+        ],
+        "rules": {
+          "r_brass": {
+            "tag": "Brass",
+            "match_value": "brass.example",
+            "deleted": false
+          },
+          "r_garden": {
+            "tag": "Outdoor",
+            "match_value": "garden",
+            "deleted": false
+          },
+          "r_wood": {
+            "tag": "Wood",
+            "match_value": "product",
+            "deleted": false
+          }
+        },
+        "default_collection": "garden"
+      }
+    },
+    {
+      "name": "Merge into itself fails",
+      "actions": [
+        {
+          "do": "merge_collection",
+          "source": "home",
+          "target": "home"
+        }
+      ],
+      "error": "same_collection",
+      "state": {
+        "collections": [
+          {
+            "ref": "home",
+            "name": "Home",
+            "parent": null
+          },
+          {
+            "ref": "kitchen",
+            "name": "Kitchen",
+            "parent": "home"
+          },
+          {
+            "ref": "garden",
+            "name": "Garden",
+            "parent": null
+          },
+          {
+            "ref": "office",
+            "name": "Office",
+            "parent": null
+          }
+        ],
+        "items": {
+          "chair": {
+            "deleted": false,
+            "favorite": false,
+            "archived": false,
+            "tags": [
+              {
+                "name": "brass",
+                "rule": false
+              },
+              {
+                "name": "Wood",
+                "rule": true
+              }
+            ],
+            "collections": [
+              "kitchen"
+            ]
+          },
+          "lamp": {
+            "deleted": false,
+            "favorite": false,
+            "archived": false,
+            "tags": [
+              {
+                "name": "Brass",
+                "rule": false
+              }
+            ],
+            "collections": [
+              "home"
+            ]
+          },
+          "note1": {
+            "deleted": false,
+            "favorite": false,
+            "archived": false,
+            "tags": [],
+            "collections": []
+          },
+          "old": {
+            "deleted": true,
+            "favorite": false,
+            "archived": false,
+            "tags": [],
+            "collections": []
+          },
+          "rug": {
+            "deleted": false,
+            "favorite": false,
+            "archived": false,
+            "tags": [
+              {
+                "name": "Wool",
+                "rule": false
+              }
+            ],
+            "collections": [
+              "garden"
+            ]
+          }
+        },
+        "pins": [
+          "lamp",
+          "chair"
+        ],
+        "rules": {
+          "r_brass": {
+            "tag": "Brass",
+            "match_value": "brass.example",
+            "deleted": false
+          },
+          "r_garden": {
+            "tag": "Outdoor",
+            "match_value": "garden",
+            "deleted": false
+          },
+          "r_wood": {
+            "tag": "Wood",
+            "match_value": "product",
+            "deleted": false
+          }
+        },
+        "default_collection": "garden"
+      }
+    },
+    {
+      "name": "Delete a collection: subcollections move up, items return to Inbox",
+      "actions": [
+        {
+          "do": "delete_collection",
+          "ref": "home"
+        }
+      ],
+      "error": null,
+      "state": {
+        "collections": [
+          {
+            "ref": "garden",
+            "name": "Garden",
+            "parent": null
+          },
+          {
+            "ref": "office",
+            "name": "Office",
+            "parent": null
+          },
+          {
+            "ref": "kitchen",
+            "name": "Kitchen",
+            "parent": null
+          }
+        ],
+        "items": {
+          "chair": {
+            "deleted": false,
+            "favorite": false,
+            "archived": false,
+            "tags": [
+              {
+                "name": "brass",
+                "rule": false
+              },
+              {
+                "name": "Wood",
+                "rule": true
+              }
+            ],
+            "collections": [
+              "kitchen"
+            ]
+          },
+          "lamp": {
+            "deleted": false,
+            "favorite": false,
+            "archived": false,
+            "tags": [
+              {
+                "name": "Brass",
+                "rule": false
+              }
+            ],
+            "collections": []
+          },
+          "note1": {
+            "deleted": false,
+            "favorite": false,
+            "archived": false,
+            "tags": [],
+            "collections": []
+          },
+          "old": {
+            "deleted": true,
+            "favorite": false,
+            "archived": false,
+            "tags": [],
+            "collections": []
+          },
+          "rug": {
+            "deleted": false,
+            "favorite": false,
+            "archived": false,
+            "tags": [
+              {
+                "name": "Wool",
+                "rule": false
+              }
+            ],
+            "collections": [
+              "garden"
+            ]
+          }
+        },
+        "pins": [
+          "lamp",
+          "chair"
+        ],
+        "rules": {
+          "r_brass": {
+            "tag": "Brass",
+            "match_value": "brass.example",
+            "deleted": false
+          },
+          "r_garden": {
+            "tag": "Outdoor",
+            "match_value": "garden",
+            "deleted": false
+          },
+          "r_wood": {
+            "tag": "Wood",
+            "match_value": "product",
+            "deleted": false
+          }
+        },
+        "default_collection": "garden"
+      }
+    },
+    {
+      "name": "Add items to a collection: its tag rule runs for new members",
+      "actions": [
+        {
+          "do": "set_membership",
+          "member": true,
+          "items": [
+            "lamp",
+            "rug",
+            "note1"
+          ],
+          "collection": "garden"
+        }
+      ],
+      "error": null,
+      "state": {
+        "collections": [
+          {
+            "ref": "home",
+            "name": "Home",
+            "parent": null
+          },
+          {
+            "ref": "kitchen",
+            "name": "Kitchen",
+            "parent": "home"
+          },
+          {
+            "ref": "garden",
+            "name": "Garden",
+            "parent": null
+          },
+          {
+            "ref": "office",
+            "name": "Office",
+            "parent": null
+          }
+        ],
+        "items": {
+          "chair": {
+            "deleted": false,
+            "favorite": false,
+            "archived": false,
+            "tags": [
+              {
+                "name": "brass",
+                "rule": false
+              },
+              {
+                "name": "Wood",
+                "rule": true
+              }
+            ],
+            "collections": [
+              "kitchen"
+            ]
+          },
+          "lamp": {
+            "deleted": false,
+            "favorite": false,
+            "archived": false,
+            "tags": [
+              {
+                "name": "Brass",
+                "rule": false
+              },
+              {
+                "name": "Outdoor",
+                "rule": true
+              }
+            ],
+            "collections": [
+              "home",
+              "garden"
+            ]
+          },
+          "note1": {
+            "deleted": false,
+            "favorite": false,
+            "archived": false,
+            "tags": [
+              {
+                "name": "Outdoor",
+                "rule": true
+              }
+            ],
+            "collections": [
+              "garden"
+            ]
+          },
+          "old": {
+            "deleted": true,
+            "favorite": false,
+            "archived": false,
+            "tags": [],
+            "collections": []
+          },
+          "rug": {
+            "deleted": false,
+            "favorite": false,
+            "archived": false,
+            "tags": [
+              {
+                "name": "Wool",
+                "rule": false
+              }
+            ],
+            "collections": [
+              "garden"
+            ]
+          }
+        },
+        "pins": [
+          "lamp",
+          "chair"
+        ],
+        "rules": {
+          "r_brass": {
+            "tag": "Brass",
+            "match_value": "brass.example",
+            "deleted": false
+          },
+          "r_garden": {
+            "tag": "Outdoor",
+            "match_value": "garden",
+            "deleted": false
+          },
+          "r_wood": {
+            "tag": "Wood",
+            "match_value": "product",
+            "deleted": false
+          }
+        },
+        "default_collection": "garden"
+      }
+    },
+    {
+      "name": "Remove items from a collection",
+      "actions": [
+        {
+          "do": "set_membership",
+          "member": false,
+          "items": [
+            "rug",
+            "lamp"
+          ],
+          "collection": "garden"
+        }
+      ],
+      "error": null,
+      "state": {
+        "collections": [
+          {
+            "ref": "home",
+            "name": "Home",
+            "parent": null
+          },
+          {
+            "ref": "kitchen",
+            "name": "Kitchen",
+            "parent": "home"
+          },
+          {
+            "ref": "garden",
+            "name": "Garden",
+            "parent": null
+          },
+          {
+            "ref": "office",
+            "name": "Office",
+            "parent": null
+          }
+        ],
+        "items": {
+          "chair": {
+            "deleted": false,
+            "favorite": false,
+            "archived": false,
+            "tags": [
+              {
+                "name": "brass",
+                "rule": false
+              },
+              {
+                "name": "Wood",
+                "rule": true
+              }
+            ],
+            "collections": [
+              "kitchen"
+            ]
+          },
+          "lamp": {
+            "deleted": false,
+            "favorite": false,
+            "archived": false,
+            "tags": [
+              {
+                "name": "Brass",
+                "rule": false
+              }
+            ],
+            "collections": [
+              "home"
+            ]
+          },
+          "note1": {
+            "deleted": false,
+            "favorite": false,
+            "archived": false,
+            "tags": [],
+            "collections": []
+          },
+          "old": {
+            "deleted": true,
+            "favorite": false,
+            "archived": false,
+            "tags": [],
+            "collections": []
+          },
+          "rug": {
+            "deleted": false,
+            "favorite": false,
+            "archived": false,
+            "tags": [
+              {
+                "name": "Wool",
+                "rule": false
+              }
+            ],
+            "collections": []
+          }
+        },
+        "pins": [
+          "lamp",
+          "chair"
+        ],
+        "rules": {
+          "r_brass": {
+            "tag": "Brass",
+            "match_value": "brass.example",
+            "deleted": false
+          },
+          "r_garden": {
+            "tag": "Outdoor",
+            "match_value": "garden",
+            "deleted": false
+          },
+          "r_wood": {
+            "tag": "Wood",
+            "match_value": "product",
+            "deleted": false
+          }
+        },
+        "default_collection": "garden"
+      }
+    },
+    {
+      "name": "One item's collections",
+      "actions": [
+        {
+          "do": "update_collections",
+          "item": "note1",
+          "add": [
+            "office",
+            "garden"
+          ],
+          "remove": []
+        },
+        {
+          "do": "update_collections",
+          "item": "lamp",
+          "add": [
+            "home"
+          ],
+          "remove": [
+            "home"
+          ]
+        }
+      ],
+      "error": null,
+      "state": {
+        "collections": [
+          {
+            "ref": "home",
+            "name": "Home",
+            "parent": null
+          },
+          {
+            "ref": "kitchen",
+            "name": "Kitchen",
+            "parent": "home"
+          },
+          {
+            "ref": "garden",
+            "name": "Garden",
+            "parent": null
+          },
+          {
+            "ref": "office",
+            "name": "Office",
+            "parent": null
+          }
+        ],
+        "items": {
+          "chair": {
+            "deleted": false,
+            "favorite": false,
+            "archived": false,
+            "tags": [
+              {
+                "name": "brass",
+                "rule": false
+              },
+              {
+                "name": "Wood",
+                "rule": true
+              }
+            ],
+            "collections": [
+              "kitchen"
+            ]
+          },
+          "lamp": {
+            "deleted": false,
+            "favorite": false,
+            "archived": false,
+            "tags": [
+              {
+                "name": "Brass",
+                "rule": false
+              }
+            ],
+            "collections": []
+          },
+          "note1": {
+            "deleted": false,
+            "favorite": false,
+            "archived": false,
+            "tags": [
+              {
+                "name": "Outdoor",
+                "rule": true
+              }
+            ],
+            "collections": [
+              "garden",
+              "office"
+            ]
+          },
+          "old": {
+            "deleted": true,
+            "favorite": false,
+            "archived": false,
+            "tags": [],
+            "collections": []
+          },
+          "rug": {
+            "deleted": false,
+            "favorite": false,
+            "archived": false,
+            "tags": [
+              {
+                "name": "Wool",
+                "rule": false
+              }
+            ],
+            "collections": [
+              "garden"
+            ]
+          }
+        },
+        "pins": [
+          "lamp",
+          "chair"
+        ],
+        "rules": {
+          "r_brass": {
+            "tag": "Brass",
+            "match_value": "brass.example",
+            "deleted": false
+          },
+          "r_garden": {
+            "tag": "Outdoor",
+            "match_value": "garden",
+            "deleted": false
+          },
+          "r_wood": {
+            "tag": "Wood",
+            "match_value": "product",
+            "deleted": false
+          }
+        },
+        "default_collection": "garden"
+      }
+    },
+    {
+      "name": "Pin after the last pin; pinned items stay; Trash is skipped",
+      "actions": [
+        {
+          "do": "pin",
+          "items": [
+            "rug",
+            "lamp",
+            "old",
+            "note1"
+          ]
+        }
+      ],
+      "error": null,
+      "state": {
+        "collections": [
+          {
+            "ref": "home",
+            "name": "Home",
+            "parent": null
+          },
+          {
+            "ref": "kitchen",
+            "name": "Kitchen",
+            "parent": "home"
+          },
+          {
+            "ref": "garden",
+            "name": "Garden",
+            "parent": null
+          },
+          {
+            "ref": "office",
+            "name": "Office",
+            "parent": null
+          }
+        ],
+        "items": {
+          "chair": {
+            "deleted": false,
+            "favorite": false,
+            "archived": false,
+            "tags": [
+              {
+                "name": "brass",
+                "rule": false
+              },
+              {
+                "name": "Wood",
+                "rule": true
+              }
+            ],
+            "collections": [
+              "kitchen"
+            ]
+          },
+          "lamp": {
+            "deleted": false,
+            "favorite": false,
+            "archived": false,
+            "tags": [
+              {
+                "name": "Brass",
+                "rule": false
+              }
+            ],
+            "collections": [
+              "home"
+            ]
+          },
+          "note1": {
+            "deleted": false,
+            "favorite": false,
+            "archived": false,
+            "tags": [],
+            "collections": []
+          },
+          "old": {
+            "deleted": true,
+            "favorite": false,
+            "archived": false,
+            "tags": [],
+            "collections": []
+          },
+          "rug": {
+            "deleted": false,
+            "favorite": false,
+            "archived": false,
+            "tags": [
+              {
+                "name": "Wool",
+                "rule": false
+              }
+            ],
+            "collections": [
+              "garden"
+            ]
+          }
+        },
+        "pins": [
+          "lamp",
+          "chair",
+          "rug",
+          "note1"
+        ],
+        "rules": {
+          "r_brass": {
+            "tag": "Brass",
+            "match_value": "brass.example",
+            "deleted": false
+          },
+          "r_garden": {
+            "tag": "Outdoor",
+            "match_value": "garden",
+            "deleted": false
+          },
+          "r_wood": {
+            "tag": "Wood",
+            "match_value": "product",
+            "deleted": false
+          }
+        },
+        "default_collection": "garden"
+      }
+    },
+    {
+      "name": "Unpin",
+      "actions": [
+        {
+          "do": "unpin",
+          "items": [
+            "lamp"
+          ]
+        }
+      ],
+      "error": null,
+      "state": {
+        "collections": [
+          {
+            "ref": "home",
+            "name": "Home",
+            "parent": null
+          },
+          {
+            "ref": "kitchen",
+            "name": "Kitchen",
+            "parent": "home"
+          },
+          {
+            "ref": "garden",
+            "name": "Garden",
+            "parent": null
+          },
+          {
+            "ref": "office",
+            "name": "Office",
+            "parent": null
+          }
+        ],
+        "items": {
+          "chair": {
+            "deleted": false,
+            "favorite": false,
+            "archived": false,
+            "tags": [
+              {
+                "name": "brass",
+                "rule": false
+              },
+              {
+                "name": "Wood",
+                "rule": true
+              }
+            ],
+            "collections": [
+              "kitchen"
+            ]
+          },
+          "lamp": {
+            "deleted": false,
+            "favorite": false,
+            "archived": false,
+            "tags": [
+              {
+                "name": "Brass",
+                "rule": false
+              }
+            ],
+            "collections": [
+              "home"
+            ]
+          },
+          "note1": {
+            "deleted": false,
+            "favorite": false,
+            "archived": false,
+            "tags": [],
+            "collections": []
+          },
+          "old": {
+            "deleted": true,
+            "favorite": false,
+            "archived": false,
+            "tags": [],
+            "collections": []
+          },
+          "rug": {
+            "deleted": false,
+            "favorite": false,
+            "archived": false,
+            "tags": [
+              {
+                "name": "Wool",
+                "rule": false
+              }
+            ],
+            "collections": [
+              "garden"
+            ]
+          }
+        },
+        "pins": [
+          "chair"
+        ],
+        "rules": {
+          "r_brass": {
+            "tag": "Brass",
+            "match_value": "brass.example",
+            "deleted": false
+          },
+          "r_garden": {
+            "tag": "Outdoor",
+            "match_value": "garden",
+            "deleted": false
+          },
+          "r_wood": {
+            "tag": "Wood",
+            "match_value": "product",
+            "deleted": false
+          }
+        },
+        "default_collection": "garden"
+      }
+    },
+    {
+      "name": "Move a pin to the front",
+      "actions": [
+        {
+          "do": "move_pin",
+          "item": "chair",
+          "index": 0
+        }
+      ],
+      "error": null,
+      "state": {
+        "collections": [
+          {
+            "ref": "home",
+            "name": "Home",
+            "parent": null
+          },
+          {
+            "ref": "kitchen",
+            "name": "Kitchen",
+            "parent": "home"
+          },
+          {
+            "ref": "garden",
+            "name": "Garden",
+            "parent": null
+          },
+          {
+            "ref": "office",
+            "name": "Office",
+            "parent": null
+          }
+        ],
+        "items": {
+          "chair": {
+            "deleted": false,
+            "favorite": false,
+            "archived": false,
+            "tags": [
+              {
+                "name": "brass",
+                "rule": false
+              },
+              {
+                "name": "Wood",
+                "rule": true
+              }
+            ],
+            "collections": [
+              "kitchen"
+            ]
+          },
+          "lamp": {
+            "deleted": false,
+            "favorite": false,
+            "archived": false,
+            "tags": [
+              {
+                "name": "Brass",
+                "rule": false
+              }
+            ],
+            "collections": [
+              "home"
+            ]
+          },
+          "note1": {
+            "deleted": false,
+            "favorite": false,
+            "archived": false,
+            "tags": [],
+            "collections": []
+          },
+          "old": {
+            "deleted": true,
+            "favorite": false,
+            "archived": false,
+            "tags": [],
+            "collections": []
+          },
+          "rug": {
+            "deleted": false,
+            "favorite": false,
+            "archived": false,
+            "tags": [
+              {
+                "name": "Wool",
+                "rule": false
+              }
+            ],
+            "collections": [
+              "garden"
+            ]
+          }
+        },
+        "pins": [
+          "chair",
+          "lamp"
+        ],
+        "rules": {
+          "r_brass": {
+            "tag": "Brass",
+            "match_value": "brass.example",
+            "deleted": false
+          },
+          "r_garden": {
+            "tag": "Outdoor",
+            "match_value": "garden",
+            "deleted": false
+          },
+          "r_wood": {
+            "tag": "Wood",
+            "match_value": "product",
+            "deleted": false
+          }
+        },
+        "default_collection": "garden"
+      }
+    },
+    {
+      "name": "Moving an unpinned item pins it there",
+      "actions": [
+        {
+          "do": "move_pin",
+          "item": "note1",
+          "index": 1
+        }
+      ],
+      "error": null,
+      "state": {
+        "collections": [
+          {
+            "ref": "home",
+            "name": "Home",
+            "parent": null
+          },
+          {
+            "ref": "kitchen",
+            "name": "Kitchen",
+            "parent": "home"
+          },
+          {
+            "ref": "garden",
+            "name": "Garden",
+            "parent": null
+          },
+          {
+            "ref": "office",
+            "name": "Office",
+            "parent": null
+          }
+        ],
+        "items": {
+          "chair": {
+            "deleted": false,
+            "favorite": false,
+            "archived": false,
+            "tags": [
+              {
+                "name": "brass",
+                "rule": false
+              },
+              {
+                "name": "Wood",
+                "rule": true
+              }
+            ],
+            "collections": [
+              "kitchen"
+            ]
+          },
+          "lamp": {
+            "deleted": false,
+            "favorite": false,
+            "archived": false,
+            "tags": [
+              {
+                "name": "Brass",
+                "rule": false
+              }
+            ],
+            "collections": [
+              "home"
+            ]
+          },
+          "note1": {
+            "deleted": false,
+            "favorite": false,
+            "archived": false,
+            "tags": [],
+            "collections": []
+          },
+          "old": {
+            "deleted": true,
+            "favorite": false,
+            "archived": false,
+            "tags": [],
+            "collections": []
+          },
+          "rug": {
+            "deleted": false,
+            "favorite": false,
+            "archived": false,
+            "tags": [
+              {
+                "name": "Wool",
+                "rule": false
+              }
+            ],
+            "collections": [
+              "garden"
+            ]
+          }
+        },
+        "pins": [
+          "lamp",
+          "note1",
+          "chair"
+        ],
+        "rules": {
+          "r_brass": {
+            "tag": "Brass",
+            "match_value": "brass.example",
+            "deleted": false
+          },
+          "r_garden": {
+            "tag": "Outdoor",
+            "match_value": "garden",
+            "deleted": false
+          },
+          "r_wood": {
+            "tag": "Wood",
+            "match_value": "product",
+            "deleted": false
+          }
+        },
+        "default_collection": "garden"
+      }
+    },
+    {
+      "name": "Favorite, archive, Trash and Restore",
+      "actions": [
+        {
+          "do": "set_favorite",
+          "items": [
+            "rug"
+          ],
+          "value": true
+        },
+        {
+          "do": "set_archived",
+          "items": [
+            "note1"
+          ],
+          "value": true
+        },
+        {
+          "do": "trash",
+          "items": [
+            "lamp",
+            "chair"
+          ]
+        },
+        {
+          "do": "restore",
+          "items": [
+            "chair",
+            "old"
+          ]
+        }
+      ],
+      "error": null,
+      "state": {
+        "collections": [
+          {
+            "ref": "home",
+            "name": "Home",
+            "parent": null
+          },
+          {
+            "ref": "kitchen",
+            "name": "Kitchen",
+            "parent": "home"
+          },
+          {
+            "ref": "garden",
+            "name": "Garden",
+            "parent": null
+          },
+          {
+            "ref": "office",
+            "name": "Office",
+            "parent": null
+          }
+        ],
+        "items": {
+          "chair": {
+            "deleted": false,
+            "favorite": false,
+            "archived": false,
+            "tags": [
+              {
+                "name": "brass",
+                "rule": false
+              },
+              {
+                "name": "Wood",
+                "rule": true
+              }
+            ],
+            "collections": [
+              "kitchen"
+            ]
+          },
+          "lamp": {
+            "deleted": true,
+            "favorite": false,
+            "archived": false,
+            "tags": [
+              {
+                "name": "Brass",
+                "rule": false
+              }
+            ],
+            "collections": [
+              "home"
+            ]
+          },
+          "note1": {
+            "deleted": false,
+            "favorite": false,
+            "archived": true,
+            "tags": [],
+            "collections": []
+          },
+          "old": {
+            "deleted": false,
+            "favorite": false,
+            "archived": false,
+            "tags": [],
+            "collections": []
+          },
+          "rug": {
+            "deleted": false,
+            "favorite": true,
+            "archived": false,
+            "tags": [
+              {
+                "name": "Wool",
+                "rule": false
+              }
+            ],
+            "collections": [
+              "garden"
+            ]
+          }
+        },
+        "pins": [
+          "chair"
+        ],
+        "rules": {
+          "r_brass": {
+            "tag": "Brass",
+            "match_value": "brass.example",
+            "deleted": false
+          },
+          "r_garden": {
+            "tag": "Outdoor",
+            "match_value": "garden",
+            "deleted": false
+          },
+          "r_wood": {
+            "tag": "Wood",
+            "match_value": "product",
+            "deleted": false
+          }
+        },
+        "default_collection": "garden"
+      }
+    },
+    {
+      "name": "A collection cannot nest inside its own subcollection (web)",
+      "actions": [
+        {
+          "do": "set_parent",
+          "ref": "home",
+          "parent": "kitchen"
+        }
+      ],
+      "error": "nesting_cycle",
+      "state": {
+        "collections": [
+          {
+            "ref": "home",
+            "name": "Home",
+            "parent": null
+          },
+          {
+            "ref": "kitchen",
+            "name": "Kitchen",
+            "parent": "home"
+          },
+          {
+            "ref": "garden",
+            "name": "Garden",
+            "parent": null
+          },
+          {
+            "ref": "office",
+            "name": "Office",
+            "parent": null
+          }
+        ],
+        "items": {
+          "chair": {
+            "deleted": false,
+            "favorite": false,
+            "archived": false,
+            "tags": [
+              {
+                "name": "brass",
+                "rule": false
+              },
+              {
+                "name": "Wood",
+                "rule": true
+              }
+            ],
+            "collections": [
+              "kitchen"
+            ]
+          },
+          "lamp": {
+            "deleted": false,
+            "favorite": false,
+            "archived": false,
+            "tags": [
+              {
+                "name": "Brass",
+                "rule": false
+              }
+            ],
+            "collections": [
+              "home"
+            ]
+          },
+          "note1": {
+            "deleted": false,
+            "favorite": false,
+            "archived": false,
+            "tags": [],
+            "collections": []
+          },
+          "old": {
+            "deleted": true,
+            "favorite": false,
+            "archived": false,
+            "tags": [],
+            "collections": []
+          },
+          "rug": {
+            "deleted": false,
+            "favorite": false,
+            "archived": false,
+            "tags": [
+              {
+                "name": "Wool",
+                "rule": false
+              }
+            ],
+            "collections": [
+              "garden"
+            ]
+          }
+        },
+        "pins": [
+          "lamp",
+          "chair"
+        ],
+        "rules": {
+          "r_brass": {
+            "tag": "Brass",
+            "match_value": "brass.example",
+            "deleted": false
+          },
+          "r_garden": {
+            "tag": "Outdoor",
+            "match_value": "garden",
+            "deleted": false
+          },
+          "r_wood": {
+            "tag": "Wood",
+            "match_value": "product",
+            "deleted": false
+          }
+        },
+        "default_collection": "garden"
+      },
+      "only": "web"
+    }
+  ]
+}

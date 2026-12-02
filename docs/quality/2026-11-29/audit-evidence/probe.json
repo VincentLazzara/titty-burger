@@ -1,0 +1,110 @@
+{
+ "results": {
+  "sidebarRows": [
+   [
+    "Apartment72",
+    "0"
+   ],
+   [
+    "Bathroom6",
+    "1"
+   ],
+   [
+    "Wall Decor0",
+    "1"
+   ],
+   [
+    "Organization20",
+    "1"
+   ],
+   [
+    "3D Printing Ideas3",
+    "0"
+   ],
+   [
+    "Art Ideas16",
+    "0"
+   ],
+   [
+    "UI Inspo19",
+    "0"
+   ],
+   [
+    "Design Feeds5",
+    "0"
+   ],
+   [
+    "Purchasing7",
+    "0"
+   ],
+   [
+    "Wall Art13",
+    "0"
+   ]
+  ],
+  "captureField": {
+   "x": 141.5,
+   "y": 112,
+   "w": 177,
+   "h": 28
+  },
+  "pasteWrite": "written",
+  "captureValueAfterPaste": "# Groceries\n- eggs\n- milk\n  - oat\n1. first\n2. second\n\nhttps://example.com/a",
+  "nativeDragEventsFromRealPointer": [
+   "dragstart",
+   "dragenter",
+   "dragover",
+   "dragover",
+   "dragover",
+   "dragover",
+   "dragover",
+   "dragenter",
+   "dragover",
+   "dragover",
+   "dragover",
+   "dragover"
+  ],
+  "tabOrderHome": [
+   "a|Saver, go Home||focusRing:solid",
+   "button|Fold the sidebar||focusRing:solid",
+   "input|Search the library||focusRing:none",
+   "body|Saver⌘K⌘↵SaveEsc to close; y||focusRing:none",
+   "input|Search the library||focusRing:none",
+   "body|Saver⌘K⌘↵SaveEsc to close; y||focusRing:none",
+   "input|Search the library||focusRing:none",
+   "body|Saver⌘K⌘↵SaveEsc to close; y||focusRing:none",
+   "input|Search the library||focusRing:none",
+   "body|Saver⌘K⌘↵SaveEsc to close; y||focusRing:none",
+   "input|Search the library||focusRing:none",
+   "body|Saver⌘K⌘↵SaveEsc to close; y||focusRing:none",
+   "input|Search the library||focusRing:none",
+   "body|Saver⌘K⌘↵SaveEsc to close; y||focusRing:none",
+   "input|Search the library||focusRing:none",
+   "body|Saver⌘K⌘↵SaveEsc to close; y||focusRing:none",
+   "input|Search the library||focusRing:none",
+   "body|Saver⌘K⌘↵SaveEsc to close; y||focusRing:none",
+   "input|Search the library||focusRing:none",
+   "body|Saver⌘K⌘↵SaveEsc to close; y||focusRing:none",
+   "input|Search the library||focusRing:none",
+   "body|Saver⌘K⌘↵SaveEsc to close; y||focusRing:none",
+   "input|Search the library||focusRing:none",
+   "body|Saver⌘K⌘↵SaveEsc to close; y||focusRing:none",
+   "input|Search the library||focusRing:none",
+   "body|Saver⌘K⌘↵SaveEsc to close; y||focusRing:none",
+   "input|Search the library||focusRing:none",
+   "body|Saver⌘K⌘↵SaveEsc to close; y||focusRing:none",
+   "input|Search the library||focusRing:none",
+   "body|Saver⌘K⌘↵SaveEsc to close; y||focusRing:none"
+  ],
+  "cmdK": {
+   "active": "INPUT|Search the library|Search",
+   "dialog": false
+  },
+  "searchSink": {
+   "url": "",
+   "text": "SaverResults for “sink”5ClearMatches in this browser and on the server, articles and transcripts included.Last weekNovemberUnder Sink Bathroom StorageOrganizationStriped Towels and Bathroom SinkIKEA · Sink accessoriesSKOLÄST Sink Container - Extendable$5.99Nov 7 · NoteBathroom Sink SkirtBathroom sin",
+   "cards": 5
+  }
+ },
+ "logs": []
+}

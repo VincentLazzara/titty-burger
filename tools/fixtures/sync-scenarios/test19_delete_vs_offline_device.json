@@ -1,0 +1,35 @@
+{
+  "id": "test19_delete_vs_offline_device",
+  "covers": ["TEST-19"],
+  "description": "An item is deleted while another device is offline and edits it. After reconnecting, the item stays deleted with the edit in Trash. Only an explicit restore brings it back.",
+  "users": ["A"],
+  "devices": [{ "name": "mac1", "user": "A", "platform": "mac" }, { "name": "iphone", "user": "A", "platform": "ios" }],
+  "steps": [
+    { "device": "mac1", "do": "create", "entity": "items", "ref": "item1", "fields": { "type": "image", "title": "Lamp" } },
+    { "device": "mac1", "do": "sync" },
+    { "device": "iphone", "do": "sync" },
+    { "device": "iphone", "do": "offline" },
+    { "device": "mac1", "do": "delete", "entity": "items", "ref": "item1" },
+    { "device": "mac1", "do": "sync" },
+    { "device": "iphone", "do": "update", "entity": "items", "ref": "item1", "fields": { "title": "Lamp, edited" } },
+    { "device": "iphone", "do": "online" },
+    { "device": "iphone", "do": "sync" },
+    { "device": "mac1", "do": "sync" },
+    { "device": "iphone", "do": "sync" },
+    {
+      "do": "check",
+      "expect": [
+        { "device": "*", "entity": "items", "ref": "item1", "deleted": true, "fields": { "title": "Lamp, edited" } },
+        { "server_row": true, "entity": "items", "ref": "item1", "deleted": true, "purged": false, "fields": { "title": "Lamp, edited" } }
+      ]
+    },
+    { "device": "mac1", "do": "restore", "ref": "item1" },
+    { "device": "mac1", "do": "sync" },
+    { "device": "iphone", "do": "sync" }
+  ],
+  "expect": [
+    { "device": "*", "entity": "items", "ref": "item1", "deleted": false, "fields": { "title": "Lamp, edited" } },
+    { "device": "*", "outbox_empty": true },
+    { "device": "*", "needs_attention": 0 }
+  ]
+}

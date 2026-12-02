@@ -1,0 +1,48 @@
+{
+  "id": "cross_account_references",
+  "covers": ["SYS-05"],
+  "description": "02 §1: a device of user A pushes changes that name user B's ids (as the row id, as a parent, and nested in a revision, an asset, a membership, a comparison and a cover). Each gets forbidden_reference and writes nothing; B's rows do not change; A's valid change in the same batch applies.",
+  "users": ["A", "B"],
+  "devices": [{ "name": "mac1", "user": "A", "platform": "mac" }, { "name": "mac2", "user": "B", "platform": "mac" }],
+  "steps": [
+    { "device": "mac2", "do": "create", "entity": "items", "ref": "b_item", "fields": { "type": "image", "title": "B's item" } },
+    { "device": "mac2", "do": "create", "entity": "collections", "ref": "b_coll", "fields": { "name": "B's collection", "sort_key": "a0" } },
+    { "device": "mac2", "do": "attach_asset", "item": "b_item", "ref": "b_img", "role": "original", "content": "b image" },
+    { "device": "mac2", "do": "edit_note", "item": "b_item", "body": "B's note", "ref": "b_rev" },
+    { "device": "mac2", "do": "sync" },
+    { "device": "mac1", "do": "create", "entity": "items", "ref": "a_item", "fields": { "type": "image", "title": "A's item" } },
+    { "device": "mac1", "do": "sync" },
+    { "device": "mac1", "do": "create", "entity": "items", "ref": "b_item", "fields": { "type": "image", "title": "taken over" } },
+    { "device": "mac1", "do": "add_to_collection", "item": "a_item", "collection": "b_coll", "ref": "x_member" },
+    { "device": "mac1", "do": "attach_asset", "item": "b_item", "ref": "x_asset", "role": "original", "content": "x" },
+    { "device": "mac1", "do": "update", "entity": "items", "ref": "a_item", "fields": { "cover_asset_id": { "$ref": "b_img" } } },
+    { "device": "mac1", "do": "create", "entity": "note_revisions", "ref": "x_rev", "fields": { "item_id": { "$ref": "a_item" }, "parent_rev_id": { "$ref": "b_rev" }, "resolves": [], "device_id": { "$device": "mac1" }, "body_md": "x" } },
+    { "device": "mac1", "do": "create", "entity": "item_links", "ref": "x_link", "fields": { "item_id": { "$ref": "a_item" }, "related_item_id": { "$ref": "b_item" }, "relation": "comparable" } },
+    { "device": "mac1", "do": "update", "entity": "items", "ref": "a_item", "fields": { "title": "A's item, renamed" } },
+    { "device": "mac1", "do": "sync" },
+    { "device": "mac2", "do": "sync" },
+    {
+      "do": "check",
+      "expect": [
+        { "device": "mac1", "needs_attention": ["forbidden_reference", "forbidden_reference", "forbidden_reference", "forbidden_reference", "forbidden_reference", "forbidden_reference"] },
+        { "device": "mac1", "outbox_status": { "pending": 0, "paused": 6 } },
+        { "server_row": true, "entity": "items", "ref": "b_item", "fields": { "title": "B's item", "user_id": { "$user": "B" } } },
+        { "server_row": true, "entity": "items", "ref": "a_item", "fields": { "title": "A's item, renamed", "cover_asset_id": null } },
+        { "server_row": true, "entity": "item_collections", "ref": "x_member", "absent": true },
+        { "server_row": true, "entity": "assets", "ref": "x_asset", "absent": true },
+        { "server_row": true, "entity": "note_revisions", "ref": "x_rev", "absent": true },
+        { "server_row": true, "entity": "item_links", "ref": "x_link", "absent": true },
+        { "entity": "items", "ref": "b_item", "visible_to": ["B"] },
+        { "entity": "collections", "ref": "b_coll", "visible_to": ["B"] },
+        { "device": "mac2", "entity": "items", "ref": "b_item", "fields": { "title": "B's item" } },
+        { "device": "mac2", "entity": "items", "ref": "a_item", "absent": true },
+        { "device": "mac2", "needs_attention": 0 }
+      ]
+    },
+    { "device": "mac1", "do": "discard" }
+  ],
+  "expect": [
+    { "device": "*", "outbox_empty": true, "needs_attention": 0 },
+    { "device": "mac1", "entity": "items", "ref": "a_item", "fields": { "title": "A's item, renamed" } }
+  ]
+}

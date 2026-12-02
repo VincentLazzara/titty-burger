@@ -1,0 +1,107 @@
+{
+  "description": "Recorded 2026-10-12 21:42 UTC: a closed lot of a staggered sale whose close a soft-close extension moved (biddingExtended stays true after the close; 2 min soft close). This house shows results: bidCount 41, highBid and priceRealized 140. Its buyerPremiumRate is 1, so the premium comes from the text \"12% Buyers Premium\".",
+  "url": "https://hibid.com/lot/324213787/silver-and-clad-dime-coin-book-full",
+  "time_zone": "America/New_York",
+  "now": "2026-10-12T21:42:24Z",
+  "expected": {
+    "site": "hibid",
+    "kind": "auction",
+    "url": "https://hibid.com/lot/324213787/silver-and-clad-dime-coin-book-full",
+    "listing_id": "324213787",
+    "title": "Silver & Clad Dime Coin Book Full",
+    "images": [
+      "https://cdn.hibid.com/img.axd?id=8436679810&wid=&rwl=false&p=&ext=&w=0&h=0&t=&lp=&c=true&wt=false&sz=MAX&checksum=K6sjywK7x%2b7mVm5MZHEmSceYTcAgNaXK",
+      "https://cdn.hibid.com/img.axd?id=8436679821&wid=&rwl=false&p=&ext=&w=0&h=0&t=&lp=&c=true&wt=false&sz=MAX&checksum=K6sjywK7x%2b7%2b5xo3flpo4blXrWfcnhfU",
+      "https://cdn.hibid.com/img.axd?id=8436679823&wid=&rwl=false&p=&ext=&w=0&h=0&t=&lp=&c=true&wt=false&sz=MAX&checksum=K6sjywK7x%2b6xY3BdUWKMEhCzCVqYBS3i",
+      "https://cdn.hibid.com/img.axd?id=8436679815&wid=&rwl=false&p=&ext=&w=0&h=0&t=&lp=&c=true&wt=false&sz=MAX&checksum=K6sjywK7x%2b5VxTrHKGCtJciYo2RmikiY"
+    ],
+    "price": null,
+    "shop": "Ned F. Gregg Realty, Inc.",
+    "condition": null,
+    "variant": null,
+    "category": "Coins & Currency > Coins > US > Dimes",
+    "auction": {
+      "kind": "timed",
+      "house": "Ned F. Gregg Realty, Inc.",
+      "auction_title": "Lifetime Coin Collection Augsberger #6",
+      "lot_number": "2240",
+      "starts_at": null,
+      "ends_at": "2026-10-12T21:19:40Z",
+      "tz_assumed": false,
+      "current_bid": {
+        "amount": 140,
+        "currency": "USD"
+      },
+      "starting_bid": null,
+      "bid_count": 41,
+      "estimate_low": null,
+      "estimate_high": null,
+      "buyers_premium_pct": 12,
+      "pickup_location": "740 N. High St., Bascom, OH 44809",
+      "status": "closed",
+      "parent_url": "https://hibid.com/catalog/781712"
+    },
+    "source": "adapter:hibid",
+    "missing": [
+      "price",
+      "condition",
+      "variant",
+      "auction.starts_at",
+      "auction.starting_bid",
+      "auction.estimate_low",
+      "auction.estimate_high"
+    ]
+  },
+  "refresh": {
+    "now": "2026-10-12T21:42:24Z",
+    "expected": {
+      "site": "hibid",
+      "kind": "auction",
+      "url": "https://hibid.com/lot/324213787/silver-and-clad-dime-coin-book-full",
+      "listing_id": "324213787",
+      "title": "Silver & Clad Dime Coin Book Full",
+      "images": [
+        "https://cdn.hibid.com/img.axd?id=8436679810&wid=&rwl=false&p=&ext=&w=0&h=0&t=&lp=&c=true&wt=false&sz=MAX&checksum=K6sjywK7x%2b7mVm5MZHEmSceYTcAgNaXK",
+        "https://cdn.hibid.com/img.axd?id=8436679821&wid=&rwl=false&p=&ext=&w=0&h=0&t=&lp=&c=true&wt=false&sz=MAX&checksum=K6sjywK7x%2b7%2b5xo3flpo4blXrWfcnhfU",
+        "https://cdn.hibid.com/img.axd?id=8436679823&wid=&rwl=false&p=&ext=&w=0&h=0&t=&lp=&c=true&wt=false&sz=MAX&checksum=K6sjywK7x%2b6xY3BdUWKMEhCzCVqYBS3i",
+        "https://cdn.hibid.com/img.axd?id=8436679815&wid=&rwl=false&p=&ext=&w=0&h=0&t=&lp=&c=true&wt=false&sz=MAX&checksum=K6sjywK7x%2b5VxTrHKGCtJciYo2RmikiY"
+      ],
+      "price": null,
+      "shop": "Ned F. Gregg Realty, Inc.",
+      "condition": null,
+      "variant": null,
+      "category": "Coins & Currency > Coins > US > Dimes",
+      "auction": {
+        "kind": "timed",
+        "house": "Ned F. Gregg Realty, Inc.",
+        "auction_title": "Lifetime Coin Collection Augsberger #6",
+        "lot_number": "2240",
+        "starts_at": null,
+        "ends_at": "2026-10-12T21:19:40Z",
+        "tz_assumed": false,
+        "current_bid": {
+          "amount": 140,
+          "currency": "USD"
+        },
+        "starting_bid": null,
+        "bid_count": 41,
+        "estimate_low": null,
+        "estimate_high": null,
+        "buyers_premium_pct": 12,
+        "pickup_location": "740 N. High St., Bascom, OH 44809",
+        "status": "closed",
+        "parent_url": "https://hibid.com/catalog/781712"
+      },
+      "source": "adapter:hibid",
+      "missing": [
+        "price",
+        "condition",
+        "variant",
+        "auction.starts_at",
+        "auction.starting_bid",
+        "auction.estimate_low",
+        "auction.estimate_high"
+      ]
+    }
+  }
+}

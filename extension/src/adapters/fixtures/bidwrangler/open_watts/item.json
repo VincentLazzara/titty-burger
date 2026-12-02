@@ -1,0 +1,236 @@
+{
+ "id": 26751467,
+ "guid": "01a159cf-fa5b-737c-92bf-1d9346b57850",
+ "external_guid": null,
+ "company_id": 186,
+ "auction_id": 171964,
+ "auction_name": "Estate of Hickory Hill Farm Online Only Auction",
+ "online_only": true,
+ "advance_to_live": false,
+ "hide_prices": false,
+ "manual_close": false,
+ "disable_auto_accept": false,
+ "listing": false,
+ "hide_for_sale_status": false,
+ "published": true,
+ "listing_button_label": null,
+ "listing_url": null,
+ "listing_price": null,
+ "status": "accepting_bids",
+ "going": null,
+ "sequence": 25,
+ "lot_identifier": "121",
+ "name": "Vintage Sears 79-24322 60mm Refractor Telescope with Wooden Stand",
+ "name_with_prefix": "#121 \u2022 Vintage Sears 79-24322 60mm Refractor Telescope with Wooden Stand",
+ "simple_id": "#121",
+ "description": null,
+ "simple_description": "",
+ "formatted_simple_description": null,
+ "description_without_html": "",
+ "tag_line": null,
+ "details_url": null,
+ "start_amount": 1.0,
+ "quantity": 1,
+ "bid_button_subtext": null,
+ "images": [
+  {
+   "id": 167423117,
+   "cdn": true,
+   "ver": 3,
+   "external": false,
+   "base_url": null,
+   "xs": "https://d37cbsn538t2ha.cloudfront.net/eyJidWNrZXQiOiJid3BhcGVyY2xpcC1wcm9kdWN0aW9uIiwia2V5IjoiaXRlbV9pbWFnZXMvYXNzZXRzL2NvbXBhbnlfMTg2LzE2Ny80MjMvMTE3L29yaWdpbmFsL1JhY2tNdWx0aXBhcnQyMDI2MTAyMC0zMDU3NjE1LXpoeHI3cS5qcGciLCJ2IjoxNzkyNTE3MzY1LCJlZGl0cyI6eyJyZXNpemUiOnsidyI6MjUwLCJoIjoxNTd9LCJhdmlmIjp7InEiOjcwLCJzdHlsZSI6InhzIn0sImpwZWciOnsicSI6ODV9fX0=?signature=965ab8fbd9d2ef70ddf76d659ca14626722487201524c37f1c3b88b50e7813ef",
+   "sm": "https://d37cbsn538t2ha.cloudfront.net/eyJidWNrZXQiOiJid3BhcGVyY2xpcC1wcm9kdWN0aW9uIiwia2V5IjoiaXRlbV9pbWFnZXMvYXNzZXRzL2NvbXBhbnlfMTg2LzE2Ny80MjMvMTE3L29yaWdpbmFsL1JhY2tNdWx0aXBhcnQyMDI2MTAyMC0zMDU3NjE1LXpoeHI3cS5qcGciLCJ2IjoxNzkyNTE3MzY1LCJlZGl0cyI6eyJyZXNpemUiOnsidyI6NzUwLCJoIjo0NzN9LCJhdmlmIjp7InEiOjcwLCJzdHlsZSI6InNtIn0sImpwZWciOnsicSI6ODV9fX0=?signature=a4aef954b426345e407a79d243321a8dcc7aade2cacc1f471729cbb9a0f18187",
+   "lg": "https://d37cbsn538t2ha.cloudfront.net/eyJidWNrZXQiOiJid3BhcGVyY2xpcC1wcm9kdWN0aW9uIiwia2V5IjoiaXRlbV9pbWFnZXMvYXNzZXRzL2NvbXBhbnlfMTg2LzE2Ny80MjMvMTE3L29yaWdpbmFsL1JhY2tNdWx0aXBhcnQyMDI2MTAyMC0zMDU3NjE1LXpoeHI3cS5qcGciLCJ2IjoxNzkyNTE3MzY1LCJlZGl0cyI6eyJyZXNpemUiOnsidyI6MTIwMCwiaCI6NzU2fSwiYXZpZiI6eyJxIjo3MCwic3R5bGUiOiJsZyJ9LCJqcGVnIjp7InEiOjg1fX19?signature=b877e3871cc39b65152dc71197b533297afc7ec3ac83d6a785ecff5cd8611989",
+   "xl": "https://d37cbsn538t2ha.cloudfront.net/eyJidWNrZXQiOiJid3BhcGVyY2xpcC1wcm9kdWN0aW9uIiwia2V5IjoiaXRlbV9pbWFnZXMvYXNzZXRzL2NvbXBhbnlfMTg2LzE2Ny80MjMvMTE3L29yaWdpbmFsL1JhY2tNdWx0aXBhcnQyMDI2MTAyMC0zMDU3NjE1LXpoeHI3cS5qcGciLCJ2IjoxNzkyNTE3MzY1LCJlZGl0cyI6eyJyZXNpemUiOnsidyI6MjAwMCwiaCI6MTI2MH0sImF2aWYiOnsicSI6NzAsInN0eWxlIjoieGwifSwianBlZyI6eyJxIjo4NX19fQ==?signature=2a177b6dd396e93c67823872a47ce7903054234841ce3b1f0cc9b3d5b217db91"
+  },
+  {
+   "id": 167423163,
+   "cdn": true,
+   "ver": 3,
+   "external": false,
+   "base_url": null,
+   "xs": "https://d37cbsn538t2ha.cloudfront.net/eyJidWNrZXQiOiJid3BhcGVyY2xpcC1wcm9kdWN0aW9uIiwia2V5IjoiaXRlbV9pbWFnZXMvYXNzZXRzL2NvbXBhbnlfMTg2LzE2Ny80MjMvMTYzL29yaWdpbmFsL1JhY2tNdWx0aXBhcnQyMDI2MTAyMC0zMDcwNjQxLXg2eTRtMi5qcGciLCJ2IjoxNzkyNTE3Mzc1LCJlZGl0cyI6eyJyZXNpemUiOnsidyI6MjUwLCJoIjoxNTd9LCJhdmlmIjp7InEiOjcwLCJzdHlsZSI6InhzIn0sImpwZWciOnsicSI6ODV9fX0=?signature=3c02cae6c9545e4b67edb371bd5afcf2eb7102f08df2fa18c7c801c3503092e8",
+   "sm": "https://d37cbsn538t2ha.cloudfront.net/eyJidWNrZXQiOiJid3BhcGVyY2xpcC1wcm9kdWN0aW9uIiwia2V5IjoiaXRlbV9pbWFnZXMvYXNzZXRzL2NvbXBhbnlfMTg2LzE2Ny80MjMvMTYzL29yaWdpbmFsL1JhY2tNdWx0aXBhcnQyMDI2MTAyMC0zMDcwNjQxLXg2eTRtMi5qcGciLCJ2IjoxNzkyNTE3Mzc1LCJlZGl0cyI6eyJyZXNpemUiOnsidyI6NzUwLCJoIjo0NzN9LCJhdmlmIjp7InEiOjcwLCJzdHlsZSI6InNtIn0sImpwZWciOnsicSI6ODV9fX0=?signature=b32937b1e7828387c2bcdefba75ed323d9d9f4bcf0ee472d00e0693a22dae731",
+   "lg": "https://d37cbsn538t2ha.cloudfront.net/eyJidWNrZXQiOiJid3BhcGVyY2xpcC1wcm9kdWN0aW9uIiwia2V5IjoiaXRlbV9pbWFnZXMvYXNzZXRzL2NvbXBhbnlfMTg2LzE2Ny80MjMvMTYzL29yaWdpbmFsL1JhY2tNdWx0aXBhcnQyMDI2MTAyMC0zMDcwNjQxLXg2eTRtMi5qcGciLCJ2IjoxNzkyNTE3Mzc1LCJlZGl0cyI6eyJyZXNpemUiOnsidyI6MTIwMCwiaCI6NzU2fSwiYXZpZiI6eyJxIjo3MCwic3R5bGUiOiJsZyJ9LCJqcGVnIjp7InEiOjg1fX19?signature=c84932eb476a96f00eaa5f96b231709504370922b0ba4f365d62a54069da32bc",
+   "xl": "https://d37cbsn538t2ha.cloudfront.net/eyJidWNrZXQiOiJid3BhcGVyY2xpcC1wcm9kdWN0aW9uIiwia2V5IjoiaXRlbV9pbWFnZXMvYXNzZXRzL2NvbXBhbnlfMTg2LzE2Ny80MjMvMTYzL29yaWdpbmFsL1JhY2tNdWx0aXBhcnQyMDI2MTAyMC0zMDcwNjQxLXg2eTRtMi5qcGciLCJ2IjoxNzkyNTE3Mzc1LCJlZGl0cyI6eyJyZXNpemUiOnsidyI6MjAwMCwiaCI6MTI2MH0sImF2aWYiOnsicSI6NzAsInN0eWxlIjoieGwifSwianBlZyI6eyJxIjo4NX19fQ==?signature=1d192b0bf46fd94572b355ed759f2a6efb0ad76e5d4a710d78fa50c54efde445"
+  },
+  {
+   "id": 167423209,
+   "cdn": true,
+   "ver": 3,
+   "external": false,
+   "base_url": null,
+   "xs": "https://d37cbsn538t2ha.cloudfront.net/eyJidWNrZXQiOiJid3BhcGVyY2xpcC1wcm9kdWN0aW9uIiwia2V5IjoiaXRlbV9pbWFnZXMvYXNzZXRzL2NvbXBhbnlfMTg2LzE2Ny80MjMvMjA5L29yaWdpbmFsL1JhY2tNdWx0aXBhcnQyMDI2MTAyMC0zMDE5MDk1LXlla3libS5qcGciLCJ2IjoxNzkyNTE3Mzk2LCJlZGl0cyI6eyJyZXNpemUiOnsidyI6MjUwLCJoIjoxNTd9LCJhdmlmIjp7InEiOjcwLCJzdHlsZSI6InhzIn0sImpwZWciOnsicSI6ODV9fX0=?signature=ecd47427259bb9b28672d9df270742793b97825296c43c2b950e2d5bf3a23581",
+   "sm": "https://d37cbsn538t2ha.cloudfront.net/eyJidWNrZXQiOiJid3BhcGVyY2xpcC1wcm9kdWN0aW9uIiwia2V5IjoiaXRlbV9pbWFnZXMvYXNzZXRzL2NvbXBhbnlfMTg2LzE2Ny80MjMvMjA5L29yaWdpbmFsL1JhY2tNdWx0aXBhcnQyMDI2MTAyMC0zMDE5MDk1LXlla3libS5qcGciLCJ2IjoxNzkyNTE3Mzk2LCJlZGl0cyI6eyJyZXNpemUiOnsidyI6NzUwLCJoIjo0NzN9LCJhdmlmIjp7InEiOjcwLCJzdHlsZSI6InNtIn0sImpwZWciOnsicSI6ODV9fX0=?signature=842aea42a4cad1b7ca8db15a3aa4733c158a36e820c524a3a065eac934fe39cf",
+   "lg": "https://d37cbsn538t2ha.cloudfront.net/eyJidWNrZXQiOiJid3BhcGVyY2xpcC1wcm9kdWN0aW9uIiwia2V5IjoiaXRlbV9pbWFnZXMvYXNzZXRzL2NvbXBhbnlfMTg2LzE2Ny80MjMvMjA5L29yaWdpbmFsL1JhY2tNdWx0aXBhcnQyMDI2MTAyMC0zMDE5MDk1LXlla3libS5qcGciLCJ2IjoxNzkyNTE3Mzk2LCJlZGl0cyI6eyJyZXNpemUiOnsidyI6MTIwMCwiaCI6NzU2fSwiYXZpZiI6eyJxIjo3MCwic3R5bGUiOiJsZyJ9LCJqcGVnIjp7InEiOjg1fX19?signature=1be5a714d4d44b8f22e7d3463d575e48c052d874253eaa193f1dbb644a1ce130",
+   "xl": "https://d37cbsn538t2ha.cloudfront.net/eyJidWNrZXQiOiJid3BhcGVyY2xpcC1wcm9kdWN0aW9uIiwia2V5IjoiaXRlbV9pbWFnZXMvYXNzZXRzL2NvbXBhbnlfMTg2LzE2Ny80MjMvMjA5L29yaWdpbmFsL1JhY2tNdWx0aXBhcnQyMDI2MTAyMC0zMDE5MDk1LXlla3libS5qcGciLCJ2IjoxNzkyNTE3Mzk2LCJlZGl0cyI6eyJyZXNpemUiOnsidyI6MjAwMCwiaCI6MTI2MH0sImF2aWYiOnsicSI6NzAsInN0eWxlIjoieGwifSwianBlZyI6eyJxIjo4NX19fQ==?signature=dcab7f5e1cbdbf6e1ad2c0f5ae92eacd1c82b629f226aff54739be3188de1076"
+  },
+  {
+   "id": 167423269,
+   "cdn": true,
+   "ver": 3,
+   "external": false,
+   "base_url": null,
+   "xs": "https://d37cbsn538t2ha.cloudfront.net/eyJidWNrZXQiOiJid3BhcGVyY2xpcC1wcm9kdWN0aW9uIiwia2V5IjoiaXRlbV9pbWFnZXMvYXNzZXRzL2NvbXBhbnlfMTg2LzE2Ny80MjMvMjY5L29yaWdpbmFsL1JhY2tNdWx0aXBhcnQyMDI2MTAyMC0zMDE5MDk1LWxtN2duZi5qcGciLCJ2IjoxNzkyNTE3NDE2LCJlZGl0cyI6eyJyZXNpemUiOnsidyI6MjUwLCJoIjoxNTd9LCJhdmlmIjp7InEiOjcwLCJzdHlsZSI6InhzIn0sImpwZWciOnsicSI6ODV9fX0=?signature=7703590ce6202135ab759cd311a9311c591ca9f22a66fc77fadb8e18216f1016",
+   "sm": "https://d37cbsn538t2ha.cloudfront.net/eyJidWNrZXQiOiJid3BhcGVyY2xpcC1wcm9kdWN0aW9uIiwia2V5IjoiaXRlbV9pbWFnZXMvYXNzZXRzL2NvbXBhbnlfMTg2LzE2Ny80MjMvMjY5L29yaWdpbmFsL1JhY2tNdWx0aXBhcnQyMDI2MTAyMC0zMDE5MDk1LWxtN2duZi5qcGciLCJ2IjoxNzkyNTE3NDE2LCJlZGl0cyI6eyJyZXNpemUiOnsidyI6NzUwLCJoIjo0NzN9LCJhdmlmIjp7InEiOjcwLCJzdHlsZSI6InNtIn0sImpwZWciOnsicSI6ODV9fX0=?signature=efcb13393811fccc7447840bdaf8facd54fea0e2e2e0f7c4b62927ef7c047532",
+   "lg": "https://d37cbsn538t2ha.cloudfront.net/eyJidWNrZXQiOiJid3BhcGVyY2xpcC1wcm9kdWN0aW9uIiwia2V5IjoiaXRlbV9pbWFnZXMvYXNzZXRzL2NvbXBhbnlfMTg2LzE2Ny80MjMvMjY5L29yaWdpbmFsL1JhY2tNdWx0aXBhcnQyMDI2MTAyMC0zMDE5MDk1LWxtN2duZi5qcGciLCJ2IjoxNzkyNTE3NDE2LCJlZGl0cyI6eyJyZXNpemUiOnsidyI6MTIwMCwiaCI6NzU2fSwiYXZpZiI6eyJxIjo3MCwic3R5bGUiOiJsZyJ9LCJqcGVnIjp7InEiOjg1fX19?signature=323dcf449dd89e7256c33945036bdd05fd83a9a9424795d0cb3586efe1d740ec",
+   "xl": "https://d37cbsn538t2ha.cloudfront.net/eyJidWNrZXQiOiJid3BhcGVyY2xpcC1wcm9kdWN0aW9uIiwia2V5IjoiaXRlbV9pbWFnZXMvYXNzZXRzL2NvbXBhbnlfMTg2LzE2Ny80MjMvMjY5L29yaWdpbmFsL1JhY2tNdWx0aXBhcnQyMDI2MTAyMC0zMDE5MDk1LWxtN2duZi5qcGciLCJ2IjoxNzkyNTE3NDE2LCJlZGl0cyI6eyJyZXNpemUiOnsidyI6MjAwMCwiaCI6MTI2MH0sImF2aWYiOnsicSI6NzAsInN0eWxlIjoieGwifSwianBlZyI6eyJxIjo4NX19fQ==?signature=8d5bd2f61452b53968326d48c99cefc86403d29c1d3c87914b8a3663c39b23db"
+  },
+  {
+   "id": 167423249,
+   "cdn": true,
+   "ver": 3,
+   "external": false,
+   "base_url": null,
+   "xs": "https://d37cbsn538t2ha.cloudfront.net/eyJidWNrZXQiOiJid3BhcGVyY2xpcC1wcm9kdWN0aW9uIiwia2V5IjoiaXRlbV9pbWFnZXMvYXNzZXRzL2NvbXBhbnlfMTg2LzE2Ny80MjMvMjQ5L29yaWdpbmFsL1JhY2tNdWx0aXBhcnQyMDI2MTAyMC0zMDcwNjQxLXBzdmxsdi5qcGciLCJ2IjoxNzkyNTE3NDA3LCJlZGl0cyI6eyJyZXNpemUiOnsidyI6MjUwLCJoIjoxNTd9LCJhdmlmIjp7InEiOjcwLCJzdHlsZSI6InhzIn0sImpwZWciOnsicSI6ODV9fX0=?signature=a1eacbdc028bc6cddf27c5efd0d49c9d124c1993d6b695dab1fe3dbcc94fd964",
+   "sm": "https://d37cbsn538t2ha.cloudfront.net/eyJidWNrZXQiOiJid3BhcGVyY2xpcC1wcm9kdWN0aW9uIiwia2V5IjoiaXRlbV9pbWFnZXMvYXNzZXRzL2NvbXBhbnlfMTg2LzE2Ny80MjMvMjQ5L29yaWdpbmFsL1JhY2tNdWx0aXBhcnQyMDI2MTAyMC0zMDcwNjQxLXBzdmxsdi5qcGciLCJ2IjoxNzkyNTE3NDA3LCJlZGl0cyI6eyJyZXNpemUiOnsidyI6NzUwLCJoIjo0NzN9LCJhdmlmIjp7InEiOjcwLCJzdHlsZSI6InNtIn0sImpwZWciOnsicSI6ODV9fX0=?signature=0847eb6f884cf79ab983d3cfb88bd2c5c0cb2a6b105efac38baf518aa1dcae68",
+   "lg": "https://d37cbsn538t2ha.cloudfront.net/eyJidWNrZXQiOiJid3BhcGVyY2xpcC1wcm9kdWN0aW9uIiwia2V5IjoiaXRlbV9pbWFnZXMvYXNzZXRzL2NvbXBhbnlfMTg2LzE2Ny80MjMvMjQ5L29yaWdpbmFsL1JhY2tNdWx0aXBhcnQyMDI2MTAyMC0zMDcwNjQxLXBzdmxsdi5qcGciLCJ2IjoxNzkyNTE3NDA3LCJlZGl0cyI6eyJyZXNpemUiOnsidyI6MTIwMCwiaCI6NzU2fSwiYXZpZiI6eyJxIjo3MCwic3R5bGUiOiJsZyJ9LCJqcGVnIjp7InEiOjg1fX19?signature=c87f5a23980c7519ca871e5c0dd041adafa4a1697e04bfddfb8b4cffebb8197b",
+   "xl": "https://d37cbsn538t2ha.cloudfront.net/eyJidWNrZXQiOiJid3BhcGVyY2xpcC1wcm9kdWN0aW9uIiwia2V5IjoiaXRlbV9pbWFnZXMvYXNzZXRzL2NvbXBhbnlfMTg2LzE2Ny80MjMvMjQ5L29yaWdpbmFsL1JhY2tNdWx0aXBhcnQyMDI2MTAyMC0zMDcwNjQxLXBzdmxsdi5qcGciLCJ2IjoxNzkyNTE3NDA3LCJlZGl0cyI6eyJyZXNpemUiOnsidyI6MjAwMCwiaCI6MTI2MH0sImF2aWYiOnsicSI6NzAsInN0eWxlIjoieGwifSwianBlZyI6eyJxIjo4NX19fQ==?signature=0a2cef11072c77622d7212c479b6083ae4da26a4ba53f9383c370606ac820a4c"
+  }
+ ],
+ "has_own_images": true,
+ "documents": [],
+ "videos": [],
+ "matterport_url": null,
+ "location_str": "",
+ "location": null,
+ "timezone": "America/New_York",
+ "estimated_begin_time": "2026-10-15T16:00:00.000Z",
+ "estimated_begin_time_unix": 1792080000,
+ "scheduled_end_time": "2026-11-10T23:06:15.000Z",
+ "scheduled_end_time_unix": 1794351975,
+ "actual_end_time": "2026-11-10T23:06:15.000Z",
+ "actual_end_time_unix": 1794351975,
+ "bidding_configuration": {
+  "start_amount": 1.0,
+  "reserve_amount": 1.0,
+  "low_estimate": null,
+  "high_estimate": null
+ },
+ "currency_symbol": "$",
+ "currency_name": "USD",
+ "main_category": null,
+ "category_object": null,
+ "sub_categories": [],
+ "first_bid_message": null,
+ "autoextend_group": null,
+ "autoextend_increment_seconds": 15,
+ "autoextensions": 0,
+ "bidding_schedule": [
+  {
+   "upto": 10,
+   "increment": 1.0
+  },
+  {
+   "upto": 25,
+   "increment": 2.0
+  },
+  {
+   "upto": 100,
+   "increment": 5.0
+  },
+  {
+   "upto": 500,
+   "increment": 10.0
+  },
+  {
+   "upto": 1000,
+   "increment": 100.0
+  },
+  {
+   "upto": 5000,
+   "increment": 100.0
+  },
+  {
+   "upto": 10000,
+   "increment": 100.0
+  },
+  {
+   "upto": 25000,
+   "increment": 250.0
+  },
+  {
+   "upto": 50000,
+   "increment": 500.0
+  },
+  {
+   "upto": 100000,
+   "increment": 1000.0
+  },
+  {
+   "upto": 250000,
+   "increment": 2500.0
+  },
+  {
+   "upto": 500000,
+   "increment": 5000.0
+  },
+  {
+   "upto": 1000000,
+   "increment": 10000.0
+  },
+  {
+   "upto": 2000000,
+   "increment": 20000.0
+  },
+  {
+   "upto": 5000000,
+   "increment": 50000.0
+  }
+ ],
+ "constrain_custom_bids_to_schedule": false,
+ "api_bidding_state": {
+  "accepted_bid_count": 1,
+  "high": {
+   "item_id": 26751467,
+   "amount": 1.0,
+   "bid_type": "auto",
+   "status": "accepted",
+   "placed_at": "2026-10-24T02:53:09.617Z",
+   "processed_at": "2026-10-24T02:53:09.695Z"
+  },
+  "pending": null,
+  "ask_amount": 2.0,
+  "minimum_bid_amount": 2.0,
+  "next_increment": 1.0,
+  "custom_increment": null,
+  "bidding_version": 1793976603536578,
+  "closing_bid": null
+ },
+ "bin_state": {
+  "bin_price": null,
+  "bin_limit_percent": null,
+  "bin_limit_time": null,
+  "bin_end_time": null,
+  "bin_end_time_unix": 0,
+  "bin_complete": null
+ },
+ "live_buyers_premium_id": null,
+ "online_buyers_premium_id": null,
+ "custom_buyers_premium_amount": null,
+ "tax_rate_id": null,
+ "custom_tax_amount": null,
+ "company": {
+  "id": 186,
+  "name": "Watts Auctions Realty Appraisals",
+  "logo_v2_url": "https://s3.amazonaws.com/bwpaperclip-production/brandings_v2/logos/000/000/127/x48/icon-full.png?1550682792",
+  "default_view_all_items": false
+ },
+ "contact_name": "",
+ "contact_company": null,
+ "contact_email": null,
+ "contact_phone": null,
+ "contact_location": "",
+ "contact_location_object": null,
+ "created_at": "2026-10-20T14:56:04.000Z",
+ "updated_at": "2026-11-06T14:50:03.536Z",
+ "db_values": {
+  "name": "Vintage Sears 79-24322 60mm Refractor Telescope with Wooden Stand"
+ },
+ "vin": null,
+ "title_required": false,
+ "shippable": false,
+ "group_id": null,
+ "type": null
+}

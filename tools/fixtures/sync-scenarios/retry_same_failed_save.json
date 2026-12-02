@@ -1,0 +1,35 @@
+{
+  "id": "retry_same_failed_save",
+  "covers": ["SYS-03", "SYS-04"],
+  "description": "Spec 07 'Retrying the same failed save': the push reaches the server but its response is lost, and the first upload is interrupted. Retrying finishes the original save without a duplicate card.",
+  "users": ["A"],
+  "devices": [{ "name": "mac1", "user": "A", "platform": "mac" }, { "name": "iphone", "user": "A", "platform": "ios" }],
+  "steps": [
+    { "device": "mac1", "do": "create", "entity": "items", "ref": "item1", "fields": { "type": "image", "title": "Rug" } },
+    { "device": "mac1", "do": "attach_asset", "item": "item1", "ref": "orig1", "role": "original", "content": "rug original", "cover": true },
+    { "device": "mac1", "do": "attach_asset", "item": "item1", "ref": "thumb1", "role": "thumbnail", "content": "rug thumbnail" },
+    { "device": "mac1", "do": "drop_next_ack" },
+    { "device": "mac1", "do": "sync" },
+    {
+      "do": "check",
+      "expect": [
+        { "device": "mac1", "outbox_status": { "pending": 4, "paused": 0 } },
+        { "server_row": true, "entity": "items", "ref": "item1", "fields": { "title": "Rug" } }
+      ]
+    },
+    { "device": "mac1", "do": "interrupt_upload" },
+    { "device": "mac1", "do": "sync" },
+    { "device": "mac1", "do": "upload" },
+    { "device": "iphone", "do": "sync" },
+    { "device": "iphone", "do": "download" }
+  ],
+  "expect": [
+    { "server_row": true, "entity": "items", "where": { "user_id": { "$user": "A" } }, "count": 1 },
+    { "server_row": true, "entity": "assets", "where": { "user_id": { "$user": "A" } }, "count": 2 },
+    { "objects": { "user": "A", "bucket": "originals" }, "count": 1 },
+    { "device": "*", "entity": "items", "where": {}, "count": 1 },
+    { "device": "*", "item": "item1", "content": "complete_here", "sync": "synced" },
+    { "device": "mac1", "upload_queue": 0 },
+    { "device": "*", "outbox_empty": true, "needs_attention": 0 }
+  ]
+}

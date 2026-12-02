@@ -1,0 +1,38 @@
+{
+  "id": "featured_link_mac",
+  "covers": ["LIB-14", "LIB-18", "SYS-03"],
+  "description": "WP-10.34 (ADR-0018 §1, §5): a browser builds a three-level tree (Apartment > Bathroom > Vanity), saves a tap into Vanity and features it on Apartment's page as a link: a collection_places row on Apartment with featured true in its Purchase list row, and no membership in Apartment. A Mac pulls the account, renames the tap and moves it from Vanity to Bathroom. Nothing is lost: every collection keeps its parent, the tap keeps one item row and its one membership (now Bathroom, still under Apartment), the link keeps featured, its row and its key, and Apartment never gains a membership. SaverCore stores neither page_blocks nor collection_places, so those are checked on the server rows.",
+  "users": ["A"],
+  "devices": [{"name": "web1", "user": "A", "platform": "web"}, {"name": "mac1", "user": "A", "platform": "mac"}],
+  "steps": [
+    { "device": "web1", "do": "create", "entity": "collections", "ref": "apt", "fields": {"name": "Apartment", "sort_key": "V"} },
+    { "device": "web1", "do": "create", "entity": "collections", "ref": "bath", "fields": {"name": "Bathroom", "sort_key": "V", "parent_id": {"$ref": "apt"}} },
+    { "device": "web1", "do": "create", "entity": "collections", "ref": "vanity", "fields": {"name": "Vanity", "sort_key": "V", "parent_id": {"$ref": "bath"}} },
+    { "device": "web1", "do": "create", "entity": "items", "ref": "tap", "fields": {"type": "image", "title": "Tap"} },
+    { "device": "web1", "do": "add_to_collection", "item": "tap", "collection": "vanity", "ref": "tap_vanity" },
+    { "device": "web1", "do": "create", "entity": "page_blocks", "ref": "list", "fields": {"collection_id": {"$ref": "apt"}, "kind": "row", "sort_key": "V", "block_props": {"title": "Purchase list"}} },
+    { "device": "web1", "do": "create", "entity": "collection_places", "ref": "link", "fields": {"collection_id": {"$ref": "apt"}, "item_id": {"$ref": "tap"}, "block_id": {"$ref": "list"}, "sort_key": "V", "featured": true} },
+    { "device": "web1", "do": "sync" },
+    { "device": "mac1", "do": "sync" },
+    { "do": "check", "expect": [
+      {"device": "mac1", "entity": "collections", "ref": "vanity", "deleted": false, "fields": {"name": "Vanity", "parent_id": {"$ref": "bath"}}},
+      {"device": "mac1", "item": "tap", "collections": ["vanity"]},
+      {"device": "mac1", "outbox_empty": true, "needs_attention": 0}
+    ] },
+    { "device": "mac1", "do": "update", "entity": "items", "ref": "tap", "fields": {"title": "Brass tap"} },
+    { "device": "mac1", "do": "add_to_collection", "item": "tap", "collection": "bath", "ref": "tap_bath" },
+    { "device": "mac1", "do": "remove_from_collection", "item": "tap", "collection": "vanity" },
+    { "device": "mac1", "do": "sync" },
+    { "device": "web1", "do": "sync" }
+  ],
+  "expect": [
+    {"device": "*", "entity": "collections", "ref": "apt", "deleted": false, "fields": {"name": "Apartment", "parent_id": null}},
+    {"device": "*", "entity": "collections", "ref": "bath", "deleted": false, "fields": {"parent_id": {"$ref": "apt"}}},
+    {"device": "*", "entity": "collections", "ref": "vanity", "deleted": false, "fields": {"parent_id": {"$ref": "bath"}}},
+    {"device": "*", "entity": "items", "ref": "tap", "deleted": false, "fields": {"title": "Brass tap"}},
+    {"device": "*", "item": "tap", "collections": ["bath"]},
+    {"server_row": true, "entity": "collection_places", "ref": "link", "fields": {"featured": true, "collection_id": {"$ref": "apt"}, "item_id": {"$ref": "tap"}, "block_id": {"$ref": "list"}, "sort_key": "V"}},
+    {"server_row": true, "entity": "item_collections", "where": {"collection_id": {"$ref": "apt"}}, "count": 0},
+    {"device": "*", "outbox_empty": true, "needs_attention": 0}
+  ]
+}

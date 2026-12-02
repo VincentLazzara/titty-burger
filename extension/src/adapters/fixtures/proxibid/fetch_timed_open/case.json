@@ -1,0 +1,58 @@
+{
+  "description": "Recorded 2026-10-12: server HTML of an open timed lot. LotTimeRem gives the lot seconds (90964); the end equals lotEndDate in page_next_open. MainDays... runs to the auction end (22:57Z), 24 min later.",
+  "url": "https://www.proxibid.com/estate-personal-property/clothing-shoes-accessories/closet-full-of-old-luggage-and-Fans/lotInformation/103142762",
+  "time_zone": "America/New_York",
+  "mode": "refresh",
+  "now": "2026-10-12T21:16:56.149Z",
+  "response_url": "https://www.proxibid.com/estate-personal-property/clothing-shoes-accessories/closet-full-of-old-luggage-and-Fans/lotInformation/103142762",
+  "status": 200,
+  "expected": {
+    "site": "proxibid",
+    "kind": "auction",
+    "url": "https://www.proxibid.com/estate-personal-property/clothing-shoes-accessories/closet-full-of-old-luggage-and-Fans/lotInformation/103142762",
+    "listing_id": "103142762",
+    "title": "closet, full of old luggage and Fans",
+    "images": [
+      "https://images.proxibid.com/AuctionImages/794/301460/FullSize/134-1.jpg"
+    ],
+    "price": null,
+    "shop": null,
+    "condition": null,
+    "variant": null,
+    "category": null,
+    "auction": {
+      "kind": "timed",
+      "house": "Kiko Auctioneers",
+      "auction_title": "Lawn Mower, Jukeboxes, Furniture, Etc 26135 - Tina",
+      "lot_number": "134",
+      "starts_at": null,
+      "ends_at": "2026-10-13T22:33:00Z",
+      "tz_assumed": false,
+      "current_bid": {
+        "amount": 1.25,
+        "currency": "USD"
+      },
+      "starting_bid": null,
+      "bid_count": null,
+      "estimate_low": null,
+      "estimate_high": null,
+      "buyers_premium_pct": 15,
+      "pickup_location": "7569 Market Ave. N., Canton, OH 44721",
+      "status": "open",
+      "parent_url": null
+    },
+    "source": "adapter:proxibid",
+    "missing": [
+      "price",
+      "shop",
+      "condition",
+      "variant",
+      "category",
+      "auction.starts_at",
+      "auction.starting_bid",
+      "auction.bid_count",
+      "auction.estimate_low",
+      "auction.estimate_high"
+    ]
+  }
+}

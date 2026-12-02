@@ -1,0 +1,67 @@
+{
+  "description": "Recorded 2026-10-12 21:15 UTC. Live auction lot before the sale, 4 absentee bids. The rendered page showed 'The auction starts: Oct 14, 2026, 12:00 PM EDT', 'Current Bid (4 bids) $1,700', 'Estimate $2,000-$4,000', \"Buyer's Premium 28%\", 'Item located in: East Moriches, NY, US'. A live lot has no end time.",
+  "url": "https://www.liveauctioneers.com/item/241974840_tiffany-studios-pine-needle-desk-lamp-east-moriches-ny",
+  "time_zone": "America/New_York",
+  "expected": {
+    "site": "liveauctioneers",
+    "kind": "auction",
+    "url": "https://www.liveauctioneers.com/item/241974840_tiffany-studios-pine-needle-desk-lamp-east-moriches-ny",
+    "listing_id": "241974840",
+    "title": "Tiffany Studios \"Pine Needle\" Desk Lamp",
+    "images": [
+      "https://p1.liveauctioneers.com/2331/433208/241974840_1_x.jpg?quality=70&version=1790376130",
+      "https://p1.liveauctioneers.com/2331/433208/241974840_2_x.jpg?quality=70&version=1790376130",
+      "https://p1.liveauctioneers.com/2331/433208/241974840_3_x.jpg?quality=70&version=1790376130",
+      "https://p1.liveauctioneers.com/2331/433208/241974840_4_x.jpg?quality=70&version=1790376130",
+      "https://p1.liveauctioneers.com/2331/433208/241974840_5_x.jpg?quality=70&version=1790376130",
+      "https://p1.liveauctioneers.com/2331/433208/241974840_6_x.jpg?quality=70&version=1790376130",
+      "https://p1.liveauctioneers.com/2331/433208/241974840_7_x.jpg?quality=70&version=1790376130",
+      "https://p1.liveauctioneers.com/2331/433208/241974840_8_x.jpg?quality=70&version=1790376130",
+      "https://p1.liveauctioneers.com/2331/433208/241974840_9_x.jpg?quality=70&version=1790376130",
+      "https://p1.liveauctioneers.com/2331/433208/241974840_10_x.jpg?quality=70&version=1790376130",
+      "https://p1.liveauctioneers.com/2331/433208/241974840_11_x.jpg?quality=70&version=1790376130",
+      "https://p1.liveauctioneers.com/2331/433208/241974840_12_x.jpg?quality=70&version=1790376130"
+    ],
+    "price": null,
+    "shop": "South Bay Auctions",
+    "condition": "used",
+    "variant": null,
+    "category": "Home & Décor > Lighting > Lamps > Desk Lamps",
+    "auction": {
+      "kind": "live",
+      "house": "South Bay Auctions",
+      "auction_title": "Fine Art, Antiques, Modern & Sporting Auction",
+      "lot_number": "0205",
+      "starts_at": "2026-10-14T16:00:00Z",
+      "ends_at": null,
+      "tz_assumed": false,
+      "current_bid": {
+        "amount": 1700,
+        "currency": "USD"
+      },
+      "starting_bid": {
+        "amount": 1000,
+        "currency": "USD"
+      },
+      "bid_count": 4,
+      "estimate_low": {
+        "amount": 2000,
+        "currency": "USD"
+      },
+      "estimate_high": {
+        "amount": 4000,
+        "currency": "USD"
+      },
+      "buyers_premium_pct": 28,
+      "pickup_location": "East Moriches, NY 11940, US",
+      "status": "open",
+      "parent_url": "https://www.liveauctioneers.com/catalog/433208_fine-art-antiques-modern-and-sporting-auction/"
+    },
+    "source": "adapter:liveauctioneers",
+    "missing": [
+      "price",
+      "variant",
+      "auction.ends_at"
+    ]
+  }
+}

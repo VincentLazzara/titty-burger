@@ -1,0 +1,3591 @@
+{
+ "rows": [
+  {
+   "id": "B1",
+   "fixture": "cross-origin, no CORS",
+   "route": "2 fetch include",
+   "condition": "no host permission",
+   "outcome": "error: NetworkError when attempting to fetch resource.",
+   "bytesEqual": null
+  },
+  {
+   "id": "B2",
+   "fixture": "cross-origin, no CORS",
+   "route": "2 fetch omit",
+   "condition": "no host permission",
+   "outcome": "error: NetworkError when attempting to fetch resource.",
+   "bytesEqual": null
+  },
+  {
+   "id": "B3",
+   "fixture": "cross-origin, ACAO *",
+   "route": "2 fetch omit",
+   "condition": "no host permission",
+   "outcome": "bytes",
+   "bytesEqual": true
+  },
+  {
+   "id": "B4",
+   "fixture": "cross-origin, ACAO *",
+   "route": "2 fetch include",
+   "condition": "no host permission",
+   "outcome": "error: NetworkError when attempting to fetch resource.",
+   "bytesEqual": null
+  },
+  {
+   "id": "B5",
+   "fixture": "page tab",
+   "route": "1 executeScript",
+   "condition": "no host permission, no click",
+   "outcome": "error: Missing host permission for the tab",
+   "bytesEqual": null
+  },
+  {
+   "id": "B6",
+   "fixture": "page tab",
+   "route": "4 captureVisibleTab",
+   "condition": "no host permission, no click",
+   "outcome": "error: Missing activeTab permission",
+   "bytesEqual": null
+  },
+  {
+   "id": "B7",
+   "fixture": "-",
+   "route": "permissions.request",
+   "condition": "from runtime.onMessage (no gesture)",
+   "outcome": "error: permissions.request may only be called from a user input handler",
+   "bytesEqual": null
+  },
+  {
+   "id": "B8a",
+   "fixture": "cross-origin, no CORS",
+   "route": "1 MAIN fetch",
+   "condition": "activeTab from the menu click",
+   "outcome": "error: TypeError: NetworkError when attempting to fetch resource.",
+   "bytesEqual": null
+  },
+  {
+   "id": "B8b",
+   "fixture": "cross-origin, no CORS",
+   "route": "2 fetch include",
+   "condition": "activeTab from the menu click",
+   "outcome": "error: NetworkError when attempting to fetch resource.",
+   "bytesEqual": null
+  },
+  {
+   "id": "B8c",
+   "fixture": "cross-origin, no CORS",
+   "route": "4 screenshot (rect, scale=dpr)",
+   "condition": "activeTab from the menu click",
+   "outcome": "ok",
+   "bytesEqual": null,
+   "notes": "320x200 for a 320x200 CSS px element at dpr 1"
+  },
+  {
+   "id": "B9",
+   "fixture": "cross-origin, no CORS",
+   "route": "4 captureVisibleTab",
+   "condition": "3 s after the click, no gesture (HUD \"Save a screenshot instead\")",
+   "outcome": "ok",
+   "bytesEqual": null
+  },
+  {
+   "id": "B10",
+   "fixture": "cross-origin, no CORS",
+   "route": "1 executeScript",
+   "condition": "3 s after the click, no gesture",
+   "outcome": "ok",
+   "bytesEqual": null
+  },
+  {
+   "id": "B11a",
+   "fixture": "same-origin image",
+   "route": "1 MAIN fetch",
+   "condition": "activeTab only",
+   "outcome": "bytes",
+   "bytesEqual": true
+  },
+  {
+   "id": "B11b",
+   "fixture": "same-origin image",
+   "route": "2 fetch include",
+   "condition": "activeTab only (page origin)",
+   "outcome": "error: NetworkError when attempting to fetch resource.",
+   "bytesEqual": null
+  },
+  {
+   "id": "B12",
+   "fixture": "same tab after navigation",
+   "route": "4 captureVisibleTab",
+   "condition": "activeTab after the tab navigated",
+   "outcome": "error: Missing activeTab permission",
+   "bytesEqual": null
+  },
+  {
+   "id": "C1",
+   "fixture": "-",
+   "route": "permissions.request",
+   "condition": "menu click, after one await",
+   "outcome": "rejected: permissions.request may only be called from a user input handler",
+   "bytesEqual": null
+  },
+  {
+   "id": "C2",
+   "fixture": "-",
+   "route": "permissions.request (image origin)",
+   "condition": "menu click, sync; user denies",
+   "outcome": "prompt shown: \"S2 spike requests additional settings\" / [\"Access your data for sites in cdn.test domains\"]; resolved false",
+   "bytesEqual": null
+  },
+  {
+   "id": "C3",
+   "fixture": "-",
+   "route": "permissions.request (image origin)",
+   "condition": "menu click, sync; user allows",
+   "outcome": "prompt shown true; resolved true",
+   "bytesEqual": null
+  },
+  {
+   "id": "C3b",
+   "fixture": "cross-origin, no CORS",
+   "route": "2 fetch include",
+   "condition": "after per-origin grant",
+   "outcome": "bytes",
+   "bytesEqual": true
+  },
+  {
+   "id": "C4",
+   "fixture": "-",
+   "route": "permissions.request (<all_urls>)",
+   "condition": "menu click while the event page was stopped; user allows",
+   "outcome": "prompt shown: [\"Access your data for all websites\"]; resolved true; event page started 1 ms before the listener ran",
+   "bytesEqual": null
+  },
+  {
+   "id": "C5",
+   "fixture": "-",
+   "route": "permissions.request (<all_urls>)",
+   "condition": "menu click, already granted",
+   "outcome": "prompt not shown; resolved true",
+   "bytesEqual": null
+  },
+  {
+   "id": "D1",
+   "fixture": "cross-origin, no CORS",
+   "route": "2 fetch include",
+   "condition": "<all_urls>",
+   "outcome": "bytes",
+   "bytesEqual": true,
+   "notes": "server saw Origin none, Referer none, Sec-Fetch-Site same-origin, Sec-Fetch-Mode cors, Sec-Fetch-Dest empty, Accept */*"
+  },
+  {
+   "id": "D1b",
+   "fixture": "cross-origin, ACAO *",
+   "route": "2 fetch include",
+   "condition": "<all_urls>",
+   "outcome": "bytes",
+   "bytesEqual": true
+  },
+  {
+   "id": "D2a",
+   "fixture": "blob: image",
+   "route": "1 MAIN fetch",
+   "condition": "<all_urls>, menu click",
+   "outcome": "bytes",
+   "bytesEqual": true,
+   "notes": "srcUrl blob:https:/..."
+  },
+  {
+   "id": "D2b",
+   "fixture": "blob: image",
+   "route": "1 ISOLATED (content script) fetch",
+   "condition": "<all_urls>, menu click",
+   "outcome": "bytes",
+   "bytesEqual": true
+  },
+  {
+   "id": "D2c",
+   "fixture": "blob: image",
+   "route": "2 fetch in event page",
+   "condition": "<all_urls>, menu click",
+   "outcome": "error: NetworkError when attempting to fetch resource.",
+   "bytesEqual": null
+  },
+  {
+   "id": "D2d",
+   "fixture": "revoked blob: image",
+   "route": "1 MAIN fetch",
+   "condition": "<all_urls>",
+   "outcome": "error: TypeError: NetworkError when attempting to fetch resource.",
+   "bytesEqual": null
+  },
+  {
+   "id": "D2e",
+   "fixture": "revoked blob: image",
+   "route": "1 canvas re-encode (page_local_reencoded)",
+   "condition": "<all_urls>",
+   "outcome": "different bytes",
+   "bytesEqual": false,
+   "notes": "320x200 PNG, 2774 bytes vs 105764 served"
+  },
+  {
+   "id": "D2f",
+   "fixture": "data: image",
+   "route": "2 fetch in event page",
+   "condition": "<all_urls>, menu click",
+   "outcome": "bytes",
+   "bytesEqual": true
+  },
+  {
+   "id": "D2g",
+   "fixture": "data: image",
+   "route": "1 MAIN fetch",
+   "condition": "<all_urls>, menu click",
+   "outcome": "bytes",
+   "bytesEqual": true
+  },
+  {
+   "id": "D3",
+   "fixture": "same-origin image",
+   "route": "1 MAIN fetch",
+   "condition": "<all_urls>, menu click",
+   "outcome": "bytes",
+   "bytesEqual": true
+  },
+  {
+   "id": "D4a",
+   "fixture": "signed URL, expires 30 s after load",
+   "route": "2 fetch include",
+   "condition": "at the click",
+   "outcome": "bytes",
+   "bytesEqual": true
+  },
+  {
+   "id": "D4b",
+   "fixture": "signed URL, expires 3 s after load",
+   "route": "2 fetch include",
+   "condition": "4 s after load (late fetch)",
+   "outcome": "HTTP 403",
+   "bytesEqual": null
+  },
+  {
+   "id": "D5",
+   "fixture": "lazy image with srcset (not loaded)",
+   "route": "2 fetch of the largest candidate",
+   "condition": "<all_urls>",
+   "outcome": "bytes",
+   "bytesEqual": true,
+   "notes": "currentSrc before load: \"\", complete false; picked w1600.png"
+  },
+  {
+   "id": "D6a",
+   "fixture": "hotlink-protected (Referer must be the page)",
+   "route": "2 fetch include",
+   "condition": "no Referer change",
+   "outcome": "HTTP 403",
+   "bytesEqual": null,
+   "notes": "server saw Referer none"
+  },
+  {
+   "id": "D6b",
+   "fixture": "hotlink-protected",
+   "route": "2 fetch + blocking webRequest sets Referer",
+   "condition": "one request (x-s2-id marker)",
+   "outcome": "bytes",
+   "bytesEqual": true,
+   "notes": "server saw Referer https://page.test:53543/hotlink.html, marker header removed; webRequest saw {\"tabId\":-1,\"type\":\"xmlht... (324 chars)"
+  },
+  {
+   "id": "D6c",
+   "fixture": "hotlink-protected",
+   "route": "2 fetch with init.referrer = page URL",
+   "condition": "<all_urls>",
+   "outcome": "bytes",
+   "bytesEqual": true,
+   "notes": "server saw Referer https://page.test:53543/"
+  },
+  {
+   "id": "D6f",
+   "fixture": "hotlink-protected",
+   "route": "2 fetch with init.referrer + referrerPolicy unsafe-url",
+   "condition": "<all_urls>",
+   "outcome": "bytes",
+   "bytesEqual": true,
+   "notes": "server saw Referer https://page.test:53543/hotlink.html"
+  },
+  {
+   "id": "D6e",
+   "fixture": "hotlink-protected",
+   "route": "2 fetch with init.referrer = another site",
+   "condition": "<all_urls>",
+   "outcome": "HTTP 403",
+   "bytesEqual": null,
+   "notes": "server saw Referer https://elsewhere.example/"
+  },
+  {
+   "id": "D6d",
+   "fixture": "hotlink, empty Referer allowed",
+   "route": "2 fetch include",
+   "condition": "no Referer change",
+   "outcome": "bytes",
+   "bytesEqual": true
+  },
+  {
+   "id": "D7a",
+   "fixture": "element screenshot (#box rgb(10,200,30))",
+   "route": "4 captureVisibleTab rect, scale=dpr",
+   "condition": "<all_urls>",
+   "outcome": "ok",
+   "bytesEqual": null,
+   "notes": "120x60 for 120x60 at dpr 1; centre pixel [10,200,30,255]"
+  },
+  {
+   "id": "D7b",
+   "fixture": "element screenshot",
+   "route": "4 captureVisibleTab rect, scale=2",
+   "condition": "<all_urls>",
+   "outcome": "ok",
+   "bytesEqual": null,
+   "notes": "240x120; centre pixel [10,200,30,255]"
+  },
+  {
+   "id": "D7c",
+   "fixture": "element screenshot",
+   "route": "4 captureVisibleTab rect, scale=dpr",
+   "condition": "devicePixelRatio 2 (emulated)",
+   "outcome": "ok",
+   "bytesEqual": null,
+   "notes": "240x120 for 120x60 at dpr 2; centre pixel [10,200,30,255]"
+  },
+  {
+   "id": "D7d",
+   "fixture": "element screenshot",
+   "route": "4 captureVisibleTab rect, no scale",
+   "condition": "devicePixelRatio 2 (emulated)",
+   "outcome": "ok",
+   "bytesEqual": null,
+   "notes": "240x120"
+  },
+  {
+   "id": "D8a",
+   "fixture": "http:// image (host has no https)",
+   "route": "2 fetch include",
+   "condition": "default MV3 CSP",
+   "outcome": "error: NetworkError when attempting to fetch resource.",
+   "bytesEqual": null,
+   "notes": "requests reached the server: []; console: [\"[JavaScript Warning: \\\"Content-Security-Policy: Upgrading insecure request ‘http://cdn.test:53544/img/plain.png’ to use ‘https’\\\"]\"]"
+  },
+  {
+   "id": "D8b",
+   "fixture": "http:// image",
+   "route": "2 fetch include",
+   "condition": "extension_pages CSP without upgrade-insecure-requests",
+   "outcome": "bytes",
+   "bytesEqual": true
+  },
+  {
+   "id": "D8c",
+   "fixture": "-",
+   "route": "install",
+   "condition": "temporary install with host_permissions <all_urls>",
+   "outcome": "granted at install: [\"<all_urls>\"]",
+   "bytesEqual": null
+  },
+  {
+   "id": "D8d",
+   "fixture": "http:// page, http:// cross-origin image",
+   "route": "1 MAIN fetch",
+   "condition": "menu click",
+   "outcome": "error: TypeError: NetworkError when attempting to fetch resource.",
+   "bytesEqual": null
+  },
+  {
+   "id": "D8e",
+   "fixture": "http:// page, http:// cross-origin image",
+   "route": "4 screenshot",
+   "condition": "menu click",
+   "outcome": "ok",
+   "bytesEqual": null
+  },
+  {
+   "id": "E0",
+   "fixture": "cookie jar for cdn.test",
+   "route": "-",
+   "condition": "after first-party visits and one third-party image",
+   "outcome": "[\"c1p unpartitioned sameSite=unspecified\",\"clax unpartitioned sameSite=lax\",\"cstrict unpartitioned sameSite=strict\",\"c3p partitioned(https://page.test) sameSite=unspecified\"]",
+   "bytesEqual": null
+  },
+  {
+   "id": "E1",
+   "fixture": "cookie-gated, cookie set first-party on cdn.test",
+   "route": "2 fetch include",
+   "condition": "<all_urls>",
+   "outcome": "bytes",
+   "bytesEqual": true,
+   "notes": "Cookie header: c1p=1; clax=1; cstrict=1"
+  },
+  {
+   "id": "E1b",
+   "fixture": "cookie-gated, first-party cookie",
+   "route": "2 fetch omit",
+   "condition": "<all_urls>",
+   "outcome": "HTTP 403",
+   "bytesEqual": null
+  },
+  {
+   "id": "E2",
+   "fixture": "cookie-gated, SameSite=Lax first-party cookie",
+   "route": "2 fetch include",
+   "condition": "<all_urls>",
+   "outcome": "bytes",
+   "bytesEqual": true
+  },
+  {
+   "id": "E3",
+   "fixture": "cookie-gated, SameSite=Strict first-party cookie",
+   "route": "2 fetch include",
+   "condition": "<all_urls>",
+   "outcome": "bytes",
+   "bytesEqual": true
+  },
+  {
+   "id": "E4a",
+   "fixture": "cookie-gated, cookie set third-party under page.test",
+   "route": "page <img>",
+   "condition": "same partition",
+   "outcome": "image loads in the page",
+   "bytesEqual": null
+  },
+  {
+   "id": "E4b",
+   "fixture": "cookie-gated, partitioned cookie (page.test)",
+   "route": "2 fetch include",
+   "condition": "<all_urls>",
+   "outcome": "HTTP 403",
+   "bytesEqual": null,
+   "notes": "Cookie header: c1p=1; clax=1; cstrict=1"
+  },
+  {
+   "id": "E4c",
+   "fixture": "cookie-gated, partitioned cookie",
+   "route": "2 fetch + Cookie from cookies.getAll({partitionKey}) via webRequest",
+   "condition": "<all_urls>",
+   "outcome": "bytes",
+   "bytesEqual": true,
+   "notes": "cookies injected: [\"c3p\"]"
+  },
+  {
+   "id": "E4d",
+   "fixture": "cookie-gated, partitioned cookie",
+   "route": "1 MAIN fetch",
+   "condition": "menu click",
+   "outcome": "error: TypeError: NetworkError when attempting to fetch resource.",
+   "bytesEqual": null
+  },
+  {
+   "id": "E4e",
+   "fixture": "cookie-gated, partitioned cookie",
+   "route": "2 fetch include",
+   "condition": "menu click",
+   "outcome": "HTTP 403",
+   "bytesEqual": null
+  },
+  {
+   "id": "E5a",
+   "fixture": "same-origin image, cookie set by page script",
+   "route": "1 MAIN fetch",
+   "condition": "menu click",
+   "outcome": "bytes",
+   "bytesEqual": true
+  },
+  {
+   "id": "E5b",
+   "fixture": "same-origin image, cookie set by page script",
+   "route": "2 fetch include",
+   "condition": "menu click",
+   "outcome": "bytes",
+   "bytesEqual": true
+  },
+  {
+   "id": "E6a",
+   "fixture": "same-site subdomain image, cookie set by page script (Domain=page.test)",
+   "route": "1 MAIN fetch",
+   "condition": "menu click",
+   "outcome": "error: TypeError: NetworkError when attempting to fetch resource.",
+   "bytesEqual": null
+  },
+  {
+   "id": "E6b",
+   "fixture": "same-site subdomain image, cookie set by page script (Domain=page.test)",
+   "route": "2 fetch include",
+   "condition": "menu click",
+   "outcome": "bytes",
+   "bytesEqual": true
+  },
+  {
+   "id": "F0",
+   "fixture": "container tab",
+   "route": "-",
+   "condition": "BiDi user context",
+   "outcome": "cookieStoreId firefox-container-6; same-site image loads in the container tab",
+   "bytesEqual": null
+  },
+  {
+   "id": "F1a",
+   "fixture": "same-site image, cookie only in the container",
+   "route": "2 fetch include",
+   "condition": "menu click in the container tab",
+   "outcome": "HTTP 403",
+   "bytesEqual": null
+  },
+  {
+   "id": "F1b",
+   "fixture": "same-site image, cookie only in the container",
+   "route": "1 MAIN fetch",
+   "condition": "menu click in the container tab",
+   "outcome": "error: TypeError: NetworkError when attempting to fetch resource.",
+   "bytesEqual": null
+  },
+  {
+   "id": "F1c",
+   "fixture": "same-site image, cookie only in the container",
+   "route": "4 screenshot",
+   "condition": "menu click in the container tab",
+   "outcome": "ok",
+   "bytesEqual": null
+  },
+  {
+   "id": "F2",
+   "fixture": "same-site image, cookie only in the container",
+   "route": "2 fetch + Cookie from cookies.getAll({storeId}) via webRequest",
+   "condition": "<all_urls>",
+   "outcome": "bytes",
+   "bytesEqual": true,
+   "notes": "cookies injected: [\"pctr\"]"
+  },
+  {
+   "id": "G-wikipedia-a",
+   "fixture": "wikipedia (thumb.wikimedia.org)",
+   "route": "2 fetch include",
+   "condition": "<all_urls>",
+   "outcome": "bytes",
+   "bytesEqual": true,
+   "notes": "Node fetch: HTTP 200, ACAO *"
+  },
+  {
+   "id": "G-flickr-a",
+   "fixture": "flickr (live.staticflickr.com)",
+   "route": "2 fetch include",
+   "condition": "<all_urls>",
+   "outcome": "bytes",
+   "bytesEqual": true,
+   "notes": "Node fetch: HTTP 200, ACAO *"
+  },
+  {
+   "id": "G-pixiv-a",
+   "fixture": "pixiv (i.pximg.net)",
+   "route": "2 fetch include",
+   "condition": "<all_urls>",
+   "outcome": "HTTP 403",
+   "bytesEqual": null,
+   "notes": "Node fetch: HTTP 200, ACAO none"
+  },
+  {
+   "id": "G-pixiv-b",
+   "fixture": "pixiv (hotlink)",
+   "route": "2 fetch + blocking webRequest sets Referer",
+   "condition": "<all_urls>",
+   "outcome": "bytes",
+   "bytesEqual": true
+  },
+  {
+   "id": "G-pixiv-d",
+   "fixture": "pixiv (hotlink)",
+   "route": "2 fetch with init.referrer",
+   "condition": "<all_urls>",
+   "outcome": "bytes",
+   "bytesEqual": true
+  },
+  {
+   "id": "G-wikipedia-c",
+   "fixture": "wikipedia (thumb.wikimedia.org)",
+   "route": "2 fetch omit",
+   "condition": "no host permission",
+   "outcome": "bytes",
+   "bytesEqual": true
+  },
+  {
+   "id": "G-flickr-c",
+   "fixture": "flickr (live.staticflickr.com)",
+   "route": "2 fetch omit",
+   "condition": "no host permission",
+   "outcome": "bytes",
+   "bytesEqual": true
+  },
+  {
+   "id": "G-pixiv-c",
+   "fixture": "pixiv (i.pximg.net)",
+   "route": "2 fetch omit",
+   "condition": "no host permission",
+   "outcome": "error: NetworkError when attempting to fetch resource.",
+   "bytesEqual": null
+  }
+ ],
+ "raw": {
+  "env": {
+   "date": "2026-10-06T14:22:33.545Z",
+   "firefox": "firefox/157.0",
+   "headless": true,
+   "platform": "darwin arm64",
+   "node": "v24.5.0",
+   "prefs": {
+    "network.cookie.cookieBehavior": 5,
+    "browser.contentblocking.category": "custom",
+    "extensions.webextOptionalPermissionPrompts": true,
+    "network.cookie.sameSite.laxByDefault": false,
+    "network.cookie.sameSite.noneRequiresSecure": true,
+    "privacy.userContext.enabled": true,
+    "privacy.partition.network_state": null,
+    "extensions.background.idle.timeout": null
+   }
+  },
+  "B1": {
+   "error": "NetworkError when attempting to fetch resource.",
+   "webRequest": null
+  },
+  "B2": {
+   "error": "NetworkError when attempting to fetch resource.",
+   "webRequest": null
+  },
+  "B3": {
+   "status": 200,
+   "type": "cors",
+   "contentType": "image/png",
+   "bytes": 105871,
+   "sha256": "420438dd5c8dca7cd193d05f0c8cfc18f0fbcf85cab3591d0b24b4ac4cb4df5c",
+   "webRequest": null
+  },
+  "B4": {
+   "error": "NetworkError when attempting to fetch resource.",
+   "webRequest": null
+  },
+  "B5": {
+   "error": "Missing host permission for the tab"
+  },
+  "B6": {
+   "error": "Missing activeTab permission"
+  },
+  "B7": {
+   "error": "permissions.request may only be called from a user input handler"
+  },
+  "menu1:acquire": {
+   "click": {
+    "state": "open",
+    "id": "s2-spike_saver_invalid-menuitem-_acquire",
+    "inSubmenu": true
+   },
+   "rec": {
+    "item": "acquire",
+    "clickedAt": 1791296553852,
+    "startedAt": 1791296553241,
+    "srcUrl": "https://cdn.test:53543/img/plain.png",
+    "pageUrl": "https://page.test:53543/plain.html",
+    "tabId": 3,
+    "frameId": 0,
+    "cookieStoreId": "firefox-default",
+    "ok": true,
+    "value": {
+     "url": "https://cdn.test:53543/img/plain.png",
+     "perms": {
+      "origins": [],
+      "data_collection": [],
+      "permissions": [
+       "menus",
+       "activeTab",
+       "scripting",
+       "storage",
+       "tabs",
+       "cookies",
+       "webRequest",
+       "webRequestBlocking"
+      ]
+     },
+     "route1Main": {
+      "error": "TypeError: NetworkError when attempting to fetch resource."
+     },
+     "route1Isolated": {
+      "error": "TypeError: NetworkError when attempting to fetch resource."
+     },
+     "route2Include": {
+      "error": "NetworkError when attempting to fetch resource.",
+      "webRequest": null
+     },
+     "route2Omit": {
+      "error": "NetworkError when attempting to fetch resource.",
+      "webRequest": null
+     },
+     "rect": {
+      "x": 8,
+      "y": 8,
+      "width": 320,
+      "height": 200,
+      "dpr": 1
+     },
+     "screenshot": {
+      "width": 320,
+      "height": 200,
+      "bytes": 2747,
+      "pixel": null
+     }
+    },
+    "doneAt": 1791296553890
+   }
+  },
+  "B8a": {
+   "error": "TypeError: NetworkError when attempting to fetch resource."
+  },
+  "B8b": {
+   "error": "NetworkError when attempting to fetch resource.",
+   "webRequest": null
+  },
+  "B8c": {
+   "width": 320,
+   "height": 200,
+   "bytes": 2747,
+   "pixel": null
+  },
+  "B9": {
+   "width": 800,
+   "height": 600,
+   "bytes": 7384,
+   "pixel": null
+  },
+  "B10": {
+   "x": 8,
+   "y": 8,
+   "width": 320,
+   "height": 200,
+   "dpr": 1,
+   "selector": "#target"
+  },
+  "menu2:acquire": {
+   "click": {
+    "state": "open",
+    "id": "s2-spike_saver_invalid-menuitem-_acquire",
+    "inSubmenu": true
+   },
+   "rec": {
+    "item": "acquire",
+    "clickedAt": 1791296557150,
+    "startedAt": 1791296553241,
+    "srcUrl": "https://page.test:53543/img/same.png",
+    "pageUrl": "https://page.test:53543/same.html",
+    "tabId": 3,
+    "frameId": 0,
+    "cookieStoreId": "firefox-default",
+    "ok": true,
+    "value": {
+     "url": "https://page.test:53543/img/same.png",
+     "perms": {
+      "origins": [],
+      "data_collection": [],
+      "permissions": [
+       "menus",
+       "activeTab",
+       "scripting",
+       "storage",
+       "tabs",
+       "cookies",
+       "webRequest",
+       "webRequestBlocking"
+      ]
+     },
+     "route1Main": {
+      "status": 200,
+      "type": "basic",
+      "bytes": 105767,
+      "sha256": "c8f17408dc4b030ebabbbdce21e12a3bec5deafde553c66a27775403fd0e999a"
+     },
+     "route1Isolated": {
+      "status": 200,
+      "type": "basic",
+      "bytes": 105767,
+      "sha256": "c8f17408dc4b030ebabbbdce21e12a3bec5deafde553c66a27775403fd0e999a"
+     },
+     "route2Include": {
+      "error": "NetworkError when attempting to fetch resource.",
+      "webRequest": null
+     },
+     "route2Omit": {
+      "error": "NetworkError when attempting to fetch resource.",
+      "webRequest": null
+     },
+     "rect": {
+      "x": 8,
+      "y": 8,
+      "width": 320,
+      "height": 200,
+      "dpr": 1
+     },
+     "screenshot": {
+      "width": 320,
+      "height": 200,
+      "bytes": 2745,
+      "pixel": null
+     }
+    },
+    "doneAt": 1791296557188
+   }
+  },
+  "B11a": {
+   "status": 200,
+   "type": "basic",
+   "bytes": 105767,
+   "sha256": "c8f17408dc4b030ebabbbdce21e12a3bec5deafde553c66a27775403fd0e999a"
+  },
+  "B11b": {
+   "error": "NetworkError when attempting to fetch resource.",
+   "webRequest": null
+  },
+  "B12": {
+   "error": "Missing activeTab permission"
+  },
+  "menu3:req-after-await": {
+   "click": {
+    "state": "open",
+    "id": "s2-spike_saver_invalid-menuitem-_req-after-await",
+    "inSubmenu": true
+   },
+   "rec": {
+    "item": "req-after-await",
+    "clickedAt": 1791296557462,
+    "startedAt": 1791296553241,
+    "srcUrl": "https://cdn.test:53543/img/plain.png",
+    "pageUrl": "https://page.test:53543/plain.html",
+    "tabId": 3,
+    "frameId": 0,
+    "cookieStoreId": "firefox-default",
+    "ok": false,
+    "error": "permissions.request may only be called from a user input handler",
+    "doneAt": 1791296557463
+   }
+  },
+  "C1": {
+   "click": {
+    "state": "open",
+    "id": "s2-spike_saver_invalid-menuitem-_req-after-await",
+    "inSubmenu": true
+   },
+   "rec": {
+    "item": "req-after-await",
+    "clickedAt": 1791296557462,
+    "startedAt": 1791296553241,
+    "srcUrl": "https://cdn.test:53543/img/plain.png",
+    "pageUrl": "https://page.test:53543/plain.html",
+    "tabId": 3,
+    "frameId": 0,
+    "cookieStoreId": "firefox-default",
+    "ok": false,
+    "error": "permissions.request may only be called from a user input handler",
+    "doneAt": 1791296557463
+   }
+  },
+  "menu4:req-origin": {
+   "click": {
+    "state": "open",
+    "id": "s2-spike_saver_invalid-menuitem-_req-origin",
+    "inSubmenu": true
+   },
+   "promptInfo": {
+    "shown": true,
+    "header": "S2 spike requests additional settings",
+    "msgs": [
+     "Access your data for sites in cdn.test domains"
+    ],
+    "acceptText": "Allow",
+    "cancelText": "Deny",
+    "panelState": "open",
+    "via": "panel button"
+   },
+   "rec": {
+    "item": "req-origin",
+    "clickedAt": 1791296557480,
+    "startedAt": 1791296553241,
+    "srcUrl": "https://cdn.test:53543/img/plain.png",
+    "pageUrl": "https://page.test:53543/plain.html",
+    "tabId": 3,
+    "frameId": 0,
+    "cookieStoreId": "firefox-default",
+    "ok": true,
+    "value": false,
+    "doneAt": 1791296557712
+   }
+  },
+  "C2": {
+   "click": {
+    "state": "open",
+    "id": "s2-spike_saver_invalid-menuitem-_req-origin",
+    "inSubmenu": true
+   },
+   "promptInfo": {
+    "shown": true,
+    "header": "S2 spike requests additional settings",
+    "msgs": [
+     "Access your data for sites in cdn.test domains"
+    ],
+    "acceptText": "Allow",
+    "cancelText": "Deny",
+    "panelState": "open",
+    "via": "panel button"
+   },
+   "rec": {
+    "item": "req-origin",
+    "clickedAt": 1791296557480,
+    "startedAt": 1791296553241,
+    "srcUrl": "https://cdn.test:53543/img/plain.png",
+    "pageUrl": "https://page.test:53543/plain.html",
+    "tabId": 3,
+    "frameId": 0,
+    "cookieStoreId": "firefox-default",
+    "ok": true,
+    "value": false,
+    "doneAt": 1791296557712
+   }
+  },
+  "menu5:req-origin": {
+   "click": {
+    "state": "open",
+    "id": "s2-spike_saver_invalid-menuitem-_req-origin",
+    "inSubmenu": true
+   },
+   "promptInfo": {
+    "shown": true,
+    "header": "S2 spike requests additional settings",
+    "msgs": [
+     "Access your data for sites in cdn.test domains"
+    ],
+    "acceptText": "Allow",
+    "cancelText": "Deny",
+    "panelState": "open",
+    "via": "panel button"
+   },
+   "rec": {
+    "item": "req-origin",
+    "clickedAt": 1791296557846,
+    "startedAt": 1791296553241,
+    "srcUrl": "https://cdn.test:53543/img/plain.png",
+    "pageUrl": "https://page.test:53543/plain.html",
+    "tabId": 3,
+    "frameId": 0,
+    "cookieStoreId": "firefox-default",
+    "ok": true,
+    "value": true,
+    "doneAt": 1791296558079
+   }
+  },
+  "C3": {
+   "click": {
+    "state": "open",
+    "id": "s2-spike_saver_invalid-menuitem-_req-origin",
+    "inSubmenu": true
+   },
+   "promptInfo": {
+    "shown": true,
+    "header": "S2 spike requests additional settings",
+    "msgs": [
+     "Access your data for sites in cdn.test domains"
+    ],
+    "acceptText": "Allow",
+    "cancelText": "Deny",
+    "panelState": "open",
+    "via": "panel button"
+   },
+   "rec": {
+    "item": "req-origin",
+    "clickedAt": 1791296557846,
+    "startedAt": 1791296553241,
+    "srcUrl": "https://cdn.test:53543/img/plain.png",
+    "pageUrl": "https://page.test:53543/plain.html",
+    "tabId": 3,
+    "frameId": 0,
+    "cookieStoreId": "firefox-default",
+    "ok": true,
+    "value": true,
+    "doneAt": 1791296558079
+   }
+  },
+  "C3b": {
+   "status": 200,
+   "type": "basic",
+   "contentType": "image/png",
+   "bytes": 105787,
+   "sha256": "d32e34c1ad356d2fd00e5e047dbfeb4a497b7e1561c2a15914138cc99e2e6196",
+   "webRequest": null
+  },
+  "menu6:req-all": {
+   "click": {
+    "state": "open",
+    "id": "s2-spike_saver_invalid-menuitem-_req-all",
+    "inSubmenu": true
+   },
+   "promptInfo": {
+    "shown": true,
+    "header": "S2 spike requests additional settings",
+    "msgs": [
+     "Access your data for all websites"
+    ],
+    "acceptText": "Allow",
+    "cancelText": "Deny",
+    "panelState": "open",
+    "via": "panel button"
+   },
+   "rec": {
+    "item": "req-all",
+    "clickedAt": 1791296558117,
+    "startedAt": 1791296558116,
+    "srcUrl": "https://cdn.test:53543/img/plain.png",
+    "pageUrl": "https://page.test:53543/plain.html",
+    "tabId": 3,
+    "frameId": 0,
+    "cookieStoreId": "firefox-default",
+    "ok": true,
+    "value": true,
+    "doneAt": 1791296558325
+   }
+  },
+  "C4": {
+   "click": {
+    "state": "open",
+    "id": "s2-spike_saver_invalid-menuitem-_req-all",
+    "inSubmenu": true
+   },
+   "promptInfo": {
+    "shown": true,
+    "header": "S2 spike requests additional settings",
+    "msgs": [
+     "Access your data for all websites"
+    ],
+    "acceptText": "Allow",
+    "cancelText": "Deny",
+    "panelState": "open",
+    "via": "panel button"
+   },
+   "rec": {
+    "item": "req-all",
+    "clickedAt": 1791296558117,
+    "startedAt": 1791296558116,
+    "srcUrl": "https://cdn.test:53543/img/plain.png",
+    "pageUrl": "https://page.test:53543/plain.html",
+    "tabId": 3,
+    "frameId": 0,
+    "cookieStoreId": "firefox-default",
+    "ok": true,
+    "value": true,
+    "doneAt": 1791296558325
+   }
+  },
+  "menu7:req-all": {
+   "click": {
+    "state": "open",
+    "id": "s2-spike_saver_invalid-menuitem-_req-all",
+    "inSubmenu": true
+   },
+   "promptInfo": {
+    "shown": false
+   },
+   "rec": {
+    "item": "req-all",
+    "clickedAt": 1791296558341,
+    "startedAt": 1791296558116,
+    "srcUrl": "https://cdn.test:53543/img/plain.png",
+    "pageUrl": "https://page.test:53543/plain.html",
+    "tabId": 3,
+    "frameId": 0,
+    "cookieStoreId": "firefox-default",
+    "ok": true,
+    "value": true,
+    "doneAt": 1791296558341
+   }
+  },
+  "C5": {
+   "click": {
+    "state": "open",
+    "id": "s2-spike_saver_invalid-menuitem-_req-all",
+    "inSubmenu": true
+   },
+   "promptInfo": {
+    "shown": false
+   },
+   "rec": {
+    "item": "req-all",
+    "clickedAt": 1791296558341,
+    "startedAt": 1791296558116,
+    "srcUrl": "https://cdn.test:53543/img/plain.png",
+    "pageUrl": "https://page.test:53543/plain.html",
+    "tabId": 3,
+    "frameId": 0,
+    "cookieStoreId": "firefox-default",
+    "ok": true,
+    "value": true,
+    "doneAt": 1791296558341
+   }
+  },
+  "D1": {
+   "status": 200,
+   "type": "basic",
+   "contentType": "image/png",
+   "bytes": 105787,
+   "sha256": "d32e34c1ad356d2fd00e5e047dbfeb4a497b7e1561c2a15914138cc99e2e6196",
+   "webRequest": null
+  },
+  "D1b": {
+   "status": 200,
+   "type": "basic",
+   "contentType": "image/png",
+   "bytes": 105871,
+   "sha256": "420438dd5c8dca7cd193d05f0c8cfc18f0fbcf85cab3591d0b24b4ac4cb4df5c",
+   "webRequest": null
+  },
+  "menu8:acquire": {
+   "click": {
+    "state": "open",
+    "id": "s2-spike_saver_invalid-menuitem-_acquire",
+    "inSubmenu": true
+   },
+   "rec": {
+    "item": "acquire",
+    "clickedAt": 1791296566644,
+    "startedAt": 1791296558116,
+    "srcUrl": "blob:https://page.test:53543/a9e60e97-4ed3-4de4-a6f3-37bcf864e135",
+    "pageUrl": "https://page.test:53543/blob.html",
+    "tabId": 3,
+    "frameId": 0,
+    "cookieStoreId": "firefox-default",
+    "ok": true,
+    "value": {
+     "url": "blob:https://page.test:53543/a9e60e97-4ed3-4de4-a6f3-37bcf864e135",
+     "perms": {
+      "origins": [
+       "<all_urls>"
+      ],
+      "data_collection": [],
+      "permissions": [
+       "menus",
+       "activeTab",
+       "scripting",
+       "storage",
+       "tabs",
+       "cookies",
+       "webRequest",
+       "webRequestBlocking"
+      ]
+     },
+     "route1Main": {
+      "status": 200,
+      "type": "basic",
+      "bytes": 105764,
+      "sha256": "6200bdab86ddd9301fc9b296e05e2b49e9ec3faf132324a5de13f77e0cda004b"
+     },
+     "route1Isolated": {
+      "status": 200,
+      "type": "basic",
+      "bytes": 105764,
+      "sha256": "6200bdab86ddd9301fc9b296e05e2b49e9ec3faf132324a5de13f77e0cda004b"
+     },
+     "route2Include": {
+      "error": "NetworkError when attempting to fetch resource.",
+      "webRequest": null
+     },
+     "route2Omit": {
+      "error": "NetworkError when attempting to fetch resource.",
+      "webRequest": null
+     },
+     "rect": {
+      "x": 8,
+      "y": 8,
+      "width": 320,
+      "height": 200,
+      "dpr": 1
+     },
+     "screenshot": {
+      "width": 320,
+      "height": 200,
+      "bytes": 2746,
+      "pixel": null
+     }
+    },
+    "doneAt": 1791296566654
+   }
+  },
+  "blobUrl": "blob:https://page.test:53543/a9e60e97-4ed3-4de4-a6f3-37bcf864e135",
+  "D2a": {
+   "status": 200,
+   "type": "basic",
+   "bytes": 105764,
+   "sha256": "6200bdab86ddd9301fc9b296e05e2b49e9ec3faf132324a5de13f77e0cda004b"
+  },
+  "D2b": {
+   "status": 200,
+   "type": "basic",
+   "bytes": 105764,
+   "sha256": "6200bdab86ddd9301fc9b296e05e2b49e9ec3faf132324a5de13f77e0cda004b"
+  },
+  "D2c": {
+   "error": "NetworkError when attempting to fetch resource.",
+   "webRequest": null
+  },
+  "D2d": {
+   "error": "TypeError: NetworkError when attempting to fetch resource."
+  },
+  "D2e": {
+   "width": 320,
+   "height": 200,
+   "bytes": 2774,
+   "sha256": "8b7fb4ec01b898c898e7a848a983a0b4614bf7171ddebcb0343a84adb6b45daf"
+  },
+  "menu9:acquire": {
+   "click": {
+    "state": "open",
+    "id": "s2-spike_saver_invalid-menuitem-_acquire",
+    "inSubmenu": true
+   },
+   "rec": {
+    "item": "acquire",
+    "clickedAt": 1791296566980,
+    "startedAt": 1791296558116,
+    "srcUrl": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAUAAAADICAIAAAAWZq/8AAGc60lEQVR4nBzOBdfWBBiAYRS7u25FERU9dHd354IF21iwYBt76e... (141042 chars)",
+    "pageUrl": "https://page.test:53543/blob.html",
+    "tabId": 3,
+    "frameId": 0,
+    "cookieStoreId": "firefox-default",
+    "ok": true,
+    "value": {
+     "url": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAUAAAADICAIAAAAWZq/8AAGc60lEQVR4nBzOBdfWBBiAYRS7u25FERU9dHd354IF21iwYBt76e... (141042 chars)",
+     "perms": {
+      "origins": [
+       "<all_urls>"
+      ],
+      "data_collection": [],
+      "permissions": [
+       "menus",
+       "activeTab",
+       "scripting",
+       "storage",
+       "tabs",
+       "cookies",
+       "webRequest",
+       "webRequestBlocking"
+      ]
+     },
+     "route1Main": {
+      "status": 200,
+      "type": "basic",
+      "bytes": 105764,
+      "sha256": "6200bdab86ddd9301fc9b296e05e2b49e9ec3faf132324a5de13f77e0cda004b"
+     },
+     "route1Isolated": {
+      "status": 200,
+      "type": "basic",
+      "bytes": 105764,
+      "sha256": "6200bdab86ddd9301fc9b296e05e2b49e9ec3faf132324a5de13f77e0cda004b"
+     },
+     "route2Include": {
+      "status": 200,
+      "type": "basic",
+      "contentType": "image/png",
+      "bytes": 105764,
+      "sha256": "6200bdab86ddd9301fc9b296e05e2b49e9ec3faf132324a5de13f77e0cda004b",
+      "webRequest": null
+     },
+     "route2Omit": {
+      "status": 200,
+      "type": "basic",
+      "contentType": "image/png",
+      "bytes": 105764,
+      "sha256": "6200bdab86ddd9301fc9b296e05e2b49e9ec3faf132324a5de13f77e0cda004b",
+      "webRequest": null
+     },
+     "rect": {
+      "x": 8,
+      "y": 424,
+      "width": 320,
+      "height": 200,
+      "dpr": 1
+     },
+     "screenshot": {
+      "width": 320,
+      "height": 200,
+      "bytes": 2746,
+      "pixel": null
+     }
+    },
+    "doneAt": 1791296566998
+   }
+  },
+  "D2f": {
+   "status": 200,
+   "type": "basic",
+   "contentType": "image/png",
+   "bytes": 105764,
+   "sha256": "6200bdab86ddd9301fc9b296e05e2b49e9ec3faf132324a5de13f77e0cda004b",
+   "webRequest": null
+  },
+  "D2g": {
+   "status": 200,
+   "type": "basic",
+   "bytes": 105764,
+   "sha256": "6200bdab86ddd9301fc9b296e05e2b49e9ec3faf132324a5de13f77e0cda004b"
+  },
+  "menu10:acquire": {
+   "click": {
+    "state": "open",
+    "id": "s2-spike_saver_invalid-menuitem-_acquire",
+    "inSubmenu": true
+   },
+   "rec": {
+    "item": "acquire",
+    "clickedAt": 1791296567367,
+    "startedAt": 1791296558116,
+    "srcUrl": "https://page.test:53543/img/same.png",
+    "pageUrl": "https://page.test:53543/same.html",
+    "tabId": 3,
+    "frameId": 0,
+    "cookieStoreId": "firefox-default",
+    "ok": true,
+    "value": {
+     "url": "https://page.test:53543/img/same.png",
+     "perms": {
+      "origins": [
+       "<all_urls>"
+      ],
+      "data_collection": [],
+      "permissions": [
+       "menus",
+       "activeTab",
+       "scripting",
+       "storage",
+       "tabs",
+       "cookies",
+       "webRequest",
+       "webRequestBlocking"
+      ]
+     },
+     "route1Main": {
+      "status": 200,
+      "type": "basic",
+      "bytes": 105767,
+      "sha256": "c8f17408dc4b030ebabbbdce21e12a3bec5deafde553c66a27775403fd0e999a"
+     },
+     "route1Isolated": {
+      "status": 200,
+      "type": "basic",
+      "bytes": 105767,
+      "sha256": "c8f17408dc4b030ebabbbdce21e12a3bec5deafde553c66a27775403fd0e999a"
+     },
+     "route2Include": {
+      "status": 200,
+      "type": "basic",
+      "contentType": "image/png",
+      "bytes": 105767,
+      "sha256": "c8f17408dc4b030ebabbbdce21e12a3bec5deafde553c66a27775403fd0e999a",
+      "webRequest": null
+     },
+     "route2Omit": {
+      "status": 200,
+      "type": "basic",
+      "contentType": "image/png",
+      "bytes": 105767,
+      "sha256": "c8f17408dc4b030ebabbbdce21e12a3bec5deafde553c66a27775403fd0e999a",
+      "webRequest": null
+     },
+     "rect": {
+      "x": 8,
+      "y": 8,
+      "width": 320,
+      "height": 200,
+      "dpr": 1
+     },
+     "screenshot": {
+      "width": 320,
+      "height": 200,
+      "bytes": 2745,
+      "pixel": null
+     }
+    },
+    "doneAt": 1791296567428
+   }
+  },
+  "D3": {
+   "status": 200,
+   "type": "basic",
+   "bytes": 105767,
+   "sha256": "c8f17408dc4b030ebabbbdce21e12a3bec5deafde553c66a27775403fd0e999a"
+  },
+  "menu11:acquire": {
+   "click": {
+    "state": "open",
+    "id": "s2-spike_saver_invalid-menuitem-_acquire",
+    "inSubmenu": true
+   },
+   "rec": {
+    "item": "acquire",
+    "clickedAt": 1791296567699,
+    "startedAt": 1791296558116,
+    "srcUrl": "https://cdn.test:53543/img/signed.png?exp=1791296597610&sig=b26800dec5061fba",
+    "pageUrl": "https://page.test:53543/signed.html?ttl=30",
+    "tabId": 3,
+    "frameId": 0,
+    "cookieStoreId": "firefox-default",
+    "ok": true,
+    "value": {
+     "url": "https://cdn.test:53543/img/signed.png?exp=1791296597610&sig=b26800dec5061fba",
+     "perms": {
+      "origins": [
+       "<all_urls>"
+      ],
+      "data_collection": [],
+      "permissions": [
+       "menus",
+       "activeTab",
+       "scripting",
+       "storage",
+       "tabs",
+       "cookies",
+       "webRequest",
+       "webRequestBlocking"
+      ]
+     },
+     "route1Main": {
+      "error": "TypeError: NetworkError when attempting to fetch resource."
+     },
+     "route1Isolated": {
+      "error": "TypeError: NetworkError when attempting to fetch resource."
+     },
+     "route2Include": {
+      "status": 200,
+      "type": "basic",
+      "contentType": "image/png",
+      "bytes": 105803,
+      "sha256": "2fc71597669d0b5436e6bd6324cd169343df7348e8fd286cbb3d0d1747c901cc",
+      "webRequest": null
+     },
+     "route2Omit": {
+      "status": 200,
+      "type": "basic",
+      "contentType": "image/png",
+      "bytes": 105803,
+      "sha256": "2fc71597669d0b5436e6bd6324cd169343df7348e8fd286cbb3d0d1747c901cc",
+      "webRequest": null
+     },
+     "rect": {
+      "x": 8,
+      "y": 8,
+      "width": 320,
+      "height": 200,
+      "dpr": 1
+     },
+     "screenshot": {
+      "width": 320,
+      "height": 200,
+      "bytes": 2746,
+      "pixel": null
+     }
+    },
+    "doneAt": 1791296567766
+   }
+  },
+  "D4a": {
+   "status": 200,
+   "type": "basic",
+   "contentType": "image/png",
+   "bytes": 105803,
+   "sha256": "2fc71597669d0b5436e6bd6324cd169343df7348e8fd286cbb3d0d1747c901cc",
+   "webRequest": null
+  },
+  "D4b": {
+   "status": 403,
+   "type": "basic",
+   "contentType": "text/plain",
+   "bytes": 7,
+   "sha256": "fa64ea1e82e1206f828ab2a02917c7e92accb98e3b95881a1b4ad52b914b66e3",
+   "webRequest": null
+  },
+  "D5srcset": {
+   "currentSrc": "",
+   "complete": false,
+   "largest": "https://cdn.test:53543/img/w1600.png",
+   "candidates": [
+    {
+     "url": "https://cdn.test:53543/img/w1600.png",
+     "w": 1600
+    },
+    {
+     "url": "https://cdn.test:53543/img/w800.png",
+     "w": 800
+    },
+    {
+     "url": "https://cdn.test:53543/img/w400.png",
+     "w": 400
+    }
+   ]
+  },
+  "D5": {
+   "status": 200,
+   "type": "basic",
+   "contentType": "image/png",
+   "bytes": 137399,
+   "sha256": "efa2c4f4cd37be48264d58257b8c508f5940ed923d48330fb121505a6ba93fc4",
+   "webRequest": null
+  },
+  "D6a": {
+   "status": 403,
+   "type": "basic",
+   "contentType": "text/plain",
+   "bytes": 15,
+   "sha256": "18112b9213b647849fb3d6ef488c7ee3c396d70191d6f69a741f611ea3d63a09",
+   "webRequest": null
+  },
+  "D6b": {
+   "status": 200,
+   "type": "basic",
+   "contentType": "image/png",
+   "bytes": 105840,
+   "sha256": "2f5748094ab82f143a974ac5d82f9b4d207f79f292f9fc94bae0dad3c5bd5691",
+   "webRequest": {
+    "seen": {
+     "tabId": -1,
+     "type": "xmlhttprequest",
+     "originUrl": "moz-extension://2560539e-9bf2-488c-ac2c-73d94058587c/_generated_background_page.html",
+     "thirdParty": false,
+     "cookieStoreId": "firefox-default",
+     "cookieBefore": null,
+     "refererBefore": null
+    }
+   }
+  },
+  "D6c": {
+   "status": 200,
+   "type": "basic",
+   "contentType": "image/png",
+   "bytes": 105840,
+   "sha256": "2f5748094ab82f143a974ac5d82f9b4d207f79f292f9fc94bae0dad3c5bd5691",
+   "webRequest": null
+  },
+  "D6f": {
+   "status": 200,
+   "type": "basic",
+   "contentType": "image/png",
+   "bytes": 105840,
+   "sha256": "2f5748094ab82f143a974ac5d82f9b4d207f79f292f9fc94bae0dad3c5bd5691",
+   "webRequest": null
+  },
+  "D6e": {
+   "status": 403,
+   "type": "basic",
+   "contentType": "text/plain",
+   "bytes": 34,
+   "sha256": "8dad218522acbc4702e4ee2bef7b5c1ce72dbc31636354fb0e0bb0265542e14e",
+   "webRequest": null
+  },
+  "D6d": {
+   "status": 200,
+   "type": "basic",
+   "contentType": "image/png",
+   "bytes": 105858,
+   "sha256": "10f71dc99a46508b3111df65261fb8a30db15151875464ae10d6853d95063a7d",
+   "webRequest": null
+  },
+  "D7a": {
+   "width": 120,
+   "height": 60,
+   "bytes": 215,
+   "pixel": [
+    10,
+    200,
+    30,
+    255
+   ]
+  },
+  "D7b": {
+   "width": 240,
+   "height": 120,
+   "bytes": 418,
+   "pixel": [
+    10,
+    200,
+    30,
+    255
+   ]
+  },
+  "D7c": {
+   "width": 240,
+   "height": 120,
+   "bytes": 418,
+   "pixel": [
+    10,
+    200,
+    30,
+    255
+   ]
+  },
+  "D7d": {
+   "width": 240,
+   "height": 120,
+   "bytes": 418,
+   "pixel": null
+  },
+  "D8a": {
+   "error": "NetworkError when attempting to fetch resource.",
+   "webRequest": null
+  },
+  "cspPerms": {
+   "origins": [
+    "<all_urls>"
+   ],
+   "data_collection": [],
+   "permissions": [
+    "menus",
+    "activeTab",
+    "scripting",
+    "storage",
+    "tabs",
+    "cookies",
+    "webRequest",
+    "webRequestBlocking"
+   ]
+  },
+  "D8b": {
+   "status": 200,
+   "type": "basic",
+   "contentType": "image/png",
+   "bytes": 105787,
+   "sha256": "d32e34c1ad356d2fd00e5e047dbfeb4a497b7e1561c2a15914138cc99e2e6196",
+   "webRequest": null
+  },
+  "D8c": "granted at install: [\"<all_urls>\"]",
+  "menu12:acquire": {
+   "click": {
+    "state": "open",
+    "id": "s2-spike_saver_invalid-menuitem-_acquire",
+    "inSubmenu": true
+   },
+   "rec": {
+    "item": "acquire",
+    "clickedAt": 1791296573880,
+    "startedAt": 1791296558116,
+    "srcUrl": "http://cdn.test:53544/img/plain.png",
+    "pageUrl": "http://page.test:53544/plain.html",
+    "tabId": 3,
+    "frameId": 0,
+    "cookieStoreId": "firefox-default",
+    "ok": true,
+    "value": {
+     "url": "http://cdn.test:53544/img/plain.png",
+     "perms": {
+      "origins": [
+       "<all_urls>"
+      ],
+      "data_collection": [],
+      "permissions": [
+       "menus",
+       "activeTab",
+       "scripting",
+       "storage",
+       "tabs",
+       "cookies",
+       "webRequest",
+       "webRequestBlocking"
+      ]
+     },
+     "route1Main": {
+      "error": "TypeError: NetworkError when attempting to fetch resource."
+     },
+     "route1Isolated": {
+      "error": "TypeError: NetworkError when attempting to fetch resource."
+     },
+     "route2Include": {
+      "error": "NetworkError when attempting to fetch resource.",
+      "webRequest": null
+     },
+     "route2Omit": {
+      "error": "NetworkError when attempting to fetch resource.",
+      "webRequest": null
+     },
+     "rect": {
+      "x": 8,
+      "y": 8,
+      "width": 320,
+      "height": 200,
+      "dpr": 1
+     },
+     "screenshot": {
+      "width": 320,
+      "height": 200,
+      "bytes": 2747,
+      "pixel": null
+     }
+    },
+    "doneAt": 1791296573912
+   }
+  },
+  "D8d": {
+   "error": "TypeError: NetworkError when attempting to fetch resource."
+  },
+  "D8e": {
+   "width": 320,
+   "height": 200,
+   "bytes": 2747,
+   "pixel": null
+  },
+  "E0": [
+   {
+    "name": "c1p",
+    "storeId": "firefox-default",
+    "partitionKey": null,
+    "sameSite": "unspecified"
+   },
+   {
+    "name": "clax",
+    "storeId": "firefox-default",
+    "partitionKey": null,
+    "sameSite": "lax"
+   },
+   {
+    "name": "cstrict",
+    "storeId": "firefox-default",
+    "partitionKey": null,
+    "sameSite": "strict"
+   },
+   {
+    "name": "c3p",
+    "storeId": "firefox-default",
+    "partitionKey": {
+     "topLevelSite": "https://page.test",
+     "hasCrossSiteAncestor": true
+    },
+    "sameSite": "unspecified"
+   }
+  ],
+  "E1": {
+   "status": 200,
+   "type": "basic",
+   "contentType": "image/png",
+   "bytes": 105877,
+   "sha256": "887e60449ad4e2eb3496501ef9325b2bdf949a5075df80c31a36dda3b698b37e",
+   "webRequest": null
+  },
+  "E1b": {
+   "status": 403,
+   "type": "basic",
+   "contentType": "text/plain",
+   "bytes": 13,
+   "sha256": "061487f354a8109c76dfe11c015e1ba6df050ec75d1949b9cd521087b4f4f2e9",
+   "webRequest": null
+  },
+  "E2": {
+   "status": 200,
+   "type": "basic",
+   "contentType": "image/png",
+   "bytes": 105648,
+   "sha256": "34d11d7cadf42951d1c6546c793442fd10ff45bf35a95c1f223ceb43969d0223",
+   "webRequest": null
+  },
+  "E3": {
+   "status": 200,
+   "type": "basic",
+   "contentType": "image/png",
+   "bytes": 105839,
+   "sha256": "707ac3452721df12208ec8e482d3810add2e4cb68a41feacf553208b59ed49d2",
+   "webRequest": null
+  },
+  "E4a": "image loads in the page",
+  "E4b": {
+   "status": 403,
+   "type": "basic",
+   "contentType": "text/plain",
+   "bytes": 13,
+   "sha256": "5e02fdd179657c296cca0807a34c813dadd6b4a21986496b03fb11a4d14ae832",
+   "webRequest": null
+  },
+  "E4c": {
+   "status": 200,
+   "type": "basic",
+   "contentType": "image/png",
+   "bytes": 105855,
+   "sha256": "40a4ce8f759c9e51e78e198ff3c75fd39a7ed0c69b75e7ac445b7afbcad2dd71",
+   "webRequest": {
+    "seen": {
+     "tabId": -1,
+     "type": "xmlhttprequest",
+     "originUrl": "moz-extension://2560539e-9bf2-488c-ac2c-73d94058587c/_generated_background_page.html",
+     "thirdParty": false,
+     "cookieStoreId": "firefox-default",
+     "cookieBefore": "c1p=1; clax=1; cstrict=1",
+     "refererBefore": null
+    },
+    "cookieNames": [
+     "c3p"
+    ]
+   }
+  },
+  "menu13:acquire": {
+   "click": {
+    "state": "open",
+    "id": "s2-spike_saver_invalid-menuitem-_acquire",
+    "inSubmenu": true
+   },
+   "rec": {
+    "item": "acquire",
+    "clickedAt": 1791296574284,
+    "startedAt": 1791296558116,
+    "srcUrl": "https://cdn.test:53543/img/cookie-3p.png",
+    "pageUrl": "https://page.test:53543/cookie.html?img=cookie-3p",
+    "tabId": 3,
+    "frameId": 0,
+    "cookieStoreId": "firefox-default",
+    "ok": true,
+    "value": {
+     "url": "https://cdn.test:53543/img/cookie-3p.png",
+     "perms": {
+      "origins": [
+       "<all_urls>"
+      ],
+      "data_collection": [],
+      "permissions": [
+       "menus",
+       "activeTab",
+       "scripting",
+       "storage",
+       "tabs",
+       "cookies",
+       "webRequest",
+       "webRequestBlocking"
+      ]
+     },
+     "route1Main": {
+      "error": "TypeError: NetworkError when attempting to fetch resource."
+     },
+     "route1Isolated": {
+      "error": "TypeError: NetworkError when attempting to fetch resource."
+     },
+     "route2Include": {
+      "status": 403,
+      "type": "basic",
+      "contentType": "text/plain",
+      "bytes": 13,
+      "sha256": "5e02fdd179657c296cca0807a34c813dadd6b4a21986496b03fb11a4d14ae832",
+      "webRequest": null
+     },
+     "route2Omit": {
+      "status": 403,
+      "type": "basic",
+      "contentType": "text/plain",
+      "bytes": 13,
+      "sha256": "5e02fdd179657c296cca0807a34c813dadd6b4a21986496b03fb11a4d14ae832",
+      "webRequest": null
+     },
+     "rect": {
+      "x": 8,
+      "y": 8,
+      "width": 320,
+      "height": 200,
+      "dpr": 1
+     },
+     "screenshot": {
+      "width": 320,
+      "height": 200,
+      "bytes": 2744,
+      "pixel": null
+     }
+    },
+    "doneAt": 1791296574297
+   }
+  },
+  "E4d": {
+   "error": "TypeError: NetworkError when attempting to fetch resource."
+  },
+  "E4e": {
+   "status": 403,
+   "type": "basic",
+   "contentType": "text/plain",
+   "bytes": 13,
+   "sha256": "5e02fdd179657c296cca0807a34c813dadd6b4a21986496b03fb11a4d14ae832",
+   "webRequest": null
+  },
+  "menu14:acquire": {
+   "click": {
+    "state": "open",
+    "id": "s2-spike_saver_invalid-menuitem-_acquire",
+    "inSubmenu": true
+   },
+   "rec": {
+    "item": "acquire",
+    "clickedAt": 1791296574547,
+    "startedAt": 1791296558116,
+    "srcUrl": "https://page.test:53543/img/same-gated.png",
+    "pageUrl": "https://page.test:53543/same-cookie.html",
+    "tabId": 3,
+    "frameId": 0,
+    "cookieStoreId": "firefox-default",
+    "ok": true,
+    "value": {
+     "url": "https://page.test:53543/img/same-gated.png",
+     "perms": {
+      "origins": [
+       "<all_urls>"
+      ],
+      "data_collection": [],
+      "permissions": [
+       "menus",
+       "activeTab",
+       "scripting",
+       "storage",
+       "tabs",
+       "cookies",
+       "webRequest",
+       "webRequestBlocking"
+      ]
+     },
+     "route1Main": {
+      "status": 200,
+      "type": "basic",
+      "bytes": 105868,
+      "sha256": "7a7967d310ddebcfa86f0a2230d26047d6cf4155689a0b23b3f852285d2ed89c"
+     },
+     "route1Isolated": {
+      "status": 200,
+      "type": "basic",
+      "bytes": 105868,
+      "sha256": "7a7967d310ddebcfa86f0a2230d26047d6cf4155689a0b23b3f852285d2ed89c"
+     },
+     "route2Include": {
+      "status": 200,
+      "type": "basic",
+      "contentType": "image/png",
+      "bytes": 105868,
+      "sha256": "7a7967d310ddebcfa86f0a2230d26047d6cf4155689a0b23b3f852285d2ed89c",
+      "webRequest": null
+     },
+     "route2Omit": {
+      "status": 403,
+      "type": "basic",
+      "contentType": "text/plain",
+      "bytes": 12,
+      "sha256": "538ab3e7efa4d96231d95993d046744f2505b1e741bf89f16b5a97495777c317",
+      "webRequest": null
+     },
+     "rect": {
+      "x": 8,
+      "y": 8,
+      "width": 320,
+      "height": 200,
+      "dpr": 1
+     },
+     "screenshot": {
+      "width": 320,
+      "height": 200,
+      "bytes": 2745,
+      "pixel": null
+     }
+    },
+    "doneAt": 1791296574638
+   }
+  },
+  "E5a": {
+   "status": 200,
+   "type": "basic",
+   "bytes": 105868,
+   "sha256": "7a7967d310ddebcfa86f0a2230d26047d6cf4155689a0b23b3f852285d2ed89c"
+  },
+  "E5b": {
+   "status": 200,
+   "type": "basic",
+   "contentType": "image/png",
+   "bytes": 105868,
+   "sha256": "7a7967d310ddebcfa86f0a2230d26047d6cf4155689a0b23b3f852285d2ed89c",
+   "webRequest": null
+  },
+  "menu15:acquire": {
+   "click": {
+    "state": "open",
+    "id": "s2-spike_saver_invalid-menuitem-_acquire",
+    "inSubmenu": true
+   },
+   "rec": {
+    "item": "acquire",
+    "clickedAt": 1791296574853,
+    "startedAt": 1791296558116,
+    "srcUrl": "https://img.page.test:53543/img/sub-gated.png",
+    "pageUrl": "https://page.test:53543/samesite-cookie.html",
+    "tabId": 3,
+    "frameId": 0,
+    "cookieStoreId": "firefox-default",
+    "ok": true,
+    "value": {
+     "url": "https://img.page.test:53543/img/sub-gated.png",
+     "perms": {
+      "origins": [
+       "<all_urls>"
+      ],
+      "data_collection": [],
+      "permissions": [
+       "menus",
+       "activeTab",
+       "scripting",
+       "storage",
+       "tabs",
+       "cookies",
+       "webRequest",
+       "webRequestBlocking"
+      ]
+     },
+     "route1Main": {
+      "error": "TypeError: NetworkError when attempting to fetch resource."
+     },
+     "route1Isolated": {
+      "error": "TypeError: NetworkError when attempting to fetch resource."
+     },
+     "route2Include": {
+      "status": 200,
+      "type": "basic",
+      "contentType": "image/png",
+      "bytes": 105836,
+      "sha256": "1a1e255313e30a0c07f62c47dee15ab82cfe819120ea8deb447ae263c298811e",
+      "webRequest": null
+     },
+     "route2Omit": {
+      "status": 403,
+      "type": "basic",
+      "contentType": "text/plain",
+      "bytes": 12,
+      "sha256": "5c68fd81bd454341291ad68c9bb63c6a3821d3e2b6ba3baca26be3d1d6e558e6",
+      "webRequest": null
+     },
+     "rect": {
+      "x": 8,
+      "y": 8,
+      "width": 320,
+      "height": 200,
+      "dpr": 1
+     },
+     "screenshot": {
+      "width": 320,
+      "height": 200,
+      "bytes": 2746,
+      "pixel": null
+     }
+    },
+    "doneAt": 1791296574875
+   }
+  },
+  "E6a": {
+   "error": "TypeError: NetworkError when attempting to fetch resource."
+  },
+  "E6b": {
+   "status": 200,
+   "type": "basic",
+   "contentType": "image/png",
+   "bytes": 105836,
+   "sha256": "1a1e255313e30a0c07f62c47dee15ab82cfe819120ea8deb447ae263c298811e",
+   "webRequest": null
+  },
+  "F0": "cookieStoreId firefox-container-6; same-site image loads in the container tab",
+  "menu16:acquire": {
+   "click": {
+    "state": "open",
+    "id": "s2-spike_saver_invalid-menuitem-_acquire",
+    "inSubmenu": true
+   },
+   "rec": {
+    "item": "acquire",
+    "clickedAt": 1791296575270,
+    "startedAt": 1791296558116,
+    "srcUrl": "https://img.page.test:53543/img/ctr-gated.png",
+    "pageUrl": "https://page.test:53543/samesite-cookie.html?name=pctr&img=ctr-gated",
+    "tabId": 5,
+    "frameId": 0,
+    "cookieStoreId": "firefox-container-6",
+    "ok": true,
+    "value": {
+     "url": "https://img.page.test:53543/img/ctr-gated.png",
+     "perms": {
+      "origins": [
+       "<all_urls>"
+      ],
+      "data_collection": [],
+      "permissions": [
+       "menus",
+       "activeTab",
+       "scripting",
+       "storage",
+       "tabs",
+       "cookies",
+       "webRequest",
+       "webRequestBlocking"
+      ]
+     },
+     "route1Main": {
+      "error": "TypeError: NetworkError when attempting to fetch resource."
+     },
+     "route1Isolated": {
+      "error": "TypeError: NetworkError when attempting to fetch resource."
+     },
+     "route2Include": {
+      "status": 403,
+      "type": "basic",
+      "contentType": "text/plain",
+      "bytes": 14,
+      "sha256": "c44e94d0239c3512ee7f537f55aba10123a431c539b7e5e46ce1581a6c63b201",
+      "webRequest": null
+     },
+     "route2Omit": {
+      "status": 403,
+      "type": "basic",
+      "contentType": "text/plain",
+      "bytes": 14,
+      "sha256": "c44e94d0239c3512ee7f537f55aba10123a431c539b7e5e46ce1581a6c63b201",
+      "webRequest": null
+     },
+     "rect": {
+      "x": 8,
+      "y": 8,
+      "width": 320,
+      "height": 200,
+      "dpr": 1
+     },
+     "screenshot": {
+      "width": 320,
+      "height": 200,
+      "bytes": 2746,
+      "pixel": null
+     }
+    },
+    "doneAt": 1791296575337
+   }
+  },
+  "F1a": {
+   "status": 403,
+   "type": "basic",
+   "contentType": "text/plain",
+   "bytes": 14,
+   "sha256": "c44e94d0239c3512ee7f537f55aba10123a431c539b7e5e46ce1581a6c63b201",
+   "webRequest": null
+  },
+  "F1b": {
+   "error": "TypeError: NetworkError when attempting to fetch resource."
+  },
+  "F1c": {
+   "width": 320,
+   "height": 200,
+   "bytes": 2746,
+   "pixel": null
+  },
+  "F2": {
+   "status": 200,
+   "type": "basic",
+   "contentType": "image/png",
+   "bytes": 105884,
+   "sha256": "5ac5d83a9f6da9a780016ac16aa94a81b446b0be7205bf53adbe20d02cad0924",
+   "webRequest": {
+    "seen": {
+     "tabId": -1,
+     "type": "xmlhttprequest",
+     "originUrl": "moz-extension://2560539e-9bf2-488c-ac2c-73d94058587c/_generated_background_page.html",
+     "thirdParty": false,
+     "cookieStoreId": "firefox-default",
+     "cookieBefore": "ps=1",
+     "refererBefore": null
+    },
+    "cookieNames": [
+     "pctr"
+    ]
+   }
+  },
+  "G-wikipedia-url": {
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a0/Firefox_logo%2C_2019.svg/250px-Firefox_logo%2C_2019.svg.png?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+   "nodeStatus": 200,
+   "nodeType": "image/png",
+   "acao": "*"
+  },
+  "G-wikipedia-a": {
+   "status": 200,
+   "type": "basic",
+   "contentType": "image/png",
+   "bytes": 37150,
+   "sha256": "4d4acd69fb6a3c0c84373960653583feac5a81a7d34601d8636ff8cf4fd99ce9",
+   "webRequest": null
+  },
+  "G-flickr-url": {
+   "img": "https://live.staticflickr.com/65535/55570105223_e304e3fd27_w.jpg",
+   "nodeStatus": 200,
+   "nodeType": "image/jpeg",
+   "acao": "*"
+  },
+  "G-flickr-a": {
+   "status": 200,
+   "type": "basic",
+   "contentType": "image/jpeg",
+   "bytes": 34149,
+   "sha256": "8cf8846d24484740b47afeb00b128e53ceb0652e7439699d7a9e9389bcd67480",
+   "webRequest": null
+  },
+  "G-pixiv-url": {
+   "img": "https://i.pximg.net/c/480x960/img-master/img/2026/10/04/01/35/52/150424293_p0_master1200.jpg",
+   "nodeStatus": 200,
+   "nodeType": "image/jpeg",
+   "acao": null
+  },
+  "G-pixiv-a": {
+   "status": 403,
+   "type": "basic",
+   "contentType": "text/html",
+   "bytes": 146,
+   "sha256": "32f2fa940d4b4fe19aca1e53a24e5aac29c57b7c5ee78588325b87f1b649c864",
+   "webRequest": null
+  },
+  "G-pixiv-b": {
+   "status": 200,
+   "type": "basic",
+   "contentType": "image/jpeg",
+   "bytes": 255349,
+   "sha256": "eb530c95c1905c79eab6f3ebf7fdbdd2156c33003df97637329dfa9964071239",
+   "webRequest": {
+    "seen": {
+     "tabId": -1,
+     "type": "xmlhttprequest",
+     "originUrl": "moz-extension://2560539e-9bf2-488c-ac2c-73d94058587c/_generated_background_page.html",
+     "thirdParty": false,
+     "cookieStoreId": "firefox-default",
+     "cookieBefore": null,
+     "refererBefore": null
+    }
+   }
+  },
+  "G-pixiv-d": {
+   "status": 200,
+   "type": "basic",
+   "contentType": "image/jpeg",
+   "bytes": 255349,
+   "sha256": "eb530c95c1905c79eab6f3ebf7fdbdd2156c33003df97637329dfa9964071239",
+   "webRequest": null
+  },
+  "G-wikipedia-c": {
+   "status": 200,
+   "type": "cors",
+   "contentType": "image/png",
+   "bytes": 37150,
+   "sha256": "4d4acd69fb6a3c0c84373960653583feac5a81a7d34601d8636ff8cf4fd99ce9",
+   "webRequest": null
+  },
+  "G-flickr-c": {
+   "status": 200,
+   "type": "cors",
+   "contentType": "image/jpeg",
+   "bytes": 34149,
+   "sha256": "8cf8846d24484740b47afeb00b128e53ceb0652e7439699d7a9e9389bcd67480",
+   "webRequest": null
+  },
+  "G-pixiv-c": {
+   "error": "NetworkError when attempting to fetch resource.",
+   "webRequest": null
+  },
+  "serverLog": [
+   {
+    "t": 1791296553730,
+    "scheme": "https",
+    "host": "cdn.test",
+    "path": "/img/plain.png",
+    "status": 200,
+    "sha256": "d32e34c1ad356d2fd00e5e047dbfeb4a497b7e1561c2a15914138cc99e2e6196",
+    "cookie": null,
+    "referer": "https://page.test:53543/",
+    "origin": null,
+    "secFetchSite": "cross-site",
+    "secFetchMode": "no-cors",
+    "secFetchDest": "image",
+    "accept": "image/avif,image/webp,image/png,image/svg+xml,image/*;q=0.8,*/*;q=0.5",
+    "marker": null
+   },
+   {
+    "t": 1791296553738,
+    "scheme": "https",
+    "host": "page.test",
+    "path": "/favicon.ico",
+    "status": 404,
+    "sha256": null,
+    "cookie": null,
+    "referer": "https://page.test:53543/plain.html",
+    "origin": null,
+    "secFetchSite": "same-origin",
+    "secFetchMode": "no-cors",
+    "secFetchDest": "image",
+    "accept": "image/avif,image/webp,image/png,image/svg+xml,image/*;q=0.8,*/*;q=0.5",
+    "marker": null
+   },
+   {
+    "t": 1791296553753,
+    "scheme": "https",
+    "host": "cdn.test",
+    "path": "/img/plain.png",
+    "status": 200,
+    "sha256": "d32e34c1ad356d2fd00e5e047dbfeb4a497b7e1561c2a15914138cc99e2e6196",
+    "cookie": null,
+    "referer": null,
+    "origin": "moz-extension://2560539e-9bf2-488c-ac2c-73d94058587c",
+    "secFetchSite": "cross-site",
+    "secFetchMode": "cors",
+    "secFetchDest": "empty",
+    "accept": "*/*",
+    "marker": null
+   },
+   {
+    "t": 1791296553762,
+    "scheme": "https",
+    "host": "cdn.test",
+    "path": "/img/plain.png",
+    "status": 200,
+    "sha256": "d32e34c1ad356d2fd00e5e047dbfeb4a497b7e1561c2a15914138cc99e2e6196",
+    "cookie": null,
+    "referer": null,
+    "origin": "moz-extension://2560539e-9bf2-488c-ac2c-73d94058587c",
+    "secFetchSite": "cross-site",
+    "secFetchMode": "cors",
+    "secFetchDest": "empty",
+    "accept": "*/*",
+    "marker": null
+   },
+   {
+    "t": 1791296553780,
+    "scheme": "https",
+    "host": "cdn.test",
+    "path": "/img/cors.png",
+    "status": 200,
+    "sha256": "420438dd5c8dca7cd193d05f0c8cfc18f0fbcf85cab3591d0b24b4ac4cb4df5c",
+    "cookie": null,
+    "referer": null,
+    "origin": "moz-extension://2560539e-9bf2-488c-ac2c-73d94058587c",
+    "secFetchSite": "cross-site",
+    "secFetchMode": "cors",
+    "secFetchDest": "empty",
+    "accept": "*/*",
+    "marker": null
+   },
+   {
+    "t": 1791296553790,
+    "scheme": "https",
+    "host": "cdn.test",
+    "path": "/img/cors.png",
+    "status": 200,
+    "sha256": "420438dd5c8dca7cd193d05f0c8cfc18f0fbcf85cab3591d0b24b4ac4cb4df5c",
+    "cookie": null,
+    "referer": null,
+    "origin": "moz-extension://2560539e-9bf2-488c-ac2c-73d94058587c",
+    "secFetchSite": "cross-site",
+    "secFetchMode": "cors",
+    "secFetchDest": "empty",
+    "accept": "*/*",
+    "marker": null
+   },
+   {
+    "t": 1791296553867,
+    "scheme": "https",
+    "host": "cdn.test",
+    "path": "/img/plain.png",
+    "status": 200,
+    "sha256": "d32e34c1ad356d2fd00e5e047dbfeb4a497b7e1561c2a15914138cc99e2e6196",
+    "cookie": null,
+    "referer": "https://page.test:53543/",
+    "origin": "https://page.test:53543",
+    "secFetchSite": "cross-site",
+    "secFetchMode": "cors",
+    "secFetchDest": "empty",
+    "accept": "*/*",
+    "marker": null
+   },
+   {
+    "t": 1791296553873,
+    "scheme": "https",
+    "host": "cdn.test",
+    "path": "/img/plain.png",
+    "status": 200,
+    "sha256": "d32e34c1ad356d2fd00e5e047dbfeb4a497b7e1561c2a15914138cc99e2e6196",
+    "cookie": null,
+    "referer": "https://page.test:53543/",
+    "origin": "https://page.test:53543",
+    "secFetchSite": "cross-site",
+    "secFetchMode": "cors",
+    "secFetchDest": "empty",
+    "accept": "*/*",
+    "marker": null
+   },
+   {
+    "t": 1791296553879,
+    "scheme": "https",
+    "host": "cdn.test",
+    "path": "/img/plain.png",
+    "status": 200,
+    "sha256": "d32e34c1ad356d2fd00e5e047dbfeb4a497b7e1561c2a15914138cc99e2e6196",
+    "cookie": null,
+    "referer": null,
+    "origin": "moz-extension://2560539e-9bf2-488c-ac2c-73d94058587c",
+    "secFetchSite": "cross-site",
+    "secFetchMode": "cors",
+    "secFetchDest": "empty",
+    "accept": "*/*",
+    "marker": null
+   },
+   {
+    "t": 1791296553883,
+    "scheme": "https",
+    "host": "cdn.test",
+    "path": "/img/plain.png",
+    "status": 200,
+    "sha256": "d32e34c1ad356d2fd00e5e047dbfeb4a497b7e1561c2a15914138cc99e2e6196",
+    "cookie": null,
+    "referer": null,
+    "origin": "moz-extension://2560539e-9bf2-488c-ac2c-73d94058587c",
+    "secFetchSite": "cross-site",
+    "secFetchMode": "cors",
+    "secFetchDest": "empty",
+    "accept": "*/*",
+    "marker": null
+   },
+   {
+    "t": 1791296557114,
+    "scheme": "https",
+    "host": "page.test",
+    "path": "/img/same.png",
+    "status": 200,
+    "sha256": "c8f17408dc4b030ebabbbdce21e12a3bec5deafde553c66a27775403fd0e999a",
+    "cookie": null,
+    "referer": "https://page.test:53543/same.html",
+    "origin": null,
+    "secFetchSite": "same-origin",
+    "secFetchMode": "no-cors",
+    "secFetchDest": "image",
+    "accept": "image/avif,image/webp,image/png,image/svg+xml,image/*;q=0.8,*/*;q=0.5",
+    "marker": null
+   },
+   {
+    "t": 1791296557152,
+    "scheme": "https",
+    "host": "page.test",
+    "path": "/img/same.png",
+    "status": 200,
+    "sha256": "c8f17408dc4b030ebabbbdce21e12a3bec5deafde553c66a27775403fd0e999a",
+    "cookie": null,
+    "referer": "https://page.test:53543/same.html",
+    "origin": null,
+    "secFetchSite": "same-origin",
+    "secFetchMode": "cors",
+    "secFetchDest": "empty",
+    "accept": "*/*",
+    "marker": null
+   },
+   {
+    "t": 1791296557165,
+    "scheme": "https",
+    "host": "page.test",
+    "path": "/img/same.png",
+    "status": 200,
+    "sha256": "c8f17408dc4b030ebabbbdce21e12a3bec5deafde553c66a27775403fd0e999a",
+    "cookie": null,
+    "referer": "https://page.test:53543/same.html",
+    "origin": null,
+    "secFetchSite": "same-origin",
+    "secFetchMode": "cors",
+    "secFetchDest": "empty",
+    "accept": "*/*",
+    "marker": null
+   },
+   {
+    "t": 1791296557172,
+    "scheme": "https",
+    "host": "page.test",
+    "path": "/img/same.png",
+    "status": 200,
+    "sha256": "c8f17408dc4b030ebabbbdce21e12a3bec5deafde553c66a27775403fd0e999a",
+    "cookie": null,
+    "referer": null,
+    "origin": "moz-extension://2560539e-9bf2-488c-ac2c-73d94058587c",
+    "secFetchSite": "cross-site",
+    "secFetchMode": "cors",
+    "secFetchDest": "empty",
+    "accept": "*/*",
+    "marker": null
+   },
+   {
+    "t": 1791296557179,
+    "scheme": "https",
+    "host": "page.test",
+    "path": "/img/same.png",
+    "status": 200,
+    "sha256": "c8f17408dc4b030ebabbbdce21e12a3bec5deafde553c66a27775403fd0e999a",
+    "cookie": null,
+    "referer": null,
+    "origin": "moz-extension://2560539e-9bf2-488c-ac2c-73d94058587c",
+    "secFetchSite": "cross-site",
+    "secFetchMode": "cors",
+    "secFetchDest": "empty",
+    "accept": "*/*",
+    "marker": null
+   },
+   {
+    "t": 1791296557400,
+    "scheme": "https",
+    "host": "cdn.test",
+    "path": "/img/plain.png",
+    "status": 200,
+    "sha256": "d32e34c1ad356d2fd00e5e047dbfeb4a497b7e1561c2a15914138cc99e2e6196",
+    "cookie": null,
+    "referer": "https://page.test:53543/",
+    "origin": null,
+    "secFetchSite": "cross-site",
+    "secFetchMode": "no-cors",
+    "secFetchDest": "image",
+    "accept": "image/avif,image/webp,image/png,image/svg+xml,image/*;q=0.8,*/*;q=0.5",
+    "marker": null
+   },
+   {
+    "t": 1791296557428,
+    "scheme": "https",
+    "host": "cdn.test",
+    "path": "/img/plain.png",
+    "status": 200,
+    "sha256": "d32e34c1ad356d2fd00e5e047dbfeb4a497b7e1561c2a15914138cc99e2e6196",
+    "cookie": null,
+    "referer": "https://page.test:53543/",
+    "origin": null,
+    "secFetchSite": "cross-site",
+    "secFetchMode": "no-cors",
+    "secFetchDest": "image",
+    "accept": "image/avif,image/webp,image/png,image/svg+xml,image/*;q=0.8,*/*;q=0.5",
+    "marker": null
+   },
+   {
+    "t": 1791296558092,
+    "scheme": "https",
+    "host": "cdn.test",
+    "path": "/img/plain.png",
+    "status": 200,
+    "sha256": "d32e34c1ad356d2fd00e5e047dbfeb4a497b7e1561c2a15914138cc99e2e6196",
+    "cookie": null,
+    "referer": null,
+    "origin": null,
+    "secFetchSite": "same-origin",
+    "secFetchMode": "cors",
+    "secFetchDest": "empty",
+    "accept": "*/*",
+    "marker": null
+   },
+   {
+    "t": 1791296566393,
+    "scheme": "https",
+    "host": "cdn.test",
+    "path": "/img/plain.png",
+    "status": 200,
+    "sha256": "d32e34c1ad356d2fd00e5e047dbfeb4a497b7e1561c2a15914138cc99e2e6196",
+    "cookie": null,
+    "referer": null,
+    "origin": null,
+    "secFetchSite": "same-origin",
+    "secFetchMode": "cors",
+    "secFetchDest": "empty",
+    "accept": "*/*",
+    "marker": null
+   },
+   {
+    "t": 1791296566409,
+    "scheme": "https",
+    "host": "cdn.test",
+    "path": "/img/cors.png",
+    "status": 200,
+    "sha256": "420438dd5c8dca7cd193d05f0c8cfc18f0fbcf85cab3591d0b24b4ac4cb4df5c",
+    "cookie": null,
+    "referer": null,
+    "origin": null,
+    "secFetchSite": "same-origin",
+    "secFetchMode": "cors",
+    "secFetchDest": "empty",
+    "accept": "*/*",
+    "marker": null
+   },
+   {
+    "t": 1791296566477,
+    "scheme": "https",
+    "host": "page.test",
+    "path": "/img/blobsrc.png",
+    "status": 200,
+    "sha256": "6200bdab86ddd9301fc9b296e05e2b49e9ec3faf132324a5de13f77e0cda004b",
+    "cookie": null,
+    "referer": "https://page.test:53543/blob.html",
+    "origin": null,
+    "secFetchSite": "same-origin",
+    "secFetchMode": "cors",
+    "secFetchDest": "empty",
+    "accept": "*/*",
+    "marker": null
+   },
+   {
+    "t": 1791296567269,
+    "scheme": "https",
+    "host": "page.test",
+    "path": "/img/same.png",
+    "status": 200,
+    "sha256": "c8f17408dc4b030ebabbbdce21e12a3bec5deafde553c66a27775403fd0e999a",
+    "cookie": null,
+    "referer": "https://page.test:53543/same.html",
+    "origin": null,
+    "secFetchSite": "same-origin",
+    "secFetchMode": "no-cors",
+    "secFetchDest": "image",
+    "accept": "image/avif,image/webp,image/png,image/svg+xml,image/*;q=0.8,*/*;q=0.5",
+    "marker": null
+   },
+   {
+    "t": 1791296567372,
+    "scheme": "https",
+    "host": "page.test",
+    "path": "/img/same.png",
+    "status": 200,
+    "sha256": "c8f17408dc4b030ebabbbdce21e12a3bec5deafde553c66a27775403fd0e999a",
+    "cookie": null,
+    "referer": "https://page.test:53543/same.html",
+    "origin": null,
+    "secFetchSite": "same-origin",
+    "secFetchMode": "cors",
+    "secFetchDest": "empty",
+    "accept": "*/*",
+    "marker": null
+   },
+   {
+    "t": 1791296567382,
+    "scheme": "https",
+    "host": "page.test",
+    "path": "/img/same.png",
+    "status": 200,
+    "sha256": "c8f17408dc4b030ebabbbdce21e12a3bec5deafde553c66a27775403fd0e999a",
+    "cookie": null,
+    "referer": "https://page.test:53543/same.html",
+    "origin": null,
+    "secFetchSite": "same-origin",
+    "secFetchMode": "cors",
+    "secFetchDest": "empty",
+    "accept": "*/*",
+    "marker": null
+   },
+   {
+    "t": 1791296567400,
+    "scheme": "https",
+    "host": "page.test",
+    "path": "/img/same.png",
+    "status": 200,
+    "sha256": "c8f17408dc4b030ebabbbdce21e12a3bec5deafde553c66a27775403fd0e999a",
+    "cookie": null,
+    "referer": null,
+    "origin": null,
+    "secFetchSite": "same-origin",
+    "secFetchMode": "cors",
+    "secFetchDest": "empty",
+    "accept": "*/*",
+    "marker": null
+   },
+   {
+    "t": 1791296567417,
+    "scheme": "https",
+    "host": "page.test",
+    "path": "/img/same.png",
+    "status": 200,
+    "sha256": "c8f17408dc4b030ebabbbdce21e12a3bec5deafde553c66a27775403fd0e999a",
+    "cookie": null,
+    "referer": null,
+    "origin": null,
+    "secFetchSite": "same-origin",
+    "secFetchMode": "cors",
+    "secFetchDest": "empty",
+    "accept": "*/*",
+    "marker": null
+   },
+   {
+    "t": 1791296567647,
+    "scheme": "https",
+    "host": "cdn.test",
+    "path": "/img/signed.png?exp=1791296597610&sig=b26800dec5061fba",
+    "status": 200,
+    "sha256": "2fc71597669d0b5436e6bd6324cd169343df7348e8fd286cbb3d0d1747c901cc",
+    "cookie": null,
+    "referer": "https://page.test:53543/",
+    "origin": null,
+    "secFetchSite": "cross-site",
+    "secFetchMode": "no-cors",
+    "secFetchDest": "image",
+    "accept": "image/avif,image/webp,image/png,image/svg+xml,image/*;q=0.8,*/*;q=0.5",
+    "marker": null
+   },
+   {
+    "t": 1791296567716,
+    "scheme": "https",
+    "host": "cdn.test",
+    "path": "/img/signed.png?exp=1791296597610&sig=b26800dec5061fba",
+    "status": 200,
+    "sha256": "2fc71597669d0b5436e6bd6324cd169343df7348e8fd286cbb3d0d1747c901cc",
+    "cookie": null,
+    "referer": "https://page.test:53543/",
+    "origin": "https://page.test:53543",
+    "secFetchSite": "cross-site",
+    "secFetchMode": "cors",
+    "secFetchDest": "empty",
+    "accept": "*/*",
+    "marker": null
+   },
+   {
+    "t": 1791296567730,
+    "scheme": "https",
+    "host": "cdn.test",
+    "path": "/img/signed.png?exp=1791296597610&sig=b26800dec5061fba",
+    "status": 200,
+    "sha256": "2fc71597669d0b5436e6bd6324cd169343df7348e8fd286cbb3d0d1747c901cc",
+    "cookie": null,
+    "referer": "https://page.test:53543/",
+    "origin": "https://page.test:53543",
+    "secFetchSite": "cross-site",
+    "secFetchMode": "cors",
+    "secFetchDest": "empty",
+    "accept": "*/*",
+    "marker": null
+   },
+   {
+    "t": 1791296567744,
+    "scheme": "https",
+    "host": "cdn.test",
+    "path": "/img/signed.png?exp=1791296597610&sig=b26800dec5061fba",
+    "status": 200,
+    "sha256": "2fc71597669d0b5436e6bd6324cd169343df7348e8fd286cbb3d0d1747c901cc",
+    "cookie": null,
+    "referer": null,
+    "origin": null,
+    "secFetchSite": "same-origin",
+    "secFetchMode": "cors",
+    "secFetchDest": "empty",
+    "accept": "*/*",
+    "marker": null
+   },
+   {
+    "t": 1791296567756,
+    "scheme": "https",
+    "host": "cdn.test",
+    "path": "/img/signed.png?exp=1791296597610&sig=b26800dec5061fba",
+    "status": 200,
+    "sha256": "2fc71597669d0b5436e6bd6324cd169343df7348e8fd286cbb3d0d1747c901cc",
+    "cookie": null,
+    "referer": null,
+    "origin": null,
+    "secFetchSite": "same-origin",
+    "secFetchMode": "cors",
+    "secFetchDest": "empty",
+    "accept": "*/*",
+    "marker": null
+   },
+   {
+    "t": 1791296568013,
+    "scheme": "https",
+    "host": "cdn.test",
+    "path": "/img/signed.png?exp=1791296570978&sig=ecd8471784cb5286",
+    "status": 200,
+    "sha256": "2fc71597669d0b5436e6bd6324cd169343df7348e8fd286cbb3d0d1747c901cc",
+    "cookie": null,
+    "referer": "https://page.test:53543/",
+    "origin": null,
+    "secFetchSite": "cross-site",
+    "secFetchMode": "no-cors",
+    "secFetchDest": "image",
+    "accept": "image/avif,image/webp,image/png,image/svg+xml,image/*;q=0.8,*/*;q=0.5",
+    "marker": null
+   },
+   {
+    "t": 1791296572051,
+    "scheme": "https",
+    "host": "cdn.test",
+    "path": "/img/signed.png?exp=1791296570978&sig=ecd8471784cb5286",
+    "status": 403,
+    "sha256": null,
+    "cookie": null,
+    "referer": null,
+    "origin": null,
+    "secFetchSite": "same-origin",
+    "secFetchMode": "cors",
+    "secFetchDest": "empty",
+    "accept": "*/*",
+    "marker": null
+   },
+   {
+    "t": 1791296572126,
+    "scheme": "https",
+    "host": "cdn.test",
+    "path": "/img/w1600.png",
+    "status": 200,
+    "sha256": "efa2c4f4cd37be48264d58257b8c508f5940ed923d48330fb121505a6ba93fc4",
+    "cookie": null,
+    "referer": null,
+    "origin": null,
+    "secFetchSite": "same-origin",
+    "secFetchMode": "cors",
+    "secFetchDest": "empty",
+    "accept": "*/*",
+    "marker": null
+   },
+   {
+    "t": 1791296572206,
+    "scheme": "https",
+    "host": "cdn.test",
+    "path": "/img/hotlink.png",
+    "status": 200,
+    "sha256": "2f5748094ab82f143a974ac5d82f9b4d207f79f292f9fc94bae0dad3c5bd5691",
+    "cookie": null,
+    "referer": "https://page.test:53543/",
+    "origin": null,
+    "secFetchSite": "cross-site",
+    "secFetchMode": "no-cors",
+    "secFetchDest": "image",
+    "accept": "image/avif,image/webp,image/png,image/svg+xml,image/*;q=0.8,*/*;q=0.5",
+    "marker": null
+   },
+   {
+    "t": 1791296572219,
+    "scheme": "https",
+    "host": "cdn.test",
+    "path": "/img/hotlink-lenient.png",
+    "status": 200,
+    "sha256": "10f71dc99a46508b3111df65261fb8a30db15151875464ae10d6853d95063a7d",
+    "cookie": null,
+    "referer": "https://page.test:53543/",
+    "origin": null,
+    "secFetchSite": "cross-site",
+    "secFetchMode": "no-cors",
+    "secFetchDest": "image",
+    "accept": "image/avif,image/webp,image/png,image/svg+xml,image/*;q=0.8,*/*;q=0.5",
+    "marker": null
+   },
+   {
+    "t": 1791296572279,
+    "scheme": "https",
+    "host": "cdn.test",
+    "path": "/img/hotlink.png",
+    "status": 403,
+    "sha256": null,
+    "cookie": null,
+    "referer": null,
+    "origin": null,
+    "secFetchSite": "same-origin",
+    "secFetchMode": "cors",
+    "secFetchDest": "empty",
+    "accept": "*/*",
+    "marker": null
+   },
+   {
+    "t": 1791296572294,
+    "scheme": "https",
+    "host": "cdn.test",
+    "path": "/img/hotlink.png",
+    "status": 200,
+    "sha256": "2f5748094ab82f143a974ac5d82f9b4d207f79f292f9fc94bae0dad3c5bd5691",
+    "cookie": null,
+    "referer": "https://page.test:53543/hotlink.html",
+    "origin": null,
+    "secFetchSite": "same-origin",
+    "secFetchMode": "cors",
+    "secFetchDest": "empty",
+    "accept": "*/*",
+    "marker": null
+   },
+   {
+    "t": 1791296572322,
+    "scheme": "https",
+    "host": "cdn.test",
+    "path": "/img/hotlink.png",
+    "status": 200,
+    "sha256": "2f5748094ab82f143a974ac5d82f9b4d207f79f292f9fc94bae0dad3c5bd5691",
+    "cookie": null,
+    "referer": "https://page.test:53543/",
+    "origin": null,
+    "secFetchSite": "same-origin",
+    "secFetchMode": "cors",
+    "secFetchDest": "empty",
+    "accept": "*/*",
+    "marker": null
+   },
+   {
+    "t": 1791296572338,
+    "scheme": "https",
+    "host": "cdn.test",
+    "path": "/img/hotlink.png",
+    "status": 200,
+    "sha256": "2f5748094ab82f143a974ac5d82f9b4d207f79f292f9fc94bae0dad3c5bd5691",
+    "cookie": null,
+    "referer": "https://page.test:53543/hotlink.html",
+    "origin": null,
+    "secFetchSite": "same-origin",
+    "secFetchMode": "cors",
+    "secFetchDest": "empty",
+    "accept": "*/*",
+    "marker": null
+   },
+   {
+    "t": 1791296572357,
+    "scheme": "https",
+    "host": "cdn.test",
+    "path": "/img/hotlink.png",
+    "status": 403,
+    "sha256": null,
+    "cookie": null,
+    "referer": "https://elsewhere.example/",
+    "origin": null,
+    "secFetchSite": "same-origin",
+    "secFetchMode": "cors",
+    "secFetchDest": "empty",
+    "accept": "*/*",
+    "marker": null
+   },
+   {
+    "t": 1791296572368,
+    "scheme": "https",
+    "host": "cdn.test",
+    "path": "/img/hotlink-lenient.png",
+    "status": 200,
+    "sha256": "10f71dc99a46508b3111df65261fb8a30db15151875464ae10d6853d95063a7d",
+    "cookie": null,
+    "referer": null,
+    "origin": null,
+    "secFetchSite": "same-origin",
+    "secFetchMode": "cors",
+    "secFetchDest": "empty",
+    "accept": "*/*",
+    "marker": null
+   },
+   {
+    "t": 1791296572423,
+    "scheme": "https",
+    "host": "cdn.test",
+    "path": "/img/plain.png",
+    "status": 200,
+    "sha256": "d32e34c1ad356d2fd00e5e047dbfeb4a497b7e1561c2a15914138cc99e2e6196",
+    "cookie": null,
+    "referer": "https://page.test:53543/",
+    "origin": null,
+    "secFetchSite": "cross-site",
+    "secFetchMode": "no-cors",
+    "secFetchDest": "image",
+    "accept": "image/avif,image/webp,image/png,image/svg+xml,image/*;q=0.8,*/*;q=0.5",
+    "marker": null
+   },
+   {
+    "t": 1791296573791,
+    "scheme": "http",
+    "host": "cdn.test",
+    "path": "/img/plain.png",
+    "status": 200,
+    "sha256": "d32e34c1ad356d2fd00e5e047dbfeb4a497b7e1561c2a15914138cc99e2e6196",
+    "cookie": null,
+    "referer": null,
+    "origin": null,
+    "secFetchSite": null,
+    "secFetchMode": null,
+    "secFetchDest": null,
+    "accept": "*/*",
+    "marker": null
+   },
+   {
+    "t": 1791296573846,
+    "scheme": "http",
+    "host": "cdn.test",
+    "path": "/img/plain.png",
+    "status": 200,
+    "sha256": "d32e34c1ad356d2fd00e5e047dbfeb4a497b7e1561c2a15914138cc99e2e6196",
+    "cookie": null,
+    "referer": "http://page.test:53544/",
+    "origin": null,
+    "secFetchSite": null,
+    "secFetchMode": null,
+    "secFetchDest": null,
+    "accept": "image/avif,image/webp,image/png,image/svg+xml,image/*;q=0.8,*/*;q=0.5",
+    "marker": null
+   },
+   {
+    "t": 1791296573854,
+    "scheme": "http",
+    "host": "page.test",
+    "path": "/favicon.ico",
+    "status": 404,
+    "sha256": null,
+    "cookie": null,
+    "referer": "http://page.test:53544/plain.html",
+    "origin": null,
+    "secFetchSite": null,
+    "secFetchMode": null,
+    "secFetchDest": null,
+    "accept": "image/avif,image/webp,image/png,image/svg+xml,image/*;q=0.8,*/*;q=0.5",
+    "marker": null
+   },
+   {
+    "t": 1791296573883,
+    "scheme": "http",
+    "host": "cdn.test",
+    "path": "/img/plain.png",
+    "status": 200,
+    "sha256": "d32e34c1ad356d2fd00e5e047dbfeb4a497b7e1561c2a15914138cc99e2e6196",
+    "cookie": null,
+    "referer": "http://page.test:53544/",
+    "origin": "http://page.test:53544",
+    "secFetchSite": null,
+    "secFetchMode": null,
+    "secFetchDest": null,
+    "accept": "*/*",
+    "marker": null
+   },
+   {
+    "t": 1791296573890,
+    "scheme": "http",
+    "host": "cdn.test",
+    "path": "/img/plain.png",
+    "status": 200,
+    "sha256": "d32e34c1ad356d2fd00e5e047dbfeb4a497b7e1561c2a15914138cc99e2e6196",
+    "cookie": null,
+    "referer": "http://page.test:53544/",
+    "origin": "http://page.test:53544",
+    "secFetchSite": null,
+    "secFetchMode": null,
+    "secFetchDest": null,
+    "accept": "*/*",
+    "marker": null
+   },
+   {
+    "t": 1791296574119,
+    "scheme": "https",
+    "host": "cdn.test",
+    "path": "/set-cookie?name=c1p",
+    "status": 200,
+    "sha256": null,
+    "cookie": null,
+    "referer": null,
+    "origin": null,
+    "secFetchSite": "none",
+    "secFetchMode": "navigate",
+    "secFetchDest": "document",
+    "accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+    "marker": null
+   },
+   {
+    "t": 1791296574140,
+    "scheme": "https",
+    "host": "cdn.test",
+    "path": "/set-cookie?name=clax&samesite=Lax",
+    "status": 200,
+    "sha256": null,
+    "cookie": "c1p=1",
+    "referer": null,
+    "origin": null,
+    "secFetchSite": "none",
+    "secFetchMode": "navigate",
+    "secFetchDest": "document",
+    "accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+    "marker": null
+   },
+   {
+    "t": 1791296574152,
+    "scheme": "https",
+    "host": "cdn.test",
+    "path": "/set-cookie?name=cstrict&samesite=Strict",
+    "status": 200,
+    "sha256": null,
+    "cookie": "c1p=1; clax=1",
+    "referer": null,
+    "origin": null,
+    "secFetchSite": "none",
+    "secFetchMode": "navigate",
+    "secFetchDest": "document",
+    "accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+    "marker": null
+   },
+   {
+    "t": 1791296574163,
+    "scheme": "https",
+    "host": "cdn.test",
+    "path": "/favicon.ico",
+    "status": 404,
+    "sha256": null,
+    "cookie": "c1p=1; clax=1; cstrict=1",
+    "referer": "https://cdn.test:53543/set-cookie?name=cstrict&samesite=Strict",
+    "origin": null,
+    "secFetchSite": "same-origin",
+    "secFetchMode": "no-cors",
+    "secFetchDest": "image",
+    "accept": "image/avif,image/webp,image/png,image/svg+xml,image/*;q=0.8,*/*;q=0.5",
+    "marker": null
+   },
+   {
+    "t": 1791296574177,
+    "scheme": "https",
+    "host": "cdn.test",
+    "path": "/set-cookie.png?name=c3p",
+    "status": 200,
+    "sha256": null,
+    "cookie": null,
+    "referer": "https://page.test:53543/",
+    "origin": null,
+    "secFetchSite": "cross-site",
+    "secFetchMode": "no-cors",
+    "secFetchDest": "image",
+    "accept": "image/avif,image/webp,image/png,image/svg+xml,image/*;q=0.8,*/*;q=0.5",
+    "marker": null
+   },
+   {
+    "t": 1791296574191,
+    "scheme": "https",
+    "host": "cdn.test",
+    "path": "/img/cookie-1p.png",
+    "status": 200,
+    "sha256": "887e60449ad4e2eb3496501ef9325b2bdf949a5075df80c31a36dda3b698b37e",
+    "cookie": "c1p=1; clax=1; cstrict=1",
+    "referer": null,
+    "origin": null,
+    "secFetchSite": "same-origin",
+    "secFetchMode": "cors",
+    "secFetchDest": "empty",
+    "accept": "*/*",
+    "marker": null
+   },
+   {
+    "t": 1791296574202,
+    "scheme": "https",
+    "host": "cdn.test",
+    "path": "/img/cookie-1p.png",
+    "status": 403,
+    "sha256": null,
+    "cookie": null,
+    "referer": null,
+    "origin": null,
+    "secFetchSite": "same-origin",
+    "secFetchMode": "cors",
+    "secFetchDest": "empty",
+    "accept": "*/*",
+    "marker": null
+   },
+   {
+    "t": 1791296574209,
+    "scheme": "https",
+    "host": "cdn.test",
+    "path": "/img/cookie-lax.png",
+    "status": 200,
+    "sha256": "34d11d7cadf42951d1c6546c793442fd10ff45bf35a95c1f223ceb43969d0223",
+    "cookie": "c1p=1; clax=1; cstrict=1",
+    "referer": null,
+    "origin": null,
+    "secFetchSite": "same-origin",
+    "secFetchMode": "cors",
+    "secFetchDest": "empty",
+    "accept": "*/*",
+    "marker": null
+   },
+   {
+    "t": 1791296574220,
+    "scheme": "https",
+    "host": "cdn.test",
+    "path": "/img/cookie-strict.png",
+    "status": 200,
+    "sha256": "707ac3452721df12208ec8e482d3810add2e4cb68a41feacf553208b59ed49d2",
+    "cookie": "c1p=1; clax=1; cstrict=1",
+    "referer": null,
+    "origin": null,
+    "secFetchSite": "same-origin",
+    "secFetchMode": "cors",
+    "secFetchDest": "empty",
+    "accept": "*/*",
+    "marker": null
+   },
+   {
+    "t": 1791296574243,
+    "scheme": "https",
+    "host": "cdn.test",
+    "path": "/img/cookie-3p.png",
+    "status": 200,
+    "sha256": "40a4ce8f759c9e51e78e198ff3c75fd39a7ed0c69b75e7ac445b7afbcad2dd71",
+    "cookie": "c3p=1",
+    "referer": "https://page.test:53543/",
+    "origin": null,
+    "secFetchSite": "cross-site",
+    "secFetchMode": "no-cors",
+    "secFetchDest": "image",
+    "accept": "image/avif,image/webp,image/png,image/svg+xml,image/*;q=0.8,*/*;q=0.5",
+    "marker": null
+   },
+   {
+    "t": 1791296574256,
+    "scheme": "https",
+    "host": "cdn.test",
+    "path": "/img/cookie-3p.png",
+    "status": 403,
+    "sha256": null,
+    "cookie": "c1p=1; clax=1; cstrict=1",
+    "referer": null,
+    "origin": null,
+    "secFetchSite": "same-origin",
+    "secFetchMode": "cors",
+    "secFetchDest": "empty",
+    "accept": "*/*",
+    "marker": null
+   },
+   {
+    "t": 1791296574262,
+    "scheme": "https",
+    "host": "cdn.test",
+    "path": "/img/cookie-3p.png",
+    "status": 200,
+    "sha256": "40a4ce8f759c9e51e78e198ff3c75fd39a7ed0c69b75e7ac445b7afbcad2dd71",
+    "cookie": "c3p=1",
+    "referer": null,
+    "origin": null,
+    "secFetchSite": "same-origin",
+    "secFetchMode": "cors",
+    "secFetchDest": "empty",
+    "accept": "*/*",
+    "marker": null
+   },
+   {
+    "t": 1791296574286,
+    "scheme": "https",
+    "host": "cdn.test",
+    "path": "/img/cookie-3p.png",
+    "status": 403,
+    "sha256": null,
+    "cookie": null,
+    "referer": "https://page.test:53543/",
+    "origin": "https://page.test:53543",
+    "secFetchSite": "cross-site",
+    "secFetchMode": "cors",
+    "secFetchDest": "empty",
+    "accept": "*/*",
+    "marker": null
+   },
+   {
+    "t": 1791296574291,
+    "scheme": "https",
+    "host": "cdn.test",
+    "path": "/img/cookie-3p.png",
+    "status": 403,
+    "sha256": null,
+    "cookie": null,
+    "referer": "https://page.test:53543/",
+    "origin": "https://page.test:53543",
+    "secFetchSite": "cross-site",
+    "secFetchMode": "cors",
+    "secFetchDest": "empty",
+    "accept": "*/*",
+    "marker": null
+   },
+   {
+    "t": 1791296574293,
+    "scheme": "https",
+    "host": "cdn.test",
+    "path": "/img/cookie-3p.png",
+    "status": 403,
+    "sha256": null,
+    "cookie": "c1p=1; clax=1; cstrict=1",
+    "referer": null,
+    "origin": null,
+    "secFetchSite": "same-origin",
+    "secFetchMode": "cors",
+    "secFetchDest": "empty",
+    "accept": "*/*",
+    "marker": null
+   },
+   {
+    "t": 1791296574294,
+    "scheme": "https",
+    "host": "cdn.test",
+    "path": "/img/cookie-3p.png",
+    "status": 403,
+    "sha256": null,
+    "cookie": null,
+    "referer": null,
+    "origin": null,
+    "secFetchSite": "same-origin",
+    "secFetchMode": "cors",
+    "secFetchDest": "empty",
+    "accept": "*/*",
+    "marker": null
+   },
+   {
+    "t": 1791296574521,
+    "scheme": "https",
+    "host": "page.test",
+    "path": "/img/same-gated.png",
+    "status": 200,
+    "sha256": "7a7967d310ddebcfa86f0a2230d26047d6cf4155689a0b23b3f852285d2ed89c",
+    "cookie": "pg=1",
+    "referer": "https://page.test:53543/same-cookie.html",
+    "origin": null,
+    "secFetchSite": "same-origin",
+    "secFetchMode": "no-cors",
+    "secFetchDest": "image",
+    "accept": "image/avif,image/webp,image/png,image/svg+xml,image/*;q=0.8,*/*;q=0.5",
+    "marker": null
+   },
+   {
+    "t": 1791296574548,
+    "scheme": "https",
+    "host": "page.test",
+    "path": "/img/same-gated.png",
+    "status": 200,
+    "sha256": "7a7967d310ddebcfa86f0a2230d26047d6cf4155689a0b23b3f852285d2ed89c",
+    "cookie": "pg=1",
+    "referer": "https://page.test:53543/same-cookie.html",
+    "origin": null,
+    "secFetchSite": "same-origin",
+    "secFetchMode": "cors",
+    "secFetchDest": "empty",
+    "accept": "*/*",
+    "marker": null
+   },
+   {
+    "t": 1791296574555,
+    "scheme": "https",
+    "host": "page.test",
+    "path": "/img/same-gated.png",
+    "status": 200,
+    "sha256": "7a7967d310ddebcfa86f0a2230d26047d6cf4155689a0b23b3f852285d2ed89c",
+    "cookie": "pg=1",
+    "referer": "https://page.test:53543/same-cookie.html",
+    "origin": null,
+    "secFetchSite": "same-origin",
+    "secFetchMode": "cors",
+    "secFetchDest": "empty",
+    "accept": "*/*",
+    "marker": null
+   },
+   {
+    "t": 1791296574629,
+    "scheme": "https",
+    "host": "page.test",
+    "path": "/img/same-gated.png",
+    "status": 200,
+    "sha256": "7a7967d310ddebcfa86f0a2230d26047d6cf4155689a0b23b3f852285d2ed89c",
+    "cookie": "pg=1",
+    "referer": null,
+    "origin": null,
+    "secFetchSite": "same-origin",
+    "secFetchMode": "cors",
+    "secFetchDest": "empty",
+    "accept": "*/*",
+    "marker": null
+   },
+   {
+    "t": 1791296574635,
+    "scheme": "https",
+    "host": "page.test",
+    "path": "/img/same-gated.png",
+    "status": 403,
+    "sha256": null,
+    "cookie": null,
+    "referer": null,
+    "origin": null,
+    "secFetchSite": "same-origin",
+    "secFetchMode": "cors",
+    "secFetchDest": "empty",
+    "accept": "*/*",
+    "marker": null
+   },
+   {
+    "t": 1791296574822,
+    "scheme": "https",
+    "host": "img.page.test",
+    "path": "/img/sub-gated.png",
+    "status": 200,
+    "sha256": "1a1e255313e30a0c07f62c47dee15ab82cfe819120ea8deb447ae263c298811e",
+    "cookie": "ps=1",
+    "referer": "https://page.test:53543/",
+    "origin": null,
+    "secFetchSite": "same-site",
+    "secFetchMode": "no-cors",
+    "secFetchDest": "image",
+    "accept": "image/avif,image/webp,image/png,image/svg+xml,image/*;q=0.8,*/*;q=0.5",
+    "marker": null
+   },
+   {
+    "t": 1791296574857,
+    "scheme": "https",
+    "host": "img.page.test",
+    "path": "/img/sub-gated.png",
+    "status": 403,
+    "sha256": null,
+    "cookie": null,
+    "referer": "https://page.test:53543/",
+    "origin": "https://page.test:53543",
+    "secFetchSite": "same-site",
+    "secFetchMode": "cors",
+    "secFetchDest": "empty",
+    "accept": "*/*",
+    "marker": null
+   },
+   {
+    "t": 1791296574862,
+    "scheme": "https",
+    "host": "img.page.test",
+    "path": "/img/sub-gated.png",
+    "status": 403,
+    "sha256": null,
+    "cookie": null,
+    "referer": "https://page.test:53543/",
+    "origin": "https://page.test:53543",
+    "secFetchSite": "same-site",
+    "secFetchMode": "cors",
+    "secFetchDest": "empty",
+    "accept": "*/*",
+    "marker": null
+   },
+   {
+    "t": 1791296574866,
+    "scheme": "https",
+    "host": "img.page.test",
+    "path": "/img/sub-gated.png",
+    "status": 200,
+    "sha256": "1a1e255313e30a0c07f62c47dee15ab82cfe819120ea8deb447ae263c298811e",
+    "cookie": "ps=1",
+    "referer": null,
+    "origin": null,
+    "secFetchSite": "same-origin",
+    "secFetchMode": "cors",
+    "secFetchDest": "empty",
+    "accept": "*/*",
+    "marker": null
+   },
+   {
+    "t": 1791296574873,
+    "scheme": "https",
+    "host": "img.page.test",
+    "path": "/img/sub-gated.png",
+    "status": 403,
+    "sha256": null,
+    "cookie": null,
+    "referer": null,
+    "origin": null,
+    "secFetchSite": "same-origin",
+    "secFetchMode": "cors",
+    "secFetchDest": "empty",
+    "accept": "*/*",
+    "marker": null
+   },
+   {
+    "t": 1791296575125,
+    "scheme": "https",
+    "host": "img.page.test",
+    "path": "/img/ctr-gated.png",
+    "status": 200,
+    "sha256": "5ac5d83a9f6da9a780016ac16aa94a81b446b0be7205bf53adbe20d02cad0924",
+    "cookie": "pctr=1",
+    "referer": "https://page.test:53543/",
+    "origin": null,
+    "secFetchSite": "same-site",
+    "secFetchMode": "no-cors",
+    "secFetchDest": "image",
+    "accept": "image/avif,image/webp,image/png,image/svg+xml,image/*;q=0.8,*/*;q=0.5",
+    "marker": null
+   },
+   {
+    "t": 1791296575134,
+    "scheme": "https",
+    "host": "page.test",
+    "path": "/favicon.ico",
+    "status": 404,
+    "sha256": null,
+    "cookie": "pctr=1",
+    "referer": "https://page.test:53543/samesite-cookie.html?name=pctr&img=ctr-gated",
+    "origin": null,
+    "secFetchSite": "same-origin",
+    "secFetchMode": "no-cors",
+    "secFetchDest": "image",
+    "accept": "image/avif,image/webp,image/png,image/svg+xml,image/*;q=0.8,*/*;q=0.5",
+    "marker": null
+   },
+   {
+    "t": 1791296575301,
+    "scheme": "https",
+    "host": "img.page.test",
+    "path": "/img/ctr-gated.png",
+    "status": 403,
+    "sha256": null,
+    "cookie": null,
+    "referer": "https://page.test:53543/",
+    "origin": "https://page.test:53543",
+    "secFetchSite": "same-site",
+    "secFetchMode": "cors",
+    "secFetchDest": "empty",
+    "accept": "*/*",
+    "marker": null
+   },
+   {
+    "t": 1791296575319,
+    "scheme": "https",
+    "host": "img.page.test",
+    "path": "/img/ctr-gated.png",
+    "status": 403,
+    "sha256": null,
+    "cookie": null,
+    "referer": "https://page.test:53543/",
+    "origin": "https://page.test:53543",
+    "secFetchSite": "same-site",
+    "secFetchMode": "cors",
+    "secFetchDest": "empty",
+    "accept": "*/*",
+    "marker": null
+   },
+   {
+    "t": 1791296575326,
+    "scheme": "https",
+    "host": "img.page.test",
+    "path": "/img/ctr-gated.png",
+    "status": 403,
+    "sha256": null,
+    "cookie": "ps=1",
+    "referer": null,
+    "origin": null,
+    "secFetchSite": "same-origin",
+    "secFetchMode": "cors",
+    "secFetchDest": "empty",
+    "accept": "*/*",
+    "marker": null
+   },
+   {
+    "t": 1791296575331,
+    "scheme": "https",
+    "host": "img.page.test",
+    "path": "/img/ctr-gated.png",
+    "status": 403,
+    "sha256": null,
+    "cookie": null,
+    "referer": null,
+    "origin": null,
+    "secFetchSite": "same-origin",
+    "secFetchMode": "cors",
+    "secFetchDest": "empty",
+    "accept": "*/*",
+    "marker": null
+   },
+   {
+    "t": 1791296575556,
+    "scheme": "https",
+    "host": "img.page.test",
+    "path": "/img/ctr-gated.png",
+    "status": 200,
+    "sha256": "5ac5d83a9f6da9a780016ac16aa94a81b446b0be7205bf53adbe20d02cad0924",
+    "cookie": "pctr=1",
+    "referer": null,
+    "origin": null,
+    "secFetchSite": "same-origin",
+    "secFetchMode": "cors",
+    "secFetchDest": "empty",
+    "accept": "*/*",
+    "marker": null
+   }
+  ]
+ }
+}

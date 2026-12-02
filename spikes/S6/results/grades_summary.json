@@ -1,0 +1,35 @@
+{
+ "birefnet-general-lite": {
+  "mean": 4.4,
+  "median": 5.0,
+  "grade_4_or_5": 17,
+  "grade_3": 1,
+  "grade_2_or_less": 2,
+  "by_category_mean": {
+   "furniture": 5,
+   "shoes": 5,
+   "clothing": 4,
+   "small objects": 4.4,
+   "cluttered": 3.8
+  }
+ },
+ "isnet-general-use": {
+  "mean": 3.95,
+  "median": 4.0,
+  "grade_4_or_5": 13,
+  "grade_3": 6,
+  "grade_2_or_less": 1,
+  "by_category_mean": {
+   "furniture": 4.75,
+   "shoes": 3.67,
+   "clothing": 3.67,
+   "small objects": 4.2,
+   "cluttered": 3.4
+  }
+ },
+ "head_to_head": {
+  "birefnet-general-lite_better": 8,
+  "isnet-general-use_better": 1,
+  "tie": 11
+ }
+}

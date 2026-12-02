@@ -1,0 +1,127 @@
+main.picker {
+  max-width: none;
+  padding: 1rem 1.25rem 2rem;
+}
+header h1 {
+  margin: 0;
+}
+header .help {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  padding: 0.5rem 0;
+  background: Canvas;
+  border-bottom: 1px solid color-mix(in srgb, currentColor 15%, transparent);
+}
+.toolbar #count {
+  min-width: 9rem;
+  font-weight: 600;
+}
+.toolbar .collection {
+  display: flex;
+  gap: 0.4rem;
+  align-items: center;
+  margin-left: auto;
+}
+button.primary {
+  font-weight: 600;
+}
+.summary:empty {
+  display: none;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(10.5rem, 1fr));
+  gap: 0.75rem;
+  margin-top: 0.75rem;
+}
+.tile {
+  display: flex;
+  flex-direction: column;
+  border: 2px solid transparent;
+  border-radius: 8px;
+  background: color-mix(in srgb, currentColor 5%, transparent);
+}
+.tile:has(input:checked) {
+  border-color: Highlight;
+}
+.tile .pick {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  cursor: pointer;
+}
+.tile input {
+  position: absolute;
+  top: 0.4rem;
+  left: 0.4rem;
+  width: 1.1rem;
+  height: 1.1rem;
+  margin: 0;
+}
+.tile .frame {
+  height: 9rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-radius: 6px 6px 0 0;
+  background: repeating-conic-gradient(
+      color-mix(in srgb, currentColor 8%, transparent) 0 25%,
+      transparent 0 50%
+    )
+    0 0 / 16px 16px;
+}
+.tile .frame img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+.tile .frame.broken::after {
+  content: attr(data-none);
+  color: GrayText;
+  padding: 0.5rem;
+  text-align: center;
+}
+.tile .meta {
+  padding: 0.3rem 0.5rem;
+  color: GrayText;
+  font-size: 0.85rem;
+}
+.tile .outcome {
+  padding: 0 0.5rem 0.5rem;
+}
+.tile .outcome:empty {
+  display: none;
+}
+.tile .outcome p {
+  margin: 0;
+}
+.tile .outcome .title {
+  font-weight: 600;
+}
+.tile[data-state='saved'] .outcome .title {
+  color: #1a7f37;
+}
+.tile[data-state='failed'] .outcome .title,
+.tile[data-state='error'] .outcome .title {
+  color: #b35900;
+}
+.tile .outcome .detail {
+  font-size: 0.85rem;
+}
+.tile .actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+  margin-top: 0.4rem;
+}
+.tile[data-state='saved'],
+.tile[data-state='duplicate'] {
+  opacity: 0.85;
+}

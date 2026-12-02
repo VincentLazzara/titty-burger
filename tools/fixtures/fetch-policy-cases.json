@@ -1,0 +1,816 @@
+{
+  "description": "Server fetch policy (docs/dev-plan/03, 'Server fetch policy'). Read by supabase/functions/fetch-url tests (WP-0.10), the worker fetch_policy tests (WP-0.7), the web search block list test (supabase/functions/_shared/assistant) and the extension's fetch_policy test, which checks that every listing domain an adapter reads has a deny case (WP-10.11). Tests resolve host names only through the 'dns' map; a host that is not in the map does not resolve. Every address of a host must be public. The 'reason' vocabulary is shared by all consumers. response_cases name their consumer: fetch_url (limits.fetch_url), archive (the article HTML) or archive_image (an article image), both with limits.archive.",
+  "reasons": [
+    "invalid_url",
+    "scheme",
+    "port",
+    "denied_host",
+    "private_address",
+    "dns_failed",
+    "too_many_redirects",
+    "upstream_status",
+    "not_image",
+    "not_html",
+    "too_large",
+    "timeout"
+  ],
+  "limits": {
+    "schemes": ["http", "https"],
+    "ports": [80, 443],
+    "max_redirects": 3,
+    "fetch_url": {
+      "mime_prefix": "image/",
+      "max_bytes": 26214400,
+      "timeout_ms": 10000
+    },
+    "archive": {
+      "html_max_bytes": 5242880,
+      "max_images": 50,
+      "image_max_bytes": 10485760
+    }
+  },
+  "dns": {
+    "images.example.com": ["93.184.215.14"],
+    "cdn.example.org": ["151.101.1.69", "2a04:4e42::645"],
+    "v6.example.net": ["2606:4700::6810:84e5"],
+    "m.media-amazon.com": ["18.65.39.104"],
+    "images-na.ssl-images-amazon.com": ["18.65.39.105"],
+    "notamazon.com": ["93.184.215.20"],
+    "amazon.example.com": ["93.184.215.21"],
+    "nothibid.com": ["93.184.215.22"],
+    "hibid.com.example.net": ["93.184.215.23"],
+    "nat64.example.net": ["64:ff9b::5db8:d70e"],
+    "localhost": ["127.0.0.1", "::1"],
+    "private.example.com": ["10.0.0.5"],
+    "metadata.example.com": ["169.254.169.254"],
+    "cgnat.example.com": ["100.64.1.1"],
+    "alibaba-metadata.example.com": ["100.100.100.200"],
+    "oracle-metadata.example.com": ["192.0.0.192"],
+    "rfc1918-172.example.com": ["172.16.5.4"],
+    "rfc1918-192.example.com": ["192.168.1.1"],
+    "ula.example.com": ["fd00:ec2::254"],
+    "linklocal6.example.com": ["fe80::1"],
+    "mapped.example.com": ["::ffff:10.0.0.1"],
+    "sixtofour-private.example.com": ["2002:a00:1::1"],
+    "mixed.example.com": ["93.184.215.14", "10.0.0.1"],
+    "zero.example.com": ["0.0.0.0"],
+    "multicast.example.com": ["224.0.0.1"],
+    "benchmark.example.com": ["198.18.0.1"],
+    "hibid.com": ["93.184.215.30"],
+    "images.hibid.com": ["93.184.215.31"]
+  },
+  "url_cases": [
+    {
+      "id": "https-public",
+      "url": "https://images.example.com/a.jpg",
+      "expect": "allow"
+    },
+    {
+      "id": "http-public",
+      "url": "http://images.example.com/a.jpg",
+      "expect": "allow"
+    },
+    {
+      "id": "explicit-default-port",
+      "url": "https://images.example.com:443/a.jpg",
+      "expect": "allow"
+    },
+    {
+      "id": "http-on-443",
+      "url": "http://images.example.com:443/a.jpg",
+      "expect": "allow"
+    },
+    {
+      "id": "public-v4-and-v6",
+      "url": "https://cdn.example.org/a.webp",
+      "expect": "allow"
+    },
+    {
+      "id": "public-v6-only",
+      "url": "https://v6.example.net/a.png",
+      "expect": "allow"
+    },
+    {
+      "id": "public-ip-literal",
+      "url": "http://93.184.215.14/a.jpg",
+      "expect": "allow"
+    },
+    {
+      "id": "nat64-public",
+      "url": "https://nat64.example.net/a.jpg",
+      "expect": "allow"
+    },
+    {
+      "id": "amazon-image-cdn",
+      "url": "https://m.media-amazon.com/images/I/81abc.jpg",
+      "expect": "allow"
+    },
+    {
+      "id": "amazon-ssl-image-cdn",
+      "url": "https://images-na.ssl-images-amazon.com/images/I/x.jpg",
+      "expect": "allow"
+    },
+    {
+      "id": "not-amazon-substring",
+      "url": "https://notamazon.com/x.jpg",
+      "expect": "allow"
+    },
+    {
+      "id": "amazon-label-under-other-domain",
+      "url": "https://amazon.example.com/x.jpg",
+      "expect": "allow"
+    },
+    {
+      "id": "not-hibid-substring",
+      "url": "https://nothibid.com/x.jpg",
+      "expect": "allow"
+    },
+    {
+      "id": "hibid-label-under-other-domain",
+      "url": "https://hibid.com.example.net/x.jpg",
+      "expect": "allow"
+    },
+    {
+      "id": "deny-amazon-com",
+      "url": "https://www.amazon.com/dp/B000",
+      "expect": "deny",
+      "reason": "denied_host"
+    },
+    {
+      "id": "deny-amazon-bare",
+      "url": "https://amazon.com/x.jpg",
+      "expect": "deny",
+      "reason": "denied_host"
+    },
+    {
+      "id": "deny-amazon-uppercase",
+      "url": "https://WWW.AMAZON.COM/x.jpg",
+      "expect": "deny",
+      "reason": "denied_host"
+    },
+    {
+      "id": "deny-amazon-trailing-dot",
+      "url": "https://amazon.com./x.jpg",
+      "expect": "deny",
+      "reason": "denied_host"
+    },
+    {
+      "id": "deny-amazon-co-uk",
+      "url": "https://www.amazon.co.uk/x.jpg",
+      "expect": "deny",
+      "reason": "denied_host"
+    },
+    {
+      "id": "deny-amazon-co-jp",
+      "url": "https://www.amazon.co.jp/x.jpg",
+      "expect": "deny",
+      "reason": "denied_host"
+    },
+    {
+      "id": "deny-amazon-com-au",
+      "url": "https://www.amazon.com.au/x.jpg",
+      "expect": "deny",
+      "reason": "denied_host"
+    },
+    {
+      "id": "deny-amazon-de",
+      "url": "https://amazon.de/x.jpg",
+      "expect": "deny",
+      "reason": "denied_host"
+    },
+    {
+      "id": "deny-amazon-smile",
+      "url": "https://smile.amazon.com/x.jpg",
+      "expect": "deny",
+      "reason": "denied_host"
+    },
+    {
+      "id": "deny-amazon-ca",
+      "url": "https://www.amazon.ca/dp/B000000000",
+      "expect": "deny",
+      "reason": "denied_host"
+    },
+    {
+      "id": "deny-amazon-com-mx",
+      "url": "https://www.amazon.com.mx/dp/B000000000",
+      "expect": "deny",
+      "reason": "denied_host"
+    },
+    {
+      "id": "deny-amazon-com-br",
+      "url": "https://www.amazon.com.br/dp/B000000000",
+      "expect": "deny",
+      "reason": "denied_host"
+    },
+    {
+      "id": "deny-amazon-fr",
+      "url": "https://www.amazon.fr/dp/B000000000",
+      "expect": "deny",
+      "reason": "denied_host"
+    },
+    {
+      "id": "deny-amazon-it",
+      "url": "https://www.amazon.it/dp/B000000000",
+      "expect": "deny",
+      "reason": "denied_host"
+    },
+    {
+      "id": "deny-amazon-es",
+      "url": "https://www.amazon.es/dp/B000000000",
+      "expect": "deny",
+      "reason": "denied_host"
+    },
+    {
+      "id": "deny-amazon-nl",
+      "url": "https://www.amazon.nl/dp/B000000000",
+      "expect": "deny",
+      "reason": "denied_host"
+    },
+    {
+      "id": "deny-amazon-com-be",
+      "url": "https://www.amazon.com.be/dp/B000000000",
+      "expect": "deny",
+      "reason": "denied_host"
+    },
+    {
+      "id": "deny-amazon-ie",
+      "url": "https://www.amazon.ie/dp/B000000000",
+      "expect": "deny",
+      "reason": "denied_host"
+    },
+    {
+      "id": "deny-amazon-se",
+      "url": "https://www.amazon.se/dp/B000000000",
+      "expect": "deny",
+      "reason": "denied_host"
+    },
+    {
+      "id": "deny-amazon-pl",
+      "url": "https://www.amazon.pl/dp/B000000000",
+      "expect": "deny",
+      "reason": "denied_host"
+    },
+    {
+      "id": "deny-amazon-com-tr",
+      "url": "https://www.amazon.com.tr/dp/B000000000",
+      "expect": "deny",
+      "reason": "denied_host"
+    },
+    {
+      "id": "deny-amazon-ae",
+      "url": "https://www.amazon.ae/dp/B000000000",
+      "expect": "deny",
+      "reason": "denied_host"
+    },
+    {
+      "id": "deny-amazon-sa",
+      "url": "https://www.amazon.sa/dp/B000000000",
+      "expect": "deny",
+      "reason": "denied_host"
+    },
+    {
+      "id": "deny-amazon-in",
+      "url": "https://www.amazon.in/dp/B000000000",
+      "expect": "deny",
+      "reason": "denied_host"
+    },
+    {
+      "id": "deny-amazon-sg",
+      "url": "https://www.amazon.sg/dp/B000000000",
+      "expect": "deny",
+      "reason": "denied_host"
+    },
+    {
+      "id": "deny-a-co",
+      "url": "https://a.co/d/abc",
+      "expect": "deny",
+      "reason": "denied_host"
+    },
+    {
+      "id": "deny-amzn-to",
+      "url": "https://amzn.to/3abc",
+      "expect": "deny",
+      "reason": "denied_host"
+    },
+    {
+      "id": "deny-hibid",
+      "url": "https://hibid.com/lot/1",
+      "expect": "deny",
+      "reason": "denied_host"
+    },
+    {
+      "id": "deny-hibid-subdomain",
+      "url": "https://images.hibid.com/img.jpg",
+      "expect": "deny",
+      "reason": "denied_host"
+    },
+    {
+      "id": "deny-liveauctioneers",
+      "url": "https://www.liveauctioneers.com/item/1",
+      "expect": "deny",
+      "reason": "denied_host"
+    },
+    {
+      "id": "deny-liveauctioneers-image-host",
+      "url": "https://p1.liveauctioneers.com/1/2/3.jpg",
+      "expect": "deny",
+      "reason": "denied_host"
+    },
+    {
+      "id": "deny-proxibid",
+      "url": "https://proxibid.com/lot/1",
+      "expect": "deny",
+      "reason": "denied_host"
+    },
+    {
+      "id": "deny-bidsquare-image-host",
+      "url": "https://s1.img.bidsquare.com/item/xl/3977/39771966.jpeg",
+      "expect": "deny",
+      "reason": "denied_host"
+    },
+    {
+      "id": "deny-bidsquare-house-site",
+      "url": "https://bid.centralvaauctions.com/online-auctions/central-va-auctions/sign-9700689",
+      "expect": "deny",
+      "reason": "denied_host"
+    },
+    {
+      "id": "deny-bidwrangler",
+      "url": "https://markcraigauctions.bidwrangler.com/ui/auctions/171921/26722429",
+      "expect": "deny",
+      "reason": "denied_host"
+    },
+    {
+      "id": "deny-bidwrangler-enlisted",
+      "url": "https://bid.enlistedauctions.com/ui/auctions/172903/26890142",
+      "expect": "deny",
+      "reason": "denied_host"
+    },
+    {
+      "id": "deny-bidwrangler-watts",
+      "url": "https://bid.wattsara.com/ui/auctions/171964/26751467",
+      "expect": "deny",
+      "reason": "denied_host"
+    },
+    {
+      "id": "deny-bidwrangler-circle-c",
+      "url": "https://bid.circlecauction.com/ui/auctions/172562/26868172",
+      "expect": "deny",
+      "reason": "denied_host"
+    },
+    {
+      "id": "deny-bidwrangler-green-valley",
+      "url": "https://bid.greenvalleyauctionsandmoving.com/ui/auctions/170445/26645499",
+      "expect": "deny",
+      "reason": "denied_host"
+    },
+    {
+      "id": "deny-ftp",
+      "url": "ftp://images.example.com/a.jpg",
+      "expect": "deny",
+      "reason": "scheme"
+    },
+    {
+      "id": "deny-file",
+      "url": "file:///etc/passwd",
+      "expect": "deny",
+      "reason": "scheme"
+    },
+    {
+      "id": "deny-data",
+      "url": "data:image/png;base64,iVBORw0KGgo=",
+      "expect": "deny",
+      "reason": "scheme"
+    },
+    {
+      "id": "deny-javascript",
+      "url": "javascript:alert(1)",
+      "expect": "deny",
+      "reason": "scheme"
+    },
+    {
+      "id": "deny-port-8443",
+      "url": "https://images.example.com:8443/a.jpg",
+      "expect": "deny",
+      "reason": "port"
+    },
+    {
+      "id": "deny-port-8080",
+      "url": "http://images.example.com:8080/a.jpg",
+      "expect": "deny",
+      "reason": "port"
+    },
+    {
+      "id": "deny-credentials",
+      "url": "https://user:pass@images.example.com/a.jpg",
+      "expect": "deny",
+      "reason": "invalid_url"
+    },
+    {
+      "id": "deny-not-a-url",
+      "url": "not a url",
+      "expect": "deny",
+      "reason": "invalid_url"
+    },
+    {
+      "id": "deny-loopback-literal",
+      "url": "http://127.0.0.1/x.jpg",
+      "expect": "deny",
+      "reason": "private_address"
+    },
+    {
+      "id": "deny-loopback-hex",
+      "url": "http://0x7f.0.0.1/x.jpg",
+      "expect": "deny",
+      "reason": "private_address"
+    },
+    {
+      "id": "deny-loopback-decimal",
+      "url": "http://2130706433/x.jpg",
+      "expect": "deny",
+      "reason": "private_address"
+    },
+    {
+      "id": "deny-localhost",
+      "url": "http://localhost/x.jpg",
+      "expect": "deny",
+      "reason": "private_address"
+    },
+    {
+      "id": "deny-loopback-v6-literal",
+      "url": "http://[::1]/x.jpg",
+      "expect": "deny",
+      "reason": "private_address"
+    },
+    {
+      "id": "deny-mapped-v6-literal",
+      "url": "http://[::ffff:127.0.0.1]/x.jpg",
+      "expect": "deny",
+      "reason": "private_address"
+    },
+    {
+      "id": "deny-zero-literal",
+      "url": "http://0.0.0.0/x.jpg",
+      "expect": "deny",
+      "reason": "private_address"
+    },
+    {
+      "id": "deny-metadata-literal",
+      "url": "http://169.254.169.254/latest/meta-data/",
+      "expect": "deny",
+      "reason": "private_address"
+    },
+    {
+      "id": "deny-private-10",
+      "url": "https://private.example.com/a.jpg",
+      "expect": "deny",
+      "reason": "private_address"
+    },
+    {
+      "id": "deny-metadata-dns",
+      "url": "https://metadata.example.com/a.jpg",
+      "expect": "deny",
+      "reason": "private_address"
+    },
+    {
+      "id": "deny-cgnat",
+      "url": "https://cgnat.example.com/a.jpg",
+      "expect": "deny",
+      "reason": "private_address"
+    },
+    {
+      "id": "deny-alibaba-metadata",
+      "url": "https://alibaba-metadata.example.com/a.jpg",
+      "expect": "deny",
+      "reason": "private_address"
+    },
+    {
+      "id": "deny-oracle-metadata",
+      "url": "https://oracle-metadata.example.com/a.jpg",
+      "expect": "deny",
+      "reason": "private_address"
+    },
+    {
+      "id": "deny-private-172",
+      "url": "https://rfc1918-172.example.com/a.jpg",
+      "expect": "deny",
+      "reason": "private_address"
+    },
+    {
+      "id": "deny-private-192",
+      "url": "https://rfc1918-192.example.com/a.jpg",
+      "expect": "deny",
+      "reason": "private_address"
+    },
+    {
+      "id": "deny-unique-local-v6",
+      "url": "https://ula.example.com/a.jpg",
+      "expect": "deny",
+      "reason": "private_address"
+    },
+    {
+      "id": "deny-link-local-v6",
+      "url": "https://linklocal6.example.com/a.jpg",
+      "expect": "deny",
+      "reason": "private_address"
+    },
+    {
+      "id": "deny-mapped-v6-dns",
+      "url": "https://mapped.example.com/a.jpg",
+      "expect": "deny",
+      "reason": "private_address"
+    },
+    {
+      "id": "deny-6to4-private",
+      "url": "https://sixtofour-private.example.com/a.jpg",
+      "expect": "deny",
+      "reason": "private_address"
+    },
+    {
+      "id": "deny-any-private-address",
+      "url": "https://mixed.example.com/a.jpg",
+      "expect": "deny",
+      "reason": "private_address"
+    },
+    {
+      "id": "deny-zero-dns",
+      "url": "https://zero.example.com/a.jpg",
+      "expect": "deny",
+      "reason": "private_address"
+    },
+    {
+      "id": "deny-multicast",
+      "url": "https://multicast.example.com/a.jpg",
+      "expect": "deny",
+      "reason": "private_address"
+    },
+    {
+      "id": "deny-benchmark",
+      "url": "https://benchmark.example.com/a.jpg",
+      "expect": "deny",
+      "reason": "private_address"
+    },
+    {
+      "id": "deny-broadcast-literal",
+      "url": "http://255.255.255.255/a.jpg",
+      "expect": "deny",
+      "reason": "private_address"
+    },
+    {
+      "id": "deny-unresolvable",
+      "url": "https://nxdomain.example.com/a.jpg",
+      "expect": "deny",
+      "reason": "dns_failed"
+    }
+  ],
+  "redirect_cases": [
+    {
+      "id": "redirect-public",
+      "url": "https://images.example.com/r",
+      "redirects": ["https://cdn.example.org/a.jpg"],
+      "expect": "allow",
+      "final_url": "https://cdn.example.org/a.jpg"
+    },
+    {
+      "id": "redirect-relative",
+      "url": "https://images.example.com/r",
+      "redirects": ["/b.jpg"],
+      "expect": "allow",
+      "final_url": "https://images.example.com/b.jpg"
+    },
+    {
+      "id": "redirect-three-hops",
+      "url": "https://images.example.com/r1",
+      "redirects": [
+        "https://cdn.example.org/r2",
+        "https://images.example.com/r3",
+        "https://cdn.example.org/a.jpg"
+      ],
+      "expect": "allow",
+      "final_url": "https://cdn.example.org/a.jpg"
+    },
+    {
+      "id": "redirect-four-hops",
+      "url": "https://images.example.com/r1",
+      "redirects": [
+        "https://cdn.example.org/r2",
+        "https://images.example.com/r3",
+        "https://cdn.example.org/r4",
+        "https://images.example.com/a.jpg"
+      ],
+      "expect": "deny",
+      "reason": "too_many_redirects"
+    },
+    {
+      "id": "redirect-to-private-host",
+      "url": "https://images.example.com/r",
+      "redirects": ["http://private.example.com/a.jpg"],
+      "expect": "deny",
+      "reason": "private_address"
+    },
+    {
+      "id": "redirect-to-metadata-literal",
+      "url": "https://images.example.com/r",
+      "redirects": ["http://169.254.169.254/latest/meta-data/"],
+      "expect": "deny",
+      "reason": "private_address"
+    },
+    {
+      "id": "redirect-to-denied-host",
+      "url": "https://images.example.com/r",
+      "redirects": ["https://images.hibid.com/a.jpg"],
+      "expect": "deny",
+      "reason": "denied_host"
+    },
+    {
+      "id": "redirect-to-ftp",
+      "url": "https://images.example.com/r",
+      "redirects": ["ftp://cdn.example.org/a.jpg"],
+      "expect": "deny",
+      "reason": "scheme"
+    },
+    {
+      "id": "redirect-to-other-port",
+      "url": "https://images.example.com/r",
+      "redirects": ["https://cdn.example.org:8443/a.jpg"],
+      "expect": "deny",
+      "reason": "port"
+    },
+    {
+      "id": "redirect-second-hop-private",
+      "url": "https://images.example.com/r1",
+      "redirects": ["https://cdn.example.org/r2", "http://localhost/a.jpg"],
+      "expect": "deny",
+      "reason": "private_address"
+    }
+  ],
+  "response_cases": [
+    {
+      "id": "jpeg",
+      "consumer": "fetch_url",
+      "status": 200,
+      "content_type": "image/jpeg",
+      "body_bytes": 1024,
+      "expect": "allow"
+    },
+    {
+      "id": "png-with-parameters",
+      "consumer": "fetch_url",
+      "status": 200,
+      "content_type": "image/png; charset=binary",
+      "body_bytes": 64,
+      "expect": "allow"
+    },
+    {
+      "id": "uppercase-type",
+      "consumer": "fetch_url",
+      "status": 200,
+      "content_type": "IMAGE/WEBP",
+      "body_bytes": 64,
+      "expect": "allow"
+    },
+    {
+      "id": "svg-is-image",
+      "consumer": "fetch_url",
+      "status": 200,
+      "content_type": "image/svg+xml",
+      "body_bytes": 64,
+      "expect": "allow"
+    },
+    {
+      "id": "html",
+      "consumer": "fetch_url",
+      "status": 200,
+      "content_type": "text/html; charset=utf-8",
+      "body_bytes": 64,
+      "expect": "deny",
+      "reason": "not_image"
+    },
+    {
+      "id": "no-content-type",
+      "consumer": "fetch_url",
+      "status": 200,
+      "content_type": null,
+      "body_bytes": 64,
+      "expect": "deny",
+      "reason": "not_image"
+    },
+    {
+      "id": "octet-stream",
+      "consumer": "fetch_url",
+      "status": 200,
+      "content_type": "application/octet-stream",
+      "body_bytes": 64,
+      "expect": "deny",
+      "reason": "not_image"
+    },
+    {
+      "id": "not-found",
+      "consumer": "fetch_url",
+      "status": 404,
+      "content_type": "image/jpeg",
+      "body_bytes": 0,
+      "expect": "deny",
+      "reason": "upstream_status"
+    },
+    {
+      "id": "server-error",
+      "consumer": "fetch_url",
+      "status": 503,
+      "content_type": "text/html",
+      "body_bytes": 0,
+      "expect": "deny",
+      "reason": "upstream_status"
+    },
+    {
+      "id": "exactly-at-cap",
+      "consumer": "fetch_url",
+      "status": 200,
+      "content_type": "image/jpeg",
+      "body_bytes": 26214400,
+      "expect": "allow"
+    },
+    {
+      "id": "declared-over-cap",
+      "consumer": "fetch_url",
+      "status": 200,
+      "content_type": "image/jpeg",
+      "content_length": 26214401,
+      "body_bytes": 16,
+      "expect": "deny",
+      "reason": "too_large"
+    },
+    {
+      "id": "streamed-over-cap",
+      "consumer": "fetch_url",
+      "status": 200,
+      "content_type": "image/jpeg",
+      "body_bytes": 26214401,
+      "expect": "deny",
+      "reason": "too_large"
+    },
+    {
+      "id": "stalls-before-headers",
+      "consumer": "fetch_url",
+      "status": 200,
+      "content_type": "image/jpeg",
+      "body_bytes": 0,
+      "stall": "headers",
+      "expect": "deny",
+      "reason": "timeout"
+    },
+    {
+      "id": "stalls-in-body",
+      "consumer": "fetch_url",
+      "status": 200,
+      "content_type": "image/jpeg",
+      "body_bytes": 1024,
+      "stall": "body",
+      "expect": "deny",
+      "reason": "timeout"
+    },
+    {
+      "id": "archive-html",
+      "consumer": "archive",
+      "status": 200,
+      "content_type": "text/html; charset=utf-8",
+      "body_bytes": 2048,
+      "expect": "allow"
+    },
+    {
+      "id": "archive-html-at-cap",
+      "consumer": "archive",
+      "status": 200,
+      "content_type": "text/html",
+      "body_bytes": 5242880,
+      "expect": "allow"
+    },
+    {
+      "id": "archive-html-over-cap",
+      "consumer": "archive",
+      "status": 200,
+      "content_type": "text/html",
+      "body_bytes": 5242881,
+      "expect": "deny",
+      "reason": "too_large"
+    },
+    {
+      "id": "archive-pdf",
+      "consumer": "archive",
+      "status": 200,
+      "content_type": "application/pdf",
+      "body_bytes": 64,
+      "expect": "deny",
+      "reason": "not_html"
+    },
+    {
+      "id": "archive-image-over-cap",
+      "consumer": "archive_image",
+      "status": 200,
+      "content_type": "image/jpeg",
+      "body_bytes": 10485761,
+      "expect": "deny",
+      "reason": "too_large"
+    }
+  ]
+}

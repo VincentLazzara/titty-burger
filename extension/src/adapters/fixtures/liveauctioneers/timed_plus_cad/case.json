@@ -1,0 +1,56 @@
+{
+  "description": "Recorded 2026-10-12 21:18 UTC. Timed+ lot of a Canadian house in CAD. The rendered page showed 'Ends: Oct 25, 2026, 6:03 PM EDT' (lotEndTimeEstimatedTs 22:03:45 UTC), 'Estimate CA$1,500-CA$2,000', 'Current Bid (9 bids) CA$1,600', \"Buyer's Premium 26%\", 'Item located in: New Hamburg, ON, CA'.",
+  "url": "https://www.liveauctioneers.com/item/242605632_1954-topps-94-ernie-banks-psa-3-vg-new-hamburg-on",
+  "time_zone": "America/New_York",
+  "expected": {
+    "site": "liveauctioneers",
+    "kind": "auction",
+    "url": "https://www.liveauctioneers.com/item/242605632_1954-topps-94-ernie-banks-psa-3-vg-new-hamburg-on",
+    "listing_id": "242605632",
+    "title": "1954 Topps #94 Ernie Banks (PSA 3 VG)",
+    "images": [
+      "https://p1.liveauctioneers.com/5913/425986/242605632_1_x.jpg?quality=70&version=1791221291",
+      "https://p1.liveauctioneers.com/5913/425986/242605632_2_x.jpg?quality=70&version=1791221291"
+    ],
+    "price": null,
+    "shop": "Miller & Miller Auctions Ltd.",
+    "condition": "used",
+    "variant": null,
+    "category": "Collectibles > Sports Memorabilia",
+    "auction": {
+      "kind": "timed",
+      "house": "Miller & Miller Auctions Ltd.",
+      "auction_title": "Pre-1980 Sports Cards & Memorabilia",
+      "lot_number": "0006",
+      "starts_at": "2026-09-30T22:10:00Z",
+      "ends_at": "2026-10-25T22:03:45Z",
+      "tz_assumed": false,
+      "current_bid": {
+        "amount": 1600,
+        "currency": "CAD"
+      },
+      "starting_bid": {
+        "amount": 25,
+        "currency": "CAD"
+      },
+      "bid_count": 9,
+      "estimate_low": {
+        "amount": 1500,
+        "currency": "CAD"
+      },
+      "estimate_high": {
+        "amount": 2000,
+        "currency": "CAD"
+      },
+      "buyers_premium_pct": 26,
+      "pickup_location": "New Hamburg, ON N3A1W8, CA",
+      "status": "open",
+      "parent_url": "https://www.liveauctioneers.com/catalog/425986_pre-1980-sports-cards-and-memorabilia/"
+    },
+    "source": "adapter:liveauctioneers",
+    "missing": [
+      "price",
+      "variant"
+    ]
+  }
+}

@@ -1,0 +1,2561 @@
+
+<style>
+  .bsCallToAction {
+    display: flex;
+    flex-direction: row;
+    gap: 4px;
+    align-items: center;
+    vertical-align: middle;
+    font-size: 14px;
+    color: #000000;
+    margin: 10px 0 10px 0;
+    width: fit-content;
+  }
+
+  .bsCallToAction a {
+    font-weight: 700;
+  }
+
+  /* Used in incLotBidWidget in the BigBidWidget mode used on LotDetail.asp */
+  .bsLotDetailCTAContainer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  /* Used in Category.asp */
+  .bsCatalogCTAContainer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    height: auto;
+  }
+
+  @media (min-width: 600px) {
+    .bsCatalogCTAContainer {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      height: 0; /* Deliberately overlap the tab elements below - a little hacky, but preserves the page flow */
+    }
+  }
+</style>
+<script>
+
+  //Tracing
+  function sendBSLinkClickTrace() {
+    if (typeof Tracer === 'undefined') {
+      console.debug("Tracer is not defined");
+      return;
+    }
+
+    let traceEvent = new CustomEvent(
+      Tracer.SendTraceEvent,
+      {
+        detail: {
+          "code": "BIDSUPPORT_LINK_CLICK",
+          "sessionIdentifier": Tracer.getSessionIdentifier(),
+          "userId": Tracer.getUserId(),
+          "page": window.location.pathname
+        }
+      }
+    );
+    window.dispatchEvent(traceEvent);
+  }
+</script>
+
+
+<!-- Payments MVC Vertical -->
+
+<!-- End Payments MVC Vertical --> 
+
+<!-- Trace Dependencies -->
+
+<script>
+
+//Static class for sending trace logs to Distributed Logging
+class Tracer {
+
+  static SendTraceEvent = "SEND_TRACE_LOG";
+
+  // Send an event to distributed logging
+  static handleTraceEvent(event){
+    // Create a new XMLHttpRequest object
+    let xhr = new XMLHttpRequest();
+
+    // Configure it: specify the type of request, the URL, and set it to be asynchronous
+    xhr.open("POST", 'https://clientproxy.proxibid.com/trace/v1', true);
+
+    // Set the content type header to indicate JSON data
+    xhr.setRequestHeader("Content-Type", "application/json");
+
+    // safe check for code and default to NO_CODE
+    if (typeof event.detail.code === 'undefined'){
+      event.detail.code = "NO_CODE";
+    }
+
+    console.debug(JSON.stringify({ "code": event.detail.code, "event": event.detail}))
+    xhr.send(JSON.stringify({ "code": event.detail.code, "event": event.detail}));
+  }
+
+  static getSessionIdentifier() {
+    let sessionIdentifier = this.getCookieValue("ActivityId");
+    return sessionIdentifier ? sessionIdentifier : "";
+  }
+
+  static getUserId() {
+    let userId = this.getCookieValue("userid");
+    return userId ? userId : "";
+  }
+
+  // Example usage to fetch the value of "asp.gid" cookie
+  static getCookieValue(cookieName){
+    // Split the cookie string into an array of individual cookies
+    const cookiesArray = document.cookie.split('; ');
+
+    // Loop through the cookies to find the one with the specified name
+    for (const cookie of cookiesArray) {
+      const [name, value] = cookie.split('=');
+      // Trim any leading or trailing spaces
+      const trimmedName = name.trim();
+      // Check if the current cookie matches the specified name
+      if (trimmedName === cookieName) {
+        // Return the value of the cookie
+        return decodeURIComponent(value);
+      }
+    }
+
+    // Return null if the cookie with the specified name is not found
+    return null;
+  }
+}
+
+// Listener to call global function
+window.addEventListener(Tracer.SendTraceEvent, event => Tracer.handleTraceEvent(event));
+
+</script>
+
+    <script type="text/javascript" src="/JScript/trace-bid.js?version=1.178.0.2714.8966b73"></script>
+
+<!-- End Trace Dependencies -->
+
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head><meta http-equiv="X-UA-Compatible" content="IE=Edge"><meta name="format-detection" content="telephone=no">
+
+<script type="text/javascript">
+  window.proxibid = window.proxibid || {};
+  window.proxibid.isWhiteLabel = false;
+</script>
+
+
+<script type="text/javascript">
+const GLOBAL_ID_KEY = 'globalId';
+
+function generateGlobalId()  { return ('' + Math.floor(Math.random() * 1000000000)) + Math.floor(Math.random() * 1000000000) }
+
+if (localStorage.getItem(GLOBAL_ID_KEY) === null) {
+    localStorage.setItem(GLOBAL_ID_KEY, generateGlobalId());
+}
+</script>
+<script>
+    window.dataLayer = window.dataLayer || [];
+    var dataLayerObject = {
+        "pageKeyWord":"",
+        "whiteLabel":"",
+        "globalId": localStorage.getItem(GLOBAL_ID_KEY)
+    };
+
+  // We don't want to pass in these variables on every page. If the variables are defined, this code will add them to the object. Otherwise they won't be added.
+  "Lot Detail Active" && (dataLayerObject.pageType =  "Lot Detail Active");
+  "" && (dataLayerObject.customerId =  "");
+  "103142762" && (dataLayerObject.lotId =  "103142762");
+  "301460" && (dataLayerObject.catalogueId =  "301460");
+  "794" && (dataLayerObject.auctionHouseId =  "794");
+  window.dataLayer.push(dataLayerObject);
+</script>
+
+<script src="https://www.googleoptimize.com/optimize.js?id=OPT-NTXR78K"></script>
+
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-5DRM82D');</script><script>
+  !function(){var analytics=window.analytics=window.analytics||[];if(!analytics.initialize)if(analytics.invoked)window.console&&console.error&&console.error("Segment snippet included twice.");else{analytics.invoked=!0;analytics.methods=["trackSubmit","trackClick","trackLink","trackForm","pageview","identify","reset","group","track","ready","alias","debug","page","once","off","on","addSourceMiddleware","addIntegrationMiddleware","setAnonymousId","addDestinationMiddleware"];analytics.factory=function(e){return function(){var t=Array.prototype.slice.call(arguments);t.unshift(e);analytics.push(t);return analytics}};for(var e=0;e<analytics.methods.length;e++){var key=analytics.methods[e];analytics[key]=analytics.factory(key)}analytics.load=function(key,e){var t=document.createElement("script");t.type="text/javascript";t.async=!0;t.src="https://cdn.segment.com/analytics.js/v1/" + key + "/analytics.min.js";var n=document.getElementsByTagName("script")[0];n.parentNode.insertBefore(t,n);analytics._loadOptions=e};analytics._writeKey="YOUR_WRITE_KEY";analytics.SNIPPET_VERSION="4.15.2";
+  analytics.load('BPRCz2pM6mJgpBnibRG6DBcCTPpVl8op');
+  analytics.page();
+  }}();
+</script>
+<script type="text/javascript" src="/jscript/jquery-min.js?_v=1.178.0.2714.8966b73"></script><script type="text/javascript" src="/jscript/jquery-ui-1.8.14.custom.min.js?_v=1.178.0.2714.8966b73"></script><script type="text/javascript" src="/jscript/jquery.tooltip.pack.js?_v=1.178.0.2714.8966b73"></script><script type="text/javascript" src="/jscript/session.js?_v=1.178.0.2714.8966b73"></script><script type="text/javascript" src="/jscript/commonUi.js?_v=1.178.0.2714.8966b73"></script><script type="text/javascript" src="/jscript/waypoints.js?_v=1.178.0.2714.8966b73"></script>
+<script type="text/javascript">
+  (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){(i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
+  m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)})(window,document,'script','//www.google-analytics.com/analytics.js','ga');
+
+  ga('create', 'UA-291821-1', {cookieDomain: '.proxibid.com'});
+  ga('require', 'displayfeatures');
+
+  
+
+  if (!['LotDetail.asp', 'ItemDetail.asp','SearchAdvanced_i.asp', '/lotInformation/', '/item-information/'].some(function (pattern) {return window.location.href.indexOf(pattern) > -1})) {
+    ga('send', 'pageview');
+  }
+</script>
+
+
+<title>closet, full of old luggage and Fans | 
+
+
+
+	
+		Estate & Personal Property&nbsp;		
+	
+		Clothing, Shoes & Accessories&nbsp;		
+	
+ |  Online Auctions | Proxibid</title>
+<script src="/jscript/jquery.cookie.js" type="text/javascript"></script>
+<script type="text/javascript">
+	jQuery.noConflict();
+	$j = jQuery;
+			
+	jQuery(document).ready(function () {
+		var $ = jQuery;
+		jQuery('.proxibiddate').val('');
+		jQuery('.proxibiddate').datepicker({
+			dayNamesMin: [ "S", "M", "T", "W", "T", "F", "S" ],
+			showOtherMonths: true,
+			selectOtherMonths: true,
+			beforeShow: function(input, inst) {
+				$('#ui-datepicker-div').wrap('<div class="eventDate"></div>');
+			},
+			onClose: function (dateText, inst) {
+				if (dateText != '') {
+					jQuery('#selectedDate').val(dateText);
+					jQuery('#auc-date-search').submit();
+				}
+			}
+		});
+
+		jQuery(".auc-cal-global").click(function () {
+			jQuery(this).prev('.proxibiddate').datepicker("show");
+			return false;
+		});
+
+		jQuery('.proxibidtooltip').proxibidtooltip({ delay: 0 });
+
+/* white label only */
+		// separate category fly out from browse fly out.
+
+		jQuery(document.getElementById('wlCategoryContainer')).mouseleave(function () {
+			categoryMouseOut();
+		});
+
+		jQuery(document.getElementById('wlCategoryContainer')).mouseenter(function () {
+			cancelCategoryMouseOut();
+		});
+
+		jQuery(document.getElementById('whiteLabelViewAuctions')).mouseleave(function () {
+			if (showCategoryMenu.hoverDelay) {
+				clearTimeout(showCategoryMenu.hoverDelay);
+			}
+			categoryMouseOut();
+		});
+
+		jQuery(jQuery('#whiteLabelViewAuctions')).mouseenter(function () {
+			showCategoryMenu.hoverDelay = setTimeout(function () {
+				showCategoryMenu(true);
+			}, 200);
+
+			cancelCategoryMouseOut();
+		});
+
+		function getParameterByName(name) {
+			name = name.replace(/[\[]/, "\\[").replace(/[\]]/, "\\]");
+			var regex = new RegExp("[\\?&]" + name + "=([^&#]*)"),
+				results = regex.exec(location.search);
+			return results === null ? "" : decodeURIComponent(results[1].replace(/\+/g, " "));
+		}
+		var source = getParameterByName('utm_source');
+		var medium = getParameterByName('utm_medium');
+		var campaign = getParameterByName('utm_campaign');
+		var keyword = getParameterByName('utm_term');
+		var content = getParameterByName('utm_content');
+
+		if (source || medium) {
+     var date = new Date();
+     var days = 30;
+     date.setTime(date.getTime() + (days * 24 * 60 * 60 * 1000));
+			$j.cookie('utm_params',
+			  'source=' + source +
+			  '|medium=' + medium +
+			  '|content=' + content +
+				'|campaign=' + campaign +
+				'|keyword=' + keyword +
+				'|savedAt=' + Date.now(),
+				{ path: '/', domain: '.proxibid.com', expires: date });
+		}
+	});
+	
+	(function ($) {
+		jQuery.fn.proxibidtooltip = function (options) {
+
+			var settings = {
+				track: false,
+				delay: 750,
+				top: 5,
+			    left: 5
+			};
+
+			return this.each(function () {
+			
+				if ( options ) { 
+					$.extend( settings, options );
+				}
+				
+				var text = $(this).attr('title');
+				if(jQuery.trim(text) === '') {
+					return;
+				}
+				
+				var nowrap = "";
+				if($(this).hasClass("tooltipnowrap")) {
+				    nowrap = 'nowrap = "nowrap"'
+				}
+
+                var tooltipBegin = "<div class='proxibid-tooltip-content'>";
+                var tooltipEnd = "</div>";
+
+				jQuery(this).tooltip({
+					track: settings.track,
+					delay: settings.delay,
+					top: settings.top,
+					left: settings.left,
+					showURL: false,
+					fixPNG: true,
+					id: 'proxibid-tooltip',
+					bodyHandler: function () {
+						return tooltipBegin + text + tooltipEnd;
+					}
+				});
+
+			});
+
+		};
+	})(jQuery);
+
+	function cancelCategoryMouseOut() {
+		if (categoryMouseOut.t != "undefined") {
+			clearTimeout(categoryMouseOut.t);
+		}
+	}
+
+	function categoryMouseOut() {
+		if (categoryMouseOut.t != "undefined") {
+			clearTimeout(categoryMouseOut.t);
+		}
+
+		//Half second delay before closing the flyout
+		categoryMouseOut.t = setTimeout(function () {
+			hideCategoryMenu();
+		}, 200);
+	}
+
+	// Category fly out functions
+	function showCategoryMenu(throttle) {
+		var $ = jQuery;
+		//Longer fx interval for performance
+		//jQuery.fx.interval = 25;
+		cancelCategoryMouseOut();
+
+		$('#wlCategorySlider2').hide();
+		$('#wlCategorySlider').show();
+		$('#wlCategoryContainer').stop();
+		$('#wlCategoryContainer').animate({
+			top: "0px"
+		}, 200, 'linear', function () {
+			//Reset fx interval to default
+			//jQuery.fx.interval = fxInterval;
+		});
+
+		//Prevent clicking for a period of time so the user
+		// doesn't hover then immediately click it away
+		if (throttle) {
+			showCategoryMenu.throttle = true;
+			setTimeout(function () {
+				showCategoryMenu.throttle = false;
+			}, 300);
+		}
+	}
+			
+	function hideCategoryMenu() {
+		if (!jQuery('#wlCategorySlider').is(':hidden')) {
+			jQuery('#wlCategoryContainer').stop();
+			jQuery('#wlCategoryContainer').animate({
+				top: "-380px"
+			}, 200, 'linear', function () {
+				jQuery('#wlCategorySlider').hide();
+			});
+		}
+	}
+
+	function isSubdomain() {
+		if(document.getElementById("whiteLabelHeader") != null) {
+			return true;
+		}else{
+			return false;
+		}
+	}	
+
+    var TimerConsleLoggingOn = "1"
+	var isWhiteLabel = "false"
+
+</script>
+<meta name="description" content="LOT LOCATED IN BASEMENT BRING HELP TO LOAD"><meta http-equiv="Content-Language" content="EN" /><meta name="copyright" content="Proxibid 2004-2026" />
+<meta name="robots" content="follow,index" />
+<link rel="stylesheet" href="/css/reset-base-font.css?version=1.178.0.2714.8966b73" type="text/css"> 
+<link rel="stylesheet" href="/css/Global.css?version=1.178.0.2714.8966b73" type="text/css">
+<link rel="stylesheet" href="/css/proxibid.css?version=1.178.0.2714.8966b73" type="text/css">
+<link rel="stylesheet" href="/css/foundation.sites.grid.css">
+<link rel="preload" href="https://images.proxibid.com/auctionimages/din-2014_regular.woff2" as="font" type="font/woff2" crossOrigin/>
+<link href="/css/jqueryui/proxibid-theme/jquery-ui-1.8.14.custom.css?version=1.178.0.2714.8966b73" rel="stylesheet" type="text/css" />
+<link rel="shortcut icon" href="/favicon.ico" type="text/css" />
+<link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon.png">
+ <head><script src="https://www.googleoptimize.com/optimize.js?id=OPT-NTXR78K"></script><link href="/react/marvin/build/static/css/0.4b9cae85.chunk.css" rel="stylesheet"><script>!function(f){function e(e){for(var r,t,n=e[0],o=e[1],u=e[2],i=0,l=[];i<n.length;i++)t=n[i],c[t]&&l.push(c[t][0]),c[t]=0;for(r in o)Object.prototype.hasOwnProperty.call(o,r)&&(f[r]=o[r]);for(s&&s(e);l.length;)l.shift()();return p.push.apply(p,u||[]),a()}function a(){for(var e,r=0;r<p.length;r++){for(var t=p[r],n=!0,o=1;o<t.length;o++){var u=t[o];0!==c[u]&&(n=!1)}n&&(p.splice(r--,1),e=i(i.s=t[0]))}return e}var t={},c={68:0},p=[];function i(e){if(t[e])return t[e].exports;var r=t[e]={i:e,l:!1,exports:{}};return f[e].call(r.exports,r,r.exports,i),r.l=!0,r.exports}i.m=f,i.c=t,i.d=function(e,r,t){i.o(e,r)||Object.defineProperty(e,r,{enumerable:!0,get:t})},i.r=function(e){"undefined"!=typeof Symbol&&Symbol.toStringTag&&Object.defineProperty(e,Symbol.toStringTag,{value:"Module"}),Object.defineProperty(e,"__esModule",{value:!0})},i.t=function(r,e){if(1&e&&(r=i(r)),8&e)return r;if(4&e&&"object"==typeof r&&r&&r.__esModule)return r;var t=Object.create(null);if(i.r(t),Object.defineProperty(t,"default",{enumerable:!0,value:r}),2&e&&"string"!=typeof r)for(var n in r)i.d(t,n,function(e){return r[e]}.bind(null,n));return t},i.n=function(e){var r=e&&e.__esModule?function(){return e.default}:function(){return e};return i.d(r,"a",r),r},i.o=function(e,r){return Object.prototype.hasOwnProperty.call(e,r)},i.p="/react/marvin/build/";var r=window.webpackJsonp=window.webpackJsonp||[],n=r.push.bind(r);r.push=e,r=r.slice();for(var o=0;o<r.length;o++)e(r[o]);var s=n;a()}([])</script><script src="/react/marvin/build/static/js/0.2a4925d8.chunk.js"></script><script src="/react/marvin/build/static/js/1.a456f4b0.chunk.js"></script><script src="/react/marvin/build/static/js/lotDetailEntry.73f2e703.chunk.js"></script></head><script type="text/javascript">window.applicationConfig={clientProxyUrl:"https://clientproxy.proxibid.com",imageUrl:"https://images.proxibid.com/"}</script> 
+<link rel="canonical" href="https://www.proxibid.com/Estate-Personal-Property/Clothing-Shoes-Accessories/closet-full-of-old-luggage-and-Fans/lotInformation/103142762"/>
+<link rel="stylesheet" href="/css/recommendations.css?version=1.178.0.2714.8966b73" type="text/css"/>
+<script>
+  // Amplitude configuration variables
+  if (typeof window.proxibid === 'undefined') {
+    window.proxibid = {};
+  }
+  window.proxibid.AMPLITUDE_API_KEY = '93ef96c513d2de7eea5ab3222a1219ea';
+  window.proxibid.SDK_VERSION = '2.36.3';
+  window.proxibid.AMPLITUDE_USER_ID = '';
+</script>
+<!-- Amplitude Analytics SDK v2.36.3 (via jsDelivr) -->
+<script src="https://cdn.jsdelivr.net/npm/@amplitude/analytics-browser@2.36.3/lib/scripts/amplitude-min.umd.js"></script>
+<script type="text/javascript" src="/jscript/json2.js?_v=1.178.0.2714.8966b73"></script>
+
+<script>
+  var brand = "";
+</script>
+
+<script type="text/javascript" src="/jscript/lotbestoffer.js?_v=1.178.0.2714.8966b73"></script>
+<script>
+if (typeof window.proxibid === "undefined") { window.proxibid = {}; }
+window.proxibid.AMPLITUDE_PAGE_TYPE = "Lot Details Classic";
+window.proxibid.AMPLITUDE_AUCTION_PAGE_CONTEXT = {
+    auctionId: "301460",
+    auctionHouseId: "794",
+    auctionHouseName: "Kiko Auctioneers",
+    auctionType: "Timed"
+};
+</script>
+<script type="text/javascript" src="/jscript/amplitude-bundle.js?version=1.178.0.2714.8966b73"></script>
+<script type="text/javascript" src="/jscript/amplitude-auction-tracking.js?version=1.178.0.2714.8966b73"></script>
+<script type="text/javascript" src="/JScript/Popup.js?version=1.178.0.2714.8966b73"></script>
+<script type="text/javascript" src="/JScript/Dialog.js?version=1.178.0.2714.8966b73"></script>
+<script type="text/javascript" src="/JScript/LotListing.js?version=1.178.0.2714.8966b73"></script>
+
+
+<script type="text/javascript" src="/JScript/LotTimeExtend.js?version=1.178.0.2714.8966b73"></script>
+
+
+<script type="text/javascript" src="/JScript/WatchLot.js?version=1.178.0.2714.8966b73"></script>
+<script type="text/javascript" src="/ftni/javascript/ccFunctions-modal.js?version=1.178.0.2714.8966b73"></script>
+<script type="text/javascript" src="/JScript/BidderProfileCompleteAndActiveChecks.js?version=1.178.0.2714.8966b73"></script>
+<script type="text/javascript" src="/JScript/AuctionGuardCheck.js?version=1.178.0.2714.8966b73"></script>
+<script type="text/javascript" src="/JScript/jquery.media.js?version=1.178.0.2714.8966b73"></script>
+<script type="text/javascript" src="/JScript/flowplayer-3.2.6.min.js?version=1.178.0.2714.8966b73"></script>
+<script src="/jscript/jquery.jcarousel.js"></script>
+<script type="text/javascript" src="/jscript/auction-guard-event-listener.js"></script>
+
+<script type="text/javascript">
+    var lotId =
+  103142762
+
+  var vin = "";
+    var vehicleHistoryTabShowing = false;
+</script>
+
+<script type="text/javascript" src="/JScript/featuredimagezoomer-1.js?version=1.178.0.2714.8966b73">
+  /***********************************************
+   * Featured Image Zoomer (w/ adjustable power)- By Dynamic Drive DHTML code library (www.dynamicdrive.com)
+   * This notice MUST stay intact for legal use
+   * Visit Dynamic Drive at http://www.dynamicdrive.com/ for this script and 100s more
+   ***********************************************/
+</script>
+<script type="text/javascript" src="/JScript/LotDetail.js?version=1.178.0.2714.8966b73"></script>
+<script type="text/javascript" src="/JScript/SellerRating.js?version=1.178.0.2714.8966b73"></script>
+<script type="text/javascript" src="/JScript/DocumentModal.js?version=1.178.0.2714.8966b73"></script>
+<link rel="stylesheet" type="text/css" href="/css/viewimage.css?version=1.178.0.2714.8966b73"/>
+<link rel="stylesheet" href="/css/LotListing.css?version=1.178.0.2714.8966b73" type="text/css">
+
+
+
+<script type="text/javascript">
+    jQuery(document).ready(function () {
+
+        if (window.location.href.includes("#InfoBoxBkmrk")) {
+            showTerms();
+        }
+        try {
+            //Core pass through call for lot category list
+            jQuery.get('/core/category/categories/hierarchy/lot/' + lotId, function (data) {
+                var stringOfCategories = '659,668,3817';
+                var AllowedCategoryIdStrings = stringOfCategories.split(',');
+                var AllowedCategoryIds = AllowedCategoryIdStrings.map(Number);
+                var IsCategoryCodeMatch = false;
+                var entities = data.entities;
+
+                for (var i = 0; i < entities.length; i++) {
+                    if (entities[i].hasOwnProperty('id')) {
+                        if (AllowedCategoryIds.includes(entities[i].id)) {
+                            IsCategoryCodeMatch = true;
+                            break;
+                        }
+                    }
+                };
+
+                if (IsCategoryCodeMatch && jQuery('.lotMetaData').text().indexOf('VIN:') >= 0) {
+                    //Check for Valid 17 char Alphanumeric VIN format
+                    var validation = /^[A-Za-z0-9]+$/;
+                    vin = jQuery(".lotMetaData span:contains('VIN:')").text().replace(/\VIN:/g, '').replace(/\s+/g, '');
+
+                    if (validation.test(vin) && vin.length == 17 && "False" != "True") {
+                        //Show Vehicle History Tab
+                        jQuery('#menu-vehicle-history').show();
+                    }
+
+                    jQuery('#autocheck-link').show();
+                }
+            });
+        } catch (err) {
+        }
+
+        try {
+            ga('set', 'dimension10', '2'); //Selling Format
+            ga('set', 'dimension11', '2'); //Catalog Status
+            ga('set', 'dimension12', '0'); // Lot Status
+            ga('set', 'dimension8', '685'); //Lot Category
+        } catch (e) {
+        }
+        ga('send', 'pageview');
+    });
+</script>
+<style>
+  #contentWrapper {
+    overflow: visible !important;
+  }
+</style>
+<script type="test/javascript" src="/jscript/jquery.easing-1.3.pack.js"></script>
+<script type="text/javascript" src="/jscript/fancybox/jquery.fancybox-1.3.4.pack.js"></script>
+<link rel="stylesheet" type="text/css" href="/jscript/fancybox/jquery.fancybox-1.3.4.css?version=1.178.0.2714.8966b73" media="screen">
+
+<script type="text/javascript" src="/jscript/displayYouTubeVideo.js?version=1.178.0.2714.8966b73"></script>
+<script type="text/javascript"> instantPurchaseCutOff = 120;
+
+</script>
+
+<script type="text/javascript" src="/jscript/auctionreminder.js?version=1.178.0.2714.8966b73"></script><!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5DRM82D"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) --><meta name="viewport" content="width=device-width, initial-scale=1">
+	</head>
+	<body class=""><a name="Top"></a>
+
+<div id="outerContainer"  style="background:none;" >
+  <style type="text/css">
+    .loginForm input[type=text],input[type=password],textarea {
+      width:100%;
+    }
+    .loginForm input:required:invalid, input:focus:invalid {
+      border: none;
+    }
+  </style>
+	<div id="salesAlertModal"></div>
+
+    
+		<div class="react-component react-header" react-component="MegaNavHeader" bootstrap="headerBootstrap"></div>
+	
+	<script type="text/javascript">
+
+	  let isFeaturedSeller = 'False';
+
+    function getFeaturedSellerTheme(){
+      let themeOptions = null;
+      if(isFeaturedSeller !== null && isFeaturedSeller !== '' && isFeaturedSeller !== 'False'){
+        let auctionHouseId = '';
+        if(auctionHouseId !== '' && (typeof getExternalTheme !== 'undefined')){
+            themeOptions = getExternalTheme(auctionHouseId);
+        }
+      }
+      return themeOptions;
+    }
+
+		var headerBootstrap = {
+		  username: "",
+		  clientProxy: 'https://clientproxy.proxibid.com',
+		  searchPageUrl: 'https://www.proxibid.com/asp/SearchAdvanced_i.asp',
+		  theme: getFeaturedSellerTheme(),
+		  contactSupportUrl: '/asp/ContactUs.asp',
+      privacyPolicyUrl: '/asp/PrivacyPolicy.asp',
+      profileUpdateLocation: '/asp/CreateBidder.asp',
+      sendEmail: sendEmail,
+      verifyPhoneNumber: verifyPhoneNumber,
+      captchaEnabled: 1 === 1,
+      captchaApiKey: '6LcF6pIdAAAAAJWMpc7MOWq_8TybPR56jvTwHqxD'
+		};
+
+    function sendEmail() {
+      jQuery.ajax({
+         url: '/proxy/identities/v1//verification/send',
+         type: 'POST',
+         dataType: 'json',
+         beforeSend: function(xhr){
+           xhr.setRequestHeader('user-id', '');
+           xhr.setRequestHeader('guid', '')
+         }
+      });
+    }
+
+    function verifyPhoneNumber() {
+      window.location = '/asp/bidder/PhoneVerification.asp';
+    }
+	</script>
+
+
+	<br/>
+
+	<div id="contentWrapper" class="mainContentWrapper ">
+
+<style>
+
+</style>
+
+<script type="text/javascript">
+ 	function OnSubmitForm() {
+		document.dateSearchForm.action ="/asp/webcast-auctions-calendar.asp?cat=0&asvt=all&dt=" + document.dateSearchForm.children.selectedDate.value;
+		return true;
+	}
+
+	function onWhiteLabelLogOut(){
+		var html = document.getElementsByTagName('html')[0];
+
+		html.addEventListener('@logout/LOGOUT_SUCCESS', function() {
+			window.location.href="/asp/LoginBidder.asp?lo=1";
+		});
+
+		html.dispatchEvent(new CustomEvent('@logout/LOGOUT'));
+	}
+
+	function openLoginModal() {
+		// do not show the login modal
+		showModalOrRedirectLogin(false);
+	}
+
+	function showModalOrRedirectLogin(showLoginModal) {
+		if (showLoginModal){
+			var html = document.getElementsByTagName('html')[0];
+			var event = document.createEvent('Event');
+			event.initEvent('@http-event/EVENT_LOGIN_SHOW_LOGIN_DIALOG', true, true);
+			html.dispatchEvent(event);
+		} else {
+			window.location.href="/asp/LoginBidder.asp?d=" + encodeURIComponent(window.location.href);
+		}
+	}
+
+</script>
+<div class="modal-wrapper">
+    <div class="react-component" react-component="BidderSessionWarningDialog"
+        bootstrap="BidderSessionWarningDialogBootstrap">
+    </div>
+    <script type="text/javascript">
+			let sessionExpiration = parseInt('');
+			if (!sessionExpiration || sessionExpiration <= 0) {
+				sessionExpiration = 5;
+			}
+
+			if(getIsWhiteLabel() === "true"){
+				var BidderSessionWarningDialogBootstrap = {
+				isFeatureEnabled: true,
+				isLoggingEnabled:('False'.toLowerCase() === 'true'),
+				sessionExpirationCheckInSeconds: sessionExpiration,
+                customLogoutUser: onWhiteLabelLogOut
+            };
+			}else{
+				var BidderSessionWarningDialogBootstrap = {
+				isFeatureEnabled: true,
+				isLoggingEnabled:('False'.toLowerCase() === 'true'),
+				sessionExpirationCheckInSeconds: sessionExpiration,
+              };
+			}
+
+            function getIsWhiteLabel() {
+				return isWhiteLabel;
+            }
+			 
+    </script>
+</div>
+
+<form id="SessionInfo"><input id="SessionRedirectURL" type="hidden" value="%2Fasp%2FLotDetail%2Easp%3Flid%3D103142762" /><div id="SessionWarning" style="display: none;"></div></form>
+
+<form id="auc-date-search" name="dateSearchForm" method="post" onsubmit="return OnSubmitForm();" action="">
+<input type="hidden" name="selectedDate" id="selectedDate" value="" />
+</form>
+
+<div id="snackbarMessage"></div>
+<div id="registrationNotice" class="notificationBar responsive-width" style="display:none;">
+  <script type="text/javascript">
+
+  var snackbarMessageBootstrap = {
+    anchorOrigin: {
+      vertical: 'top',
+      horizontal: 'right',
+    },
+    autoHideDuration: 6000,
+    open: false,
+    role: 'alert',
+    onClose: handleCloseSuccessMessage
+  };
+
+  function addSnackbarToWebsite() {
+    var snackbarContainer = document.querySelector('#snackbar-container');
+    if(snackbarContainer === null || snackbarContainer === undefined) {
+      document.getElementById('snackbarMessage').innerHTML +=
+        '<div id="snackbar-container" class="react-component" react-component="SnackbarMessageManager" bootstrap="snackbarMessageBootstrap"></div>';
+    } else {
+      snackbarContainer.classList.remove('reactified')
+    }
+  }
+
+  function addBannerToWebsite() {
+    var messageContainer = document.querySelector('#registrationNotice');
+    if (messageContainer === null || messageContainer === undefined) {
+      jQuery('#registrationNotice').innerHtml = mgBannerHTML + hiddenHTML;
+    } else {
+      jQuery('#registrationNotice').removeClass('notificationBar').removeClass('reactified');
+    }
+  }
+
+  function removeBannerFromWebsite() {
+    var bannerContainer = document.querySelector('#registrationNotice');
+    if (bannerContainer !== null || bannerContainer !== undefined) {
+      jQuery('#registrationNotice').hide();
+    }
+  }
+
+  function handleCloseSuccessMessage(){
+      Object.assign(snackbarMessageBootstrap, {open: false});
+      addSnackbarToWebsite();
+      renderReactComponents();
+  }
+
+  function bidderApproved() {
+    Object.assign(snackbarMessageBootstrap, {open: true, children: 'Registration Successful', variant: 'success'});
+    addSnackbarToWebsite();
+    removeBannerFromWebsite();
+    renderReactComponents();
+  }
+
+  function bidderPending() {
+    // TODO Add snackbar message when verbiage is established
+    // Object.assign(snackbarMessageBootstrap, {open: true, children: 'Registration Pending', variant: 'warning'});
+    // addSnackbarToWebsite();
+    updateApprovalStatusMsg(true, null);
+    // renderReactComponents();
+  }
+
+  function bidderDeclined() {
+    Object.assign(snackbarMessageBootstrap, {open: true, children: 'Registration Declined', variant: 'error'});
+    addSnackbarToWebsite();
+    removeBannerFromWebsite();
+    renderReactComponents();
+  }
+
+  function bidderError() {
+    Object.assign(marketguardMessageBootstrap, {registrationStatus: 'ERROR'});
+    addBannerToWebsite();
+    renderReactComponents();
+  }
+
+  // Make custom message available to Javascript functions
+  var getCustomTier4Message = "";
+  var messageHTML = '';
+  var renderReact = '0' === '1';
+  var registrationStatus = '';
+  var depositRequired = '' === 'False';
+  var depositAmt = '';
+  var auctionId = '301460';
+  var depositChoice = 0;
+  var depositHTML = '<div id="deposit-message-container" class="react-component" react-component="DepositMessageManager" bootstrap="depositMessageBootstrap"></div>';
+  var mgBannerHTML = '<div id="mg-message-container" class="react-component" react-component="MarketguardMessageManager" bootstrap="marketguardMessageBootstrap"></div>';
+  var legacyHTML = '<div class="notificationBarContent clearfix"><div style="float: left;" ><div class="noticeImg " ></div></div><div class="notification"></div></div>';
+  var hiddenHTML = '<div>' +
+                     '<input type="hidden" id="statusAuctionID" value="' + auctionId + '" />' +
+                     '<input type="hidden" id="bidderStatusMsgID" value="-1" />' +
+                     '<input type="hidden" id="bidderStatusCCID" value="-1" />' +
+                     '<input type="hidden" id="bidderStatusRegistrationCCID" value="-1" />' +
+                     '<input type="hidden" id="bidderStatusCCRequired" value="0" />' +
+                     '<input type="hidden" id="bidderStatusCode" value="' + registrationStatus + '" />' +
+                     '<input type="hidden" id="registrationStarted" value="0" />' +
+                     '<input type="hidden" id="regNoticeLink" value="" />' +
+                   '</div>';
+  cc = CreditCardModal;
+
+  var marketguardMessageBootstrap = {
+    registrationStatus: registrationStatus,
+    clientProxyUrl: 'https://clientproxy.proxibid.com',
+    bidderId: '',
+    auctionId: auctionId
+  };
+
+  var depositMessageBootstrap = {
+    clientProxyUrl: 'https://clientproxy.proxibid.com',
+    bidderId: '',
+    auctionId: auctionId,
+    coreToken: '15091885-4a39-4d33-bde7-81ca85ee7a67',
+    variant: 'small',
+    options: {
+      amount: depositAmt,
+      currency: htmlDecode('')
+    }
+  };
+
+  if (renderReact) {
+    if (depositRequired && (registrationStatus === '-1' || registrationStatus === '0')) {
+      messageHTML += depositHTML;
+    } else {
+      messageHTML += mgBannerHTML;
+    }
+  } else {
+    messageHTML += legacyHTML;
+  }
+
+  messageHTML += hiddenHTML;
+
+  document.getElementById('registrationNotice').innerHTML += messageHTML;
+
+  renderReactComponents();
+
+  function htmlDecode(value) {
+    return $j('<div/>').html(value).text();
+  }
+
+  function showChangeCCDeposit() {
+    depositChoice = 1;
+
+    registerBidder('301460');
+  }
+
+  function registerBidder(auctionId) {
+    openProgressModal();
+    getNeedsAGDecision(auctionId, function(needScore) {
+      if (needScore === 'true') {
+        jQuery.ajax({
+          timeout: 60000,
+          url:'/asp/getAuctionGuardDecision.asp',
+          data: {
+            auctionID: auctionId,
+            ssn: 0,
+            curp: 0
+          },
+          success: function(data) {
+            var response = new RegExp(/.*String>(.*)</).exec(data)[1];
+
+            handleAGResponse(response);
+          },
+          error: function (XMLHttpRequest, textStatus, errorThrown) {
+            sendBidderToFraudQueue(10, 'AuctionGuard call timed out after 60 seconds', true, null, true);
+            console.error(errorThrown);
+          }
+        });
+      } else if (needScore === 'declined') {
+        registrationStatus = '2';
+        handleCCResponse(registrationStatus);
+      } else if (needScore === 'approved') {
+        registrationStatus = '1';
+        handleCCResponse(registrationStatus);
+      } else if (needScore === 'loggedOut') {
+        if (confirm('You must login to apply to bid')) {
+          window.location.href = '/asp/LoginBidder.asp';
+        }
+      }
+    });
+  }
+
+  function handleAGResponse(response) {
+    if (response !== null) {
+      switch (response) {
+        case "APPROVED_WHITELIST_AUCTION_COMPANY":
+        case "APPROVED_WHITELIST_PROXIBID":
+        case "APPROVED":
+          registrationStatus = '1';
+          jQuery('#progressModal').dialog('close');
+          handleCCResponse(registrationStatus);
+          break;
+        case "DECLINED_BLACKLIST":
+        case "DECLINED_BLACK_FLAG":
+        case "BANNED_COUNTRY":
+        case "DECLINED":
+        case "PENDING_IP_NOT_TRUSTED":
+        case "PENDING_BAD_SCORE":
+        case "PENDING_FAILED_SSN_VERIY":
+        case "PENDING_FRAUD":
+        case "PENDING_CREDIT_CARD_CHECK_FAILED":
+			    registrationStatus = '2';
+          jQuery('#progressModal').dialog('close');
+          handleCCResponse(registrationStatus);
+          break;
+        case "PENDING_FINANCIAL_QUESTIONNAIRE":
+          registrationStatus = '0';
+          jQuery('#progressModal').dialog('close');
+          handleNeedsFinancialQuestionnaire();
+          break;
+        case "PENDING_BIDDER_COULD_NOT_GET_CC":
+          jQuery('#progressModal').dialog('close');
+          handleCCResponse(registrationStatus);
+          registrationStatus = '0';
+          agCheckAlertMsg('You have exceeded the maximum number of attempts to add a credit card. Please <a href="https://www.proxibid.com/asp/ContactUs.asp">contact us</a> for further assistance.', function() {
+            sendRegistrationEmail(0);
+            if(showBidderStatusMessage){
+              updateApprovalStatusMsg(true);
+            }
+            callBack(false);
+          });
+          registrationStatus = '0';
+          break;
+        case "PENDING_EMAIL_VERIFICATION": //do not let the bidder continue until they have validated their email.
+          registrationStatus = '0';
+          jQuery('#progressModal').dialog('close');
+          displayEmailNotVerified();
+          break;
+        case "PENDING_NEED_SCORE":
+        case "PENDING_WAITING_FOR_SCORE":
+          registrationStatus = '0';
+          jQuery('#progressModal').dialog('close');
+          handleNeedsScore();
+          break;
+        case "PENDING_NO_CC_ON_FILE":
+          registrationStatus = '0';
+          jQuery('#progressModal').dialog('close');
+          handleNeedsCreditCard();
+          break;
+        case "PENDING_NEED_SSN":
+          registrationStatus = '0';
+          jQuery('#progressModal').dialog('close');
+          handleNeedsSSN();
+          break;
+        case "PENDING_NEED_CURP":
+          jQuery('#progressModal').dialog('close');
+          handleNeedsCURP();
+          break;
+        case "PENDING_IP_NOT_IN_AUCTION_COUNTRY": //This is an international bidder, they must call either the auction company or proxibid to get on white list CAN NOT BID YET
+        case "PENDING_BILLING_ADDRESS_NOT_IN_AUCTION_COUNTRY":
+        case "PENDING_CALL_AUCTION_COMPANY_WHITE_LIST": //they must call either the auction company or proxibid to get on white list CAN NOT BID YET
+        case "PENDING_NEED_MANUAL_APPROVAL": //Need manual approval from the auction company.  Cannot allow bidding
+        case "PENDING_CALL_PROXIBID":
+        case "PENDING_CREDIT_CARD_VENDOR_DOWN":
+          registrationStatus = '0';
+          jQuery('#progressModal').dialog('close');
+          handleCCResponse(registrationStatus);
+          break;
+        case "PROCESSING":
+          registrationStatus = 'ERROR';
+          jQuery('#progressModal').dialog('close');
+          handleCCResponse(registrationStatus);
+          break;
+        case "PENDING_NEED_DEPOSIT":
+        case "PENDING_AUTO_DEPOSIT":
+          var ccId = jQuery('#ConfirmCCID').val();
+          var ccToken = jQuery('#ConfirmCCToken').val();
+
+          if (ccId != '' && registrationStatus !== '2' && depositChoice !== 1) {
+            openProgressModal();
+            cc.getDeposit(ccId, ccToken, function(responseCode) {
+              switch(responseCode) {
+                case (1): // Approved
+                  registerBidder('301460');
+                  break;
+                case (0):
+                case (2): // Declined
+                  registrationStatus = '2';
+                  break;
+                case (3): // Pending
+                  registrationStatus = '0';
+                  break;
+                default:
+                  registrationStatus = 'ERROR';
+                  break;
+              }
+              jQuery('#progressModal').dialog('close');
+              handleCCResponse(registrationStatus);
+            }, null, {depositAmt: depositAmt});
+          } else if (registrationStatus !== 2) {
+            openProgressModal();
+            cc.launchSelectCCModal( function() {
+              var status = cc.ccStatusCode;
+
+              switch (status) {
+                case (1):
+                case (4): // CC Approved
+                  getAuctionGuardScore(0, 0, function(approved) {
+                    if (approved) {
+                      registrationStatus = '1';
+                    } else {
+                      registrationStatus = '2';
+                    }
+                    handleCCResponse(registrationStatus);
+                  }, false, 'Continue', auctionId);
+                  break;
+                case (2):
+                case (3):
+                case (5): // CC Declined or max attempts reached
+                  if (cc.ccReasonCode === 2) {
+                    // Bidder Canceled action, just bow out
+                    break;
+                  } else {
+                    registrationStatus = '2';
+                    break;
+                  }
+                case (6): // CC Pending
+                  registrationStatus = '0';
+                  break;
+                default:
+                  registrationStatus = 'ERROR';
+                  break;
+              }
+              jQuery('#progressModal').dialog('close');
+              handleCCResponse(registrationStatus);
+            }, {
+              selectCardTitle: isAtgPayFlow() ? 'Select a Credit Card for your Hold' : 'Select a Credit Card for your Deposit',
+              addCardTitle: isAtgPayFlow() ? 'Add a Credit Card for your Hold' : 'Add a Credit Card for your Deposit',
+              depositMode: true,
+              depositAmt: depositAmt
+            }, true);
+          }
+          break;
+        case "ERROR_GENERAL_EXCEPTION":
+          sendBidderToFraudQueue( 11, "ERROR_GENERAL_EXCEPTION", false, null, true);
+          registrationStatus = 'ERROR';
+          jQuery('#progressModal').dialog('close');
+          handleCCResponse(registrationStatus);
+          break;
+        case "PENDING_NEED_TELESIGN_VERIFICATION":
+          handleNeedPhoneVerification();
+          registrationStatus = '0';
+          jQuery('#progressModal').dialog('close');
+          handleCCResponse(registrationStatus);
+          break;
+        default:
+          sendBidderToFraudQueue( 11, "General AG Excpetion", false, null, true);
+          registrationStatus = 'ERROR';
+          jQuery('#progressModal').dialog('close');
+          handleCCResponse(registrationStatus);
+          break;
+      }
+    } else {
+      registrationStatus = 'ERROR';
+    }
+  }
+
+  function handleCCResponse(registrationStatus) {
+    sendRegistrationEmail(registrationStatus);
+    if (registrationStatus === '0') {
+      agAlertDialog(
+        'Your selected credit card is pending validation before it can be used. Please update your credit card information to try again. For assistance, contact <a href="https://www.proxibid.com/asp/ContactUs.asp">Proxibid</a>".',
+        null, false, {height: 170});
+    } else if (registrationStatus === '-1') {
+      // Do nothing, the bidder must have canceled their deposit
+    } else {
+      Object.assign(marketguardMessageBootstrap, {registrationStatus: registrationStatus});
+
+      document.getElementById('registrationNotice').innerHTML = mgBannerHTML + hiddenHTML;
+
+      renderReactComponents();
+    }
+  }
+
+  function submitDeposit(ccId, paymentToken, amount) {
+    cc.getDeposit(ccId, paymentToken, function(responseCode) {
+      switch(responseCode) {
+        case 0:
+          registrationStatus = '2';
+          handleCCResponse(registrationStatus);
+          break;
+        case 1:
+          registrationStatus = '1';
+          handleCCResponse(registrationStatus);
+          break;
+        case 2:
+          agAlertDialog('You have exceeded the maximum number of attempts to add a credit card. Please <a href="https://www.proxibid.com/asp/ContactUs.asp">contact us</a> for further assistance.');
+          registrationStatus = '2';
+          handleCCResponse(registrationStatus);
+          break;
+        case 3:
+          registrationStatus = '0';
+          handleCCResponse(registrationStatus);
+          break;
+        default:
+          agAlertDialog('An error occured when processing your credit card. Please try again.');
+          registrationStatus = '-1';
+          handleCCResponse(registrationStatus);
+      }
+    }, null, {depositAmt: amount});
+  }
+
+  handleAgEvent(bidderApproved, bidderPending, bidderDeclined, bidderError);
+
+  jQuery('html').bind('SUBMIT_DEPOSIT_CHANGE_CC', function() {
+    showChangeCCDeposit();
+  });
+  jQuery('html').bind('sendRegistrationEmail', function(event) {
+    sendRegistrationEmail(event.detail.registrationStatus)
+  });
+  jQuery('html').bind('SUBMIT_DEPOSIT', function(event) {
+    submitDeposit(event.details.ccId, event.details.token, event.details.amount);
+  });
+
+  </script>
+</div>
+
+<div id="emphasizedLoginLink" class="notificationBar responsive-width">
+  <div class="notificationBarContent clearfix"><div style="float: left;"><div class="noticeImg "></div></div><div class="notification"><a href="/asp/createbidder.asp?d=asp%2FLotDetail%2Easp%3Flid%3D103142762&sapp=1">Create Account</a> or
+  <a href="javascript:void(0)"
+             onclick="openLoginModal();">Log In</a> to get started</div></div>
+</div>
+<div id="dModalDialog" style="position:absolute;top:0;left:0;display:none;background-color:transparent;background:url(https://www.proxibid.com/images/ScreenShade.gif) repeat;z-index:100000;">
+<div id="dDMMessageBox" style="position:absolute;top:0;left:0;">
+    <div id="ModalTopLeftCorner"></div>
+    <div id="ModalTopRightCorner"></div>
+    
+    <div id="ModalContentAreaWrapper">
+        <div id="ModalContentArea">
+        <p class="standOutText" id="spnMDTitle"></p>
+        <p class="text">
+            <div id="spnMDDescription"></div>
+        </p>
+        
+
+            <br>
+            <br>
+            
+            <div style="width:100%;" align="left">
+                <div class="yesButtonGreen" id="divMDYes" onclick="sMDResponse='yes';HideDialog();"></div>
+                <div class="okButtonGreen" id="divMDOK" onclick="sMDResponse='ok';HideDialog();"></div>
+                <div class="noButtonGreen" id="divMDNo" onclick="sMDResponse='no';HideDialog();"></div>
+                <div class="cancelButtonGreen" id="divMDCancel" onclick="sMDResponse='cancel';HideDialog();"></div>
+                <div class="continueButtonGreen" id="divMDContinue" onclick="sMDResponse='continue';HideDialog();"></div>
+                <div class="closeButtonGreen" id="divMDClose" onclick="sMDResponse='close';HideDialog();"></div>
+            </div>
+        </div>
+    </div>
+                    
+    <div id="ModalBottomLeftCorner"></div>
+    <div id="ModalBottomRightCorner"></div>        
+</div></div>
+<script type="text/javascript" src="/jscript/Dialog.js?version=1.178.0.2714.8966b73"></script>
+
+<script type="text/javascript" src="/Payments/controller/PaymentsCCRegistrationController.js"></script>
+<script type="text/javascript">
+  var $j = jQuery;
+
+  const paymentsBaseURL = "https://clientproxy.proxibid.com/payments";
+  const atgPayWebviewBaseURL = "https://webviews-next-prod.liveauctioneers.com/add-credit-card?deployment=prod&marketplaceCode=PXB";
+  const atgPayWebviewId = "#payment-method-iframe";
+  const atgPayWebviewCancelId = "#payment-method-iframe-close";
+
+  var ccController;
+  var ccWebviewURL = "";
+
+  $j(document).ready(()=>{
+
+    //Set up cancellation handler
+    $j( atgPayWebviewCancelId ).click( () => {
+      CreditCardModal.handleAtgPayAddCardStatus( atgPayCardStatus.Canceled );
+    });
+
+    //Get bidder ID and token from cookies
+    // The bidder needs to be logged in to get this far, so these should always be available
+    let bidderId = $j.cookie('userid');
+    let userGuid = $j.cookie('guid');
+    // let aid = (typeof auctionID === "undefined") ?  : auctionID;
+    let aid = 0;
+    if (typeof auctionID === "undefined") {
+      //Get auction ID from URL params if available
+      let params = new URLSearchParams( window.location.href );
+      let parsedAid = parseInt( params.get("aid") );
+      if ( parsedAid != "NaN" ) {
+        aid = parsedAid;
+      }
+    } else {
+      aid = auctionID;
+    }
+
+    //Instantiate controller
+      ccController = new PaymentsCCRegistrationController(paymentsBaseURL, bidderId, userGuid, aid);
+
+    //Build src URL for iFrame with all required request parameters
+    ccWebviewURL = atgPayWebviewBaseURL + "&bidderId=" + bidderId + "&token=REDACTED" + userGuid;
+  });
+
+  function setCCWebviewURL() {
+    $j( atgPayWebviewId ).attr("src", ccWebviewURL);
+  }
+</script>
+<style>
+  #payment-method-iframe-container {
+    height: 100%;
+    display: grid;
+    grid-template-rows: 1fr min-content;
+  }
+  .payment-method-iframe {
+    height: 100%;
+    width: 100%;
+    border: none;
+  }
+  .payment-method-iframe-close {
+    background: none;
+    color: inherit;
+    border: none;
+    padding: 20px;
+    font: inherit;
+    font-weight: normal;
+    cursor: pointer;
+  }
+  .payment-method-iframe-close:hover {
+    text-decoration: underline;
+  }
+</style>
+
+<input type="hidden" id="AuctionHouseID" name="auctionHouseID" value="794"/>
+<input type="hidden" id="SellerName" name="SellerName" value="Kiko Auctioneers"/>
+<input type="hidden" id="AuctionID" value="301460"/>
+<input type="hidden" id="LotID" value="103142762"/>
+<input type="hidden" id="ATGLotID" value="" />
+<input type="hidden" id="runAGCheck" name="runAGCheck" value="0"/>
+<input type="hidden" id="IsTimedOnly" value="1"/>
+<input type="hidden" id="ConfirmCCID" value=""/>
+<input type="hidden" id="ConfirmCCLastFour" value=""/>
+<input type="hidden" id="ConfirmCCTypeName" value=""/>
+<input type="hidden" id="ConfirmCCToken" value="REDACTED"/>
+<input type="hidden" id="AuctionReqCC" value="1"/>
+<input type="hidden" id="DepositAmt" value="0.00"/>
+<input type="hidden" id="CurrencySymbol" value="&#36;"/>
+<input type="hidden" id="CurrencyCode" value="USD"/>
+<input type="hidden" id="DepositInstructions" value=""/>
+<input type="hidden" id="AcceptAutoDeposit" value="0"/>
+<input type="hidden" id="ApprovedByWhiteList" value="0"/>
+<input type="hidden" id="ApprovedByAuctioneerOrAdmin" value="0"/>
+<input type="hidden" id="BidderUserName" value="REDACTED"/>
+<input type="hidden" id="NoConfirmBid" value="0"/>
+<input type="hidden" id="UseInstaBid" value="True"/>
+<input type="hidden" value="0" id="isFixedPrice"/>
+<input type="hidden" id="OfferButtonText" value="MAKE AN OFFER"/>
+<input type="hidden" id="AdminId" value=""/>
+<input type="hidden" id="isBarrettJackson" value="False"/>
+<input type="hidden" id="preRegistrationComplete" value="True"/>
+<input type="hidden" id="BidderID" value="REDACTED" />
+<input type="hidden" id="primaryCategoryName" value="Estate & Personal Property" />	
+
+
+
+<div id="progressModal"></div>
+<div id="notificationDialog"></div>
+<div id="socialSecurityModal"></div>
+<div id="curpModal"></div>
+<div id="FinancialQuestionnaireModal"></div>
+
+
+<script type="text/javascript">
+var countries = {"list":[{"CountryID":1,"CountryTx":"United States"},{"CountryID":2,"CountryTx":"Canada"},{"CountryID":186,"CountryTx":"United Kingdom"},{"CountryID":15,"CountryTx":"Australia"},{"CountryID":4,"CountryTx":"Japan"},{"CountryID":3,"CountryTx":"Mexico"},{"CountryID":7,"CountryTx":"Afghanistan"},{"CountryID":9,"CountryTx":"Algeria"},{"CountryID":10,"CountryTx":"Andorra"},{"CountryID":11,"CountryTx":"Angola"},{"CountryID":12,"CountryTx":"Antigua and Barbuda"},{"CountryID":13,"CountryTx":"Argentina"},{"CountryID":14,"CountryTx":"Armenia"},{"CountryID":16,"CountryTx":"Austria"},{"CountryID":17,"CountryTx":"Azerbaijan"},{"CountryID":18,"CountryTx":"Bahamas"},{"CountryID":19,"CountryTx":"Bahrain"},{"CountryID":20,"CountryTx":"Bangladesh"},{"CountryID":21,"CountryTx":"Barbados"},{"CountryID":23,"CountryTx":"Belgium"},{"CountryID":24,"CountryTx":"Belize"},{"CountryID":25,"CountryTx":"Benin"},{"CountryID":198,"CountryTx":"Bermuda"},{"CountryID":26,"CountryTx":"Bhutan"},{"CountryID":27,"CountryTx":"Bolivia"},{"CountryID":29,"CountryTx":"Botswana"},{"CountryID":30,"CountryTx":"Brazil"},{"CountryID":31,"CountryTx":"Brunei"},{"CountryID":32,"CountryTx":"Bulgaria"},{"CountryID":33,"CountryTx":"Burkina Faso"},{"CountryID":34,"CountryTx":"Burundi"},{"CountryID":35,"CountryTx":"Cambodia"},{"CountryID":36,"CountryTx":"Cameroon"},{"CountryID":37,"CountryTx":"Cape Verde"},{"CountryID":38,"CountryTx":"Central African Republic"},{"CountryID":39,"CountryTx":"Chad"},{"CountryID":40,"CountryTx":"Chile"},{"CountryID":41,"CountryTx":"China"},{"CountryID":42,"CountryTx":"Colombia"},{"CountryID":43,"CountryTx":"Comoros"},{"CountryID":44,"CountryTx":"Congo (Brazzaville)"},{"CountryID":46,"CountryTx":"Costa Rica"},{"CountryID":51,"CountryTx":"Cote d'Ivoire"},{"CountryID":47,"CountryTx":"Croatia"},{"CountryID":49,"CountryTx":"Cyprus"},{"CountryID":50,"CountryTx":"Czech Republic"},{"CountryID":52,"CountryTx":"Denmark"},{"CountryID":53,"CountryTx":"Djibouti"},{"CountryID":54,"CountryTx":"Dominica"},{"CountryID":55,"CountryTx":"Dominican Republic"},{"CountryID":56,"CountryTx":"East Timor (Timor Timur)"},{"CountryID":57,"CountryTx":"Ecuador"},{"CountryID":58,"CountryTx":"Egypt"},{"CountryID":59,"CountryTx":"El Salvador"},{"CountryID":60,"CountryTx":"Equatorial Guinea"},{"CountryID":61,"CountryTx":"Eritrea"},{"CountryID":62,"CountryTx":"Estonia"},{"CountryID":63,"CountryTx":"Ethiopia"},{"CountryID":64,"CountryTx":"Fiji"},{"CountryID":65,"CountryTx":"Finland"},{"CountryID":66,"CountryTx":"France"},{"CountryID":67,"CountryTx":"Gabon"},{"CountryID":68,"CountryTx":"Gambia, The"},{"CountryID":69,"CountryTx":"Georgia"},{"CountryID":70,"CountryTx":"Germany"},{"CountryID":71,"CountryTx":"Ghana"},{"CountryID":72,"CountryTx":"Greece"},{"CountryID":73,"CountryTx":"Grenada"},{"CountryID":74,"CountryTx":"Guatemala"},{"CountryID":75,"CountryTx":"Guinea"},{"CountryID":76,"CountryTx":"Guinea-Bissau"},{"CountryID":77,"CountryTx":"Guyana"},{"CountryID":78,"CountryTx":"Haiti"},{"CountryID":79,"CountryTx":"Honduras"},{"CountryID":80,"CountryTx":"Hungary"},{"CountryID":81,"CountryTx":"Iceland"},{"CountryID":82,"CountryTx":"India"},{"CountryID":83,"CountryTx":"Indonesia"},{"CountryID":86,"CountryTx":"Ireland"},{"CountryID":87,"CountryTx":"Israel"},{"CountryID":88,"CountryTx":"Italy"},{"CountryID":89,"CountryTx":"Jamaica"},{"CountryID":90,"CountryTx":"Jordan"},{"CountryID":91,"CountryTx":"Kazakhstan"},{"CountryID":92,"CountryTx":"Kenya"},{"CountryID":93,"CountryTx":"Kiribati"},{"CountryID":95,"CountryTx":"Korea, South"},{"CountryID":96,"CountryTx":"Kuwait"},{"CountryID":97,"CountryTx":"Kyrgyzstan"},{"CountryID":98,"CountryTx":"Laos"},{"CountryID":99,"CountryTx":"Latvia"},{"CountryID":100,"CountryTx":"Lebanon"},{"CountryID":101,"CountryTx":"Lesotho"},{"CountryID":104,"CountryTx":"Liechtenstein"},{"CountryID":105,"CountryTx":"Lithuania"},{"CountryID":106,"CountryTx":"Luxembourg"},{"CountryID":108,"CountryTx":"Madagascar"},{"CountryID":109,"CountryTx":"Malawi"},{"CountryID":110,"CountryTx":"Malaysia"},{"CountryID":111,"CountryTx":"Maldives"},{"CountryID":112,"CountryTx":"Mali"},{"CountryID":113,"CountryTx":"Malta"},{"CountryID":114,"CountryTx":"Marshall Islands"},{"CountryID":115,"CountryTx":"Mauritania"},{"CountryID":116,"CountryTx":"Mauritius"},{"CountryID":117,"CountryTx":"Micronesia, Federated Sta"},{"CountryID":118,"CountryTx":"Moldova"},{"CountryID":119,"CountryTx":"Monaco"},{"CountryID":120,"CountryTx":"Mongolia"},{"CountryID":121,"CountryTx":"Morocco"},{"CountryID":122,"CountryTx":"Mozambique"},{"CountryID":123,"CountryTx":"Myanmar"},{"CountryID":124,"CountryTx":"Namibia"},{"CountryID":125,"CountryTx":"Nauru"},{"CountryID":126,"CountryTx":"Nepal"},{"CountryID":127,"CountryTx":"Netherlands"},{"CountryID":128,"CountryTx":"New Zealand"},{"CountryID":129,"CountryTx":"Nicaragua"},{"CountryID":130,"CountryTx":"Niger"},{"CountryID":131,"CountryTx":"Nigeria"},{"CountryID":132,"CountryTx":"Norway"},{"CountryID":133,"CountryTx":"Oman"},{"CountryID":134,"CountryTx":"Pakistan"},{"CountryID":135,"CountryTx":"Palau"},{"CountryID":136,"CountryTx":"Panama"},{"CountryID":137,"CountryTx":"Papua New Guinea"},{"CountryID":138,"CountryTx":"Paraguay"},{"CountryID":139,"CountryTx":"Peru"},{"CountryID":140,"CountryTx":"Philippines"},{"CountryID":141,"CountryTx":"Poland"},{"CountryID":142,"CountryTx":"Portugal"},{"CountryID":143,"CountryTx":"Qatar"},{"CountryID":144,"CountryTx":"Romania"},{"CountryID":145,"CountryTx":"Russia"},{"CountryID":146,"CountryTx":"Rwanda"},{"CountryID":147,"CountryTx":"Saint Kitts and Nevis"},{"CountryID":148,"CountryTx":"Saint Lucia"},{"CountryID":149,"CountryTx":"Saint Vincent and The Gre"},{"CountryID":150,"CountryTx":"Samoa"},{"CountryID":151,"CountryTx":"San Marino"},{"CountryID":152,"CountryTx":"Sao Tome and Principe"},{"CountryID":153,"CountryTx":"Saudi Arabia"},{"CountryID":154,"CountryTx":"Senegal"},{"CountryID":156,"CountryTx":"Seychelles"},{"CountryID":157,"CountryTx":"Sierra Leone"},{"CountryID":158,"CountryTx":"Singapore"},{"CountryID":159,"CountryTx":"Slovakia"},{"CountryID":160,"CountryTx":"Slovenia"},{"CountryID":161,"CountryTx":"Solomon Islands"},{"CountryID":162,"CountryTx":"Somalia"},{"CountryID":163,"CountryTx":"South Africa"},{"CountryID":164,"CountryTx":"Spain"},{"CountryID":165,"CountryTx":"Sri Lanka"},{"CountryID":166,"CountryTx":"Sudan"},{"CountryID":167,"CountryTx":"Suriname"},{"CountryID":168,"CountryTx":"Swaziland"},{"CountryID":169,"CountryTx":"Sweden"},{"CountryID":170,"CountryTx":"Switzerland"},{"CountryID":172,"CountryTx":"Taiwan"},{"CountryID":173,"CountryTx":"Tajikistan"},{"CountryID":174,"CountryTx":"Tanzania"},{"CountryID":175,"CountryTx":"Thailand"},{"CountryID":176,"CountryTx":"Togo"},{"CountryID":177,"CountryTx":"Tonga"},{"CountryID":178,"CountryTx":"Trinidad and Tobago"},{"CountryID":179,"CountryTx":"Tunisia"},{"CountryID":180,"CountryTx":"Turkey"},{"CountryID":181,"CountryTx":"Turkmenistan"},{"CountryID":182,"CountryTx":"Tuvalu"},{"CountryID":183,"CountryTx":"Uganda"},{"CountryID":184,"CountryTx":"Ukraine"},{"CountryID":185,"CountryTx":"United Arab Emirates"},{"CountryID":187,"CountryTx":"Uruguay"},{"CountryID":188,"CountryTx":"Uzbekistan"},{"CountryID":189,"CountryTx":"Vanuatu"},{"CountryID":190,"CountryTx":"Vatican City"},{"CountryID":191,"CountryTx":"Venezuela"},{"CountryID":192,"CountryTx":"Vietnam"},{"CountryID":193,"CountryTx":"Western Sahara"},{"CountryID":194,"CountryTx":"Yemen"},{"CountryID":195,"CountryTx":"Zambia"},{"CountryID":6,"CountryTx":"Other"}]};
+
+var states = {};
+    states[1] = {"list":[{"StateID":3,"AbbreviationTx":"AK","NameTx":"Alaska"},{"StateID":2,"AbbreviationTx":"AL","NameTx":"Alabama"},{"StateID":5,"AbbreviationTx":"AR","NameTx":"Arkansas"},{"StateID":98,"AbbreviationTx":"AS","NameTx":"American Samoa"},{"StateID":4,"AbbreviationTx":"AZ","NameTx":"Arizona"},{"StateID":6,"AbbreviationTx":"CA","NameTx":"California"},{"StateID":7,"AbbreviationTx":"CO","NameTx":"Colorado"},{"StateID":8,"AbbreviationTx":"CT","NameTx":"Connecticut"},{"StateID":96,"AbbreviationTx":"DC","NameTx":"District of Columbia"},{"StateID":9,"AbbreviationTx":"DE","NameTx":"Delaware"},{"StateID":10,"AbbreviationTx":"FL","NameTx":"Florida"},{"StateID":11,"AbbreviationTx":"GA","NameTx":"Georgia"},{"StateID":99,"AbbreviationTx":"GU","NameTx":"Guam"},{"StateID":12,"AbbreviationTx":"HI","NameTx":"Hawaii"},{"StateID":16,"AbbreviationTx":"IA","NameTx":"Iowa"},{"StateID":13,"AbbreviationTx":"ID","NameTx":"Idaho"},{"StateID":14,"AbbreviationTx":"IL","NameTx":"Illinois"},{"StateID":15,"AbbreviationTx":"IN","NameTx":"Indiana"},{"StateID":100,"AbbreviationTx":"IT","NameTx":"Indian Territory, Oklahoma"},{"StateID":17,"AbbreviationTx":"KS","NameTx":"Kansas"},{"StateID":18,"AbbreviationTx":"KY","NameTx":"Kentucky"},{"StateID":19,"AbbreviationTx":"LA","NameTx":"Louisiana"},{"StateID":22,"AbbreviationTx":"MA","NameTx":"Massachusetts"},{"StateID":21,"AbbreviationTx":"MD","NameTx":"Maryland"},{"StateID":20,"AbbreviationTx":"ME","NameTx":"Maine"},{"StateID":101,"AbbreviationTx":"MH","NameTx":"Marshall Islands"},{"StateID":23,"AbbreviationTx":"MI","NameTx":"Michigan"},{"StateID":29,"AbbreviationTx":"MN","NameTx":"Minnesota"},{"StateID":25,"AbbreviationTx":"MO","NameTx":"Missouri"},{"StateID":102,"AbbreviationTx":"MP","NameTx":"Northern Mariana Is."},{"StateID":24,"AbbreviationTx":"MS","NameTx":"Mississippi"},{"StateID":26,"AbbreviationTx":"MT","NameTx":"Montana"},{"StateID":33,"AbbreviationTx":"NC","NameTx":"North Carolina"},{"StateID":34,"AbbreviationTx":"ND","NameTx":"North Dakota"},{"StateID":1,"AbbreviationTx":"NE","NameTx":"Nebraska"},{"StateID":28,"AbbreviationTx":"NH","NameTx":"New Hampshire"},{"StateID":30,"AbbreviationTx":"NJ","NameTx":"New Jersey"},{"StateID":31,"AbbreviationTx":"NM","NameTx":"New Mexico"},{"StateID":27,"AbbreviationTx":"NV","NameTx":"Nevada"},{"StateID":32,"AbbreviationTx":"NY","NameTx":"New York"},{"StateID":35,"AbbreviationTx":"OH","NameTx":"Ohio"},{"StateID":36,"AbbreviationTx":"OK","NameTx":"Oklahoma"},{"StateID":37,"AbbreviationTx":"OR","NameTx":"Oregon"},{"StateID":38,"AbbreviationTx":"PA","NameTx":"Pennsylvania"},{"StateID":103,"AbbreviationTx":"PR","NameTx":"Puerto Rico"},{"StateID":39,"AbbreviationTx":"RI","NameTx":"Rhode Island"},{"StateID":40,"AbbreviationTx":"SC","NameTx":"South Carolina"},{"StateID":41,"AbbreviationTx":"SD","NameTx":"South Dakota"},{"StateID":42,"AbbreviationTx":"TN","NameTx":"Tennessee"},{"StateID":43,"AbbreviationTx":"TX","NameTx":"Texas"},{"StateID":44,"AbbreviationTx":"UT","NameTx":"Utah"},{"StateID":46,"AbbreviationTx":"VA","NameTx":"Virginia"},{"StateID":104,"AbbreviationTx":"VI","NameTx":"Virgin Islands"},{"StateID":45,"AbbreviationTx":"VT","NameTx":"Vermont"},{"StateID":47,"AbbreviationTx":"WA","NameTx":"Washington"},{"StateID":49,"AbbreviationTx":"WI","NameTx":"Wisconsin"},{"StateID":48,"AbbreviationTx":"WV","NameTx":"West Virginia"},{"StateID":50,"AbbreviationTx":"WY","NameTx":"Wyoming"}]};
+    states[1].list.unshift({ "StateID": "State", "NameTx": "State" });
+
+
+            $j = (jQuery);
+
+    function WatchOverlayOn() {
+        if ($j("#frameOverlay").hasClass("frame-hidden")) {
+            $j("#frameOverlay").removeClass("frame-hidden");
+        } else {
+            $j("#frameOverlay").addClass("frame-hidden");
+        }
+    }
+
+    jQuery(window).load(function () {
+
+        var hotLeftLoc = 0;
+        var hotLotLoc = 1;
+        var hotLotScrollAmt = 9;  // how many lots to scroll at a time
+        var hotLotDispCnt = 1;    // which lot is being displayed first, right now
+        var hotLotWidth = 79;    //hot Lot width in pixels
+
+        $j('.CarouselAuctionLotImages img[src$="?replacewithpaddle"]').each(function () {
+            resizeCarouselImages(this);
+        });
+
+        var topHotLotCount = jQuery('.CarouselAltImages #topScroller > .ImageViewsm').size();
+
+        if (topHotLotCount > 0) {
+            jQuery(".CarouselAltImages").show();
+        }
+
+        if (topHotLotCount > 7) {
+            jQuery("#scrollRightTop").show();
+        }
+
+        var topHotLeftLoc = 0;
+        var topHotLotLoc = 1;
+        var topHotLotScrollAmt = 3;  // how many lots to scroll at a time
+        var topHotLotDispCnt = 1;    // which lot is being displayed first, right now
+
+        jQuery("#scrollRightTop").click(function () {
+            if (topHotLotCount != 3) {
+                var scrollAmt = 3;
+                if (topHotLotDispCnt + scrollAmt >= topHotLotCount) {
+                    scrollAmt = topHotLotCount - (topHotLotDispCnt);
+                    jQuery("#scrollRightTop").show();
+                }
+                topHotLotDispCnt = topHotLotDispCnt + scrollAmt;
+                topHotLeftLoc = (topHotLotDispCnt - 1) * 71 * -1;
+                var leftpx = topHotLeftLoc + "px";
+                jQuery("#topScroller").animate({ "left": leftpx }, 1000);
+                if (topHotLotDispCnt + topHotLotScrollAmt > topHotLotCount) {
+                    jQuery("#scrollRightTop").hide();
+                }
+                jQuery("#scrollLeftTop").show();
+            }
+        });
+        jQuery("#scrollLeftTop").click(function () {
+            if (topHotLotCount != 3) {
+                var scrollAmt = 3;
+                if (topHotLotDispCnt - scrollAmt <= 1) {
+                    topHotLotDispCnt = 1;
+
+                    jQuery("#scrollLeftTop").hide();
+                } else {
+                    topHotLotDispCnt = topHotLotDispCnt - scrollAmt;
+                }
+                topHotLeftLoc = (topHotLotDispCnt - 1) * 71 * -1;
+                var leftpx = topHotLeftLoc + "px";
+                jQuery("#topScroller").animate({ "left": leftpx }, 1000);
+                jQuery("#scrollRightTop").show();
+            }
+
+        });
+
+        $j('.CarouselAltImages img[src$="?replacewithpaddle"]').each(function () {
+            resizeCarouselImages(this);
+        });
+
+      
+});
+
+    function imgError(el) {
+        //alert('image error: ' + el.src);
+        $j(el).parents('div.ImageViewsm:first').remove();
+    }
+
+    //Resize carousel images to shrink the paddle image
+    function resizeCarouselImages(that) {
+        var height = $j(that).height();
+        var width = $j(that).width();
+        //alert('Height: ' + height + ', Width: ' + width + ', src: ' + $j(that).attr('src'));
+        if (width > 50) {
+            if (height <= width) {
+                $j(that).width(50);
+            }
+        }
+        if (height > 50) {
+            if (width <= height) {
+                $j(that).height(50);
+            }
+        }
+    }
+
+    $j(document).ready(function () {
+
+        if ($j('#pageRefreshed').length != 0) {
+            var elRefresh = $j('#pageRefreshed')[0];
+            if (elRefresh.value == 0) {
+                elRefresh.value = 1;
+                location.reload();
+            } else {
+                elRefresh.value = 0;
+            }
+        }
+
+        $j('div#inspectDetailLinks a[href*="youtube.com"]').click(function () {
+            displayVideo($j(this)[0].href, 640, 360);
+            return false;
+        });
+
+    });
+
+    jQuery(document).ready(function () {
+        var $ = jQuery, hidePricing;
+        var ahID = '794';
+        var HidePricing = '408,10561,10799,2410'.split(',');
+        for (var i = 0; HidePricing.length > i; i++) {
+            var ah = HidePricing[i].split(',');
+            if (ah[0] === ahID) {
+                if ($('.pricingArea .soldPrice').text().trim() === 'Sold for:' || $('.pricingArea .soldPrice').text().trim() === 'Sold pending confirmation:') {
+                    $('.soldPrice').parent().text('Sold');
+                    $('.soldQuantity').hide();
+                }
+            }
+        }
+    });
+
+    var sCurrentInfo = "";
+    var sInfoHold = "";
+    var iSlideTime = 200;
+    var bTermsClicked = false;
+
+    function infoBoxClick(sInfo, collapse) {
+        sInfoHold = sInfo;
+        if (sInfoHold == sCurrentInfo) {
+            if (collapse == true) {
+                $j(".infobox-middle").slideUp(iSlideTime, function () {
+                    $j(sInfoHold).hide();
+                    $j("#infoBoxTop").removeClass("infobox-info-expanded").removeClass("infobox-terms-expanded").addClass("infobox-collapsed");
+                });
+                sCurrentInfo = "";
+            }
+        } else {
+            $j(".infobox-middle").slideUp(iSlideTime, function () {
+
+                $j(sCurrentInfo).hide();
+
+                if (sInfoHold == "#infoBoxAuctionText") {
+                    $j("#infoBoxTop").removeClass("infobox-collapsed").removeClass("infobox-terms-expanded").addClass("infobox-info-expanded");
+                    $j("#infoBoxAuctionText").css("display", "block");
+                    $j("#infoBoxTermsText").css("display", "none");
+                } else {
+                    $j("#infoBoxTop").removeClass("infobox-collapsed").removeClass("infobox-info-expanded").addClass("infobox-terms-expanded");
+                    $j("#infoBoxTermsText").css("display", "block");
+                    $j("#infoBoxAuctionText").css("display", "none");
+                }
+
+                $j(".infobox-middle").slideDown(iSlideTime);
+            });
+
+            sCurrentInfo = sInfoHold;
+        }
+        return false;
+    }
+</script>
+<!-- jQuery UI Includes -->
+<script src="/jscript/jquery.ui/ui/minified/jquery.ui.core.min.js"></script>
+<script src="/jscript/jquery.ui/ui/minified/jquery.ui.widget.min.js"></script>
+<script src="/jscript/jquery.ui/ui/minified/jquery.ui.mouse.min.js"></script>
+<script src="/jscript/jquery.ui/ui/minified/jquery.ui.button.min.js"></script>
+<script src="/jscript/jquery.ui/ui/minified/jquery.ui.draggable.min.js"></script>
+<script src="/jscript/jquery.ui/ui/minified/jquery.ui.position.min.js"></script>
+<script src="/jscript/jquery.ui/ui/minified/jquery.ui.resizable.min.js"></script>
+<script src="/jscript/jquery.ui/ui/minified/jquery.ui.dialog.min.js"></script>
+<script src="/jscript/jquery.ui/ui/minified/jquery.effects.core.min.js"></script>
+
+<style>
+  .boiler-iframe {
+    width: 710px;
+    border: none;
+    height: 500px;
+  }
+</style>
+<script type="text/javascript">
+    jQuery.noConflict();	//Prevents jQuery from using "$" as a shortcut for "jQuery"
+    var BidderID = "";
+
+    var RecordCount = 1;
+    var MainDays, MainHours;
+    var MainMins, MainSecs;
+    var HasStarted, IsExtendedLots;
+    var HiddenExtended;
+    var iStatus = 2;
+    MainDays = 1;
+    MainHours = 1;
+    MainMins = 40;
+    MainSecs = 4;
+   HasStarted = true;
+  
+            HiddenExtended = 1;
+    IsExtendedLots = 0;
+    var TimeoutStarted = 0;
+    var bAllowReload = true;
+
+    function MainCountdown() {
+        var Output, IsClosed;
+        var RequestURL, wRequest, executor;
+        IsClosed = 0;
+        Output = "";
+
+        if (IsClosed == 0 && RecordCount > 0) {
+            /* //this was for checking for extended lots elsewhere in auction. not a requirement for now
+              if(MainDays == 0 && MainHours == 0 && MainSecs == 0 && IsExtendedLots == 0){
+                  if(MainMins == 4 || MainMins == 3 || MainMins == 2 || MainMins == 1 || MainMins == 0){
+                      RequestURL = "/asp/xml/ExtendedLotCheckXML.asp?aid=
+      
+      
+            301460";
+                      wRequest = new Sys.Net.WebRequest();
+                      wRequest.set_url(RequestURL);
+                      wRequest.set_httpVerb("GET");
+                      wRequest.add_completed(DisplayEXOK);
+                      executor = wRequest.get_executor();
+                      wRequest.invoke();
+                  }
+              }*/
+
+            var bTimedOnly = false;
+            if ($j('#IsTimedOnly').val() == "1") {
+                bTimedOnly = true;
+            }
+
+            if ((MainDays <= 0) && (MainHours <= 0) && (MainMins <= 0) && (MainSecs <= 0)) {
+                if (!HasStarted && bTimedOnly) {
+                    if (bAllowReload) {
+                        bAllowReload = false;
+                        window.location.reload();
+                    }				/*
+				Output = "Starting...";
+				HasStarted = true;
+
+				RequestURL = "/asp/xml/AuctionTimeInfoXML.asp?aid=
+
+
+          301460&to=
+
+
+          True";
+				wRequest = new Sys.Net.WebRequest();
+				wRequest.set_url(RequestURL);
+				wRequest.set_httpVerb("GET");
+				wRequest.add_completed(UpdateRemAuctionTime);
+				executor = wRequest.get_executor();
+				wRequest.invoke();
+				TimeoutStarted = 1;
+				RefreshAllTime();
+				*/
+                } else if (HiddenExtended != 1 && bTimedOnly) {
+                    Output = "Auction Is Closed";
+                    IsClosed = 1;
+                    location.reload();
+                    return false;
+                }
+            } else {
+                if (MainSecs <= 0) {
+                    MainSecs = 59;
+                    if (MainMins <= 0) {
+                        MainMins = 59;
+                        if (MainHours <= 0) {
+                            MainHours = 23
+                            if (MainDays > 0) {
+                                MainDays--;
+                            }
+                        } else {
+                            MainHours--;
+                        }
+                    } else {
+                        MainMins--;
+                    }
+                } else {
+                    MainSecs--;
+                }
+
+                Output = "";
+                if (MainDays < 10) {
+                    Output += "0";
+                }
+                Output += MainDays + ":";
+                if (MainHours < 10) {
+                    Output += "0";
+                }
+                Output += MainHours + ":";
+                if (MainMins < 10) {
+                    Output += "0";
+                }
+                Output += MainMins + ":";
+                if (MainSecs < 10) {
+                    Output += "0";
+                }
+                Output += MainSecs;
+            }
+
+            if (LotTimeRem.length > 0 && (IsExtendedLots == 1 || HiddenExtended == 1) && HasStarted) {
+                if (TimeoutStarted == 0) {
+                    TimeoutStarted = 1;
+                    RefreshAllTime();
+                }
+            }
+
+            var aTrem = Output.split(":");
+            var sDayText = "Day";
+            var sHourText = "Hour";
+            var sMinuteText = "Minute";
+            var sSecondText = "Second";
+            var iDay = 0;
+            var iHour = 0;
+            var iMinute = 0;
+            var iSecond = 0;
+            var sTimerLeftText = "";
+            var sTimerRightText = "";
+
+            if (!bTimedOnly && ((MainDays <= 0) && (MainHours <= 0) && (MainMins <= 0) && (MainSecs <= 0))) {
+                if (document.getElementById("countdownTimer")) {
+                    document.getElementById("countdownTimer").innerHTML = "The auction will begin shortly...";
+                }
+
+            } else {
+
+                if (aTrem[0] != undefined && aTrem[2] != undefined && aTrem[2] != undefined && aTrem[3] != undefined) {
+                    iDay = parseInt(aTrem[0], 10);
+                    iHour = parseInt(aTrem[1], 10);
+                    iMinute = parseInt(aTrem[2], 10);
+                    iSecond = parseInt(aTrem[3], 10);
+
+                    if (iDay > 1) {
+                        sDayText = "Days"
+                    }
+
+                    if (iHour > 1) {
+                        sHourText = "Hours"
+                    }
+
+                    if (iMinute > 1) {
+                        sMinuteText = "Minutes"
+                    }
+
+                    if (iSecond > 1) {
+                        sSecondText = "Seconds"
+                    }
+
+                    var iTextCount = 0;
+
+                    if (iDay > 0) {
+                        sTimerLeftText = iDay + " " + sDayText;
+                        iTextCount++;
+                    }
+
+                    if (iHour > 0) {
+                        if (iDay > 0) {
+                            sTimerRightText = iHour + " " + sHourText;
+                        } else {
+                            sTimerLeftText = iHour + " " + sHourText;
+                        }
+                        iTextCount++;
+                    }
+
+                    if (iTextCount < 2) {
+                        if (iMinute > 0) {
+                            if (iTextCount == 1) {
+                                sTimerRightText = iMinute + " " + sMinuteText;
+                            } else {
+                                sTimerLeftText = iMinute + " " + sMinuteText;
+                            }
+                            iTextCount++;
+                        }
+                    }
+
+                    if (iTextCount < 2) {
+                        if (iSecond > 0) {
+                            if (iTextCount == 1) {
+                                sTimerRightText = iSecond + " " + sSecondText;
+                            } else {
+                                sTimerLeftText = iSecond + " " + sSecondText;
+                            }
+                        }
+                    }
+
+                    if (document.getElementById("countdownTimer")) {
+                        document.getElementById("countdownTimer").innerHTML = sTimerLeftText + "&nbsp;" + sTimerRightText;
+                    }
+
+                }
+            }
+        } else {
+            if (document.getElementById("countdownTimer")) {
+                document.getElementById("countdownTimer").innerHTML = "The auction will begin shortly...";
+            }
+        }
+
+    }
+
+    var lboPrimaryImage = 'https://images.proxibid.com/AuctionImages/794/301460/LotSelector/134-1.jpg';
+</script>
+
+      
+      <div class="breadCrumb responsive-width " style="border-bottom: 1px solid #CCCCCC;padding-bottom:15px; margin: 0 auto;">
+        
+        <span><a href="/asp/estate-auctions.asp">Estate & Personal Property</a>&#x2003;>&#x2003;<a href="/asp/catalog.asp?aid=301460">Lawn Mower, Jukeboxes, Furniture, Etc 26135 - Tina</a></span>
+        
+      </div>
+
+<div id="lot-detail-content-container" class="responsive-width" style="position:relative;height:auto;margin: 0 auto;">
+  <div class="grid-container fluid">
+    
+      <h1 class="lotHeaderDescription">closet, full of old luggage and Fans</h1>
+    <div class="grid-x">
+        
+        <a id="ViewLotInCatalog" class="clickable "
+           href="/asp/catalog.asp?aid=301460&gl=134#134"><span
+            class="catalog-icon"></span>View Item in Catalog</a>
+        
+      <div id="image-wrapper" class="xsmall-12 medium-6">
+          <div>
+              <div class="react-component" react-component="ImageGalleryManager" bootstrap="imageGalleryBootstrap"></div>
+          </div>
+
+        </div>
+        <div class="lotDetailBidInfo xsmall-12 medium-6 ">
+          
+			<input type="hidden" id="LotStatus:103142762" value="0" />
+			<input type="hidden" id="currencySymbol" name="currencySymbol" value="&#36;" />
+			<input type="hidden" id="currencyCode" name="currencyCode" value="USD" />
+			<input type="hidden" id="highBidOpenBid103142762" name="highBidOpenBid" value="1.25" />
+			<input type="hidden" id="CurrentBid:103142762" name="currentBid" value="1.25" />
+			<input type="hidden" id="lotNumber:103142762" value="134" />
+
+			<script type="text/javascript">
+			cc = CreditCardModal;
+
+			function showChangeCC(event) {
+				let lotId = event.detail.lotId;
+				cc.launchSelectCCModal(ccCallBack, {lotInfo: {lotId: lotId}}, true);
+			}
+
+			jQuery('html').bind('' +
+				'showChangeCC', function(event) {
+				showChangeCC(event);
+			});
+			</script>
+		<div class="BigBidWidgetTitle">
+				<div class="lotNumber ">&nbsp;<div><a href="/aspr/assorted-pictures-mirrors-and-ancestral-prints/103142761/LotDetail.asp?lid=103142761"><span class="PrevLinkEnabled"></span></a>&nbsp <span id = "lotNumber">Lot #134</span>&nbsp;</span><a href="/aspr/shelf-full-of-glassware-items-canning-jars-decor-items-sump-pump-miscellaneous-books/103142763/LotDetail.asp?lid=103142763"><span class="NextLinkEnabled"></span></a></div>
+				</div>
+			</div>
+			<div id="BidWidget103142762" class="BigBidWidget  lotActive BidWidget ">
+				<form name="bidWidgetForm103142762" id="bidWidgetForm103142762" class="bigWidgetUserInput">
+					<input type="hidden" id="AllowInstaBid103142762" value="1" />
+					
+					<div class="BigBidWidgetTop">
+						<div class="BigBidWidgetFiller">
+						
+							<div id="TimedArea">
+									<input type="hidden" class="auctionID" value="301460" /><div id="TimeRemaining:103142762" class="topContentCenter" style=""><span id="TimeRemainingText103142762" >Time Remaining:</span> <div style="position:relative;display:inline-block;" id="urgentIcon:103142762"></div><div id="LotTimer:103142762" class="lotTimedInfo" >
+			<span id="TRemLbl:103142762" class="lotTimeRemainingLabel"></span>
+			<span id="TRem:103142762" class="lotTimeRemaining "><script type="text/javascript">
+						LotTimeRem.push("103142762,90964");
+					</script>
+					updating...</span>
+				
+					<span id="LeftToBuy103142762">left to bid!</span>
+														
+			</div>
+											</span>
+										</div>
+										<div class="midContent">
+											
+												<span id="statusLabel:103142762" class="lotStatusLabel  ">
+													High Bid:
+												</span>
+												<span class="lotStatusValue">
+													<span id="Symbol:103142762"style="display:inline;">USD</span>
+													<span id="Bid:103142762"style="display:inline;">1.25</span>
+												</span>
+											
+											<div id="Bidder:103142762"
+												
+													title="&lt;span style=&quot;width: 100px; display:block;&quot;&gt;Usernames masked to ensure privacy&lt;/span&gt;"
+												
+												class="lotStatusSubMessage proxibidtooltip" style="display: inline; position: relative; left: 10px; top: -1px;">
+
+													
+														<span>by m****r</span>
+													
+
+											</div>
+											
+											<span class="youLeadMsg" style="margin-left: 10px;"> by  YOU!</span>
+										</div>
+										<div class="additionalMessages">
+											<p id="additionalMessage:103142762" class="extraMessage hideMessage"></p>
+											<p id="placingBid103142762" class="placingBid">Placing your bid. please wait...</p>
+											<!-- p class="lotStatusNotice leading">You lead!</p -->
+											<p class="lotStatusNotice outbid">You've been outbid.  Bid again.</p>
+										</div><div id="reserveNotMet:103142762" style="display:none !important;display:none;margin-bottom:10px;text-align:center;"><div class="reserveNotMet" title="Reserve Not Met"></div><span class="bigReserveNotMet">Reserve Not Met</span></div>
+											<input type="hidden" id="InstaBidAmount103142762" value="1.5" />
+											<div id="placeInstaBid103142762" class="placeInstaBidLotDetail" style="display:  block ;">
+												<div class="midContentAlt" style="float: middle;">
+											
+													<span class="instaBid">
+														<a id="linkBidAmount:103142762" class="button accent paddle " onclick="if (jQuery(this).hasClass('disabled')) { return false; }; openLoginModal(); updateCheckbox(); return false;"
+														href="https://www.proxibid.com/asp/LoginBidder.asp?d=asp/LotDetail.asp%3Faid%3D301460%26lid%3D103142762%26ahid%3D794&PlaceBidInfo=:301460:103142762:">
+															<span></span><div class="bigInstaBidButton" id="InstaBidButtonText103142762">BID NOW &#36;1.50</div>
+														</a></span>
+												</div>
+											</div>
+											<div id="placeBid103142762" class="placeBid" style="display:  none ;">
+												<div class="midContentAlt">
+											<span class="input"><input id="BidAmount:103142762" type="text" class="bidWidgetTextbox bigBidWidgetTextbox" placeholder="Enter Max Bid" value="" onfocus="bidAmountFocus(103142762)" onblur="bidAmountBlur(103142762)" /></span>
+														<a id="linkBidAmount:103142762" class="button accent paddle " style="vertical-align: middle" onclick="if (jQuery(this).hasClass('disabled')) { return false; }; openLoginModal(); updateCheckbox(); return false;"
+														href="https://www.proxibid.com/asp/LoginBidder.asp?d=asp/LotDetail.asp%3Faid%3D301460%26lid%3D103142762%26ahid%3D794&PlaceBidInfo=:301460:103142762:">
+															<span></span>PLACE BID
+														</a></div>
+											</div>
+											<div id="switchBidType103142762" class="bigSwitchBidType" style="display: block ;">
+												<span>or  <a href="#" class="switchBid " onClick="if (jQuery(this).hasClass('disabled')) { return false; };"><div id="switchBidIcon103142762" class="instaBidIcons maxBidIcon"></div><span id="switchBidText103142762" class="switchBidText">Enter a maximum bid</span></a></span>
+											</div>
+
+											<div id="enterLiveAuctionButton" style="height:30px;width:200px;position: relative; left: 6px;display:none;">
+												<a href="/asp/lbwLaunch.asp?aid=301460" class="button smallLiveAuction">
+													<span></span>ENTER LIVE AUCTION
+												</a>
+											</div>
+											<div id="confirmBid103142762" class="confirmBid">
+												<div class="midContent">
+													<strong style="font-size:1.2em;"><span>You Entered:</span>
+													<span id="yourBidAmount"></span></strong>
+													<div style="display: inline-block;margin-top: 10px;">
+														<a id="lnkConfirmBid" href="javascript:void(0);" class="button accent check disabled"><span></span>CONFIRM BID</a>
+														<a href="#" class="cancelBid"><img src="https://www.proxibid.com/images/transparent1x1.gif" />x Cancel</a>
+													</div>
+												</div>
+											</div>
+											<div id="incrementChoice103142762" class="incrementChoice">
+												<div style="margin-bottom:10px;">Your bid is between increments. <span style="font-weight: normal;" class="downarrowor">How about one of these instead?</span></div>
+												<a href="#" class="button medium uparrow"><span></span></a>
+												<a href="#" class="button medium downarrow"><span></span></a>
+												<br/><a href="#" class="cancelBid"><span></span>x Cancel</a>
+											</div>
+										<div id="minimumBid103142762" class="minimumBid" style="display: none ;">
+											&nbsp;&nbsp;&nbsp;<span>Minimum Bid:  <a href="#" class="minBid " onClick="if (jQuery(this).hasClass('disabled')) { return false; };">&#36;1.50</a></span>
+										</div>
+										<div class="termsMessage">
+											<span style="font-size:10pt; padding:10px">
+												
+												<input type="checkbox" id="termsAgreement" style="height: 20px; width: 20px; vertical-align: text-bottom"/> I have read and agree
+												
+												to the <a href="#InfoBoxBkmrk" target="_blank" onclick="infoBoxClick('#infoBoxTermsText');" style="text-decoration:underline;">terms of sale</a>.
+											</span><br/>
+											
+											<div id="ConfirmBidQuestion" style="padding-top:10px;">
+												<span><input type="checkbox" id="chkNoConfirmBid" CHECKED /><span style="position:relative;top: -1px;padding-left:5px;">Please do not show confirmation for remainder of session.</span></span>
+											</div>
+										</div>
+										<script type="text/javascript">
+											function updateCheckbox(){
+												if(jQuery("#termsAgreement").length){
+													setAcceptTermsCheckboxValueFromRecords('https://clientproxy.proxibid.com','','301460','');
+												}
+											}
+											jQuery(document).ready(function() {
+											  updateCheckbox();
+											});
+										</script>
+
+										
+							</div>
+						
+
+							<div id="LotPassed:103142762" class="midContent" style="color:#999999; font-weight: bold; left: 10px; display: none;">
+								<span class="generalblue  " style="font-size: 110%;">PASSED</span>
+								<div style="border-bottom: 1px dotted #AAAAAA;width: 98%;"></div>
+								<span>This lot was not sold.</span>
+								<div style="border-bottom: 1px dotted #AAAAAA;width: 98%;"></div>
+								<div id="reserveNotMet:103142762" style="display:none !important; margin-bottom:10px;display:flex;flex-direction:row;justify-content:center;align-items:center"><div class="reserveNotMet" style="left:0;" title="Reserve Not Met"></div><span class="bigReserveNotMetInactiveLot">Reserve Not Met</span></div>
+							</div>
+
+						</div>
+						</div>
+						<div id="slideDown" class="slideDown">
+							<!--Slider container-->
+
+							
+								<div class="slideDownTop">
+							
+								<!--Sliding content-->
+								
+								<div class="midContent" style="font-size: 100%; padding-top: 3px; padding-bottom: 0;">
+									<span>"Tax, Shipping & Handling and Internet Premium not included.    See Auction Information for full details."</span>
+								</div>
+								<div class="slideDownDottedBorder"></div><div class="paymentType valid2">
+			<p class="valid1">Payment Type: <span class="paymentTypeMsg"></span></p>
+			<p class="valid2">Payment Type: <a href="#" onclick="cc.launchSelectCCModal(ccCallBack); return false;">Please Add / Select Card</a></p>
+		</div></div>
+							<div class="slideDownBottom">
+							</div>
+						</div>
+					</div>
+					
+					<div class="bsLotDetailCTAContainer">
+						
+      <div class="bsCallToAction">
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M9 0.875C7.39303 0.875 5.82214 1.35152 4.486 2.24431C3.14985 3.1371 2.10844 4.40605 1.49348 5.8907C0.87852 7.37535 0.717618 9.00901 1.03112 10.5851C1.34463 12.1612 2.11846 13.6089 3.25476 14.7452C4.39106 15.8815 5.8388 16.6554 7.4149 16.9689C8.99099 17.2824 10.6247 17.1215 12.1093 16.5065C13.594 15.8916 14.8629 14.8502 15.7557 13.514C16.6485 12.1779 17.125 10.607 17.125 9C17.1227 6.84581 16.266 4.78051 14.7427 3.25727C13.2195 1.73403 11.1542 0.877275 9 0.875ZM8.6875 4.625C8.87292 4.625 9.05418 4.67998 9.20835 4.783C9.36252 4.88601 9.48268 5.03243 9.55364 5.20373C9.6246 5.37504 9.64316 5.56354 9.60699 5.7454C9.57082 5.92725 9.48153 6.0943 9.35042 6.22541C9.2193 6.35652 9.05226 6.44581 8.8704 6.48199C8.68854 6.51816 8.50004 6.49959 8.32874 6.42864C8.15743 6.35768 8.01101 6.23752 7.908 6.08335C7.80499 5.92918 7.75 5.74792 7.75 5.5625C7.75 5.31386 7.84878 5.0754 8.02459 4.89959C8.20041 4.72377 8.43886 4.625 8.6875 4.625ZM9.625 13.375C9.29348 13.375 8.97554 13.2433 8.74112 13.0089C8.5067 12.7745 8.375 12.4565 8.375 12.125V9C8.20924 9 8.05027 8.93415 7.93306 8.81694C7.81585 8.69973 7.75 8.54076 7.75 8.375C7.75 8.20924 7.81585 8.05027 7.93306 7.93306C8.05027 7.81585 8.20924 7.75 8.375 7.75C8.70652 7.75 9.02447 7.8817 9.25889 8.11612C9.49331 8.35054 9.625 8.66848 9.625 9V12.125C9.79076 12.125 9.94974 12.1908 10.0669 12.3081C10.1842 12.4253 10.25 12.5842 10.25 12.75C10.25 12.9158 10.1842 13.0747 10.0669 13.1919C9.94974 13.3092 9.79076 13.375 9.625 13.375Z" fill="#10164B"/>
+        </svg>
+        <div>
+          Need help with bidding? <a
+            href="/asp/bidder/BidderSupport.asp"
+            class="bsHelpLink"
+            onclick="sendBSLinkClickTrace()"
+          >Get Help</a>
+        </div>
+      </div>
+    
+						<div style="clear:both;display:block;position:relative;height:1px;border-bottom:1px solid #CCCCCC;" class="lotDetailDivider responsive-width"></div>
+					</div>
+					<div class="AuctionInfo ">
+						<div class="AuctionInfoLeft">
+							<div class="AuctionInfoLeftText">
+								<span class="AuctionInfoLeftTitle"><a id="auctionCompanyTitle" href="/aspr/Kiko-Auctioneers/794/AuctionsByCompany.asp?ahid=794">Kiko Auctioneers</a></span><br/>
+								<div class="sellerRating" style="display: inline-block;font-weight:normal;"><a href="#" class="sellerRatingBtn"><span class="sellerOverAllRating" data="794"></span></a></div>
+								<br><span>Internet Premium : </span><span style='font-weight:normal;'>15%</span><br><span style="font-size:8pt;font-weight:700;color:#000000;position:relative;display:inline-block;overflow:visible;white-space:nowrap;word-wrap:nowrap;">See <a href="#importantAuctionInformationTopSection" id="specialTermsLink" onclick="showTerms()">Special Terms</a> for additional fees</span>
+								<br /><span>Location: </span><span style="font-weight:normal;"><a target="_blank" id = "locationLink" href="http://maps.google.com/?daddr=7569 Market Ave. N., Canton, OH">Canton, OH</a></span><br /><span id="badgesSection"><span class="proxibidtooltip badge tooltipnowrap apnBadge" title="&lt;table&gt;&lt;tr&gt;&lt;td&gt;&lt;span id=&quot;badgesBigSection&quot;&gt;&lt;span class = &quot;badge apnBadgeBig&quot;&gt;&lt;/span&gt;&lt;/span&gt;&lt;/td&gt;&lt;td&gt;&lt;div style=&quot;max-width:350px; width: 350px; display: block&quot;&gt;This seller uses APN, the most secure way to&lt;br&gt;transact business on Proxibid. APN encrypts&lt;br&gt;your credit card information to ensure the safest&lt;br&gt;online shopping experience on the Web.&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/div&gt;"></span><span class="proxibidtooltip badge tooltipnowrap naaBadge" title="&lt;table&gt;&lt;tr&gt;&lt;td&gt;&lt;span id=&quot;badgesBigSection&quot;&gt;&lt;span class = &quot;badge naaBadgeBig&quot;&gt;&lt;/span&gt;&lt;/span&gt;&lt;/td&gt;&lt;td&gt;&lt;div style=&quot;max-width:350px; width: 350px; display: block&quot;&gt;This seller is a member of the National Auctioneers Association.&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/div&gt;"></span><span class="proxibidtooltip badge tooltipnowrap superBadge" title="&lt;table&gt;&lt;tr&gt;&lt;td&gt;&lt;span id=&quot;badgesBigSection&quot;&gt;&lt;span class = &quot;badge superBadgeBig&quot;&gt;&lt;/span&gt;&lt;/span&gt;&lt;/td&gt;&lt;td&gt;&lt;div style=&quot;max-width:350px; width: 350px; display: block&quot;&gt;This seller has less than a 1% complaint rate and follows&lt;br&gt;Proxibid's dispute resolution guidelines.&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/div&gt;"></span></span><a style="display: none;" href="http://www.autocheck.com/vehiclehistory?siteID=3900" target="_blank" id="autocheck-link" class="autocheckLink" rel="nofollow"><span class="autocheck-icon"></span><span id="autocheck">Order vehicle history report</span></a>
+							</div>
+						</div>
+						<div class="AuctionInfoRight">
+							<span>
+								<a id="LotWatchAnc:103142762" href="javascript:WatchOverlayOn();WatchThisLot(301460,103142762,'134',1)" class="lotWatch" title="click to add this item to your watch list."><span id="LotWatch:103142762" class="lotWidgetWatch"></span><span>Watch this Item</span></a>
+							</span>
+							<br class="show-for-small" /><span >
+								<a href="#" class="incrementiconLink">
+									<span class="incrementIcon"></span>Increment Table
+								</a>
+							</span>
+								<br/><span class='show-for-small'><a href= '#' id='reportThisLotOpen'><span class='reportLotIcon' style='display:inline-block;'></span><span id='reportLotLinkText' style=''>Report this Item</span></a></span><br class='show-for-small'><span style="margin:0 0 0 25px;"><a id="convertCurrency" href="javascript:void(0);" onclick="lotListing.openCurrencyConverter('InstaBidAmount103142762', 'USD', 'USD');">Convert Currency</a></span>
+						</div>
+					</div>
+					<div id='reportThisLotModal' style='display:none;'>  <form name="ReportThisLotForm">    <p>Reason for report<br />      <div id='reasonContainer' style='margin: 0; padding: 0; border: 0; width: 150px;'>        <select class='dropDownMenuSmall' name='reportLotReason' id='reportLotReason'>          <option value='0'>&#x22ef; Select &#x22ef;</option>          <option>Counterfeit</option>          <option>Illegal Item or Service</option>          <option>Inappropriate</option>          <option>Misrepresented</option>          <option>Other</option>        </select>      </div>    </p>    <p><span style='float: left'>Comments</span>	<span style='float: right'><span id='reportLotCharRemaining'>200</span> characters remaining</span>      <textarea name='reportLotComment' id='reportLotComment' class='proxibidTextArea' rows='4' cols='100' maxlength='200' style='width:98%;'></textarea>    </p>    <p class='finePrint'>Bids cannot be retracted using this feature. Please <a href='https://www.proxibid.com/asp/ContactUs.asp'>contact Proxibid</a> to learn about retracting a bid.    </p>    <p><span style='display:block;margin-top:15px;'>		<input type='button' id='submitReportLotForm' class='buttonMediumBlue' value='Submit'></button>      <a id='cancelReportLotForm' class='blueLink'>Cancel&nbsp;</a>    </p>      <input type='hidden' name='reportLotAuctionId' id='reportLotAuctionId' value='301460' />      <input type='hidden' name='reportLotLotId' id='reportLotLotId' value='103142762' />  </form></div><div id='reportedThisLotModal' style='display:none;'></div><br/><br/>
+				</form>
+				<input type="hidden" id="BuyersPremium" name="BuyersPremium" value="0" />
+				<input type="hidden" id="NetBuyersPremium" name="NetBuyersPremium" value="0" />
+				<input type="hidden" id="LotQuantity" name="LotQuantity" value="1" />
+				<input type="hidden" id="lastFour" name="lastFour" value="" />
+				<input type="hidden" id="lastCCType" name="lastCCType" value="" />
+				<input type="hidden" id="lastCCID" name="lastCCID" value="" />
+				<input type="hidden" id="isBidderReg" name="isReg" value="0" />
+			</div><input type="hidden" id="bidderLoggedIn" name="bidderLoggedIn" value="0"/><input type="hidden" id="isLotDetail" name="isLotDetail" value="1"/>
+        <div style="display:none;"><input type="text" id="pageRefreshed" name="pageRefreshed" value="1"/></div>
+        <div id="incTable" style="display:none;">
+	<img id="close-btn" style="position:absolute;left:265px;top:-17px;cursor:pointer;" src="https://www.proxibid.com/images/closeicon.png">
+	<table cellpadding="0" cellspacing="0" border="0">
+		<tr>
+			<td align="center" style="BORDER:1px solid #e6e6e6" class="homeauctionsub">Bid Range</td>
+			<td align="center" style="BORDER-TOP:1px solid #e6e6e6;BORDER-RIGHT:1px solid #e6e6e6;BORDER-BOTTOM:1px solid #e6e6e6" class="homeauctionsub">Increment</td>
+		</tr><tr>
+							<td nowrap align="center" style="BORDER-BOTTOM:1px solid #e6e6e6;BORDER-LEFT:1px solid #e6e6e6;" class="homeauctiontext">&#36;0.01&nbsp;-&nbsp;&#36;0.24</td><td align="center" style="BORDER-LEFT:1px solid #e6e6e6;BORDER-RIGHT:1px solid #e6e6e6;BORDER-BOTTOM:1px solid #e6e6e6" class="homeauctiontext">&#36;0.01</td>
+						</tr><tr>
+							<td nowrap align="center" style="BORDER-BOTTOM:1px solid #e6e6e6;BORDER-LEFT:1px solid #e6e6e6;" class="homeauctiontext">&#36;0.25&nbsp;-&nbsp;&#36;0.49</td><td align="center" style="BORDER-LEFT:1px solid #e6e6e6;BORDER-RIGHT:1px solid #e6e6e6;BORDER-BOTTOM:1px solid #e6e6e6" class="homeauctiontext">&#36;0.05</td>
+						</tr><tr>
+							<td nowrap align="center" style="BORDER-BOTTOM:1px solid #e6e6e6;BORDER-LEFT:1px solid #e6e6e6;" class="homeauctiontext">&#36;0.50&nbsp;-&nbsp;&#36;0.99</td><td align="center" style="BORDER-LEFT:1px solid #e6e6e6;BORDER-RIGHT:1px solid #e6e6e6;BORDER-BOTTOM:1px solid #e6e6e6" class="homeauctiontext">&#36;0.10</td>
+						</tr><tr>
+							<td nowrap align="center" style="BORDER-BOTTOM:1px solid #e6e6e6;BORDER-LEFT:1px solid #e6e6e6;" class="homeauctiontext">&#36;1.00&nbsp;-&nbsp;&#36;4.99</td><td align="center" style="BORDER-LEFT:1px solid #e6e6e6;BORDER-RIGHT:1px solid #e6e6e6;BORDER-BOTTOM:1px solid #e6e6e6" class="homeauctiontext">&#36;0.25</td>
+						</tr><tr>
+							<td nowrap align="center" style="BORDER-BOTTOM:1px solid #e6e6e6;BORDER-LEFT:1px solid #e6e6e6;" class="homeauctiontext">&#36;5.00&nbsp;-&nbsp;&#36;9.99</td><td align="center" style="BORDER-LEFT:1px solid #e6e6e6;BORDER-RIGHT:1px solid #e6e6e6;BORDER-BOTTOM:1px solid #e6e6e6" class="homeauctiontext">&#36;0.50</td>
+						</tr><tr>
+							<td nowrap align="center" style="BORDER-BOTTOM:1px solid #e6e6e6;BORDER-LEFT:1px solid #e6e6e6;" class="homeauctiontext">&#36;10.00&nbsp;-&nbsp;&#36;24.99</td><td align="center" style="BORDER-LEFT:1px solid #e6e6e6;BORDER-RIGHT:1px solid #e6e6e6;BORDER-BOTTOM:1px solid #e6e6e6" class="homeauctiontext">&#36;1.00</td>
+						</tr><tr>
+							<td nowrap align="center" style="BORDER-BOTTOM:1px solid #e6e6e6;BORDER-LEFT:1px solid #e6e6e6;" class="homeauctiontext">&#36;25.00&nbsp;-&nbsp;&#36;99.99</td><td align="center" style="BORDER-LEFT:1px solid #e6e6e6;BORDER-RIGHT:1px solid #e6e6e6;BORDER-BOTTOM:1px solid #e6e6e6" class="homeauctiontext">&#36;5.00</td>
+						</tr><tr>
+							<td nowrap align="center" style="BORDER-BOTTOM:1px solid #e6e6e6;BORDER-LEFT:1px solid #e6e6e6;" class="homeauctiontext">&#36;100.00&nbsp;-&nbsp;&#36;249.99</td><td align="center" style="BORDER-LEFT:1px solid #e6e6e6;BORDER-RIGHT:1px solid #e6e6e6;BORDER-BOTTOM:1px solid #e6e6e6" class="homeauctiontext">&#36;10.00</td>
+						</tr><tr>
+							<td nowrap align="center" style="BORDER-BOTTOM:1px solid #e6e6e6;BORDER-LEFT:1px solid #e6e6e6;" class="homeauctiontext">&#36;250.00&nbsp;-&nbsp;&#36;499.99</td><td align="center" style="BORDER-LEFT:1px solid #e6e6e6;BORDER-RIGHT:1px solid #e6e6e6;BORDER-BOTTOM:1px solid #e6e6e6" class="homeauctiontext">&#36;25.00</td>
+						</tr><tr>
+							<td nowrap align="center" style="BORDER-BOTTOM:1px solid #e6e6e6;BORDER-LEFT:1px solid #e6e6e6;" class="homeauctiontext">&#36;500.00&nbsp;-&nbsp;&#36;999.99</td><td align="center" style="BORDER-LEFT:1px solid #e6e6e6;BORDER-RIGHT:1px solid #e6e6e6;BORDER-BOTTOM:1px solid #e6e6e6" class="homeauctiontext">&#36;50.00</td>
+						</tr><tr>
+							<td nowrap align="center" style="BORDER-BOTTOM:1px solid #e6e6e6;BORDER-LEFT:1px solid #e6e6e6;" class="homeauctiontext">&#36;1,000.00&nbsp;-&nbsp;&#36;4,999.99</td><td align="center" style="BORDER-LEFT:1px solid #e6e6e6;BORDER-RIGHT:1px solid #e6e6e6;BORDER-BOTTOM:1px solid #e6e6e6" class="homeauctiontext">&#36;100.00</td>
+						</tr><tr>
+							<td nowrap align="center" style="BORDER-BOTTOM:1px solid #e6e6e6;BORDER-LEFT:1px solid #e6e6e6;" class="homeauctiontext">&#36;5,000.00&nbsp;-&nbsp;&#36;24,999.99</td><td align="center" style="BORDER-LEFT:1px solid #e6e6e6;BORDER-RIGHT:1px solid #e6e6e6;BORDER-BOTTOM:1px solid #e6e6e6" class="homeauctiontext">&#36;250.00</td>
+						</tr><tr>
+							<td nowrap align="center" style="BORDER-BOTTOM:1px solid #e6e6e6;BORDER-LEFT:1px solid #e6e6e6;" class="homeauctiontext">&#36;25,000.00&nbsp;-&nbsp;&#36;49,999.99</td><td align="center" style="BORDER-LEFT:1px solid #e6e6e6;BORDER-RIGHT:1px solid #e6e6e6;BORDER-BOTTOM:1px solid #e6e6e6" class="homeauctiontext">&#36;500.00</td>
+						</tr><tr>
+							<td nowrap align="center" style="BORDER-BOTTOM:1px solid #e6e6e6;BORDER-LEFT:1px solid #e6e6e6;" class="homeauctiontext">&#36;50,000.00&nbsp;-&nbsp;&#36;99,999.99</td><td align="center" style="BORDER-LEFT:1px solid #e6e6e6;BORDER-RIGHT:1px solid #e6e6e6;BORDER-BOTTOM:1px solid #e6e6e6" class="homeauctiontext">&#36;1,000.00</td>
+						</tr><tr>
+							<td nowrap align="center" style="BORDER-BOTTOM:1px solid #e6e6e6;BORDER-LEFT:1px solid #e6e6e6;" class="homeauctiontext">&#36;100,000.00&nbsp;-&nbsp;&#36;249,999.99</td><td align="center" style="BORDER-LEFT:1px solid #e6e6e6;BORDER-RIGHT:1px solid #e6e6e6;BORDER-BOTTOM:1px solid #e6e6e6" class="homeauctiontext">&#36;2,500.00</td>
+						</tr><tr>
+							<td nowrap align="center" style="BORDER-BOTTOM:1px solid #e6e6e6;BORDER-LEFT:1px solid #e6e6e6;" class="homeauctiontext">&#36;250,000.00&nbsp;-&nbsp;&#36;999,999.99</td><td align="center" style="BORDER-LEFT:1px solid #e6e6e6;BORDER-RIGHT:1px solid #e6e6e6;BORDER-BOTTOM:1px solid #e6e6e6" class="homeauctiontext">&#36;5,000.00</td>
+						</tr><tr>
+							<td nowrap align="center" style="BORDER-BOTTOM:1px solid #e6e6e6;BORDER-LEFT:1px solid #e6e6e6;" class="homeauctiontext">&#36;1,000,000.00+</td><td align="center" style="BORDER-LEFT:1px solid #e6e6e6;BORDER-RIGHT:1px solid #e6e6e6;BORDER-BOTTOM:1px solid #e6e6e6" class="homeauctiontext">&#36;10,000.00</td>
+						</tr>
+	</table></div>
+        </div>
+    </div>
+    <div style="clear:both;">&nbsp;</div>
+    <div id="SocialLinksDiv" class="cell grid-x">
+      
+        <div class="lotDetailLnkParticipate xsmall-12 medium-6">
+        
+        </div>
+      
+        <div class="LotDetailSocialLinks xsmall-12 medium-6">
+            <div>
+              <div id="catalogSocialNetworking">
+                <div id="socialShareMsg" class="">Share:</div>
+                
+                <div id="fb-root"></div>
+                <script>(function (d, s, id) {
+                  var js, fjs = d.getElementsByTagName(s)[0];
+                  if (d.getElementById(id)) {
+                    return;
+                  }
+                  js = d.createElement(s);
+                  js.id = id;
+                  js.src = "//connect.facebook.net/en_US/all.js#xfbml=1";
+                  fjs.parentNode.insertBefore(js, fjs);
+                }(document, 'script', 'facebook-jssdk'));</script>
+                <div class="fb-share-button incSocialNetworking" data-href="https://www.proxibid.com/asp/LotDetail.asp?lid=103142762"
+                     data-type="button_count"></div>
+                
+                <div class="incSocialNetworking" id="tweet-button-div" style="max-width:80px;">
+                  <script type="text/javascript">
+                    
+                    if (location.protocol != "https:") {
+                          document.write('<a href="http://twitter.com/share" class="twitter-share-button"' +
+                              ' data-url="https://www.proxibid.com/asp/LotDetail.asp?lid=103142762"' +
+                              ' data-count="horizontal" data-via="proxibid" data-text="Kiko Auctioneers Auction Catalog - Lawn Mower, Jukeboxes, Furniture, Etc 26135 - Tina"' +
+                              ' data-counturl="https://www.proxibid.com/asp/LotDetail.asp?lid=103142762">&nbsp;</a>');
+                      } else {
+                          document.write('<div id="custom-tweet-button" onclick="tweetbutton_clicked();">' +
+                              '<a id="tweet_link" href="http://twitter.com/share?' +
+                              'url=https://www.proxibid.com/asp/LotDetail.asp?lid=103142762' +
+                              '&via=proxibid' +
+                              '&counturl=https://www.proxibid.com/asp/LotDetail.asp?lid=103142762' +
+                              '&text=Kiko%20Auctioneers%20Auction%20Catalog%20%2D%20Lawn%20Mower%2C%20Jukeboxes%2C%20Furniture%2C%20Etc%2026135%20%2D%20Tina" ' +
+                              'target="_blank"></a>' +
+                              '</div>');
+                      }
+
+                      function tweetbutton_clicked() {
+                          var tweetbtn = document.getElementById('tweet_link');
+                          window.open(tweetbtn.href, "tweetwindow",
+                              'toolbar=0,scrollbars=1,location=1,statusbar=1,menubar=0,resizable=1,width=550,height=525');
+                      }
+                  </script>
+                </div>
+                
+                <div class="incSocialNetworking" id="pin-button-div">
+                  <a href="//www.pinterest.com/pin/create/button/?url=https://www.proxibid.com/asp%2FLotDetail.asp%3Flid%3D103142762&media=https://images.proxibid.com/AuctionImages/794/301460/FullDetail/134-1.jpg?replacewithpaddle&description=closet, full of old luggage and Fans"
+                     data-pin-do="buttonPin" data-pin-config="none" data-pin-color="red" rel="nofollow">
+<!--                        <img src="//assets.pinterest.com/images/pidgets/pinit_fg_en_rect_red_20.png" alt="Pin it"/>-->  <!-- pinterest puts its own styling in and uses its own image -->
+                        </a>
+                  <script type="text/javascript" async src="//assets.pinterest.com/js/pinit.js"></script>
+                </div>
+                
+
+                <script type="text/javascript">
+                    //Load social networking script sources after page is loaded
+                    jQuery(window).load(function () {
+                    
+
+                            (function (d, s, id) {
+                                var js, fjs = d.getElementsByTagName(s)[0];
+                                if (d.getElementById(id)) {
+                                    return;
+                                }
+                                js = d.createElement(s);
+                                js.id = id;
+                                js.src = "//connect.facebook.net/en_US/all.js#xfbml=1";
+                                fjs.parentNode.insertBefore(js, fjs);
+                            }(document, 'script', 'facebook-jssdk'));
+
+                    
+
+                    var twitterSrc = 'http://platform.twitter.com/widgets.js';
+
+                        if (location.protocol != "https:") {
+
+                            var twitterAsynch = setTimeout(function () {
+                                jQuery.getScript(twitterSrc, function () {
+                                    //clearTimeout(twitterTimeout);
+                                });
+                            }, 1);
+                        }
+
+                    
+                            registerZoomBehavior();
+
+                    });
+                </script>
+              </div>
+              
+            </div>
+          </div>
+        </div>
+
+
+        <div style="clear:both;display:block;position:relative;height:1px;border-bottom:1px solid #CCCCCC;"
+             class="lotDetailDivider responsive-width"></div>
+
+        <style>
+          .menu-tab-selected {
+            background-color: #fff !important;
+            font-size: 18px !important;
+            font-weight: bold;
+          }
+
+          .menu-tab {
+            background-color: rgb(242, 242, 242);
+            border: 1px solid #cecece;
+            display: inline-block;
+            font-size: 15px;
+            height: 23px;
+            margin-left: -5px;
+            padding-top: 9px;
+            text-align: center;
+            vertical-align: bottom;
+            width: 130px;
+            cursor: pointer;
+          }
+
+          .menu-tab-final {
+            border-right: 1px solid #cecece;
+          }
+
+          #tab-menu {
+            color: rgb(48, 121, 164);
+            margin-top: 15px;
+          }
+
+          #spacer {
+            border-bottom: 1px solid #cecece;
+            display: inline-block;
+            margin-bottom: -4px;
+            margin-left: -3px;
+            max-width: 723px;
+            width: calc(100% - 257px);
+          }
+        </style>
+        <script type="text/javascript">
+            function showDescription() {
+                jQuery('#description').show();
+                jQuery('#Terms').hide();
+                jQuery('#vehicleHistory').hide();
+                jQuery('#vehicleHistorySpinner').hide();
+                jQuery('#menu-description').addClass('menu-tab-selected');
+                jQuery('#menu-terms').removeClass('menu-tab-selected');
+                jQuery('#menu-vehicle-history').removeClass('menu-tab-selected');
+            }
+
+            function showTerms() {
+                jQuery('#description').hide();
+                jQuery('#vehicleHistory').hide();
+                jQuery('#Terms').show();
+                jQuery('#vehicleHistorySpinner').hide();
+                jQuery('#menu-terms').addClass('menu-tab-selected');
+                jQuery('#menu-description').removeClass('menu-tab-selected');
+                jQuery('#menu-vehicle-history').removeClass('menu-tab-selected');
+            }
+
+            function showVehicleHistory() {
+                if (jQuery('#vehicleHistorySpinner').is(":visible") || jQuery('#vehicleHistory').is(":visible")) {
+                    return;
+                }
+
+                jQuery('#description').hide();
+                jQuery('#Terms').hide();
+                jQuery('#vehicleHistorySpinner').show();
+                jQuery('#vehicleHistory').hide();
+                jQuery('#menu-vehicle-history').addClass('menu-tab-selected');
+                jQuery('#menu-description').removeClass('menu-tab-selected');
+                jQuery('#menu-terms').removeClass('menu-tab-selected');
+                // If tab is already populated with data do not make another call to api
+                if (vehicleHistoryTabShowing == true) {
+                    jQuery('#vehicleHistorySpinner').hide();
+                    jQuery('#vehicleHistory').show();
+                    return;
+                }
+
+                getVehicleHistory();
+            }
+
+            function getVehicleHistory() {
+                var xmlhttp = new XMLHttpRequest();
+                xmlhttp.onreadystatechange = function () {
+                    if (xmlhttp.readyState == 4 && xmlhttp.status == 200) {
+
+                        // Display xml value of response
+                        var xmlDoc = xmlhttp.responseXML;
+
+                        // Get VHR element from xml, then get attributes
+                        var vhrRecord = xmlDoc.getElementsByTagName("VHR")[0];
+                        var recordCount = vhrRecord.getAttribute("COUNT");
+
+                        // Get VINDECODE element from xml, then get attributes
+                        var vincode = xmlDoc.getElementsByTagName("VINDECODE")[0];
+                        var year = vincode.getAttribute("YEAR");
+                        var mfg = vincode.getAttribute("MFG");
+                        var model = vincode.getAttribute("MODEL");
+                        var engine = vincode.getAttribute("ENGINE");
+                        var body = vincode.getAttribute("BODY");
+                        var vin = vincode.getAttribute("VIN");
+                        var resultCode = vincode.getAttribute("RESULTCODE");
+                        var resultMsg = vincode.getAttribute("RESULTMESSAGE");
+
+                        //Populate recordCount and vin Data Elements
+                        jQuery("#recordCount").text(recordCount);
+                        jQuery("#vin").text(vin);
+
+                        if (resultCode == 0) {
+                            //Populate Vehicle History Data Elements
+                            jQuery("#modelYear").text(year);
+                            jQuery("#modelMfg").text(mfg);
+                            jQuery("#modelType").text(model);
+                            jQuery("#engine").text(engine);
+                            jQuery("#body").text(body);
+
+                            //Show Vehicle History Tab
+                            vehicleHistoryTabShowing = true;
+                            jQuery('#vehicleHistorySpinner').hide();
+                            jQuery('#vehicleHistory').fadeIn(1500);
+                        } else {
+                            //Show Error Message When resultCode is not zero
+                            noAutoCheckResults();
+                        }
+                    }
+                };
+
+                var url = "/include/incAutocheckVin.asp?vinlist=" + vin;
+                xmlhttp.open("GET", url, true);
+                xmlhttp.overrideMimeType('text/xml');
+                xmlhttp.timeout = '2000';
+                xmlhttp.ontimeout = timeoutFired;
+                xmlhttp.send();
+            }
+
+            function timeoutFired() {
+                jQuery('#vehicleHistorySpinnerText').show();
+                jQuery('#vehicleHistorySpinnerImg').hide();
+            }
+
+            function noAutoCheckResults() {
+                jQuery('#vehicleHistorySpinnerText').text('AutoCheck Summary Report not found.');
+                jQuery('#vehicleHistorySpinnerText').show();
+                jQuery('#vehicleHistorySpinnerImg').hide();
+            }
+
+        </script>
+        <div id="tab-menu" class="cell grid-x">
+          <span id="menu-description" class="menu-tab menu-tab-selected xsmall-12 small-3" onclick="showDescription()">Description</span>
+          <span id="menu-terms" class="menu-tab menu-tab-final xsmall-12 small-3" onclick="showTerms()">Terms of Sale</span>
+          <span style="display: none;" id="menu-vehicle-history" class="menu-tab menu-tab-final xsmall-12 small-3" onclick="showVehicleHistory()">Vehicle History</span>
+        </div>
+        <div id="description" class="LotDescription cell ">
+          <span class="LotDescriptionTitle">Item Description:</span> <a id="translateDescription" href="javascript:void(0);" onclick="lotListing.openTranslator();"
+              style="float:right;font-size:13px;line-height:18px; padding-top: 5px;">Translate description</a><br/><span id="lotDescription" class="LotDescriptionDescription">LOT LOCATED IN BASEMENT BRING HELP TO LOAD</span>
+        </div>
+        <a name="InfoBoxBkmrk"></a>
+        <br>
+        <div id="Terms" class="cell " style="display:none;">
+          <a id="importantAuctionInformationTopSection"></a>
+          <div id="lotDetailImportantAuctionInformationTop" class="responsive-width">
+            <span style="position:relative;display:inline-block;">Information & Special Terms</span>
+          </div>
+          <div id="lotDetailImportantAuctionInformationMid" class="responsive-width">
+            <div id="lotDetailSpecialTermsContent" class="responsive-width">
+              
+              <div class="lotDetailTermsArea"><span>Internet Premium : </span><span style='font-weight:normal;'>15%</span><br/><span>Participation Requirements: </span><span style='font-weight:normal;'>Valid Credit Card required for bidding approval</span><br/><span>Payment Options: </span><span style='font-weight:normal;'>Visa, MasterCard, and Wire Transfer</span><br/><span class='ccIcon visa'></span><span class='ccIcon-text'>&nbsp;&nbsp;Visa&nbsp;&nbsp;</span><span class='ccIcon mastercard'></span><span class='ccIcon-text'>&nbsp;&nbsp;MasterCard&nbsp;&nbsp;</span><br/><span>Payment Instructions: </span><span style='font-weight:normal;'>Wire Transfer required on invoices totaling $2,500 or more. You will be contacted by KIKO Accounting with Wire Instructions after winning bid. For all other invoices, your MasterCard or Visa on file with Proxibid will be charged immediately following the auction.
+</span><br/><span>Currency Type: </span><span style='font-weight:normal;'>USD</span><br/><span>Shipping Instructions: </span><span style='font-weight:normal;'>Shipping: For 3rd party shipping, email your Proxibid invoice to user@example.invalid or call 330-896-4920 ext. 9. UPS will charge buyers a $15 pickup fee in addition to shipping costs.</span><br/><span>Preview Date & Times: </span><span style='font-weight:normal;'>Preview:Monday, October 12, 2026, 4:00-6:00 PM at 7569 Market Ave. North, Canton, OH 44721. </span><br/><span>Checkout Date & Times: </span><span style='font-weight:normal;'>Pickup: Thursday, October 15, 2026, 11:00 AM-3:00 PM at 7569 Market Ave. North, Canton, OH 44721. Buyers are required to make their own loading arrangements and bring their own tools for dismantling of purchased items.?
+ </span><br/><span>Location: </span><span style='font-weight:normal;'> <a target='_blank' id = 'locationLink' href='http://maps.google.com/?daddr=7569 Market Ave. N., Canton, OH'>7569 Market Ave. N., Canton, OH 44721</a></span><br/><span>Driving Directions: </span><span style='font-weight:normal;'></span></div>
+              <div class="lotDetailTermsSeparator"></div>
+              <div class="lotDetailTermsArea">Special Terms
+                <div class="lotDetailSpecialTermsArea">PLEASE READ! 
+TERMS & CONDITIONS FOR LIVE BIDDING AND PRE-BIDDING AT A KIKO AUCTION CHATTEL SALE
+
+1.	INFORMATION CONTAINED IN ONLINE ADVERTISING MAY BE CHANGED UP UNTIL THE START OF LIVE ONSITE BIDDING. ANNOUNCEMENTS SALE DAY TAKE PRIORITY AND CONTROL OVER ALL PREVIOUS ADVERTISING, DOCUMENTS AND STATEMENTS. 
+2.	All persons attending the exhibition, sale, or removal of merchandise assume all risks of damage to person or property and specifically release and indemnify Russ Kiko Associates Inc., KIKO  Auctioneers from any liability.
+3.	All property is sold “AS IS”, and ALL SALES ARE FINAL. Property is open to thorough presale public inspection. It is the buyer’s responsibility to determine condition, age, genuineness, value, or any other determinative factor. Kiko Auctioneers, may attempt to describe the merchandise in advertising, on the Internet and at the Auction but makes no representations or warranties. In no event shall Kiko Auctioneers be held responsible for having made or implied any warranty of merchantability or fitness for a particular purpose. Bidder shall be the sole judge of condition and value.  All advertising is derived from sources believed to be correct but is not guaranteed.
+4.	Bidders who bid from off site and are not present at the live auction or preview understand and acknowledge that they are not able to inspect an item as well as if they examined it in person. It is the Bidder’s responsibility to determine condition, age, genuineness, value, or any other determinative factor. Kiko Auctioneers shall endeavor to generally describe each item and any pertinent information about it. Kiko Auctioneers will not be responsible for any errors or omissions in the description of the merchandise. Bidder agrees that everything is sold “AS IS” and that they may not return any item they purchase for any reason.
+5.	Kiko Auctioneers is providing Internet pre-auction and live bidding as a service to Bidder. Bidder acknowledges and understands that this service may or may not function correctly the day of the Auction. Under no circumstance shall Bidder have any kind of claim against Kiko Auctioneers or anyone else if the Internet service fails to work correctly before or during the live auction. Kiko Auctioneers will not be responsible for any missed bids from any source. Internet bidders who desire to make certain their bid is acknowledged are encouraged to use the proxy bidding feature and leave their maximum bid 24 hours before the Auction begins. Seller and/or Kiko Auctioneers reserve the right to withdraw or re-catalog items in this Auction.
+6.	All online bids placed prior to the opening of the live auction bidding are considered online pre-bids. Those pre-bids are not considered actual auction bids until the live auction is opened by the Auctioneer and the Auctioneer acknowledges the bid. 
+7.	The auction only begins after the Auctioneer calls the auction to order and makes opening announcements and calls for bids. Any announcements made by the Auctioneer, on the day of the sale, take priority over all previous verbal statements and previously published materials, terms, or advertising and anything in conflict with the day of sale announcement is cancelled and withdrawn. 
+8.	At the start of the live auction, the highest online pre-bidder may be contacted to confirm their bid and have their pre-bid made at the auction, provided that a higher live bid or other online opening bid has not been made. Failure to confirm the pre-bid when contacted will result in that pre-bid being cancelled and not made an actual bid at the auction. 
+9.	All Auctioneer-confirmed bids, whether placed online or in person, are binding once the Auctioneer acknowledges the bid after opening of the live auction by the Auctioneer calling for bids. 
+10.	The Auctioneer, in their sole discretion, reserves the right to accept or reject any bid and to resolve any disputes. The Auctioneer’s decisions are final. 
+11.	The Auctioneer shall advance the bidding at their own discretion. Kiko Auctioneers may withdraw any item before or during the Auction. The record of the Auction made by Kiko Auctioneers shall be final and binding on all parties.
+12.	When the Auctioneer says sold, Bidder assumes full responsibility for the merchandise. Everything MUST be paid for, in full, at the conclusion of the Auction. Payment shall be made by MasterCard, VISA or Wire Transfer of funds, as outlined in the Payment Options and Payment Instructions above for this sale.
+13.	Unless exempted by law, the Bidder shall pay any and all applicable taxes. All applicable sales tax will be added to the purchase price of all purchases deemed taxable in accordance with Federal, State and/or Local Laws. Ohio, West Virginia and Pennsylvania residents who are tax-exempt must complete their State Tax ID and/or Federal Tax ID in Proxibid to be exempt from sales tax when you register with Proxibid. Otherwise tax will be added to the sale if applicable. Bidder agrees to release and indemnify Kiko Auctioneers from and against any claim if sales tax is not collected on Bidder's purchases. Bidder agrees that under no circumstance will Bidder initiate a chargeback on their credit card and if Bidder does, shall reimburse Kiko for all costs, including attorney fees where permitted by law.
+14.	Kiko Auctioneers may refuse a Bidder’s number to anyone for any reason.  Bidder agrees to provide all identification that Kiko Auctioneers may request, including but not limited to: driver’s license, photocopies of credit cards, Social Security card, or Passport. Bidder agrees to comply with any stated additional terms or conditions associated with particular items.
+15.	All items not picked up during scheduled pickup times will be forfeited by the Bidder. 
+16.	When Bidder applicable, packing, shipping and insurance costs are the responsibility of the buyer.  All shipping costs will be charged separately on Bidder credit cards. Shipping of oversized items are the responsibility of the buyer. 
+17.	Firearms buyers must be an Ohio resident, 21 years of age to purchase a handgun and 18 years of age to purchase a long gun. Bidder will be required to fill out firearm buyer information paperwork at pickup. No shipping of firearms. 
+18.	Any controversy or claim arising out of or relating to this contract, or the breach thereof, shall be settled by arbitration in accordance with the commercial rules of American Arbitration Association then in effect. All issues of arbitrability shall be determined solely by the arbitrator.  Judgment upon the award rendered by the arbitrators may be entered in any court a complete jurisdiction thereof. Any and all disputes, whether by arbitration or otherwise, shall be venued, heard and decided in Stark County, Ohio.
+19.	By participating in Internet bidding, you acknowledge that you have read and understand all of the written terms, conditions and disclaimers set forth herein; You agree to all such terms, conditions and disclaimers; You acknowledge that you have read and understand all of the written terms, conditions and disclaimers of the auction company that is responsible for the auction in which you are bidding; And you agree to all of the terms, conditions and disclaimers of KIKO Auctioneers for the specific auction in which you are placing a bid. 
+20.	PLEASE READ: At the request of the auction company, this auction permits bids to be placed by the auctioneer or an employee of the auctioneer. While Proxibid's Unified User Agreement prohibits this behavior, in accordance with UCC 2-328, this auction is permitted to engage in this activity by providing this clear disclosure to you, the bidder. Absolute auctions do not permit bidding by seller or an agent of the seller. 
+21.    By completing your registration, you consent to receive email communications from KIKO Realtors, Auctioneers & Advisors related to upcoming auctions, listings, and company news. You may opt out at any time by clicking the unsubscribe link in any email.
+22.	We want you to be happy with your purchases! If you have any questions about the merchandise the time to ask questions is in advance of the live auction. No returns are allowed. Thank you for your patronage!
+
+Effective February 2026
+</div>
+              </div>
+              
+            </div>
+          </div>
+          <!--<div id="importantAuctionInformationBot">
+				<span style="left: 705px; top: 2px;">
+					<a id="SpecialTermsSizer" class="" href="#" >more</a>
+				</span>			</div>-->
+        </div>
+
+        <!-- Vehicle History -->
+        <div id="vehicleHistorySpinner">
+          <div id="vehicleHistorySpinnerImg"></div>
+          <p id="vehicleHistorySpinnerText">Unable to retrieve AutoCheck Summary Report, please try back later.</p>
+        </div>
+        <div id="vehicleHistory" class="cell">
+          <div id="autoCheckImg"></div>
+          <br/>
+          <span>Summary Vehicle History Report below provided by AutoCheck.</span>
+          <br/>
+          <br/>
+          <span>AutoCheck&reg; vehicle history reports deliver information on reported accidents, odometer rollback, lemon vehicles, branded titles and much more.</span>
+          <br/>
+          <br/>
+          <p class="vehicleHistoryMain">AutoCheck found <strong id="recordCount"></strong>
+            record(s) for this <strong id="modelYear" style="padding-top: 10px"></strong>&nbsp;<strong id="modelMfg"></strong>&nbsp;<strong id="modelType"></strong></p>
+          <br/>
+          <div style="padding-left: 40px">
+              <p class="vehicleHistoryMain">VIN: <span class="autoCheckData" id="vin"></span></p>
+              <p class="vehicleHistoryMain">Style/Body: <span id="body" class="autoCheckData"></span></p>
+              <p class="vehicleHistoryMain">Engine: <span id="engine" class="autoCheckData"></span></p>
+          </div>
+          <br/>
+          <span><b>Get the full report to learn more:</b></span>
+          <br/>
+          <br/>
+		   
+			<span>Know the exact vehicle you want?  One report may be all you need.&nbsp;&nbsp;<u><a target="_blank" href="http://www.autocheck.com/vehiclehistory/?siteID=3900" rel="nofollow">Single Report $24.99</a></u></span>
+			<br/>
+			<br/>
+			  
+			  <span>Researching more than one vehicle?  Run as many reports as you like for 21 days&nbsp;<u><a target="_blank"
+																																	 href="http://www.autocheck.com/vehiclehistory/?siteID=3900">Unlimited Reports for 21 Days $44.99</a></u></span>
+		  
+        </div>
+        <div id="auctionLotsListBorder" class="responsive-width"
+             style="clear:both;display:block;position:relative;width:958px;height:1px;border-bottom:1px solid #CCCCCC;margin:20px 0 20px 0;"></div>
+
+        <div class="AuctionLotsList ">
+          <span>This item is part of </span><a id="auctionTitleLink" href="/asp/catalog.asp?aid=301460">Lawn Mower, Jukeboxes, Furniture, Etc 26135 - Tina</a>
+          <br/>
+          <div style="font-size: 11px;"><span><span class="timed-icon"></span>&nbsp;Tuesday, Oct&nbsp;6,&nbsp;2026&nbsp;|&nbsp;12:00 PM&nbsp;&nbsp;Eastern
+				</span></div>
+          </div>
+
+
+        <div style="clear: both;"><div class="auctionReminderLink show-for-medium" id="auctionReminder-301460"><a class="button small add" id="addReminder-301460" href="javascript:openLoginModal();"><span></span>Add a reminder for this event</a></div></div>
+
+        <div>&nbsp;</div>
+
+        <div>
+          <div class="dotted-div responsive-width"></div>
+          <div style="clear: both;margin: -5px 0 0 0;"><a id="PrintThisPage" class="clickable " href="#"
+                                                          onclick="window.print(); return false;"><span class="print-icon"></span>Print This Page</a>
+          </div>
+        </div>
+        <div class="recommendationContainer responsive-width show-for-medium"></div>
+        <br/>
+      </div>
+      
+    </div>
+    
+
+    <div id="getMoreInfoModal" class="GetMoreInfoModal">
+      <form name="GetMoreInfoForm">
+        <div id="moreInfoContainer" class="moreInfoContainer">
+          <div id="moreInfoPrimaryLotImage" class="moreInfoPrimaryLotImage">
+            <div id="moreInfoPrimaryLotImageOuter" class="moreInfoPrimaryLotImageOuter">
+              <div id="moreInfoPrimaryLotImageInner" class="moreInfoPrimaryLotImageInner">
+                <span><img id="moreInfoLargeimage" class="moreInfoLargeimage" src="https://images.proxibid.com/AuctionImages/794/301460/FullDetail/134-1.jpg" alt="closet, full of old luggage and Fans"
+                           onerror="removeGetMoreInfoBrokenImage(this)"></span>
+              </div>
+            </div>
+          </div>
+          <div id="moreInfoLotInformation" class="moreInfoLotInformation">
+            <div><span id="moreInfoLotTitle" class="moreInfoLotTitle">closet, full of old luggage and Fans</span></div>
+            <div><span class="moreInfoLotNumberLabel">Lot number: </span><span id="moreInfoLotNumber" class="moreInfoLotNumber">134</span>
+            </div>
+            <div class="moreInfoSellerDiv"><span class="moreInfoSellerLabel">Seller: </span><span id="moreInfoSellerName"
+                                                                                                  class="moreInfoSellerName">Kiko Auctioneers</span>
+            </div>
+            <div><span class="moreInfoEventNameLabel">Event: </span><span id="moreInfoEventName" class="moreInfoEventName">Lawn Mower, Jukeboxes, Furniture, Etc 26135 - Tina</span>
+            </div>
+            <div><span class="moreInfoEventEndDateLabel">Ends: </span><span id="moreInfoEventEndDate"
+                                                                            class="moreInfoEventEndDate">Tuesday,&nbsp;October&nbsp;13&nbsp;|&nbsp;6:33 PM&nbsp;&nbsp;Eastern</span></div>
+          </div>
+        </div>
+        <div id="moreInfoBottomContainer" class="moreInfoBottomContainer" style="display:block;">
+          <p><span class="moreinfoMessage">Message:</span> <span class="moreInfoCharRemaining"><span id='moreInfoCharRemaining'>500</span> characters remaining</span>
+            <textarea name='moreInfoComment' id='moreInfoComment' class='proxibidTextArea' rows='4' cols='100' maxlength='500'
+                      style='width:98%;'></textarea>
+          </p>
+          <p><span class="moreInfoButtons">
+	      	<input type='button' id='moreInfoSubmitForm' class='buttonMediumBlue' value='Submit'></button>
+            <a id='moreInfoCancelForm' class='blueLink'>Cancel&nbsp;</a>
+          </p>
+        </div>
+      </form>
+    </div>
+
+    
+
+
+    <script type="text/javascript">
+        if ("0" != "0") {
+            jQuery(document).ready(function () {
+                WatchThisLot(301460, 0, 0, 1)
+            });
+        }
+
+        if ("0" == "1") {
+            WatchOverlayOn();
+        }
+      
+        var intervalID = setInterval("MainCountdown();", 1000);
+        
+        var intervalIDForLots = setInterval("TimePast();", 1000);
+        
+    </script>
+
+    <div id="launchAvContainer"></div>
+
+    
+
+    <!-- jss-insertion-point -->
+    <script type="text/javascript">
+            function showAddCC() {
+                cc.launchSelectCCModal(ccCallBack);
+            }
+
+        jQuery('html').bind('showAddCC', function () {
+            showAddCC();
+        });
+        jQuery('html').bind('watchLot', function (event) {
+            watchLot(event);
+        });
+        jQuery('html').bind('bidAttempt', function (event) {
+            notifyBidAttempt(event);
+            WatchThisLot(301460, 103142762, 134, 1, true);
+        });
+
+        jQuery('html').bind('bidderRegistrationAction', function (event) {
+            approvalChecks(301460, 103142762, true, true, false);
+        });
+
+    </script>
+    <script type="text/javascript">
+        var updateDescription = function (content) {
+            document.getElementById('lotDescription').innerHTML = content;
+        };
+        var imageGalleryBootstrap = {
+            images: []
+        };
+      
+            imageGalleryBootstrap.images.push({
+                thumbnail: "https://images.proxibid.com/AuctionImages/794/301460/FullDetail/134-1.jpg",
+                original: "https://images.proxibid.com/AuctionImages/794/301460/FullSize/134-1.jpg"
+            });
+      
+            imageGalleryBootstrap.images.push({
+                thumbnail: "https://images.proxibid.com/AuctionImages/794/301460/FullDetail/134-2.jpg",
+                original: "https://images.proxibid.com/AuctionImages/794/301460/FullSize/134-2.jpg"
+            });
+      
+    </script>
+    
+
+    <div id="ShipHawkDialog" style="display:none"></div>
+    <div id="SelectShipperDialog" style="display:none"></div>
+    <div id="VeritreadDialog" style="display:none"></div>
+    
+<div style="clear:both"></div>
+
+
+
+
+</div>
+
+        <!-- Show Mega Nav is TRUE -->
+        <div id="displayVersion">1.178.0.2714.8966b73.14.190</div>
+        <div class="react-component" react-component="MegaNavFooter"></div>
+    
+ <script type="text/javascript" src="/jscript/all_v2.js?version=1.178.0.2714.8966b73"></script>
+
+<script type="text/javascript">
+// This is so captcha works, otherwise it messes up login
+if ('NodeList' in window) {
+	if (!NodeList.prototype.each && NodeList.prototype.forEach) {
+		NodeList.prototype.each = NodeList.prototype.forEach;
+	}
+}
+</script>
+
+
+
+<script type="text/javascript">
+
+jQuery(document).ready(function() {
+	var $ = jQuery;
+
+    $$(
+        '.slider_outer_top_with_inner_top_round',
+        '.slider_outer_mid_with_inner_mid',
+        '.slider_outer_bottom_with_inner_bottom_round',
+        '#auctionCounter',
+        '#contentWrapper',
+        '.side_label_timed','.side_label_webcast','.side_label_current','.side_label_archived',
+        '#footerFill',
+        '#footerWrapper',
+        '#timeStamp'
+    ).forEach( function(e){
+        try{ Element.setStyle(e,{display:"block"});
+        }catch(ex){/* noop */}
+    });
+	
+
+	//fade to .6 opacity any navagation button that is empty (any button (<div>) with no <a> in it matching the given class selector)
+	$$(['.smallNextButton','.nextButton']).each( function (e){ if(!Prototype.Browser.IE && e.empty()) Effect.Fade.delay(0.1, e, {to:0.4, duration: 0.6}); });
+	$$(['.smallPrevButton','.prevButton']).each( function (e){ if(!Prototype.Browser.IE && e.empty()) Effect.Fade.delay(0.1, e, {to:0.4, duration: 0.6}); });
+	$$(['*.catNav']).each( function (e){ if(!Prototype.Browser.IE && e.empty()) Effect.Fade.delay(0.1, e, {to:0.4, duration: 0.6}); });
+
+  //call the pages onload
+  if(typeof(DoOnLoad) != "undefined") {DoOnLoad();}
+  
+  //start ad glider
+  if (typeof GliderTag != "undefined") {
+	  if (GliderTag  > "") {
+		  if($("DisplayMain")){ 
+			StartGlider(); 
+			Element.toggleClassName("GliderTagImage", GliderTag);
+		  }
+	  }
+  }
+
+  //start counter
+  if(typeof(startAuctionCounter) != "undefined") {startAuctionCounter();}
+  
+  
+  //start counter
+  if(typeof(startHotLotsUpdater) != "undefined") {startHotLotsUpdater();}
+
+});
+
+
+</script>
+<!-- cc,cd -->
+
+</div>
+
+
+	<script defer type="text/javascript" src="//cdn.jsdelivr.net/npm/fingerprintjs2@2.1.0/dist/fingerprint2.min.js"></script>
+
+	<script defer type="text/javascript" id="Signifyd-script-loader" src="/jscript/signifyd.js"></script>
+
+
+</body>
+</html>
+

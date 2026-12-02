@@ -1,0 +1,110 @@
+{
+  "description": "Thumbnail and dominant color cases (WP-0.6, WP-0.8d). Rules: README.md.",
+  "max_side": 512,
+  "cases": [
+    {
+      "id": "landscape_png",
+      "file": "landscape_png.png",
+      "mime": "image/png",
+      "exif_orientation": 1,
+      "source_width": 1600,
+      "source_height": 800,
+      "thumb_width": 512,
+      "thumb_height": 256,
+      "alpha": false,
+      "dominant_color": "#c83828",
+      "color_tolerance": 8
+    },
+    {
+      "id": "portrait_jpeg",
+      "file": "portrait_jpeg.jpg",
+      "mime": "image/jpeg",
+      "exif_orientation": 1,
+      "source_width": 900,
+      "source_height": 1800,
+      "thumb_width": 256,
+      "thumb_height": 512,
+      "alpha": false,
+      "dominant_color": "#39a849",
+      "color_tolerance": 8
+    },
+    {
+      "id": "small_png",
+      "file": "small_png.png",
+      "mime": "image/png",
+      "exif_orientation": 1,
+      "source_width": 320,
+      "source_height": 200,
+      "thumb_width": 320,
+      "thumb_height": 200,
+      "alpha": false,
+      "dominant_color": "#e8c818",
+      "color_tolerance": 8
+    },
+    {
+      "id": "exact_512_jpeg",
+      "file": "exact_512_jpeg.jpg",
+      "mime": "image/jpeg",
+      "exif_orientation": 1,
+      "source_width": 512,
+      "source_height": 512,
+      "thumb_width": 512,
+      "thumb_height": 512,
+      "alpha": false,
+      "dominant_color": "#7838a8",
+      "color_tolerance": 8
+    },
+    {
+      "id": "exif_rotated_jpeg",
+      "file": "exif_rotated_jpeg.jpg",
+      "mime": "image/jpeg",
+      "exif_orientation": 6,
+      "source_width": 600,
+      "source_height": 1200,
+      "thumb_width": 256,
+      "thumb_height": 512,
+      "alpha": false,
+      "dominant_color": "#e85889",
+      "color_tolerance": 8
+    },
+    {
+      "id": "alpha_png",
+      "file": "alpha_png.png",
+      "mime": "image/png",
+      "exif_orientation": 1,
+      "source_width": 1200,
+      "source_height": 900,
+      "thumb_width": 512,
+      "thumb_height": 384,
+      "alpha": true,
+      "dominant_color": "#e87818",
+      "color_tolerance": 8
+    },
+    {
+      "id": "half_round_png",
+      "file": "half_round_png.png",
+      "mime": "image/png",
+      "exif_orientation": 1,
+      "source_width": 1024,
+      "source_height": 333,
+      "thumb_width": 512,
+      "thumb_height": 167,
+      "alpha": false,
+      "dominant_color": "#18a898",
+      "color_tolerance": 8
+    },
+    {
+      "id": "wide_png",
+      "file": "wide_png.png",
+      "mime": "image/png",
+      "exif_orientation": 1,
+      "source_width": 3000,
+      "source_height": 120,
+      "thumb_width": 512,
+      "thumb_height": 20,
+      "alpha": false,
+      "dominant_color": "#888888",
+      "color_tolerance": 8
+    }
+  ]
+}

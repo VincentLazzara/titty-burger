@@ -1,0 +1,845 @@
+/*
+ * Card faces (WP-10.22, 07 §3 and §4.5). Faces read the round-11 tokens (WP-10.29) through
+ * private `--f-*` names, with the 07 §3 values as fallbacks, light and dark, so they hold before
+ * the tokens land. A collection page's own light or dark wins over the app's theme. Physical
+ * prints (the polaroid's matte, sticky notes, the postcard) keep their paper in both themes.
+ * Recipes after opensourceui.in (MIT, © 2026 Bidyut Kundu): museum-placard-card, notepad-card,
+ * journal-writing-card, sticky-note-polaroid-frame, slow-living-polaroid-card,
+ * stamp-postcard-card, editorial-quote-card, denim-product-editorial-card, cinema-ticket-card,
+ * glass-overlay-image-card.
+ */
+:root {
+  --f-paper: var(--paper, #fbf8f1);
+  --f-paper-ink: var(--paper-ink, #3d3a31);
+  --f-paper-rule: var(--paper-rule, #ece6d3);
+  --f-paper-muted: var(--paper-muted, #a39e86);
+  --f-placard: var(--placard, #faf8f5);
+  --f-placard-ink: var(--placard-ink, #262626);
+  --f-placard-muted: var(--placard-muted, #8a8780);
+  --f-placard-line: var(--placard-line, #e6e3dd);
+  --f-placard-back: var(--placard-back, #e8edf3);
+  /* No backdrop blur in a card (V1c, round 3): the strip is a plain dark tint, dark enough that
+     its white words keep 4.5:1 on their own. */
+  --f-glass-tint: var(--glass-tint, rgb(18 18 20 / 0.58));
+  --f-glass-line: var(--glass-line, rgb(255 255 255 / 0.22));
+  --f-journal-band: #f6f2eb;
+  --f-journal-rule: #efece6;
+  --f-margin: rgb(244 63 94 / 0.28);
+  --f-urge-now: var(--urge-now, #d23b3b);
+  --f-dur-fast: var(--dur-fast, 120ms);
+  --f-postcard: #fffef8;
+  --f-postcard-line: #e7e3da;
+}
+:root[data-theme='dark'],
+:root[data-preset='darkroom'],
+:root[data-preset='studio'] {
+  --f-paper: var(--paper, #26241f);
+  --f-paper-ink: var(--paper-ink, #e9e4d6);
+  --f-paper-rule: var(--paper-rule, #34312a);
+  --f-paper-muted: var(--paper-muted, #8f8a78);
+  --f-placard: var(--placard, #242320);
+  --f-placard-ink: var(--placard-ink, #ecebe6);
+  --f-placard-muted: var(--placard-muted, #9a968c);
+  --f-placard-line: var(--placard-line, #34322e);
+  --f-placard-back: var(--placard-back, #1e2530);
+  --f-glass-tint: var(--glass-tint, rgb(10 10 12 / 0.62));
+  --f-glass-line: var(--glass-line, rgb(255 255 255 / 0.16));
+  --f-journal-band: var(--surface-2);
+  --f-journal-rule: color-mix(in srgb, var(--ink) 8%, transparent);
+  --f-margin: rgb(251 113 133 / 0.3);
+  --f-urge-now: var(--urge-now, #f07171);
+  --f-postcard: #2a2925;
+  --f-postcard-line: #3a3833;
+}
+/* A collection page's own colors decide over the app's theme. */
+.page-doc[data-colors='dark'],
+[data-page-theme][data-colors='dark'] {
+  --f-paper: #26241f;
+  --f-paper-ink: #e9e4d6;
+  --f-paper-rule: #34312a;
+  --f-paper-muted: #8f8a78;
+  --f-placard: #242320;
+  --f-placard-ink: #ecebe6;
+  --f-placard-muted: #9a968c;
+  --f-placard-line: #34322e;
+  --f-placard-back: #1e2530;
+  --f-journal-band: var(--surface-2);
+  --f-journal-rule: color-mix(in srgb, var(--ink) 8%, transparent);
+  --f-postcard: #2a2925;
+  --f-postcard-line: #3a3833;
+}
+.page-doc[data-colors='light'],
+[data-page-theme][data-colors='light'] {
+  --f-paper: #fbf8f1;
+  --f-paper-ink: #3d3a31;
+  --f-paper-rule: #ece6d3;
+  --f-paper-muted: #a39e86;
+  --f-placard: #faf8f5;
+  --f-placard-ink: #262626;
+  --f-placard-muted: #8a8780;
+  --f-placard-line: #e6e3dd;
+  --f-placard-back: #e8edf3;
+  --f-journal-band: #f6f2eb;
+  --f-journal-rule: #efece6;
+  --f-postcard: #fffef8;
+  --f-postcard-line: #e7e3da;
+}
+
+/* ---- Words shared by faces ----------------------------------------------------------------- */
+.note-snippet--light {
+  color: #fff;
+}
+.note-snippet--paper {
+  color: var(--f-paper-ink);
+}
+.face-cursive {
+  font-family: 'Segoe Script', 'Bradley Hand', 'Snell Roundhand', 'Apple Chalkboard', cursive;
+}
+.face-rule {
+  background: var(--f-placard-line);
+}
+
+/* ---- Notepad (Home's note face) ------------------------------------------------------------- */
+.face-notepad {
+  background: var(--f-paper);
+  color: var(--f-paper-ink);
+}
+.face-notepad-head {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  line-height: 16px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--f-paper-muted);
+  border-bottom: 1px solid var(--f-paper-rule);
+}
+/* Ruled every 24 px, each rule under its line of words. */
+.face-rules {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0 23px,
+    var(--f-paper-rule) 23px 24px
+  );
+}
+.face-todo {
+  border: 1.25px solid var(--f-paper-muted);
+  border-radius: 2px;
+  color: var(--f-paper);
+}
+.face-todo[data-done] {
+  background: var(--f-paper-muted);
+}
+.face-todo-done {
+  color: var(--f-paper-muted);
+  text-decoration: line-through;
+  text-decoration-color: color-mix(in srgb, var(--f-paper-muted) 70%, transparent);
+}
+
+/* ---- Journal ------------------------------------------------------------------------------- */
+.face-journal {
+  background: var(--surface);
+  color: var(--ink);
+}
+.face-journal-band {
+  background: var(--f-journal-band);
+  border-bottom: 1px solid color-mix(in srgb, var(--ink) 6%, transparent);
+}
+.face-journal-date {
+  color: var(--muted);
+}
+.face-journal-lines {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0 27px,
+    var(--f-journal-rule) 27px 28px
+  );
+}
+.face-margin {
+  background: var(--f-margin);
+}
+
+/* ---- Placard (ideas, files, a page's caption) ---------------------------------------------- */
+.face-placard {
+  background: var(--f-placard);
+  color: var(--f-placard-ink);
+}
+.face-inventory {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  line-height: 14px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--f-placard-muted);
+}
+.face-placard-muted {
+  color: var(--f-placard-muted);
+}
+.face-placard-back {
+  background: var(--f-placard-back);
+  color: var(--f-placard-ink);
+}
+/* A caption under a picture ends the card: its note sits on its own hairline. */
+[data-caption='placard'] .note-snippet {
+  padding-top: 0;
+}
+
+/* ---- Glass caption (images, Home) ---------------------------------------------------------- */
+.face-glass {
+  border-radius: 14px;
+  background: var(--f-glass-tint);
+  border: 1px solid var(--f-glass-line);
+  color: #fff;
+  text-shadow: 0 1px 2px rgb(0 0 0 / 0.35);
+  box-shadow: 0 8px 24px -12px rgb(0 0 0 / 0.45);
+  transition: opacity var(--f-dur-fast) var(--ease-out);
+}
+/* A light picture: a darker glass, so white words keep 4.5:1 (07 §4.5). */
+.face-glass[data-light] {
+  background: rgb(10 10 12 / 0.68);
+}
+/* Show names off (R-19): the title shows under the pointer only. */
+.face-glass[data-hover-title] {
+  opacity: 0;
+}
+.card-host:hover .face-glass[data-hover-title],
+.card-host:focus-visible .face-glass[data-hover-title] {
+  opacity: 1;
+}
+
+/* ---- Sticky notes ------------------------------------------------------------------------- */
+.face-bare {
+  overflow: visible;
+  background: transparent;
+}
+.face-sticky-paper,
+.face-sticky-sheet {
+  --sticky-paper: #fbf7e4;
+  --sticky-under: #ece4c4;
+  --sticky-ink: #2b2a22;
+  --sticky-label: #8f875f;
+  --sticky-edge: rgb(110 98 52 / 0.2);
+  border-radius: 2px;
+}
+.face-sticky-paper {
+  color: var(--sticky-ink);
+  background: var(--sticky-paper);
+  box-shadow:
+    0 0 0 1px var(--sticky-edge),
+    0 1px 2px rgb(40 34 12 / 0.06);
+  transition: transform var(--dur-slow) var(--ease-out);
+}
+.face-sticky-sheet {
+  background: var(--sticky-under);
+  box-shadow: 0 0 0 1px var(--sticky-edge);
+}
+/* The pale tints, from the item's id; the same stack of two sheets. */
+[data-sticky='lime'].face-sticky-paper,
+[data-sticky-sheet='lime'].face-sticky-sheet {
+  --sticky-paper: #f2f6ea;
+  --sticky-under: #dde7cf;
+  --sticky-label: #7a8a62;
+  --sticky-edge: rgb(70 92 44 / 0.2);
+}
+[data-sticky='peach'].face-sticky-paper,
+[data-sticky-sheet='peach'].face-sticky-sheet {
+  --sticky-paper: #fcf1ea;
+  --sticky-under: #f0dccd;
+  --sticky-label: #9a7a63;
+  --sticky-edge: rgb(120 74 44 / 0.2);
+}
+[data-sticky='sky'].face-sticky-paper,
+[data-sticky-sheet='sky'].face-sticky-sheet {
+  --sticky-paper: #eff4f9;
+  --sticky-under: #d9e3ee;
+  --sticky-label: #6f8296;
+  --sticky-edge: rgb(46 72 102 / 0.2);
+}
+.face-sticky-head {
+  color: var(--sticky-label);
+}
+.face-sticky-text {
+  font-style: italic;
+}
+.face-sticky-text [data-heading] {
+  font-style: normal;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+/* To-dos are a list, upright, with square boxes. */
+.face-sticky-text [data-todo] {
+  font-family: var(--font-ui);
+  font-size: 13px;
+  font-style: normal;
+}
+.face-sticky-text .face-todo {
+  width: 12px;
+  height: 12px;
+  margin-top: 5px;
+  border: 1px solid color-mix(in srgb, var(--sticky-ink) 45%, transparent);
+  border-radius: 1px;
+  background: transparent;
+  color: var(--sticky-ink);
+}
+.face-clip {
+  color: #3b3b38;
+  filter: drop-shadow(0 1px 0.5px rgb(0 0 0 / 0.2));
+}
+:root[data-theme='dark'] .face-clip {
+  color: #c9c7c0;
+}
+.face-sticky-foot {
+  color: rgb(27 27 20 / 0.55);
+}
+/* A sticky has no frame to lift: the top sheet slides a little off the pad under the pointer. */
+@media (hover: hover) and (pointer: fine) {
+  .card-host:hover [data-face-body='sticky'] .face-sticky-paper {
+    transform: translate(-2px, -2px);
+  }
+}
+.card-host:hover .face-bare.card-frame {
+  --tw-shadow: 0 0 #0000;
+}
+
+/* ---- Polaroids and postcards (collections) ------------------------------------------------- */
+.face-polaroid {
+  background: #fdfdfb;
+  color: #262626;
+}
+:root[data-theme='dark'] .face-polaroid {
+  background: #ecebe6;
+}
+.face-slow {
+  background: #f7f3ea;
+  color: #3a362d;
+}
+:root[data-theme='dark'] .face-slow {
+  background: #e7e1d3;
+}
+.face-slow-date {
+  color: #8f8873;
+}
+.face-postcard {
+  background: var(--f-postcard);
+  color: var(--ink);
+}
+.face-postcard-back {
+  border-top: 1px solid var(--f-postcard-line);
+}
+.face-postcard-divider {
+  border-right: 1px solid var(--f-postcard-line);
+}
+.face-postcard-from {
+  color: var(--muted);
+}
+.face-stamp {
+  border: 1.5px dashed color-mix(in srgb, var(--muted) 70%, transparent);
+  background: color-mix(in srgb, var(--f-journal-band) 80%, var(--surface));
+  color: var(--muted);
+  transform: rotate(3deg);
+}
+.face-postcard .face-rule {
+  background: var(--f-postcard-line);
+}
+
+/* ---- Editorial ---------------------------------------------------------------------------- */
+.face-editorial {
+  background: var(--surface);
+  color: var(--ink);
+}
+.face-editorial-mark {
+  color: color-mix(in srgb, var(--accent) 70%, var(--muted));
+}
+.face-editorial-attr {
+  color: var(--muted);
+}
+.face-editorial-plate {
+  background: var(--surface-2);
+}
+.face-accent-rule {
+  background: var(--accent);
+}
+
+/* ---- Lots: the last ten minutes, and the ticket -------------------------------------------- */
+.face-urgency-ring {
+  box-shadow: inset 0 0 0 2px var(--f-urge-now);
+}
+/* The ticket's tear line: a dashed rule with a half-round notch cut from each side. */
+.face-perf {
+  background: linear-gradient(to right, var(--line) 50%, transparent 0) 12px 50% / 8px 1px repeat-x;
+}
+.card-frame[data-face-frame='ticket'] {
+  -webkit-mask:
+    radial-gradient(circle var(--notch, 8px) at 0 var(--notch-y), #0000 98%, #000) left / 51% 100%
+      no-repeat,
+    radial-gradient(circle var(--notch, 8px) at 100% var(--notch-y), #0000 98%, #000) right / 51%
+      100% no-repeat;
+  mask:
+    radial-gradient(circle var(--notch, 8px) at 0 var(--notch-y), #0000 98%, #000) left / 51% 100%
+      no-repeat,
+    radial-gradient(circle var(--notch, 8px) at 100% var(--notch-y), #0000 98%, #000) right / 51%
+      100% no-repeat;
+}
+.face-ticket-mono {
+  color: var(--muted);
+}
+.face-stub {
+  border-left: 1.5px dashed color-mix(in srgb, var(--ink) 16%, transparent);
+  background: color-mix(in srgb, var(--ink) 3%, transparent);
+}
+.face-stub-text {
+  color: var(--muted);
+}
+.face-stub-text[data-countdown='day'] {
+  color: var(--urge-day, #b7791f);
+}
+.face-stub-text[data-countdown='hour'] {
+  color: var(--urge-hour, #c2410c);
+}
+.face-stub-text[data-countdown='now'] {
+  color: var(--f-urge-now);
+}
+
+/* ---- Placard flip (R-22) ------------------------------------------------------------------- */
+.face-flip {
+  perspective: 1000px;
+}
+.face-flipper {
+  transform-style: preserve-3d;
+  /* R-22: 500 ms, two and a half times --dur. */
+  transition: transform calc(var(--dur) * 2.5) var(--ease-out);
+}
+/* A face that can flip is a 3D scene only once it has a back (Flip renders .face-back on the first
+   ⓘ): until then no 3D layer and no backface culling inside the frame's rounded clip, which kept a
+   GPU layer on every flipping card at rest (V1c, round 3). */
+.face-flipper:not(:has(> .face-back)) {
+  transform-style: flat;
+}
+.face-flipper:not(:has(> .face-back)) > .face-side {
+  -webkit-backface-visibility: visible;
+  backface-visibility: visible;
+}
+.face-side {
+  position: absolute;
+  inset: 0;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+}
+.face-back {
+  transform: rotateY(180deg);
+}
+.face-flip[data-flipped] .face-flipper {
+  transform: rotateY(180deg);
+}
+/* Reduced motion: a 120 ms crossfade, nothing turns. */
+.face-flip[data-motion='fade'] .face-flipper,
+.face-flip[data-motion='fade'] .face-back {
+  transform: none;
+  transition: none;
+}
+.face-flip[data-motion='fade'] .face-side {
+  transition: opacity var(--f-dur-fast) linear;
+}
+.face-flip[data-motion='fade'] .face-back,
+.face-flip[data-motion='fade'][data-flipped] .face-front {
+  opacity: 0;
+}
+.face-flip[data-motion='fade'][data-flipped] .face-back {
+  opacity: 1;
+}
+@media (prefers-reduced-motion: reduce) {
+  .face-flipper {
+    transition: none;
+  }
+}
+
+/* ---- The saved date on a long hover (R-21) -------------------------------------------------- */
+.saved-date {
+  /* Opaque, no backdrop blur over the picture (V1c). */
+  background: var(--surface);
+  color: color-mix(in srgb, var(--ink) 72%, var(--surface));
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.08);
+  letter-spacing: 0.01em;
+}
+.saved-date[data-saved-date='out'] {
+  animation: saved-date-out var(--f-dur-fast) var(--ease-out) forwards;
+}
+.saved-date[data-motion='fade'] {
+  animation: saved-date-in var(--f-dur-fast) linear;
+}
+.saved-date[data-motion='fade'][data-saved-date='out'] {
+  animation: saved-date-fade-out var(--f-dur-fast) linear forwards;
+}
+@keyframes saved-date-out {
+  to {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}
+@keyframes saved-date-in {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes saved-date-fade-out {
+  to {
+    opacity: 0;
+  }
+}
+
+/* ---- The select circle (audit #13) ---------------------------------------------------------- */
+.card-select {
+  color: transparent;
+  border: 1.5px solid #fff;
+  box-shadow:
+    0 0 0 1px rgb(0 0 0 / 0.18),
+    0 1px 3px rgb(0 0 0 / 0.25);
+  opacity: 0;
+  transition:
+    opacity var(--f-dur-fast) var(--ease-out),
+    background-color var(--f-dur-fast) var(--ease-out),
+    transform var(--dur-fast) var(--ease-out);
+}
+/* The dark disc behind the ring: it reads on a light plate and on a dark photo alike. A plain
+   tint, no backdrop blur over the picture (V1c). */
+.card-select::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: rgb(0 0 0 / 0.28);
+  z-index: -1;
+}
+.card-select:hover::before {
+  background: rgb(0 0 0 / 0.4);
+}
+.card-host:hover .card-select,
+.card-host:focus-visible .card-select,
+.card-select:focus-visible {
+  opacity: 1;
+}
+.card-select[data-selected] {
+  opacity: 1;
+  color: #fff;
+  border-color: var(--mark);
+  background: var(--mark);
+}
+.card-select[data-selected]::before {
+  display: none;
+}
+/* A touch screen shows the circle on intent (H4, round 3): a finger held on the card, or any card
+   selected (select mode), never on every card at rest. */
+@media (hover: none) {
+  .card-host[data-held] .card-select,
+  :root:has(.card-host[aria-selected='true']) .card-select {
+    opacity: 1;
+  }
+}
+.card-select {
+  isolation: isolate;
+}
+
+/* ---- A saved page's screenshot cover (Site.tsx, approved 2026-11-14) ---------------------- */
+/* The site's icon and address on a small dark chip at the picture's foot. It sits on the page
+   itself, so it keeps one dark tone in every theme. A plain fill: no blur, blend or mask over the
+   picture (the seams of WP-10.58). The hover bar rides the same foot from the right: with a
+   pointer the chip fades while the bar is up; on a touch screen, where the bar is always there,
+   the chip keeps clear of it and leaves a card too narrow for both. */
+[data-panel='screenshot'] {
+  container-type: inline-size;
+}
+.face-site-chip {
+  max-width: calc(100% - 20px);
+  background: rgb(20 21 23 / 0.78);
+  color: #ecebe8;
+  transition: opacity var(--dur) var(--ease-out);
+}
+/* The words a picture prints at its foot step aside while the bar is up (V1b, round 3): the
+   screenshot's chip, a page tile's site pill, a video's running time, a cover's address line. A touch screen shows the bar
+   on intent too (a held finger, a selected card), so the same rule holds there. */
+.face-site-pill,
+.face-duration,
+[data-host-label] {
+  transition: opacity var(--dur) var(--ease-out);
+}
+@media (hover: hover) {
+  .card-host:hover
+    :is(.face-site-chip, .face-site-pill[data-under-bar], .face-duration, [data-host-label]),
+  .card-host:focus-visible
+    :is(.face-site-chip, .face-site-pill[data-under-bar], .face-duration, [data-host-label]) {
+    opacity: 0;
+  }
+}
+.card-host:has(.card-bar :focus-visible, .card-bar [aria-expanded='true'])
+  :is(.face-site-chip, .face-site-pill[data-under-bar], .face-duration, [data-host-label]) {
+  opacity: 0;
+}
+@media (hover: none) {
+  .card-host:is([data-held], [aria-selected='true'])
+    :is(.face-site-chip, .face-site-pill[data-under-bar], .face-duration, [data-host-label]) {
+    opacity: 0;
+  }
+}
+
+/* ---- Collection page tiles (Tile.tsx) ------------------------------------------------------ */
+/* A text tile's label: ink on paper over a hairline, never a photo scrim (audit #30). */
+.tile-paper-foot {
+  background: color-mix(in srgb, var(--surface) 96%, transparent);
+  border-top: 1px solid color-mix(in srgb, var(--ink) 8%, transparent);
+}
+
+/* ---- A page's logo as its picture (Logo.tsx, WP-10.37) ----------------------------------- */
+/* The site's color, faint, under its icon in a white tile; a neutral panel without a color. */
+.face-logo {
+  --logo-tint: var(--logo-color, var(--muted));
+  background: radial-gradient(
+    120% 95% at 50% 38%,
+    color-mix(in srgb, var(--logo-tint) 14%, var(--surface)) 0%,
+    color-mix(in srgb, var(--logo-tint) 30%, var(--surface-2)) 100%
+  );
+}
+.face-logo-tile {
+  display: block;
+  width: clamp(44px, 30%, 92px);
+  aspect-ratio: 1;
+  padding: 10%;
+  border-radius: 22%;
+  background: #fff;
+  box-shadow:
+    0 0 0 1px rgb(0 0 0 / 0.06),
+    0 1px 2px rgb(0 0 0 / 0.08),
+    0 10px 24px -12px rgb(0 0 0 / 0.35);
+}
+.face-logo-tile[data-small] {
+  width: 48px;
+  padding: 8px;
+}
+:root[data-theme='dark'] .face-logo-tile,
+:root[data-preset='darkroom'] .face-logo-tile,
+:root[data-preset='studio'] .face-logo-tile {
+  box-shadow:
+    0 0 0 1px rgb(255 255 255 / 0.08),
+    0 10px 24px -12px rgb(0 0 0 / 0.6);
+}
+
+/* ---- Faces by kind (WP-10.55): reading card, book, poster, recipe --------------------------- */
+:root {
+  --f-kind-shade: #0d0c0a;
+  --f-on-picture: #fffdf8;
+  --f-on-picture-muted: rgb(255 253 248 / 0.78);
+  --f-on-light: #1a1814;
+  --f-on-light-muted: rgb(26 24 20 / 0.68);
+  --f-scrim: rgb(12 10 8 / 0.8);
+  --f-recipe-rule: rgb(84 132 196 / 0.2);
+  --f-recipe-margin: rgb(214 72 72 / 0.62);
+  --f-book-stage: var(--surface-2);
+}
+:root[data-theme='dark'],
+:root[data-preset='darkroom'],
+:root[data-preset='studio'] {
+  --f-scrim: rgb(6 6 6 / 0.84);
+  --f-recipe-rule: rgb(120 162 222 / 0.14);
+  --f-recipe-margin: rgb(240 113 113 / 0.55);
+  --f-book-stage: color-mix(in srgb, var(--surface-2) 80%, var(--f-kind-shade));
+}
+/* A collection page's own colors decide over the app's theme (as for the faces above). */
+.page-doc[data-colors='dark'],
+[data-page-theme][data-colors='dark'] {
+  --f-scrim: rgb(6 6 6 / 0.84);
+  --f-recipe-rule: rgb(120 162 222 / 0.14);
+  --f-recipe-margin: rgb(240 113 113 / 0.55);
+  --f-book-stage: color-mix(in srgb, var(--surface-2) 80%, var(--f-kind-shade));
+}
+.page-doc[data-colors='light'],
+[data-page-theme][data-colors='light'] {
+  --f-scrim: rgb(12 10 8 / 0.8);
+  --f-recipe-rule: rgb(84 132 196 / 0.2);
+  --f-recipe-margin: rgb(214 72 72 / 0.62);
+  --f-book-stage: var(--surface-2);
+}
+.face-reading[data-ink='light'] {
+  color: var(--f-on-picture);
+}
+.face-reading[data-ink='dark'] {
+  color: var(--f-on-light);
+}
+.face-reading-scrim {
+  background: linear-gradient(
+    to top,
+    var(--f-scrim),
+    color-mix(in srgb, var(--f-scrim) 62%, transparent) 45%,
+    transparent
+  );
+}
+.face-reading-title {
+  text-shadow: 0 1px 12px color-mix(in srgb, var(--f-scrim) 45%, transparent);
+}
+.face-reading[data-ink='dark'] .face-reading-title {
+  text-shadow: none;
+}
+.face-reading[data-ink='light'] .face-reading-kicker,
+.face-reading[data-ink='light'] .face-reading-byline {
+  color: var(--f-on-picture-muted);
+}
+.face-reading[data-ink='dark'] .face-reading-kicker,
+.face-reading[data-ink='dark'] .face-reading-byline {
+  color: var(--f-on-light-muted);
+}
+
+.face-book-stage {
+  border-radius: max(4px, calc(var(--radius-card) - 4px));
+  background:
+    radial-gradient(
+      80% 60% at 50% 30%,
+      color-mix(in srgb, var(--kind-tint) 16%, transparent),
+      transparent 70%
+    ),
+    color-mix(in srgb, var(--kind-tint) 10%, var(--f-book-stage));
+}
+.face-book-floor {
+  position: absolute;
+  bottom: 12px;
+  height: 14px;
+  border-radius: 50%;
+  background: radial-gradient(
+    closest-side,
+    color-mix(in srgb, var(--f-kind-shade) 28%, transparent),
+    transparent
+  );
+}
+.face-book {
+  border-radius: 2px 4px 4px 2px;
+  box-shadow:
+    0 1px 1px color-mix(in srgb, var(--f-kind-shade) 18%, transparent),
+    0 14px 26px -12px color-mix(in srgb, var(--f-kind-shade) 60%, transparent),
+    3px 0 0 -1px color-mix(in srgb, var(--f-on-picture) 92%, var(--f-kind-shade)),
+    4px 1px 0 -1px color-mix(in srgb, var(--f-kind-shade) 14%, transparent);
+}
+/* The spine: a fold in shadow at the left edge, a glint beside it, a soft light across. */
+.face-book-spine {
+  background: linear-gradient(
+    to right,
+    color-mix(in srgb, var(--f-kind-shade) 34%, transparent) 0,
+    color-mix(in srgb, var(--f-kind-shade) 8%, transparent) 3.5%,
+    color-mix(in srgb, var(--f-on-picture) 22%, transparent) 5%,
+    transparent 9%,
+    transparent 88%,
+    color-mix(in srgb, var(--f-kind-shade) 10%, transparent)
+  );
+}
+.face-typeset[data-ink='light'] {
+  color: var(--f-on-picture);
+}
+.face-typeset[data-ink='dark'] {
+  color: var(--f-on-light);
+}
+.face-typeset-frame {
+  border: 1px solid currentColor;
+  outline: 1px solid currentColor;
+  outline-offset: -4px;
+  opacity: 0.32;
+}
+.face-typeset-author {
+  opacity: 0.78;
+  letter-spacing: 0.04em;
+}
+/* A typeset poster's year, a small kicker over its title. */
+.face-slate-year {
+  opacity: 0.82;
+}
+
+.face-poster::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  box-shadow: inset 0 -1px 0 color-mix(in srgb, var(--ink) 8%, transparent);
+}
+.face-poster-play {
+  color: var(--f-on-picture);
+  background: color-mix(in srgb, var(--f-scrim) 48%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--f-on-picture) 55%, transparent);
+}
+/* A slate's film edge: a row of sprocket holes. */
+.face-slate-perf {
+  height: 14px;
+  background-color: color-mix(in srgb, var(--f-kind-shade) 55%, transparent);
+  background-image: radial-gradient(
+    circle at 50% 50%,
+    color-mix(in srgb, var(--f-on-picture) 70%, transparent) 0 2.5px,
+    transparent 3px
+  );
+  background-size: 14px 14px;
+}
+
+.face-recipe-card {
+  background-color: var(--f-paper);
+  color: var(--f-paper-ink);
+}
+/* The index card's blue rules, from the red header rule down, one under each line of facts. */
+.face-recipe-lines {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0 21px,
+    var(--f-recipe-rule) 21px 22px
+  );
+}
+.face-recipe-rule {
+  background: var(--f-recipe-margin);
+  border-radius: 1px;
+}
+.face-recipe-facts {
+  color: color-mix(in srgb, var(--f-paper-ink) 74%, var(--f-paper));
+}
+/* Without a picture the card leads with the reading card's kicker, and its arrow sits in the
+   foot's room; the hover bar takes that corner under the pointer, so the arrow steps out. */
+.face-recipe-kicker,
+
+/* A read item (WP-10.55): its picture steps back a little; the corner's mark says why. Hover
+   brings it back, so a read card still looks itself when you go to it. */
+.card-host[data-read] .card-frame img {
+  filter: saturate(0.6) brightness(0.97);
+  transition: filter var(--f-dur-fast) var(--ease-out);
+}
+.card-host[data-read]:hover .card-frame img,
+.card-host[data-read]:focus-visible .card-frame img {
+  filter: none;
+}
+
+/* ---- The card's ground and its tag (round 3, v1-cards) ------------------------------------- */
+/* The face paints the card's ground; the frame keeps its radius, clip and shadow but no ground
+   (index.tsx frameClass, V1e). Two antialiased edges on one rounded shape (the frame's ground and
+   the clipped face) let the ground show as a hairline when a card sits between pixels mid-lift.
+   No specificity, so a face's own paper or tint wins; a sticky note stands on nothing. */
+:where([data-face-body]:not([data-face-body='sticky']), [data-face-back]) {
+  background-color: var(--surface);
+}
+/* A matted frame is the matte: its ground stays (the polaroid card style, Settings or a page). */
+:root[data-cards='polaroid'] .card-matte,
+.page-doc[data-cards='polaroid'] .card-frame:not(.page-list-line, .catalog-frame) {
+  background-color: var(--surface);
+}
+
+/* The collection tag (H10): in the corner row, shown on hover or focus, opaque, never at rest
+   over a card's own words (a kicker, a placard's first line). The saved date takes its place. */
+[data-corner-row] .home-tag {
+  position: static;
+  max-width: 100%;
+  pointer-events: none;
+  background: var(--surface);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  opacity: 0;
+}
+.card-host:is(:hover, :focus-visible, :focus-within) [data-corner-row] .home-tag.home-tag {
+  opacity: 1;
+  pointer-events: auto;
+}
+[data-corner-row]:has(.saved-date) .home-tag {
+  display: none;
+}
+@media (hover: none) {
+  .card-host:is([data-held], [aria-selected='true']) [data-corner-row] .home-tag.home-tag {
+    opacity: 1;
+    pointer-events: auto;
+  }
+}

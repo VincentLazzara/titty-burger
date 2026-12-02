@@ -1,0 +1,44 @@
+{
+  "id": "job_input_late",
+  "covers": ["SYS-03"],
+  "description": "03 jobs: a product's rows sync hours before its image. The polish job waits for the input without using attempts; the upload queues it and it completes. A second product whose image never arrives fails after 7 days of waiting.",
+  "users": ["A"],
+  "devices": [{ "name": "mac1", "user": "A", "platform": "mac" }, { "name": "iphone", "user": "A", "platform": "ios" }],
+  "steps": [
+    { "device": "mac1", "do": "create", "entity": "items", "ref": "item1", "fields": { "type": "product", "title": "Desk lamp" } },
+    { "device": "mac1", "do": "create", "entity": "product_details", "ref": "item1", "fields": { "site": "generic", "price": 45, "currency": "USD" } },
+    { "device": "mac1", "do": "attach_asset", "item": "item1", "ref": "orig1", "role": "original", "content": "desk lamp original", "cover": true },
+    { "device": "mac1", "do": "attach_asset", "item": "item1", "ref": "thumb1", "role": "thumbnail", "content": "desk lamp thumbnail" },
+    { "device": "mac1", "do": "create", "entity": "items", "ref": "item2", "fields": { "type": "product", "title": "Floor lamp" } },
+    { "device": "mac1", "do": "create", "entity": "product_details", "ref": "item2", "fields": { "site": "generic" } },
+    { "device": "mac1", "do": "attach_asset", "item": "item2", "ref": "orig2", "role": "original", "content": "floor lamp original", "cover": true },
+    { "device": "mac1", "do": "sync" },
+    {
+      "do": "check",
+      "expect": [
+        { "job": { "item": "item1", "kind": "polish" }, "job_states": ["waiting_for_input"], "job_attempts": 0 },
+        { "server_row": true, "entity": "product_details", "ref": "item1", "fields": { "polish_state": "waiting_for_input" } }
+      ]
+    },
+    { "do": "worker", "queue": "polish", "action": "claim", "result": { "claimed": 0 } },
+    { "do": "run_cron", "name": "expire_waiting_jobs", "at": "+6h" },
+    { "do": "check", "expect": [{ "job": { "item": "item1", "kind": "polish" }, "job_state": "waiting_for_input", "job_attempts": 0 }] },
+    { "device": "mac1", "do": "upload", "asset": "orig1" },
+    { "device": "mac1", "do": "upload", "asset": "thumb1" },
+    { "do": "check", "expect": [{ "job": { "item": "item1", "kind": "polish" }, "job_state": "queued", "job_attempts": 0 }] },
+    { "do": "worker", "queue": "polish", "action": "claim", "result": { "claimed": 1 } },
+    { "do": "worker", "queue": "polish", "action": "complete", "item": "item1", "result": { "status": "done" } },
+    { "do": "run_cron", "name": "expire_waiting_jobs", "at": "+8d" },
+    { "device": "iphone", "do": "sync" },
+    { "device": "mac1", "do": "sync" }
+  ],
+  "expect": [
+    { "job": { "item": "item1", "kind": "polish" }, "job_states": ["done"], "job_attempts": 1 },
+    { "job": { "item": "item2", "kind": "polish" }, "job_states": ["failed"], "job_attempts": 0 },
+    { "device": "*", "entity": "product_details", "ref": "item1", "fields": { "polish_state": "ready" } },
+    { "device": "*", "entity": "product_details", "ref": "item2", "fields": { "polish_state": "failed" } },
+    { "device": "*", "entity": "assets", "where": { "item_id": { "$ref": "item1" }, "role": "polished" }, "count": 1, "asset_state": "uploaded" },
+    { "device": "mac1", "upload_queue": 1 },
+    { "device": "*", "outbox_empty": true }
+  ]
+}

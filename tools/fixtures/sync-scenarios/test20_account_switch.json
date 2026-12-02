@@ -1,0 +1,47 @@
+{
+  "id": "test20_account_switch",
+  "covers": ["TEST-20", "SYS-02", "SYS-05"],
+  "description": "A Mac switches from account A to account B and back. Only the active account's library is in view, and work that is pending under A stays in A's outbox: it is never pushed to B and syncs to A after switching back.",
+  "users": ["A", "B"],
+  "devices": [{ "name": "mac1", "user": "A", "platform": "mac" }, { "name": "mac2", "user": "B", "platform": "mac" }],
+  "steps": [
+    { "device": "mac1", "do": "create", "entity": "items", "ref": "itemA", "fields": { "type": "note", "title": "A's note" } },
+    { "device": "mac1", "do": "edit_note", "item": "itemA", "body": "private to A" },
+    { "device": "mac1", "do": "sync" },
+    { "device": "mac2", "do": "create", "entity": "items", "ref": "itemB", "fields": { "type": "link", "title": "B's link", "source_url": "https://b.example/" } },
+    { "device": "mac2", "do": "sync" },
+    { "device": "mac1", "do": "offline" },
+    { "device": "mac1", "do": "create", "entity": "items", "ref": "itemA2", "fields": { "type": "note", "title": "A, written offline" } },
+    { "device": "mac1", "do": "online" },
+    { "device": "mac1", "do": "switch_account", "user": "B" },
+    { "device": "mac1", "do": "sync" },
+    {
+      "do": "check",
+      "expect": [
+        { "device": "mac1", "active_account": "B", "outbox_empty": true },
+        { "device": "mac1", "entity": "items", "ref": "itemB", "fields": { "title": "B's link" } },
+        { "device": "mac1", "entity": "items", "ref": "itemA", "absent": true },
+        { "device": "mac1", "entity": "items", "ref": "itemA2", "absent": true },
+        { "device": "mac1", "entity": "items", "where": {}, "count": 1 },
+        { "device": "mac1", "account": "A", "outbox_status": { "pending": 1, "paused": 0 } },
+        { "device": "mac1", "account": "A", "entity": "items", "ref": "itemA2", "fields": { "title": "A, written offline" } },
+        { "server_row": true, "entity": "items", "ref": "itemA2", "absent": true },
+        { "entity": "items", "ref": "itemA", "visible_to": ["A"] },
+        { "entity": "items", "ref": "itemB", "visible_to": ["B"] }
+      ]
+    },
+    { "device": "mac1", "do": "switch_account", "user": "A" },
+    { "device": "mac1", "do": "sync" },
+    { "device": "mac2", "do": "sync" }
+  ],
+  "expect": [
+    { "device": "mac1", "active_account": "A", "outbox_empty": true },
+    { "device": "mac1", "entity": "items", "ref": "itemA2", "deleted": false },
+    { "device": "mac1", "entity": "items", "ref": "itemB", "absent": true },
+    { "device": "mac1", "account": "B", "outbox_empty": true },
+    { "entity": "items", "ref": "itemA2", "visible_to": ["A"] },
+    { "device": "mac2", "entity": "items", "ref": "itemA2", "absent": true },
+    { "device": "mac2", "entity": "items", "ref": "itemA", "absent": true },
+    { "device": "*", "needs_attention": 0 }
+  ]
+}

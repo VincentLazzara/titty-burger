@@ -1,0 +1,37 @@
+{
+  "id": "writes_during_full_resync",
+  "covers": ["SYS-03", "SYS-04"],
+  "description": "02 §10: another device writes while a full resync is between pages, and the resyncing device writes locally too. Changed rows arrive in their page at a newer state or as deltas above snapshot_seq; the local write is kept and pushed once the resync ends.",
+  "users": ["A"],
+  "devices": [{ "name": "mac1", "user": "A", "platform": "mac" }, { "name": "iphone", "user": "A", "platform": "ios" }],
+  "steps": [
+    { "device": "mac1", "do": "create", "entity": "items", "ref": "item1", "fields": { "type": "note", "title": "Item 1" } },
+    { "device": "mac1", "do": "create", "entity": "items", "ref": "item2", "fields": { "type": "note", "title": "Item 2" } },
+    { "device": "mac1", "do": "create", "entity": "items", "ref": "item3", "fields": { "type": "note", "title": "Item 3" } },
+    { "device": "mac1", "do": "create", "entity": "items", "ref": "item4", "fields": { "type": "note", "title": "Item 4" } },
+    { "device": "mac1", "do": "sync" },
+    { "device": "iphone", "do": "full_resync", "page_limit": 3, "stop_after_pages": 1 },
+    { "do": "check", "expect": [{ "device": "iphone", "full_resyncs": 0 }] },
+    { "device": "iphone", "do": "create", "entity": "items", "ref": "item6", "fields": { "type": "note", "title": "Written on the phone during the resync" } },
+    { "device": "mac1", "do": "update", "entity": "items", "ref": "item1", "fields": { "title": "Item 1, edited" } },
+    { "device": "mac1", "do": "update", "entity": "items", "ref": "item3", "fields": { "title": "Item 3, edited" } },
+    { "device": "mac1", "do": "update", "entity": "items", "ref": "item4", "fields": { "title": "Item 4, edited" } },
+    { "device": "mac1", "do": "delete", "entity": "items", "ref": "item2" },
+    { "device": "mac1", "do": "create", "entity": "items", "ref": "item5", "fields": { "type": "note", "title": "Item 5" } },
+    { "device": "mac1", "do": "sync" },
+    { "device": "iphone", "do": "sync" },
+    { "device": "mac1", "do": "sync" }
+  ],
+  "expect": [
+    { "device": "iphone", "full_resyncs": 1 },
+    { "device": "*", "entity": "items", "ref": "item1", "fields": { "title": "Item 1, edited" } },
+    { "device": "*", "entity": "items", "ref": "item2", "deleted": true },
+    { "device": "*", "entity": "items", "ref": "item3", "fields": { "title": "Item 3, edited" } },
+    { "device": "*", "entity": "items", "ref": "item4", "fields": { "title": "Item 4, edited" } },
+    { "device": "*", "entity": "items", "ref": "item5", "deleted": false },
+    { "device": "*", "entity": "items", "ref": "item6", "deleted": false },
+    { "device": "*", "entity": "items", "where": {}, "count": 6 },
+    { "server_row": true, "entity": "items", "ref": "item6", "deleted": false },
+    { "device": "*", "outbox_empty": true, "needs_attention": 0 }
+  ]
+}

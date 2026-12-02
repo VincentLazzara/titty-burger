@@ -1,0 +1,26 @@
+{
+  "long_edge_px": 1600,
+  "allowed_licenses": ["CC0", "Public domain"],
+  "images": [
+    {"id": "furn-01-leather-chair", "category": "furniture", "background": "studio", "title": "File:Leather chair MET 85D ACF133R5.jpg"},
+    {"id": "furn-02-easy-chair", "category": "furniture", "background": "gallery", "title": "File:Easy chair, probably Boston, Massachusetts, 1750-1790, mahogany, maple, pine, replacement wool upholstery- Dallas Museum of Art - DSC04896.jpg"},
+    {"id": "furn-03-coffee-table", "category": "furniture", "background": "carpet", "title": "File:Shabby chic coffee table.jpg"},
+    {"id": "furn-04-side-chair", "category": "furniture", "background": "studio", "title": "File:Side Chair MET 178348.jpg"},
+    {"id": "shoe-01-puma-suede", "category": "shoes", "background": "table", "title": "File:Puma Suede.jpg"},
+    {"id": "shoe-02-adidas-sl72", "category": "shoes", "background": "reflective table", "title": "File:Adidas SL 72 OG.jpg"},
+    {"id": "shoe-03-white-boots", "category": "shoes", "background": "vignette", "title": "File:Boots-WhiteLeather-6cmHeel.jpg"},
+    {"id": "cloth-01-mink-jacket", "category": "clothing", "background": "plain", "title": "File:Demibuff Nerzjacke mit Kragen aus Fischermarder (1).jpg"},
+    {"id": "cloth-02-silk-jacket", "category": "clothing", "background": "gallery", "title": "File:Chinese embroidered silk lady's jacket and pleated skirt, c. 1900, East-West Center.JPG"},
+    {"id": "cloth-03-fox-jacket", "category": "clothing", "background": "dark", "title": "File:Blue fox jacket, taped (front side).jpg"},
+    {"id": "small-01-silver-teapot", "category": "small objects", "background": "studio", "title": "File:Teapot MET DP164196.jpg"},
+    {"id": "small-02-painted-teapot", "category": "small objects", "background": "studio", "title": "File:Teapot 2010 G1.jpg"},
+    {"id": "small-03-watch", "category": "small objects", "background": "plain", "title": "File:Mondaine Classic A669.30008.16SBO watch.jpg"},
+    {"id": "small-04-duck-mug", "category": "small objects", "background": "plain", "title": "File:Entenbecher.jpg"},
+    {"id": "small-05-vase", "category": "small objects", "background": "studio", "title": "File:Vase MET L.2009.22.233 (cropped).jpg"},
+    {"id": "clutter-01-nike-hightops", "category": "cluttered", "background": "wood floor", "title": "File:Nike Terminator.jpg"},
+    {"id": "clutter-02-sneakers-rug", "category": "cluttered", "background": "rug and room", "title": "File:Panam Bota Meztli.jpg"},
+    {"id": "clutter-03-red-chair", "category": "cluttered", "background": "crowded room", "title": "File:HK Ikea furniture wooden chairs seats August 2024 002.jpg"},
+    {"id": "clutter-04-market-bag", "category": "cluttered", "background": "market stall", "title": "File:Counterfeit Christian Dior purse - August 2026 - Sarah Stierch 01.jpg"},
+    {"id": "clutter-05-library-lamp", "category": "cluttered", "background": "furnished room", "title": "File:Table lamp in The Library, Nymans House 2026-07-31.jpg"}
+  ]
+}

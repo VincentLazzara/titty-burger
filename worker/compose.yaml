@@ -1,0 +1,30 @@
+# The worker on the home box (docs/dev-plan/01, WP-0.7). From worker/: `docker compose up -d --build`.
+# The env file holds SERVICE_ROLE_KEY. Keep it readable only by the user that runs the worker
+# (chmod 600), outside any synced folder. Start from .env.example.
+name: saver
+services:
+  worker:
+    build: .
+    image: saver-worker:local
+    restart: unless-stopped
+    env_file:
+      - ${SAVER_WORKER_ENV_FILE:-./.env}
+    # Longer than SHUTDOWN_GRACE_SECONDS, so running jobs can finish before Docker kills the process.
+    stop_grace_period: 60s
+    # S6: birefnet-general-lite peaks at 13.7 GB, so 16 GB; below 16 GB the polish handler turns the
+    # ONNX Runtime memory arena off by itself (about 11 GB, 21% slower). With
+    # POLISH_MODEL=isnet-general-use use 4g. Set WORKER_MEM_LIMIT in the shell or in worker/.env.
+    mem_limit: ${WORKER_MEM_LIMIT:-16g}
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: "5"
+    # No ports: the worker only opens outbound connections (Supabase API and Storage).

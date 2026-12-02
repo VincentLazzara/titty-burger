@@ -1,0 +1,5 @@
+# Third-party pages, code and styles captured for research (help center, API docs, web app
+# bundle). Kept on this Mac only: they are mymind's copyrighted material, not ours to redistribute.
+raw/
+# REA evidence bundle (64 MB). Hashes of the inputs are in evidence/bundle-sha256.txt.
+evidence/*.json

@@ -1,0 +1,30 @@
+{
+  "id": "VIDEOID2",
+  "duration": 213,
+  "live_status": "not_live",
+  "is_live": false,
+  "age_limit": 0,
+  "availability": "public",
+  "language": "en",
+  "subtitles": {},
+  "automatic_captions": {
+    "en": [
+      {
+        "ext": "vtt",
+        "url": "https://manifest.googlevideo.com/api/manifest/hls_timedtext_playlist/id/Y/tts_params/caps%3Dasr%26lang%3Den/playlist/index.m3u8"
+      }
+    ],
+    "en-orig": [
+      {
+        "ext": "vtt",
+        "url": "https://www.youtube.com/api/timedtext?v=VIDEOID&ei=EI&key=yt8&caps=asr&kind=asr&lang=en&fmt=vtt"
+      }
+    ],
+    "es-en": [
+      {
+        "ext": "vtt",
+        "url": "https://www.youtube.com/api/timedtext?v=VIDEOID&ei=EI&key=yt8&caps=asr&kind=asr&lang=en&tlang=es-en&fmt=vtt"
+      }
+    ]
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "id": "pin_two_devices",
+  "covers": ["LIB-12", "SYS-03", "TEST-33"],
+  "description": "WP-9.1: one Mac pins three items. Offline, the other Mac moves the rug to the front while the first unpins the chair. After both sync, both Macs and the server hold the same keys, so the pinned strip shows Rug, Lamp on both. Trash keeps a key and Restore brings the pin back.",
+  "users": ["A"],
+  "devices": [{ "name": "mac1", "user": "A", "platform": "mac" }, { "name": "mac2", "user": "A", "platform": "mac" }],
+  "steps": [
+    { "device": "mac1", "do": "create", "entity": "items", "ref": "lamp", "fields": { "type": "image", "title": "Lamp" } },
+    { "device": "mac1", "do": "create", "entity": "items", "ref": "chair", "fields": { "type": "image", "title": "Chair" } },
+    { "device": "mac1", "do": "create", "entity": "items", "ref": "rug", "fields": { "type": "image", "title": "Rug" } },
+    { "device": "mac1", "do": "update", "entity": "items", "ref": "lamp", "fields": { "pin_key": "V" } },
+    { "device": "mac1", "do": "update", "entity": "items", "ref": "chair", "fields": { "pin_key": "k" } },
+    { "device": "mac1", "do": "update", "entity": "items", "ref": "rug", "fields": { "pin_key": "t" } },
+    { "device": "mac1", "do": "sync" },
+    { "device": "mac2", "do": "sync" },
+    { "do": "check", "expect": [
+      { "device": "mac2", "entity": "items", "ref": "rug", "fields": { "pin_key": "t" } }
+    ] },
+    { "device": "mac1", "do": "offline" },
+    { "device": "mac2", "do": "offline" },
+    { "device": "mac2", "do": "update", "entity": "items", "ref": "rug", "fields": { "pin_key": "F" } },
+    { "device": "mac1", "do": "update", "entity": "items", "ref": "chair", "fields": { "pin_key": null } },
+    { "device": "mac1", "do": "online" },
+    { "device": "mac1", "do": "sync" },
+    { "device": "mac2", "do": "online" },
+    { "device": "mac2", "do": "sync" },
+    { "device": "mac1", "do": "sync" },
+    { "do": "check", "expect": [
+      { "device": "*", "entity": "items", "ref": "rug", "fields": { "pin_key": "F" } },
+      { "device": "*", "entity": "items", "ref": "lamp", "fields": { "pin_key": "V" } },
+      { "device": "*", "entity": "items", "ref": "chair", "fields": { "pin_key": null } }
+    ] },
+    { "device": "mac2", "do": "delete", "entity": "items", "ref": "lamp" },
+    { "device": "mac2", "do": "sync" },
+    { "device": "mac1", "do": "sync" },
+    { "device": "mac1", "do": "restore", "entity": "items", "ref": "lamp" },
+    { "device": "mac1", "do": "sync" },
+    { "device": "mac2", "do": "sync" }
+  ],
+  "expect": [
+    { "device": "*", "entity": "items", "ref": "lamp", "fields": { "pin_key": "V", "deleted_at": null } },
+    { "device": "*", "entity": "items", "ref": "rug", "fields": { "pin_key": "F" } },
+    { "server_row": true, "entity": "items", "ref": "rug", "fields": { "pin_key": "F" } },
+    { "server_row": true, "entity": "items", "ref": "chair", "fields": { "pin_key": null } },
+    { "device": "*", "outbox_empty": true, "needs_attention": 0 }
+  ]
+}

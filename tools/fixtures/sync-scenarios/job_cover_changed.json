@@ -1,0 +1,31 @@
+{
+  "id": "job_cover_changed",
+  "covers": ["SYS-03"],
+  "description": "03 jobs: the cover changes while its polish job runs. The running job is superseded and its late result is rejected; the job for the new cover completes, and only its polished image reaches the device.",
+  "users": ["A"],
+  "devices": [{ "name": "mac1", "user": "A", "platform": "mac" }],
+  "steps": [
+    { "device": "mac1", "do": "create", "entity": "items", "ref": "item1", "fields": { "type": "product", "title": "Bar stool" } },
+    { "device": "mac1", "do": "create", "entity": "product_details", "ref": "item1", "fields": { "site": "generic" } },
+    { "device": "mac1", "do": "attach_asset", "item": "item1", "ref": "cover1", "role": "original", "content": "bar stool, first photo", "cover": true },
+    { "device": "mac1", "do": "sync" },
+    { "device": "mac1", "do": "upload" },
+    { "do": "worker", "queue": "polish", "action": "claim", "result": { "claimed": 1 } },
+    { "device": "mac1", "do": "attach_asset", "item": "item1", "ref": "cover2", "role": "original", "content": "bar stool, better photo", "cover": true },
+    { "device": "mac1", "do": "sync" },
+    { "device": "mac1", "do": "upload" },
+    { "do": "check", "expect": [{ "job": { "item": "item1", "kind": "polish" }, "job_states": ["superseded", "queued"] }] },
+    { "do": "worker", "queue": "polish", "action": "complete", "item": "item1", "result": { "status": "superseded" } },
+    { "do": "worker", "queue": "polish", "action": "claim", "result": { "claimed": 1 } },
+    { "do": "worker", "queue": "polish", "action": "complete", "item": "item1", "result": { "status": "done" } },
+    { "device": "mac1", "do": "sync" }
+  ],
+  "expect": [
+    { "job": { "item": "item1", "kind": "polish" }, "job_states": ["superseded", "done"] },
+    { "server_row": true, "entity": "assets", "where": { "item_id": { "$ref": "item1" }, "role": "polished" }, "count": 1 },
+    { "device": "mac1", "entity": "assets", "where": { "item_id": { "$ref": "item1" }, "role": "polished" }, "count": 1 },
+    { "device": "mac1", "entity": "product_details", "ref": "item1", "fields": { "polish_state": "ready" } },
+    { "device": "mac1", "entity": "items", "ref": "item1", "fields": { "cover_asset_id": { "$ref": "cover2" } } },
+    { "device": "mac1", "outbox_empty": true, "needs_attention": 0 }
+  ]
+}

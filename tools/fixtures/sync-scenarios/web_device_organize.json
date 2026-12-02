@@ -1,0 +1,52 @@
+{
+  "id": "web_device_organize",
+  "covers": ["LIB-13", "SYS-03", "TEST-34"],
+  "description": "WP-10.1: the web library is a device with platform web. It saves an idea (captured_by web), then tags, pins, collects, favorites and trashes items the Mac saved, and edits a note. The Mac sees each change. Both edit the note offline; after both sync, both versions survive on every device and Keep on the web resolves it everywhere.",
+  "users": ["A"],
+  "devices": [{ "name": "mac1", "user": "A", "platform": "mac" }, { "name": "web1", "user": "A", "platform": "web" }],
+  "steps": [
+    { "device": "mac1", "do": "create", "entity": "items", "ref": "lamp", "fields": { "type": "image", "title": "Lamp" } },
+    { "device": "mac1", "do": "create", "entity": "items", "ref": "chair", "fields": { "type": "image", "title": "Chair" } },
+    { "device": "mac1", "do": "create", "entity": "items", "ref": "list", "fields": { "type": "note", "title": "Packing list" } },
+    { "device": "mac1", "do": "edit_note", "item": "list", "body": "socks", "ref": "rev1" },
+    { "device": "mac1", "do": "create", "entity": "collections", "ref": "home", "fields": { "name": "Home", "sort_key": "V" } },
+    { "device": "mac1", "do": "sync" },
+    { "device": "web1", "do": "sync" },
+    { "device": "web1", "do": "create", "entity": "items", "ref": "idea", "fields": { "type": "text", "title": "Paint the hall green" } },
+    { "device": "web1", "do": "add_tag", "item": "lamp", "tag": "Brass", "ref": "tag_brass" },
+    { "device": "web1", "do": "update", "entity": "items", "ref": "lamp", "fields": { "pin_key": "V", "favorite": true } },
+    { "device": "web1", "do": "add_to_collection", "item": "lamp", "collection": "home", "ref": "lamp_home" },
+    { "device": "web1", "do": "delete", "entity": "items", "ref": "chair" },
+    { "device": "web1", "do": "edit_note", "item": "list", "body": "socks, charger", "ref": "rev_web1" },
+    { "device": "web1", "do": "sync" },
+    { "device": "mac1", "do": "sync" },
+    { "do": "check", "expect": [
+      { "device": "mac1", "entity": "items", "ref": "idea", "fields": { "captured_by": "web", "type": "text" } },
+      { "server_row": true, "entity": "items", "ref": "idea", "fields": { "captured_by": "web" } },
+      { "device": "mac1", "item": "lamp", "tags": ["brass"], "collections": ["home"] },
+      { "device": "mac1", "entity": "items", "ref": "lamp", "fields": { "pin_key": "V", "favorite": true } },
+      { "device": "mac1", "entity": "items", "ref": "chair", "deleted": true },
+      { "device": "mac1", "entity": "items", "ref": "list", "fields": { "body_md": "socks, charger", "conflict": false } }
+    ] },
+    { "device": "mac1", "do": "offline" },
+    { "device": "web1", "do": "offline" },
+    { "device": "mac1", "do": "edit_note", "item": "list", "body": "socks, charger, belt", "ref": "rev_mac" },
+    { "device": "web1", "do": "edit_note", "item": "list", "body": "socks, charger, shirts", "ref": "rev_web2" },
+    { "device": "mac1", "do": "online" },
+    { "device": "web1", "do": "online" },
+    { "device": "mac1", "do": "sync" },
+    { "device": "web1", "do": "sync" },
+    { "device": "mac1", "do": "sync" },
+    { "do": "check", "expect": [
+      { "device": "*", "item": "list", "leaves": 2, "leaf_bodies": ["socks, charger, belt", "socks, charger, shirts"], "conflict": true }
+    ] },
+    { "device": "web1", "do": "resolve_conflict", "item": "list", "keep": "rev_mac", "ref": "rev_kept" },
+    { "device": "web1", "do": "sync" },
+    { "device": "mac1", "do": "sync" }
+  ],
+  "expect": [
+    { "device": "*", "item": "list", "leaves": 1, "leaf_bodies": ["socks, charger, belt"], "conflict": false },
+    { "server_row": true, "entity": "items", "ref": "list", "fields": { "conflict": false, "body_md": "socks, charger, belt" } },
+    { "device": "*", "outbox_empty": true, "needs_attention": 0 }
+  ]
+}

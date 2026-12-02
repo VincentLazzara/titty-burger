@@ -1,0 +1,371 @@
+/*
+ * Capture on the web (WP-10.28, R-10, R-51, 07 §4.10): the capture bar and the drop overlay. Plain
+ * CSS on the design tokens (07 §3), each with its light value as a fallback until the tokens land
+ * (WP-10.29). The bar is a 44 px pill at rest; focus opens it in place into a 132 px note card, and
+ * the content below slides with its height. Reduced motion keeps every change and drops the motion.
+ */
+
+/* -- The bar ------------------------------------------------------------------------------- */
+.capture-bar {
+  --capture-rest: 44px;
+  --capture-open: 132px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: var(--capture-rest);
+  border-radius: 22px;
+  background: var(--surface);
+  box-shadow:
+    0 0 0 1px var(--line),
+    var(--card-shadow);
+  overflow: hidden;
+  transition:
+    height var(--dur, 200ms) var(--ease-out),
+    border-radius var(--dur, 200ms) var(--ease-out),
+    box-shadow var(--dur-fast, 120ms) var(--ease-out);
+}
+.capture-bar:hover {
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--ink) 16%, var(--line)),
+    var(--card-shadow);
+}
+.capture-bar[data-open='true'] {
+  height: var(--capture-open);
+  border-radius: 16px;
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--accent) 55%, var(--line)),
+    0 0 0 4px color-mix(in srgb, var(--accent) 14%, transparent),
+    var(--card-shadow-hover);
+}
+
+.capture-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  min-height: 0;
+  flex: 1;
+  padding: 8px 10px 0 8px;
+}
+
+.capture-plus {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 28px;
+  height: 28px;
+  border-radius: 999px;
+  color: var(--muted);
+  background: color-mix(in srgb, var(--ink) 5%, transparent);
+  transition:
+    color var(--dur-fast, 120ms) var(--ease-out),
+    background-color var(--dur-fast, 120ms) var(--ease-out),
+    transform var(--dur, 200ms) var(--ease-spring);
+}
+.capture-plus svg {
+  width: 16px;
+  height: 16px;
+}
+.capture-bar[data-open='true'] .capture-plus {
+  color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+  transform: rotate(90deg);
+}
+.capture-bar[data-link='true'] .capture-plus {
+  transform: none;
+}
+
+.capture-field {
+  flex: 1;
+  min-width: 0;
+  height: 28px;
+  padding: 4px 0;
+  border: 0;
+  resize: none;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: 14px;
+  line-height: 20px;
+  outline: none;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.capture-field::placeholder {
+  color: color-mix(in srgb, var(--muted) 88%, transparent);
+}
+.capture-bar[data-open='true'] .capture-field {
+  height: 100%;
+  overflow-y: auto;
+  white-space: pre-wrap;
+  font-size: 15px;
+  line-height: 22px;
+}
+
+/* The hint at rest: "⌘↵ Save" at the right of the pill. */
+.capture-rest-hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex: none;
+  height: 28px;
+  padding-right: 6px;
+  color: var(--muted);
+  font-size: 12px;
+  transition: opacity var(--dur-fast, 120ms) var(--ease-out);
+}
+.capture-bar[data-open='true'] .capture-rest-hint {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.capture-bar kbd {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+}
+.capture-rest-hint kbd,
+.capture-status kbd {
+  padding: 1px 5px;
+  border-radius: 5px;
+  background: color-mix(in srgb, var(--ink) 5%, transparent);
+  box-shadow: inset 0 -1px 0 color-mix(in srgb, var(--ink) 10%, transparent);
+}
+
+/* The foot of the open card: the status, the clip and the keycap Save. */
+.capture-foot {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 44px;
+  flex: none;
+  padding: 0 8px 0 46px;
+  opacity: 0;
+  transform: translateY(6px);
+  pointer-events: none;
+  transition:
+    opacity var(--dur-fast, 120ms) var(--ease-out),
+    transform var(--dur, 200ms) var(--ease-out);
+}
+.capture-bar[data-open='true'] .capture-foot {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+  transition-delay: 60ms;
+}
+
+.capture-status {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  color: var(--muted);
+  font-size: 12px;
+}
+.capture-status.is-link {
+  color: var(--ink);
+}
+
+.capture-icon-button {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  color: var(--muted);
+  transition:
+    color var(--dur-fast, 120ms) var(--ease-out),
+    background-color var(--dur-fast, 120ms) var(--ease-out),
+    transform var(--dur-fast, 120ms) var(--ease-out);
+}
+.capture-icon-button svg {
+  width: 16px;
+  height: 16px;
+}
+.capture-icon-button:hover {
+  color: var(--ink);
+  background: color-mix(in srgb, var(--ink) 6%, transparent);
+}
+.capture-icon-button:active {
+  transform: scale(0.97);
+  background: color-mix(in srgb, var(--ink) 8%, transparent);
+}
+
+/* The keycap Save (R-56): raised at rest, pressed in on press. */
+/* Save is the kit's keycap (Button variant="tactile", C3); only its key hint is styled here. */
+.capture-key kbd {
+  padding: 1px 5px;
+  border-radius: 5px;
+  background: color-mix(in srgb, var(--ink) 6%, transparent);
+}
+.capture-key kbd svg {
+  width: 11px;
+  height: 11px;
+}
+
+.capture-icon-button:focus-visible,
+.capture-key:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* The sidebar's field (SideCapture; 2026-11-13): it rests like the search above it, a 32 px
+   field, and opens in place into a note card the sidebar's width; the foot drops the indent. */
+.capture-bar[data-variant='side'] {
+  --capture-rest: 32px;
+  --capture-open: 156px;
+  border-radius: 9px;
+  background: color-mix(in srgb, var(--ink) 5%, transparent);
+  box-shadow: none;
+}
+.capture-bar[data-variant='side']:hover {
+  background: color-mix(in srgb, var(--ink) 7%, transparent);
+  box-shadow: none;
+}
+.capture-bar[data-variant='side'][data-open='true'] {
+  border-radius: 12px;
+  background: var(--surface);
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--ink) 16%, var(--line)),
+    var(--card-shadow);
+}
+/* No room for the Esc hint beside Save: the status shows only when there is one. */
+.capture-bar[data-variant='side'] .capture-esc-hint {
+  display: none;
+}
+.capture-bar[data-variant='side'] .capture-row {
+  gap: 7px;
+  padding: 2px 6px 0 6px;
+}
+.capture-bar[data-variant='side'] .capture-plus {
+  width: 28px;
+  height: 28px;
+  background: none;
+}
+.capture-bar[data-variant='side'] .capture-plus svg {
+  width: 14px;
+  height: 14px;
+}
+.capture-bar[data-variant='side'] .capture-field,
+.capture-bar[data-variant='side'][data-open='true'] .capture-field {
+  font-size: 13px;
+  line-height: 20px;
+}
+.capture-bar[data-variant='side'] .capture-rest-hint {
+  display: none;
+}
+.capture-bar[data-variant='side'] .capture-foot {
+  height: 40px;
+  padding-left: 10px;
+}
+.capture-bar[data-variant='side'] .capture-status {
+  font-size: 11px;
+}
+/* In the + button's popover it opens at once and needs no rest look. */
+[data-radix-popper-content-wrapper] .capture-bar[data-variant='side'] {
+  --capture-open: 168px;
+}
+
+/* Phones (F16): the rest hint gives way to the field. */
+@media (max-width: 520px) {
+  .capture-rest-hint {
+    display: none;
+  }
+  .capture-foot {
+    padding-left: 10px;
+  }
+}
+
+/* -- The drop overlay ----------------------------------------------------------------------- */
+.capture-drop {
+  position: fixed;
+  z-index: 80;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  pointer-events: none;
+  opacity: 0;
+  background: color-mix(in srgb, var(--bg) 72%, transparent);
+  backdrop-filter: blur(6px) saturate(1.1);
+  transition: opacity var(--dur, 200ms) var(--ease-out);
+}
+.capture-drop[data-on='true'] {
+  opacity: 1;
+}
+.capture-drop-frame {
+  position: absolute;
+  inset: 12px;
+  border-radius: 20px;
+  border: 2px dashed color-mix(in srgb, var(--accent) 60%, transparent);
+  background: var(--capture-wash, color-mix(in srgb, var(--accent) 7%, transparent));
+  transform: scale(0.985);
+  transition: transform var(--dur-slow, 360ms) var(--ease-spring);
+}
+.capture-drop[data-on='true'] .capture-drop-frame {
+  transform: none;
+}
+.capture-drop-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  max-width: min(420px, 100%);
+  padding: 22px 28px 20px;
+  border-radius: 20px;
+  background: var(--surface);
+  box-shadow: var(--panel-shadow);
+  text-align: center;
+  transform: translateY(8px);
+  transition: transform var(--dur-slow, 360ms) var(--ease-spring);
+}
+.capture-drop[data-on='true'] .capture-drop-card {
+  transform: none;
+}
+.capture-drop-icon {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+}
+.capture-drop-icon svg {
+  width: 22px;
+  height: 22px;
+}
+.capture-drop-title {
+  font-family: var(--font-display);
+  font-size: 22px;
+  line-height: 1.2;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+.capture-drop-hint {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .capture-bar,
+  .capture-foot,
+  .capture-plus,
+  .capture-drop-frame,
+  .capture-drop-card {
+    transition: none;
+  }
+  .capture-plus,
+  .capture-bar[data-open='true'] .capture-plus,
+  .capture-foot,
+  .capture-drop-frame,
+  .capture-drop-card,
+  .capture-icon-button:active {
+    transform: none;
+  }
+}

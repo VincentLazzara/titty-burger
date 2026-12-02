@@ -1,0 +1,50 @@
+{
+  "id": "test17_offline_image_retry",
+  "covers": ["TEST-17", "SYS-03", "SYS-04"],
+  "description": "An image is saved offline, the app restarts, the device reconnects and the first upload is interrupted. The retry finishes the same item with the same asset id and object path: one item, one original, no duplicates, and nothing to save again.",
+  "users": ["A"],
+  "devices": [{ "name": "iphone", "user": "A", "platform": "ios" }, { "name": "mac1", "user": "A", "platform": "mac" }],
+  "steps": [
+    { "device": "iphone", "do": "offline" },
+    { "device": "iphone", "do": "create", "entity": "items", "ref": "item1", "fields": { "type": "image", "title": "Chair" } },
+    { "device": "iphone", "do": "attach_asset", "item": "item1", "ref": "orig1", "role": "original", "content": "chair original", "cover": true },
+    { "device": "iphone", "do": "attach_asset", "item": "item1", "ref": "thumb1", "role": "thumbnail", "content": "chair thumbnail" },
+    { "device": "iphone", "do": "sync" },
+    { "device": "iphone", "do": "restart" },
+    {
+      "do": "check",
+      "expect": [
+        { "device": "iphone", "entity": "items", "ref": "item1", "fields": { "title": "Chair" } },
+        { "device": "iphone", "item": "item1", "sync": "waiting", "content": "complete_here" },
+        { "device": "iphone", "outbox_status": { "pending": 4, "paused": 0 }, "upload_queue": 2 }
+      ]
+    },
+    { "device": "iphone", "do": "online" },
+    { "device": "iphone", "do": "sync" },
+    { "device": "iphone", "do": "interrupt_upload" },
+    {
+      "do": "check",
+      "expect": [
+        { "device": "iphone", "ref": "orig1", "asset_state": "pending_upload" },
+        { "device": "iphone", "item": "item1", "sync": "saved_here" },
+        { "device": "iphone", "upload_queue": 2, "outbox_empty": true },
+        { "objects": { "user": "A", "bucket": "originals" }, "count": 0 }
+      ]
+    },
+    { "device": "iphone", "do": "upload" },
+    { "device": "iphone", "do": "sync" },
+    { "device": "mac1", "do": "sync" },
+    { "device": "mac1", "do": "download" }
+  ],
+  "expect": [
+    { "server_row": true, "entity": "items", "where": { "user_id": { "$user": "A" } }, "count": 1 },
+    { "server_row": true, "entity": "assets", "where": { "user_id": { "$user": "A" } }, "count": 2 },
+    { "server_row": true, "ref": "orig1", "asset_state": "uploaded" },
+    { "objects": { "user": "A", "bucket": "originals" }, "count": 1 },
+    { "objects": { "user": "A", "bucket": "derived" }, "count": 1 },
+    { "device": "*", "item": "item1", "sync": "synced", "content": "complete_here", "available_offline": true },
+    { "device": "*", "entity": "items", "where": {}, "count": 1 },
+    { "device": "iphone", "upload_queue": 0 },
+    { "device": "*", "outbox_empty": true, "needs_attention": 0 }
+  ]
+}

@@ -1,0 +1,172 @@
+:root {
+  --error: #b3261e;
+  --accent: #ec5b2a;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --error: #ff8a80;
+    --accent: #f2683a;
+  }
+}
+html,
+body {
+  height: 100%;
+}
+main.note {
+  box-sizing: border-box;
+  height: 100%;
+  max-width: none;
+  padding: 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+main.note h1 {
+  font-size: 1.1rem;
+  margin: 0;
+}
+.page-title {
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.page-url {
+  color: GrayText;
+  font-size: 0.85rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.page .help,
+.notice {
+  margin: 0;
+}
+.format-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+}
+.format-bar button {
+  min-width: 2rem;
+}
+.format-bar [data-format='bold'] {
+  font-weight: 700;
+}
+.format-bar [data-format='italic'] {
+  font-style: italic;
+}
+#editor {
+  flex: 1;
+  min-height: 8rem;
+  resize: none;
+  font:
+    0.95rem/1.45 ui-monospace,
+    SFMono-Regular,
+    Menlo,
+    monospace;
+  padding: 0.5rem;
+}
+.status {
+  margin: 0;
+  min-height: 1.2em;
+  color: GrayText;
+}
+.status.error {
+  color: var(--error);
+}
+button.primary {
+  font-weight: 600;
+}
+.drafts summary {
+  cursor: pointer;
+}
+.drafts li button {
+  display: block;
+  width: 100%;
+  text-align: start;
+  margin-top: 0.25rem;
+}
+.drafts .snippet {
+  display: block;
+  color: GrayText;
+  font-size: 0.85rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+/* The drop box: at the bottom, apart from Save and Cancel (a gap and a divider). */
+.drop-area {
+  flex: none;
+  margin-top: 0.5rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid color-mix(in srgb, currentColor 15%, transparent);
+}
+.drop-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.2rem;
+  padding: 0.9rem 0.75rem;
+  border: 2px dashed color-mix(in srgb, var(--accent) 60%, GrayText);
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--accent) 5%, Canvas);
+  text-align: center;
+}
+.drop-icon {
+  width: 24px;
+  height: 24px;
+  color: var(--accent);
+}
+.drop-area h2 {
+  font-size: 0.95rem;
+  margin: 0;
+}
+.drop-area .help {
+  margin: 0;
+  font-size: 0.85rem;
+}
+.drop-results {
+  margin: 0.25rem 0 0;
+}
+.drop-results li {
+  margin-top: 0.35rem;
+  font-size: 0.9rem;
+  overflow-wrap: anywhere;
+}
+.drop-results li.error {
+  color: var(--error);
+}
+.drop-results li.error a {
+  color: inherit;
+}
+.drop-results button {
+  margin-top: 0.25rem;
+}
+/* The drop state: shown while a drag is over the sidebar. It takes no events, so a drop into the
+   note editor still inserts text there. */
+.drop-overlay {
+  position: fixed;
+  inset: 0.5rem;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  border: 3px dashed var(--accent);
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--accent) 14%, Canvas);
+  pointer-events: none;
+  text-align: center;
+  font-weight: 600;
+  font-size: 1.05rem;
+}
+.drop-overlay[hidden] {
+  display: none;
+}
+.drop-overlay[data-target='editor'] {
+  inset: auto 0.5rem 0.5rem;
+  border-style: solid;
+  border-color: GrayText;
+  background: Canvas;
+  font-weight: 400;
+  font-size: 0.9rem;
+}

@@ -1,0 +1,32 @@
+{
+  "id": "different_fields_two_devices",
+  "covers": ["SYS-03"],
+  "description": "Spec 07 'Different details edited on different devices': offline edits of different fields, and of different keys of one map field, are all kept.",
+  "users": ["A"],
+  "devices": [{ "name": "mac1", "user": "A", "platform": "mac" }, { "name": "iphone", "user": "A", "platform": "ios" }],
+  "steps": [
+    { "device": "mac1", "do": "create", "entity": "items", "ref": "item1", "fields": { "type": "bookmark", "title": "Recipe", "source_url": "https://food.example/soup" } },
+    { "device": "mac1", "do": "create", "entity": "items", "ref": "lot1", "fields": { "type": "auction", "title": "Oak chest" } },
+    { "device": "mac1", "do": "create", "entity": "auction_details", "ref": "lot1", "fields": { "kind": "timed", "house": "Barn Auctions" } },
+    { "device": "mac1", "do": "sync" },
+    { "device": "iphone", "do": "sync" },
+    { "device": "mac1", "do": "offline" },
+    { "device": "iphone", "do": "offline" },
+    { "device": "mac1", "do": "update", "entity": "items", "ref": "item1", "fields": { "title": "Soup recipe" } },
+    { "device": "iphone", "do": "update", "entity": "items", "ref": "item1", "fields": { "favorite": true } },
+    { "device": "iphone", "do": "update", "entity": "items", "ref": "item1", "fields": { "archived": true } },
+    { "device": "mac1", "do": "update", "entity": "auction_details", "ref": "lot1", "fields": { "user_overrides": { "ends_at": "2026-10-20T18:00:00Z" } } },
+    { "device": "iphone", "do": "update", "entity": "auction_details", "ref": "lot1", "fields": { "user_overrides": { "current_bid": 50 } } },
+    { "device": "mac1", "do": "online" },
+    { "device": "mac1", "do": "sync" },
+    { "device": "iphone", "do": "online" },
+    { "device": "iphone", "do": "sync" },
+    { "device": "mac1", "do": "sync" }
+  ],
+  "expect": [
+    { "device": "*", "entity": "items", "ref": "item1", "fields": { "title": "Soup recipe", "favorite": true, "archived": true } },
+    { "server_row": true, "entity": "items", "ref": "item1", "fields": { "title": "Soup recipe", "favorite": true, "archived": true } },
+    { "device": "*", "entity": "auction_details", "ref": "lot1", "fields": { "house": "Barn Auctions", "user_overrides": { "ends_at": "2026-10-20T18:00:00Z", "current_bid": 50 } } },
+    { "device": "*", "outbox_empty": true, "needs_attention": 0 }
+  ]
+}

@@ -1,0 +1,313 @@
+/*
+ * The docks (ui/kit/dock.tsx): the tool dock beside an editor and the app dock of the library's
+ * actions. Both are a frosted tray of 44 px tiles, every color a mix of the design tokens so light,
+ * dark, the presets and a collection page's own colors come for free. Both answer the pointer the
+ * same calm way: the tile darkens and presses, and its name shows in the app's Tip. Reduced motion
+ * keeps every color and drops the press. Plain CSS, unlayered, so it wins over Tailwind's
+ * utilities: pass only placement (position, inset, margin, z-index) through className.
+ */
+
+/* -- The tray both docks sit in. ---------------------------------------------------------------- */
+.dock {
+  --dock-tile: color-mix(in oklab, var(--ink) 5%, var(--surface-2));
+  --dock-tile-ink: color-mix(in oklab, var(--ink) 78%, var(--surface));
+  --dock-tile-hover: color-mix(in oklab, var(--ink) 11%, var(--surface-2));
+  --dock-more: color-mix(in oklab, var(--mark) 24%, var(--surface));
+  --dock-more-ink: color-mix(in oklab, var(--mark) 62%, var(--ink));
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px;
+  border-radius: 18px;
+  background: color-mix(in srgb, var(--surface) 55%, transparent);
+  border: 1px solid color-mix(in srgb, var(--ink) 6%, transparent);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  box-shadow: var(--panel-shadow);
+}
+.dock[data-orientation='vertical'] {
+  flex-direction: column;
+}
+.dock[data-orientation='horizontal'] {
+  flex-direction: row;
+}
+
+/* -- A tile: the tool dock's buttons and the app dock's, one face and one hover. --------------- */
+.dock-tile {
+  position: relative;
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 11px;
+  cursor: pointer;
+  background: var(--dock-tile);
+  color: var(--dock-tile-ink);
+  box-shadow: 0 1px 1px color-mix(in srgb, var(--ink) 6%, transparent);
+  transition:
+    transform var(--dur-fast) var(--ease-out),
+    background-color var(--dur-fast) var(--ease-out),
+    color var(--dur-fast) var(--ease-out);
+}
+.dock-tile svg {
+  width: 17px;
+  height: 17px;
+  stroke-width: 1.75;
+}
+.dock-tile:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.dock-tile:disabled {
+  cursor: default;
+  opacity: 0.45;
+}
+.dock-tile[data-tone='more'] {
+  background: var(--dock-more);
+  color: var(--dock-more-ink);
+}
+.dock-tile[data-tone='accent'] {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+/* Trash and Delete now: a red icon on a neutral tile. The strong red fill is kept for the confirm
+   dialog, where the deed is done. */
+.dock-tile[data-tone='danger'] {
+  color: var(--danger);
+}
+/* On, whatever the tone: the ink tile with the surface's color on it. */
+.dock-tile[aria-pressed='true'],
+.dock-tile[data-active] {
+  background: var(--ink);
+  color: var(--surface);
+}
+
+/* One calm hover for both docks: the tile darkens a little and its icon takes the full ink; the
+   tile stays where it is, so the target never moves under the pointer. A press sinks it a touch
+   (R-56). */
+@media (hover: hover) {
+  .dock-tile:not(:disabled):hover {
+    background: var(--dock-tile-hover);
+    color: var(--ink);
+  }
+  .dock-tile[data-tone='more']:not(:disabled):hover {
+    background: color-mix(in oklab, var(--mark) 32%, var(--surface));
+    color: var(--dock-more-ink);
+  }
+  .dock-tile[data-tone='accent']:not(:disabled):hover {
+    background: color-mix(in oklab, var(--accent) 90%, var(--ink));
+    color: var(--accent-ink);
+  }
+  .dock-tile[data-tone='danger']:not(:disabled):hover {
+    background: color-mix(in oklab, var(--danger) 12%, var(--dock-tile));
+    color: var(--danger);
+  }
+  .dock-tile[aria-pressed='true']:not(:disabled):hover,
+  .dock-tile[data-active]:not(:disabled):hover {
+    background: color-mix(in oklab, var(--ink) 88%, var(--surface));
+    color: var(--surface);
+  }
+}
+.dock-tile:not(:disabled):active {
+  transform: scale(0.94);
+}
+
+.dock-sep {
+  flex: none;
+  background: color-mix(in srgb, var(--ink) 12%, transparent);
+}
+.dock-sep[aria-orientation='horizontal'] {
+  width: 24px;
+  height: 1px;
+}
+.dock-sep[aria-orientation='vertical'] {
+  width: 1px;
+  height: 24px;
+}
+
+/* -- The app dock: wider corners; it wraps onto more rows where its room is narrow. ------------ */
+.dock-app {
+  flex-wrap: wrap;
+  justify-content: center;
+  min-width: 0;
+  padding: 10px 12px;
+  border-radius: 22px;
+}
+/* A dock that stands in a column of its own (the open item's details, Overlay.tsx): no tray, a
+   little smaller, from the left; it never floats over what it belongs to. */
+.dock-app[data-variant='inline'] {
+  justify-content: flex-start;
+  gap: 6px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  box-shadow: none;
+}
+.dock-app[data-variant='inline'] .dock-tile {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+}
+.dock-app[data-variant='inline'] .dock-sep {
+  margin-inline: 2px;
+}
+/* The open item's action row (organize/ItemDock.tsx, Direction A): one labeled primary (the ink
+   pill: light on a dark theme, dark on a light one), then quiet icon buttons with no tile until
+   the pointer is over them. On is a faint ink wash; Favorite fills its heart in the mark color. */
+.dock-app[data-variant='row'] {
+  --row-ink: color-mix(in oklab, var(--ink) 74%, var(--surface));
+  flex-wrap: nowrap;
+  justify-content: flex-start;
+  gap: 2px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  box-shadow: none;
+}
+.dock-app[data-variant='row'] .dock-tile {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: transparent;
+  box-shadow: none;
+  color: var(--row-ink);
+}
+.dock-app[data-variant='row'] .dock-tile[aria-pressed='true'],
+.dock-app[data-variant='row'] .dock-tile[data-active] {
+  background: color-mix(in srgb, var(--ink) 9%, transparent);
+  color: var(--ink);
+}
+.dock-app[data-variant='row'] .dock-tile[data-fill][aria-pressed='true'] {
+  color: var(--mark);
+}
+.dock-app[data-variant='row'] .dock-tile[data-fill][aria-pressed='true'] svg {
+  fill: currentColor;
+}
+.dock-app[data-variant='row'] .dock-primary {
+  display: inline-flex;
+  gap: 7px;
+  width: auto;
+  margin-right: 8px;
+  padding: 0 14px;
+  background: var(--ink);
+  color: var(--surface);
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.dock-app[data-variant='row'] .dock-primary svg {
+  width: 14px;
+  height: 14px;
+}
+.dock-app[data-variant='row'] .dock-primary[aria-busy='true'] {
+  cursor: progress;
+  opacity: 0.7;
+}
+@media (hover: hover) {
+  .dock-app[data-variant='row'] .dock-tile:not(:disabled):hover {
+    background: color-mix(in srgb, var(--ink) 8%, transparent);
+    color: var(--ink);
+  }
+  .dock-app[data-variant='row'] .dock-tile[data-fill][aria-pressed='true']:not(:disabled):hover {
+    color: var(--mark);
+  }
+  .dock-app[data-variant='row'] .dock-primary:not(:disabled):hover {
+    background: color-mix(in oklab, var(--ink) 86%, var(--surface));
+    color: var(--surface);
+  }
+}
+.dock-app[data-variant='row'] .dock-tile:not(:disabled):active {
+  transform: scale(0.96);
+}
+
+.dock-badge {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  min-width: 16px;
+  height: 16px;
+  padding: 0 4px;
+  border-radius: 99px;
+  display: grid;
+  place-items: center;
+  background: var(--accent);
+  color: var(--accent-ink);
+  box-shadow: 0 0 0 2px var(--surface);
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  font-weight: 600;
+  line-height: 1;
+}
+/* The count: read at a glance, in the UI face at the body size and a strong ink. */
+.dock-count {
+  flex: none;
+  display: grid;
+  place-items: center;
+  height: 44px;
+  padding: 0 8px;
+  font-size: 13px;
+  font-weight: 550;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  color: color-mix(in srgb, var(--ink) 72%, transparent);
+}
+
+/* A phone: 40 px tiles, closer together, and the count on a line of its own above the tiles, so
+   one row of actions holds them all. */
+@media (max-width: 767px) {
+  .dock-app:not([data-variant='inline']) {
+    gap: 6px;
+    padding: 8px;
+  }
+  .dock-app:not([data-variant='inline']) .dock-tile {
+    width: 40px;
+    height: 40px;
+  }
+  .dock-app .dock-count {
+    flex-basis: 100%;
+    height: 22px;
+  }
+  /* The open item's bar at the panel's foot: 40 px targets, centred. */
+  .dock-app[data-variant='inline'] {
+    justify-content: center;
+    gap: 4px;
+  }
+  .dock-app[data-variant='inline'] .dock-tile {
+    width: 40px;
+    height: 40px;
+  }
+  /* The action row as the bar at the panel's foot: 40 px targets across the width. */
+  .dock-app[data-variant='row'] {
+    justify-content: space-between;
+    gap: 2px;
+    padding: 0;
+  }
+  .dock-app[data-variant='row'] .dock-tile {
+    width: 40px;
+    height: 40px;
+  }
+  .dock-app[data-variant='row'] .dock-primary {
+    width: auto;
+    margin-right: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dock-tile {
+    transition:
+      background-color var(--dur-fast) var(--ease-out),
+      color var(--dur-fast) var(--ease-out);
+  }
+  .dock-tile:not(:disabled):active {
+    transform: none;
+  }
+}

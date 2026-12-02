@@ -1,0 +1,55 @@
+{
+  "description": "Recorded 2026-10-12 21:27 UTC. Timed lot with no bids. The rendered page showed 'The auction starts: Oct 13, 2026, 11:00 AM EDT', 'Starting Bid $10' and no current bid, 'Estimate $40-$120', \"Buyer's Premium 22%\", 'Item located in: Urbana, OH, US'. leadingBid 0 with bidCount 0 gives current_bid null.",
+  "url": "https://www.liveauctioneers.com/item/242402018_clear-crystal-encrusted-yellow-gold-plated-cuban-link-chain-necklace-20-inch-length-urbana-oh",
+  "time_zone": "America/New_York",
+  "expected": {
+    "site": "liveauctioneers",
+    "kind": "auction",
+    "url": "https://www.liveauctioneers.com/item/242402018_clear-crystal-encrusted-yellow-gold-plated-cuban-link-chain-necklace-20-inch-length-urbana-oh",
+    "listing_id": "242402018",
+    "title": "Clear Crystal Encrusted Yellow Gold Plated Cuban Link Chain Necklace 20 Inch Length",
+    "images": [
+      "https://p1.liveauctioneers.com/9780/433612/242402018_1_x.jpg?quality=70&version=1790709923",
+      "https://p1.liveauctioneers.com/9780/433612/242402018_2_x.jpg?quality=70&version=1790709923"
+    ],
+    "price": null,
+    "shop": "Golden Age Jewelry Auctions",
+    "condition": "used",
+    "variant": null,
+    "category": "Jewelry > Necklaces & Pendants > Chain & Rope Necklaces",
+    "auction": {
+      "kind": "timed",
+      "house": "Golden Age Jewelry Auctions",
+      "auction_title": "Antique & Vintage October Jewelry Auction",
+      "lot_number": "0374",
+      "starts_at": "2026-10-13T15:00:00Z",
+      "ends_at": null,
+      "tz_assumed": false,
+      "current_bid": null,
+      "starting_bid": {
+        "amount": 10,
+        "currency": "USD"
+      },
+      "bid_count": 0,
+      "estimate_low": {
+        "amount": 40,
+        "currency": "USD"
+      },
+      "estimate_high": {
+        "amount": 120,
+        "currency": "USD"
+      },
+      "buyers_premium_pct": 22,
+      "pickup_location": "Urbana, OH 43078, US",
+      "status": "open",
+      "parent_url": "https://www.liveauctioneers.com/catalog/433612_antique-and-vintage-october-jewelry-auction/"
+    },
+    "source": "adapter:liveauctioneers",
+    "missing": [
+      "price",
+      "variant",
+      "auction.ends_at",
+      "auction.current_bid"
+    ]
+  }
+}

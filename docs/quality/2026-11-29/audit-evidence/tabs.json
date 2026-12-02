@@ -1,0 +1,37 @@
+{
+ "results": {
+  "tabsSeen": [
+   "\"Overview\"",
+   "\"To Do\"",
+   "\"Notes\"",
+   "\"Bottom Closet\""
+  ],
+  "notes.before": [
+   "body:Mia",
+   "bullet:Twist dispenser for Veronica",
+   "bullet:Want large storage + easy tw",
+   "bullet:Idea: two pieces, a handheld",
+   "bullet:Most stations leave everythi",
+   "bullet:Maybe split into two station",
+   "bullet:Bag embroidered with her nam",
+   "body:",
+   "body:Rags & Laundry",
+   "bullet:Problem: clean and dirty rag",
+   "bullet:Not someone who does laundry",
+   "bullet:Clean: clear container, drop"
+  ],
+  "notes.count": 42,
+  "notes.afterEnter.window": [
+   "body:Mia",
+   "bullet:Twist dispenser for Veronica",
+   "bullet:Want large storage + easy tw",
+   "bullet:AUDIT-X",
+   "bullet:Idea: two pieces, a handheld",
+   "bullet:Most stations leave everythi"
+  ],
+  "notes.afterEnter.index": 3,
+  "notes.afterUndo.has": false,
+  "notes.afterUndo.same": true
+ },
+ "logs": []
+}

@@ -1,0 +1,100 @@
+/* A collection's icon (2026-11-21): a tile in its colors (the fg tinted when it has no fill) with a
+   Lucide glyph, emoji, letters or an uploaded picture inside; a bare glyph for child rows; a mini
+   tile for a closed parent's children. Letters and emoji are drawn by a pseudo-element from
+   data-text, so they add no text to the link they sit in. A one-colour SVG is a mask filled with
+   the fg. Sizes come from --ci-size; colors from --ci-fg and --ci-bg. */
+.ci-tile {
+  --ci-size: 22px;
+  --ci-fg: var(--accent, currentColor);
+  position: relative;
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: var(--ci-size);
+  height: var(--ci-size);
+  overflow: hidden;
+  /* --ci-ink: the fg, nudged to read at 3:1 on the tint (CollectionIcon.tsx tileInk). */
+  color: var(--ci-ink, var(--ci-fg));
+  line-height: 1;
+  vertical-align: middle;
+  user-select: none;
+}
+.ci-tile[data-variant='tile'],
+.ci-tile[data-variant='mini'] {
+  border-radius: calc(var(--ci-size) * 0.28);
+  background: var(--ci-bg, color-mix(in oklab, var(--ci-fg) 18%, transparent));
+}
+.ci-tile[data-variant='mini'] {
+  --ci-size: 15px;
+  border-radius: 4px;
+}
+/* A picture fills the tile; no tint behind it. */
+.ci-tile[data-kind='image']:not([data-mono]) {
+  background: var(--ci-bg, transparent);
+}
+.ci-tile > svg {
+  width: calc(var(--ci-size) * 0.6);
+  height: calc(var(--ci-size) * 0.6);
+  stroke-width: 2;
+}
+.ci-tile[data-variant='glyph'] > svg {
+  width: var(--ci-size);
+  height: var(--ci-size);
+}
+.ci-tile[data-variant='mini'] > svg {
+  width: calc(var(--ci-size) * 0.66);
+  height: calc(var(--ci-size) * 0.66);
+  stroke-width: 2.4;
+}
+.ci-text::before {
+  content: attr(data-text);
+  font-family: var(--font-ui);
+  font-size: calc(var(--ci-size) * 0.5);
+  font-weight: 650;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+.ci-text[data-len='2']::before {
+  font-size: calc(var(--ci-size) * 0.42);
+}
+.ci-text[data-len='3']::before {
+  font-size: calc(var(--ci-size) * 0.34);
+  letter-spacing: -0.04em;
+}
+.ci-tile[data-kind='emoji'] .ci-text::before {
+  font-family: 'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji', sans-serif;
+  font-size: calc(var(--ci-size) * 0.62);
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.ci-tile[data-variant='glyph'] .ci-text::before {
+  font-size: calc(var(--ci-size) * 0.72);
+}
+.ci-tile > img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.ci-tile[data-variant='tile'][data-kind='image'] > img {
+  border-radius: inherit;
+}
+.ci-mask {
+  width: calc(var(--ci-size) * 0.66);
+  height: calc(var(--ci-size) * 0.66);
+  background-color: var(--ci-ink, var(--ci-fg));
+  mask-position: center;
+  mask-repeat: no-repeat;
+  mask-size: contain;
+  -webkit-mask-position: center;
+  -webkit-mask-repeat: no-repeat;
+  -webkit-mask-size: contain;
+}
+.ci-tile[data-variant='glyph'] .ci-mask {
+  width: var(--ci-size);
+  height: var(--ci-size);
+}
+@media (forced-colors: active) {
+  .ci-mask {
+    background-color: CanvasText;
+  }
+}

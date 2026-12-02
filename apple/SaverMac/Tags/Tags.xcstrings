@@ -1,0 +1,182 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "%@ (deleted)" : {},
+    "%lld of %lld" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$lld of %2$lld"
+          }
+        }
+      }
+    },
+    "%lld rules add this tag to new saves." : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld rule adds this tag to new saves."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld rules add this tag to new saves."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "a removed collection" : {},
+    "A rule adds a tag when you save an item from a website or of a type, or when you add an item to a collection. Rules do not change items that are already in your library. Tags from rules show “Added by rule”, and you can remove them like any tag." : {},
+    "A tag named “%@” exists. The two tags become one." : {},
+    "Add a tag to new saves by website, type or collection" : {},
+    "Add Rule" : {},
+    "Add tag" : {},
+    "Add tags, separated by commas" : {},
+    "Added by rule" : {},
+    "Added by rule: %@" : {},
+    "Adds the tag “%@”" : {},
+    "Cancel" : {},
+    "Change rule" : {},
+    "Choose a collection" : {},
+    "Collection" : {},
+    "Collection is" : {},
+    "Collection is %@" : {},
+    "Create a collection first." : {},
+    "Delete rule" : {},
+    "Delete Tag" : {},
+    "Delete Tag and Rules" : {},
+    "Delete Tag…" : {},
+    "Delete the tag “%@”?" : {},
+    "Done" : {},
+    "Edit" : {},
+    "Edit Tags…" : {},
+    "Enter a tag name." : {},
+    "Enter a website such as example.com, or choose a type or collection." : {},
+    "example.com" : {},
+    "Find a tag" : {},
+    "Merge" : {},
+    "Merge Into…" : {},
+    "Merge “%@” into another tag" : {},
+    "New name" : {},
+    "New rule" : {},
+    "No rules yet." : {},
+    "On" : {},
+    "Remove the tag %@" : {},
+    "Rename" : {},
+    "Rename Tag…" : {},
+    "Rename the tag “%@”" : {},
+    "Rules that add this tag add the new name from now on." : {},
+    "Save Rule" : {},
+    "Tag name" : {},
+    "Tag Rules" : {},
+    "Tag Rules…" : {},
+    "Tags" : {},
+    "Tags of %lld items" : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Tags of %lld item"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Tags of %lld items"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "The %lld items with “%@” get the chosen tag instead." : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "The %1$lld item with “%2$@” gets the chosen tag instead."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "The %1$lld items with “%2$@” get the chosen tag instead."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "The change was not saved. Try again." : {},
+    "The new name goes on all %lld items with this tag." : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "The new name goes on the %lld item with this tag."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "The new name goes on all %lld items with this tag."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "The tag is removed from %lld items. The items stay in your library." : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "The tag is removed from %lld item. The item stays in your library."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "The tag is removed from %lld items. The items stay in your library."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "This rule was removed on another device." : {},
+    "Type" : {},
+    "Type is" : {},
+    "Type is %@" : {},
+    "Website" : {},
+    "Website is" : {},
+    "Website is %@" : {},
+    "When" : {}
+  },
+  "version" : "1.0"
+}

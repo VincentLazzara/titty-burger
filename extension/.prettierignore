@@ -1,0 +1,6 @@
+dist/
+dist-adapters/
+web-ext-artifacts/
+src/adapters/fixtures/
+src/content/fixtures/
+e2e/fixtures/pages/preview/

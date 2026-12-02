@@ -1,0 +1,15 @@
+{
+  "description": "Needs attention for asset rows (02 Acknowledgements; phase 8, WP-10.12). An asset row adds one asset_failed entry when its state is failed and its role is not preview or icon. A website's preview image or site icon is stored by link-preview, so no device holds its bytes; when its object is lost, the uploading client marks it failed, clears the item's preview_checked_at (and the cover, when it was the cover), and the preview is looked up again. There is nothing for the user to do, so no client lists it. One predicate per layer: extension/src/sync/engine.ts assetNeedsAttention (also used by the web library), tools/syncsim/client.py asset_needs_attention, SaverCore SyncEngine.assetNeedsAttention.",
+  "cases": [
+    { "name": "failed original", "role": "original", "state": "failed", "asset_failed": true },
+    { "name": "failed screenshot", "role": "screenshot", "state": "failed", "asset_failed": true },
+    { "name": "failed thumbnail", "role": "thumbnail", "state": "failed", "asset_failed": true },
+    { "name": "failed article image", "role": "article_image", "state": "failed", "asset_failed": true },
+    { "name": "failed cut-out", "role": "polished", "state": "failed", "asset_failed": true },
+    { "name": "failed website preview", "role": "preview", "state": "failed", "asset_failed": false },
+    { "name": "failed site icon", "role": "icon", "state": "failed", "asset_failed": false },
+    { "name": "uploaded original", "role": "original", "state": "uploaded", "asset_failed": false },
+    { "name": "pending original", "role": "original", "state": "pending_upload", "asset_failed": false },
+    { "name": "uploaded preview", "role": "preview", "state": "uploaded", "asset_failed": false }
+  ]
+}

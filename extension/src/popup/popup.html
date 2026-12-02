@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title data-i18n="extName"></title>
+    <link rel="stylesheet" href="../ui/ui.css" />
+    <link rel="stylesheet" href="./popup.css" />
+    <script type="module" src="./popup.ts"></script>
+  </head>
+  <body>
+    <p id="popup-account" class="notice" hidden></p>
+    <section id="quick-note" class="quick-note" aria-labelledby="quick-note-heading">
+      <div class="sheet">
+        <h2 id="quick-note-heading" class="sheet-label" data-i18n="quickNoteHeading"></h2>
+        <textarea
+          id="quick-note-editor"
+          rows="4"
+          data-i18n-placeholder="quickNotePlaceholder"
+          spellcheck="true"
+          aria-labelledby="quick-note-heading"
+          autofocus
+        ></textarea>
+      </div>
+      <label class="attach">
+        <input id="quick-note-attach" type="checkbox" checked />
+        <span data-i18n="quickNoteAttach"></span>
+      </label>
+      <div id="quick-note-page" class="page"></div>
+      <div class="actions">
+        <p id="quick-note-status" class="status" role="status" aria-live="polite"></p>
+        <button id="quick-note-save" type="button" class="primary" disabled>
+          <span data-i18n="quickNoteSave"></span>
+          <kbd id="quick-note-keys" aria-hidden="true"></kbd>
+        </button>
+      </div>
+    </section>
+    <section id="bookmark" class="bookmark">
+      <div class="bookmark-line">
+        <span id="bookmark-status" role="status" data-i18n="bookmarkSaving"></span>
+        <span id="bookmark-title" class="saved-title" hidden></span>
+        <button
+          id="bookmark-more"
+          type="button"
+          class="quiet more"
+          aria-expanded="false"
+          aria-controls="bookmark-actions"
+          hidden
+        >
+          <span data-i18n="bookmarkMore"></span>
+          <svg class="chevron" viewBox="0 0 16 16" aria-hidden="true">
+            <path
+              d="m4 6 4 4 4-4"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.6"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+        </button>
+        <button
+          id="bookmark-undo"
+          type="button"
+          class="quiet"
+          data-i18n="bookmarkUndo"
+          hidden
+        ></button>
+      </div>
+      <p id="bookmark-error" class="bookmark-error" role="alert" hidden></p>
+      <div id="bookmark-actions" class="bookmark-actions" hidden>
+        <div id="bookmark-note-block" class="bookmark-note" hidden>
+          <span id="bookmark-note-label" data-i18n="bookmarkNoteLabel"></span>
+          <p id="bookmark-note" aria-labelledby="bookmark-note-label"></p>
+        </div>
+        <label>
+          <span data-i18n="bookmarkCollectionLabel"></span>
+          <select id="bookmark-collection"></select>
+        </label>
+        <div class="row">
+          <input id="bookmark-tag" type="text" data-i18n-placeholder="bookmarkTagPlaceholder" />
+          <button id="bookmark-tag-add" type="button" data-i18n="bookmarkTagAdd"></button>
+        </div>
+        <ul id="bookmark-tags" class="plain tags"></ul>
+        <div class="row">
+          <button id="save-reading" type="button" data-i18n="bookmarkAlsoReading"></button>
+          <span id="reading-status" class="help" role="status"></span>
+        </div>
+      </div>
+    </section>
+    <header class="row">
+      <h1 data-i18n="popupRecent"></h1>
+      <button id="open-settings" type="button" class="quiet" data-i18n="popupSettings"></button>
+    </header>
+    <ul id="recent" class="plain"></ul>
+    <p id="recent-empty" class="help" data-i18n="popupEmpty" hidden></p>
+  </body>
+</html>

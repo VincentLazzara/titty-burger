@@ -1,0 +1,1024 @@
+{
+  "description": "WP-10.2: what each sidebar scope and filter shows, the collection order, tag labels and names, color buckets and Trash days. SaverCore (LibraryQuery, ColorBucket; xctest:WebFixtureTests) is the reference; the web library (web/src/core/scope.ts; vitest:library_scope) must agree. Rows are server rows: ids are UUIDv5(id_namespace, ref); {\"$ref\": name} is the id of that ref; missing created_at, updated_at, deleted_at and field_versions take the defaults below. Cases marked web_only use the web's word-prefix text search, which differs from the Mac's FTS index (porter stemming) and is not checked in Swift.",
+  "id_namespace": "5b0d4f7e-3c1a-4d2e-9f6b-7a8c9d0e1f2a",
+  "now": "2026-10-21T19:00:00.000Z",
+  "calendar": {
+    "time_zone": "America/Los_Angeles",
+    "first_weekday": 1
+  },
+  "row_defaults": {
+    "created_at": "2026-01-01T00:00:00.000Z",
+    "seq": 1
+  },
+  "rows": [
+    {
+      "entity": "collections",
+      "ref": "home",
+      "fields": {
+        "name": "Home",
+        "sort_key": "V"
+      }
+    },
+    {
+      "entity": "collections",
+      "ref": "kitchen",
+      "fields": {
+        "name": "Kitchen",
+        "sort_key": "V",
+        "parent_id": {
+          "$ref": "home"
+        }
+      }
+    },
+    {
+      "entity": "collections",
+      "ref": "garden",
+      "fields": {
+        "name": "Garden",
+        "sort_key": "k"
+      }
+    },
+    {
+      "entity": "collections",
+      "ref": "old",
+      "fields": {
+        "name": "Old",
+        "sort_key": "a",
+        "deleted_at": "2026-10-01T00:00:00.000Z"
+      }
+    },
+    {
+      "entity": "collections",
+      "ref": "orphan",
+      "fields": {
+        "name": "Orphan",
+        "sort_key": "Z",
+        "parent_id": {
+          "$ref": "old"
+        }
+      }
+    },
+    {
+      "entity": "items",
+      "ref": "lamp",
+      "fields": {
+        "type": "image",
+        "title": "Red lamp",
+        "dominant_color": "#e02020",
+        "favorite": true,
+        "created_at": "2026-10-21T17:00:00.000Z"
+      }
+    },
+    {
+      "entity": "items",
+      "ref": "snip",
+      "fields": {
+        "type": "snip",
+        "title": "Screenshot of a map",
+        "dominant_color": "#f4f4f4",
+        "created_at": "2026-10-21T08:00:00.000Z"
+      }
+    },
+    {
+      "entity": "items",
+      "ref": "recipe",
+      "fields": {
+        "type": "bookmark",
+        "title": "Pasta recipe",
+        "source_url": "https://food.example.com/pasta",
+        "source_domain": "food.example.com",
+        "created_at": "2026-10-20T10:00:00.000Z"
+      }
+    },
+    {
+      "entity": "items",
+      "ref": "longread",
+      "fields": {
+        "type": "bookmark",
+        "title": "Long read",
+        "created_at": "2026-10-19T10:00:00.000Z"
+      }
+    },
+    {
+      "entity": "items",
+      "ref": "essay",
+      "fields": {
+        "type": "article",
+        "title": "Essay on chairs",
+        "created_at": "2026-10-18T10:00:00.000Z"
+      }
+    },
+    {
+      "entity": "items",
+      "ref": "quote",
+      "fields": {
+        "type": "text",
+        "title": "A quote",
+        "archived": true,
+        "created_at": "2026-10-17T10:00:00.000Z"
+      }
+    },
+    {
+      "entity": "items",
+      "ref": "shopping",
+      "fields": {
+        "type": "note",
+        "title": "Shopping list",
+        "body_md": "milk, eggs",
+        "created_at": "2026-10-16T10:00:00.000Z"
+      }
+    },
+    {
+      "entity": "items",
+      "ref": "chair",
+      "fields": {
+        "type": "product",
+        "title": "Oak chair",
+        "dominant_color": "#8a5a2b",
+        "created_at": "2026-10-15T10:00:00.000Z"
+      }
+    },
+    {
+      "entity": "items",
+      "ref": "lot",
+      "fields": {
+        "type": "auction",
+        "title": "Lot 12",
+        "created_at": "2026-10-14T10:00:00.000Z"
+      }
+    },
+    {
+      "entity": "items",
+      "ref": "stray",
+      "fields": {
+        "type": "link",
+        "title": "In a removed collection",
+        "created_at": "2026-10-13T10:00:00.000Z"
+      }
+    },
+    {
+      "entity": "items",
+      "ref": "ghost",
+      "fields": {
+        "type": "link",
+        "title": "Taken out of Home",
+        "created_at": "2026-10-12T10:00:00.000Z"
+      }
+    },
+    {
+      "entity": "items",
+      "ref": "vase",
+      "fields": {
+        "type": "image",
+        "title": "Blue vase",
+        "dominant_color": "#2050e0",
+        "created_at": "2026-09-01T10:00:00.000Z"
+      }
+    },
+    {
+      "entity": "items",
+      "ref": "manual",
+      "fields": {
+        "type": "file",
+        "title": "Manual.pdf",
+        "created_at": "2025-06-01T10:00:00.000Z"
+      }
+    },
+    {
+      "entity": "items",
+      "ref": "poster",
+      "fields": {
+        "type": "image",
+        "title": "Old poster",
+        "created_at": "2026-10-01T10:00:00.000Z",
+        "deleted_at": "2026-10-10T10:00:00.000Z"
+      }
+    },
+    {
+      "entity": "items",
+      "ref": "deadlink",
+      "fields": {
+        "type": "link",
+        "title": "Dead link",
+        "created_at": "2026-09-30T10:00:00.000Z",
+        "deleted_at": "2026-10-12T10:00:00.000Z"
+      }
+    },
+    {
+      "entity": "items",
+      "ref": "purged",
+      "fields": {
+        "type": "image",
+        "title": "Purged",
+        "created_at": "2026-10-20T00:00:00.000Z",
+        "deleted_at": "2026-10-20T01:00:00.000Z",
+        "purged_at": "2026-10-20T02:00:00.000Z"
+      }
+    },
+    {
+      "entity": "reading_content",
+      "ref": "longread",
+      "fields": {
+        "state": "link_saved"
+      }
+    },
+    {
+      "entity": "reading_content",
+      "ref": "recipe",
+      "fields": {
+        "state": "link_saved",
+        "deleted_at": "2026-10-20T11:00:00.000Z"
+      }
+    },
+    {
+      "entity": "item_collections",
+      "ref": "m_chair",
+      "fields": {
+        "item_id": {
+          "$ref": "chair"
+        },
+        "collection_id": {
+          "$ref": "kitchen"
+        },
+        "added_at": "2026-10-15T11:00:00.000Z"
+      }
+    },
+    {
+      "entity": "item_collections",
+      "ref": "m_lot",
+      "fields": {
+        "item_id": {
+          "$ref": "lot"
+        },
+        "collection_id": {
+          "$ref": "home"
+        },
+        "added_at": "2026-10-14T11:00:00.000Z"
+      }
+    },
+    {
+      "entity": "item_collections",
+      "ref": "m_stray",
+      "fields": {
+        "item_id": {
+          "$ref": "stray"
+        },
+        "collection_id": {
+          "$ref": "old"
+        },
+        "added_at": "2026-10-13T11:00:00.000Z"
+      }
+    },
+    {
+      "entity": "item_collections",
+      "ref": "m_ghost",
+      "fields": {
+        "item_id": {
+          "$ref": "ghost"
+        },
+        "collection_id": {
+          "$ref": "home"
+        },
+        "added_at": "2026-10-12T11:00:00.000Z",
+        "deleted_at": "2026-10-12T12:00:00.000Z"
+      }
+    },
+    {
+      "entity": "item_collections",
+      "ref": "m_quote",
+      "fields": {
+        "item_id": {
+          "$ref": "quote"
+        },
+        "collection_id": {
+          "$ref": "garden"
+        },
+        "added_at": "2026-10-17T11:00:00.000Z"
+      }
+    },
+    {
+      "entity": "tag_rules",
+      "ref": "rule_brass",
+      "fields": {
+        "match_kind": "domain",
+        "match_value": "lamps.example",
+        "tag": "brass",
+        "enabled": true
+      }
+    },
+    {
+      "entity": "tag_rules",
+      "ref": "rule_wood",
+      "fields": {
+        "match_kind": "type",
+        "match_value": "product",
+        "tag": "Wood",
+        "enabled": true
+      }
+    },
+    {
+      "entity": "item_tags",
+      "ref": "t_lamp_user",
+      "fields": {
+        "item_id": {
+          "$ref": "lamp"
+        },
+        "tag": "Brass",
+        "source": "user",
+        "added_at": "2026-10-21T17:01:00.000Z"
+      }
+    },
+    {
+      "entity": "item_tags",
+      "ref": "t_lamp_rule",
+      "fields": {
+        "item_id": {
+          "$ref": "lamp"
+        },
+        "tag": "brass",
+        "source": "rule",
+        "rule_id": {
+          "$ref": "rule_brass"
+        },
+        "added_at": "2026-10-21T17:02:00.000Z"
+      }
+    },
+    {
+      "entity": "item_tags",
+      "ref": "t_lamp_red",
+      "fields": {
+        "item_id": {
+          "$ref": "lamp"
+        },
+        "tag": "Red",
+        "source": "user",
+        "added_at": "2026-10-21T17:00:30.000Z"
+      }
+    },
+    {
+      "entity": "item_tags",
+      "ref": "t_vase",
+      "fields": {
+        "item_id": {
+          "$ref": "vase"
+        },
+        "tag": "Blue",
+        "source": "user",
+        "added_at": "2026-09-01T11:00:00.000Z"
+      }
+    },
+    {
+      "entity": "item_tags",
+      "ref": "t_chair",
+      "fields": {
+        "item_id": {
+          "$ref": "chair"
+        },
+        "tag": "Wood",
+        "source": "rule",
+        "rule_id": {
+          "$ref": "rule_wood"
+        },
+        "added_at": "2026-10-15T10:00:01.000Z"
+      }
+    },
+    {
+      "entity": "item_tags",
+      "ref": "t_poster",
+      "fields": {
+        "item_id": {
+          "$ref": "poster"
+        },
+        "tag": "BRASS",
+        "source": "user",
+        "added_at": "2026-10-01T11:00:00.000Z"
+      }
+    },
+    {
+      "entity": "item_tags",
+      "ref": "t_recipe_gone",
+      "fields": {
+        "item_id": {
+          "$ref": "recipe"
+        },
+        "tag": "temp",
+        "source": "user",
+        "added_at": "2026-10-20T10:30:00.000Z",
+        "deleted_at": "2026-10-20T10:40:00.000Z"
+      }
+    }
+  ],
+  "cases": [
+    {
+      "name": "Inbox: not archived, in no live collection",
+      "scope": {
+        "kind": "inbox"
+      },
+      "filter": {},
+      "items": [
+        "lamp",
+        "snip",
+        "recipe",
+        "longread",
+        "essay",
+        "shopping",
+        "stray",
+        "ghost",
+        "vase",
+        "manual"
+      ]
+    },
+    {
+      "name": "All: everything not in Trash, archived too",
+      "scope": {
+        "kind": "all"
+      },
+      "filter": {},
+      "items": [
+        "lamp",
+        "snip",
+        "recipe",
+        "longread",
+        "essay",
+        "quote",
+        "shopping",
+        "chair",
+        "lot",
+        "stray",
+        "ghost",
+        "vase",
+        "manual"
+      ]
+    },
+    {
+      "name": "Favorites",
+      "scope": {
+        "kind": "favorites"
+      },
+      "filter": {},
+      "items": [
+        "lamp"
+      ]
+    },
+    {
+      "name": "Quick notes",
+      "scope": {
+        "kind": "category",
+        "category": "quickNotes"
+      },
+      "filter": {},
+      "items": [
+        "shopping"
+      ]
+    },
+    {
+      "name": "Bookmarks",
+      "scope": {
+        "kind": "category",
+        "category": "bookmarks"
+      },
+      "filter": {},
+      "items": [
+        "recipe",
+        "longread"
+      ]
+    },
+    {
+      "name": "Links",
+      "scope": {
+        "kind": "category",
+        "category": "links"
+      },
+      "filter": {},
+      "items": [
+        "stray",
+        "ghost"
+      ]
+    },
+    {
+      "name": "Images and snips",
+      "scope": {
+        "kind": "category",
+        "category": "images"
+      },
+      "filter": {},
+      "items": [
+        "lamp",
+        "snip",
+        "vase"
+      ]
+    },
+    {
+      "name": "Ideas are text snippets",
+      "scope": {
+        "kind": "category",
+        "category": "ideas"
+      },
+      "filter": {},
+      "items": [
+        "quote"
+      ]
+    },
+    {
+      "name": "Items: products and auctions",
+      "scope": {
+        "kind": "category",
+        "category": "items"
+      },
+      "filter": {},
+      "items": [
+        "chair",
+        "lot"
+      ]
+    },
+    {
+      "name": "Reading: articles, videos and readable bookmarks",
+      "scope": {
+        "kind": "category",
+        "category": "reading"
+      },
+      "filter": {},
+      "items": [
+        "longread",
+        "essay"
+      ]
+    },
+    {
+      "name": "Files",
+      "scope": {
+        "kind": "category",
+        "category": "files"
+      },
+      "filter": {},
+      "items": [
+        "manual"
+      ]
+    },
+    {
+      "name": "A collection includes its subcollections",
+      "scope": {
+        "kind": "collection",
+        "id": {
+          "$ref": "home"
+        }
+      },
+      "filter": {},
+      "items": [
+        "chair",
+        "lot"
+      ]
+    },
+    {
+      "name": "A subcollection",
+      "scope": {
+        "kind": "collection",
+        "id": {
+          "$ref": "kitchen"
+        }
+      },
+      "filter": {},
+      "items": [
+        "chair"
+      ]
+    },
+    {
+      "name": "A tag (live rows of live items)",
+      "scope": {
+        "kind": "tag",
+        "norm": "brass"
+      },
+      "filter": {},
+      "items": [
+        "lamp"
+      ]
+    },
+    {
+      "name": "Trash, newest deletion first",
+      "scope": {
+        "kind": "trash"
+      },
+      "filter": {},
+      "items": [
+        "deadlink",
+        "poster"
+      ]
+    },
+    {
+      "name": "Auctions is not an item view",
+      "scope": {
+        "kind": "auctions"
+      },
+      "filter": {},
+      "items": []
+    },
+    {
+      "name": "Type filter",
+      "scope": {
+        "kind": "all"
+      },
+      "filter": {
+        "types": [
+          "image"
+        ]
+      },
+      "items": [
+        "lamp",
+        "vase"
+      ]
+    },
+    {
+      "name": "Color filter: red",
+      "scope": {
+        "kind": "all"
+      },
+      "filter": {
+        "colors": [
+          "red"
+        ]
+      },
+      "items": [
+        "lamp"
+      ]
+    },
+    {
+      "name": "Color filter: red or white",
+      "scope": {
+        "kind": "all"
+      },
+      "filter": {
+        "colors": [
+          "red",
+          "white"
+        ]
+      },
+      "items": [
+        "lamp",
+        "snip"
+      ]
+    },
+    {
+      "name": "Date filter: today",
+      "scope": {
+        "kind": "all"
+      },
+      "filter": {
+        "dates": "today"
+      },
+      "items": [
+        "lamp",
+        "snip"
+      ]
+    },
+    {
+      "name": "Date filter: past week",
+      "scope": {
+        "kind": "all"
+      },
+      "filter": {
+        "dates": "pastWeek"
+      },
+      "items": [
+        "lamp",
+        "snip",
+        "recipe",
+        "longread",
+        "essay",
+        "quote",
+        "shopping",
+        "chair",
+        "lot"
+      ]
+    },
+    {
+      "name": "Date filter: past year",
+      "scope": {
+        "kind": "all"
+      },
+      "filter": {
+        "dates": "pastYear"
+      },
+      "items": [
+        "lamp",
+        "snip",
+        "recipe",
+        "longread",
+        "essay",
+        "quote",
+        "shopping",
+        "chair",
+        "lot",
+        "stray",
+        "ghost",
+        "vase"
+      ]
+    },
+    {
+      "name": "Collection filter on All",
+      "scope": {
+        "kind": "all"
+      },
+      "filter": {
+        "collection_id": {
+          "$ref": "home"
+        }
+      },
+      "items": [
+        "chair",
+        "lot"
+      ]
+    },
+    {
+      "name": "Filters combine",
+      "scope": {
+        "kind": "category",
+        "category": "images"
+      },
+      "filter": {
+        "types": [
+          "image",
+          "snip"
+        ],
+        "dates": "pastMonth",
+        "colors": [
+          "red",
+          "white"
+        ]
+      },
+      "items": [
+        "lamp",
+        "snip"
+      ]
+    },
+    {
+      "name": "Trash with a type filter",
+      "scope": {
+        "kind": "trash"
+      },
+      "filter": {
+        "types": [
+          "link"
+        ]
+      },
+      "items": [
+        "deadlink"
+      ]
+    },
+    {
+      "name": "Text: a title word",
+      "scope": {
+        "kind": "all"
+      },
+      "filter": {
+        "text": "lamp"
+      },
+      "web_only": true,
+      "items": [
+        "lamp"
+      ]
+    },
+    {
+      "name": "Text: a word of the note",
+      "scope": {
+        "kind": "all"
+      },
+      "filter": {
+        "text": "milk"
+      },
+      "web_only": true,
+      "items": [
+        "shopping"
+      ]
+    },
+    {
+      "name": "Text: the source host",
+      "scope": {
+        "kind": "all"
+      },
+      "filter": {
+        "text": "food"
+      },
+      "web_only": true,
+      "items": [
+        "recipe"
+      ]
+    },
+    {
+      "name": "Text: a tag prefix, every word must match",
+      "scope": {
+        "kind": "all"
+      },
+      "filter": {
+        "text": "bras red"
+      },
+      "web_only": true,
+      "items": [
+        "lamp"
+      ]
+    }
+  ],
+  "colors": [
+    {
+      "hex": "#e02020",
+      "bucket": "red"
+    },
+    {
+      "hex": "#2050e0",
+      "bucket": "blue"
+    },
+    {
+      "hex": "#f4f4f4",
+      "bucket": "white"
+    },
+    {
+      "hex": "#000000",
+      "bucket": "black"
+    },
+    {
+      "hex": "#ffffff",
+      "bucket": "white"
+    },
+    {
+      "hex": "#808080",
+      "bucket": "grey"
+    },
+    {
+      "hex": "#303030",
+      "bucket": "black"
+    },
+    {
+      "hex": "#d8d8d8",
+      "bucket": "grey"
+    },
+    {
+      "hex": "#8a5a2b",
+      "bucket": "orange"
+    },
+    {
+      "hex": "#ff8000",
+      "bucket": "orange"
+    },
+    {
+      "hex": "#ffff00",
+      "bucket": "yellow"
+    },
+    {
+      "hex": "#80ff00",
+      "bucket": "chartreuse"
+    },
+    {
+      "hex": "#00ff00",
+      "bucket": "green"
+    },
+    {
+      "hex": "#00ff80",
+      "bucket": "spring"
+    },
+    {
+      "hex": "#00ffff",
+      "bucket": "cyan"
+    },
+    {
+      "hex": "#0080ff",
+      "bucket": "azure"
+    },
+    {
+      "hex": "#0000ff",
+      "bucket": "blue"
+    },
+    {
+      "hex": "#8000ff",
+      "bucket": "violet"
+    },
+    {
+      "hex": "#ff00ff",
+      "bucket": "magenta"
+    },
+    {
+      "hex": "#ff0080",
+      "bucket": "rose"
+    },
+    {
+      "hex": "#ff0010",
+      "bucket": "red"
+    },
+    {
+      "hex": "#E02020",
+      "bucket": "red"
+    },
+    {
+      "hex": "red",
+      "bucket": null
+    },
+    {
+      "hex": "#12345",
+      "bucket": null
+    },
+    {
+      "hex": "#gggggg",
+      "bucket": null
+    },
+    {
+      "hex": null,
+      "bucket": null
+    }
+  ],
+  "trash_days_left": [
+    {
+      "deleted_at": "2026-10-01T00:00:00.000Z",
+      "now": "2026-10-01T00:00:00.000Z",
+      "days": 30
+    },
+    {
+      "deleted_at": "2026-10-01T00:00:00.000Z",
+      "now": "2026-10-03T12:00:00.000Z",
+      "days": 28
+    },
+    {
+      "deleted_at": "2026-10-01T00:00:00.000Z",
+      "now": "2026-10-30T23:59:59.000Z",
+      "days": 1
+    },
+    {
+      "deleted_at": "2026-10-01T00:00:00.000Z",
+      "now": "2026-11-10T00:00:00.000Z",
+      "days": 0
+    }
+  ],
+  "collection_order": [
+    "home",
+    "kitchen",
+    "orphan",
+    "garden"
+  ],
+  "labels": {
+    "lamp": [
+      {
+        "norm": "red",
+        "display": "Red",
+        "added_by_rule": false,
+        "rule_id": null
+      },
+      {
+        "norm": "brass",
+        "display": "brass",
+        "added_by_rule": false,
+        "rule_id": "rule_brass"
+      }
+    ],
+    "vase": [
+      {
+        "norm": "blue",
+        "display": "Blue",
+        "added_by_rule": false,
+        "rule_id": null
+      }
+    ],
+    "chair": [
+      {
+        "norm": "wood",
+        "display": "Wood",
+        "added_by_rule": true,
+        "rule_id": "rule_wood"
+      }
+    ]
+  },
+  "tag_names": [
+    {
+      "norm": "blue",
+      "display": "Blue",
+      "count": 1
+    },
+    {
+      "norm": "brass",
+      "display": "brass",
+      "count": 1
+    },
+    {
+      "norm": "red",
+      "display": "Red",
+      "count": 1
+    },
+    {
+      "norm": "wood",
+      "display": "Wood",
+      "count": 1
+    }
+  ],
+  "swatches": {
+    "red": "#df2020",
+    "orange": "#df8020",
+    "yellow": "#dfdf20",
+    "chartreuse": "#80df20",
+    "green": "#20df20",
+    "spring": "#20df80",
+    "cyan": "#20dfdf",
+    "azure": "#2080df",
+    "blue": "#2020df",
+    "violet": "#8020df",
+    "magenta": "#df20df",
+    "rose": "#df2080",
+    "white": "#f4f4f4",
+    "grey": "#8e8e8e",
+    "black": "#1c1c1c"
+  }
+}

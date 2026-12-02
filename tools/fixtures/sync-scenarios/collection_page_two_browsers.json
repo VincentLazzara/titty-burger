@@ -1,0 +1,53 @@
+{
+  "id": "collection_page_two_browsers",
+  "covers": ["LIB-14", "SYS-03", "TEST-35"],
+  "drivers": ["python", "typescript"],
+  "description": "WP-10.14: two browsers edit one collection page (ADR-0013 §3). The first makes a row \"Living room\" in Home and puts the lamp and the chair in it. Offline, it moves the lamp after the chair and gives the row a subtitle, while the second moves the chair to \"Everything else\" and sets the row's layout. After both sync, both moves and both props hold on every browser and the server. The second browser then deletes the row: the row is a tombstone, the lamp's place still names it, so the lamp shows under \"Everything else\" without any place being written. The Swift driver leaves this out: the Mac does not store page tables yet.",
+  "users": ["A"],
+  "devices": [{ "name": "web1", "user": "A", "platform": "web" }, { "name": "web2", "user": "A", "platform": "web" }],
+  "steps": [
+    { "device": "web1", "do": "create", "entity": "items", "ref": "lamp", "fields": { "type": "image", "title": "Lamp" } },
+    { "device": "web1", "do": "create", "entity": "items", "ref": "chair", "fields": { "type": "image", "title": "Chair" } },
+    { "device": "web1", "do": "create", "entity": "collections", "ref": "home", "fields": { "name": "Home", "sort_key": "V" } },
+    { "device": "web1", "do": "add_to_collection", "item": "lamp", "collection": "home", "ref": "lamp_home" },
+    { "device": "web1", "do": "add_to_collection", "item": "chair", "collection": "home", "ref": "chair_home" },
+    { "device": "web1", "do": "create", "entity": "page_blocks", "ref": "row1", "fields": { "collection_id": { "$ref": "home" }, "kind": "row", "sort_key": "V", "block_props": { "title": "Living room", "layout": "row" } } },
+    { "device": "web1", "do": "create", "entity": "collection_places", "ref": "lamp_place", "fields": { "collection_id": { "$ref": "home" }, "item_id": { "$ref": "lamp" }, "block_id": { "$ref": "row1" }, "sort_key": "V" } },
+    { "device": "web1", "do": "create", "entity": "collection_places", "ref": "chair_place", "fields": { "collection_id": { "$ref": "home" }, "item_id": { "$ref": "chair" }, "block_id": { "$ref": "row1" }, "sort_key": "k" } },
+    { "device": "web1", "do": "sync" },
+    { "device": "web2", "do": "sync" },
+    { "do": "check", "expect": [
+      { "device": "web2", "entity": "page_blocks", "ref": "row1", "fields": { "kind": "row", "block_props": { "title": "Living room", "layout": "row" } } },
+      { "device": "web2", "entity": "collection_places", "where": { "block_id": { "$ref": "row1" } }, "count": 2 }
+    ] },
+    { "device": "web1", "do": "offline" },
+    { "device": "web2", "do": "offline" },
+    { "device": "web1", "do": "update", "entity": "collection_places", "ref": "lamp_place", "fields": { "sort_key": "t" } },
+    { "device": "web1", "do": "update", "entity": "page_blocks", "ref": "row1", "fields": { "block_props": { "subtitle": "By the window" } } },
+    { "device": "web2", "do": "update", "entity": "collection_places", "ref": "chair_place", "fields": { "block_id": null, "sort_key": "V" } },
+    { "device": "web2", "do": "update", "entity": "page_blocks", "ref": "row1", "fields": { "block_props": { "layout": "grid" } } },
+    { "device": "web1", "do": "online" },
+    { "device": "web1", "do": "sync" },
+    { "device": "web2", "do": "online" },
+    { "device": "web2", "do": "sync" },
+    { "device": "web1", "do": "sync" },
+    { "do": "check", "expect": [
+      { "device": "*", "entity": "collection_places", "ref": "lamp_place", "fields": { "block_id": { "$ref": "row1" }, "sort_key": "t" } },
+      { "device": "*", "entity": "collection_places", "ref": "chair_place", "fields": { "block_id": null, "sort_key": "V" } },
+      { "device": "*", "entity": "page_blocks", "ref": "row1", "fields": { "block_props": { "title": "Living room", "layout": "grid", "subtitle": "By the window" } } },
+      { "server_row": true, "entity": "page_blocks", "ref": "row1", "fields": { "block_props": { "title": "Living room", "layout": "grid", "subtitle": "By the window" } } }
+    ] },
+    { "device": "web2", "do": "delete", "entity": "page_blocks", "ref": "row1" },
+    { "device": "web2", "do": "sync" },
+    { "device": "web1", "do": "sync" }
+  ],
+  "expect": [
+    { "device": "*", "entity": "page_blocks", "ref": "row1", "deleted": true },
+    { "device": "*", "entity": "collection_places", "ref": "lamp_place", "deleted": false, "fields": { "block_id": { "$ref": "row1" }, "sort_key": "t" } },
+    { "device": "*", "entity": "collection_places", "where": { "collection_id": { "$ref": "home" } }, "count": 2, "deleted": false },
+    { "device": "*", "item": "lamp", "collections": ["home"] },
+    { "server_row": true, "entity": "page_blocks", "ref": "row1", "deleted": true },
+    { "server_row": true, "entity": "collection_places", "ref": "lamp_place", "deleted": false, "fields": { "block_id": { "$ref": "row1" } } },
+    { "device": "*", "outbox_empty": true, "needs_attention": 0 }
+  ]
+}

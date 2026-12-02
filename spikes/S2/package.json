@@ -1,0 +1,7 @@
+{
+  "name": "saver-spike-s2",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Spike S2: Firefox image acquisition. Throwaway."
+}

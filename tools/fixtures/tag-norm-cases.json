@@ -1,0 +1,177 @@
+{
+  "description": "Tag normalization: item_tags.tag_norm from the display tag (docs/dev-plan/02, item_tags). Two tags are the same tag when their tag_norm values are equal.",
+  "steps": [
+    "1. Unicode NFKC.",
+    "2. Replace U+03A3 GREEK CAPITAL LETTER SIGMA with U+03C3 GREEK SMALL LETTER SIGMA, so that no layer applies the context-sensitive Final_Sigma rule.",
+    "3. Lower case with the Unicode default full case mapping and no locale. SQL: lower() with collation und-x-icu. Swift: String.lowercased(). TypeScript: String.prototype.toLowerCase(). Python: str.lower().",
+    "4. Replace each run of the white space characters below with one U+0020.",
+    "5. Remove U+0020 from both ends.",
+    "6. An empty result is not a valid tag. The server answers invalid."
+  ],
+  "whitespace": [
+    "U+0009-U+000D",
+    "U+0020",
+    "U+0085",
+    "U+00A0",
+    "U+1680",
+    "U+2000-U+200A",
+    "U+2028",
+    "U+2029",
+    "U+202F",
+    "U+205F",
+    "U+3000"
+  ],
+  "notes": "The whitespace list is the Unicode White_Space property. Use this list, not the regex class \\s, because \\s differs between languages. Cases use only code points assigned in Unicode 15.0, so runtimes with different Unicode table versions agree.",
+  "cases": [
+    {
+      "name": "plain word",
+      "input": "Lamps",
+      "tag_norm": "lamps"
+    },
+    {
+      "name": "already normalized",
+      "input": "mid century",
+      "tag_norm": "mid century"
+    },
+    {
+      "name": "outer and inner spaces",
+      "input": "  Mid   Century  ",
+      "tag_norm": "mid century"
+    },
+    {
+      "name": "tab and newline",
+      "input": "Mid\tCentury\nModern",
+      "tag_norm": "mid century modern"
+    },
+    {
+      "name": "full-width letters (NFKC)",
+      "input": "\uff2c\uff21\uff2d\uff30\uff33",
+      "tag_norm": "lamps"
+    },
+    {
+      "name": "ligature (NFKC)",
+      "input": "\ufb01nds",
+      "tag_norm": "finds"
+    },
+    {
+      "name": "composed accent",
+      "input": "Caf\u00e9",
+      "tag_norm": "caf\u00e9"
+    },
+    {
+      "name": "decomposed accent composes (NFKC)",
+      "input": "Cafe\u0301",
+      "tag_norm": "caf\u00e9"
+    },
+    {
+      "name": "ideographic space",
+      "input": "\uff2d\uff49\uff44\u3000Century",
+      "tag_norm": "mid century"
+    },
+    {
+      "name": "no-break space",
+      "input": "Mid\u00a0Century",
+      "tag_norm": "mid century"
+    },
+    {
+      "name": "em space",
+      "input": "Mid\u2003Century",
+      "tag_norm": "mid century"
+    },
+    {
+      "name": "narrow no-break space",
+      "input": "Mid\u202fCentury",
+      "tag_norm": "mid century"
+    },
+    {
+      "name": "line separator",
+      "input": "Mid\u2028Century",
+      "tag_norm": "mid century"
+    },
+    {
+      "name": "next line (U+0085)",
+      "input": "Mid\u0085Century",
+      "tag_norm": "mid century"
+    },
+    {
+      "name": "mixed white space run",
+      "input": "  DIY\u00a0&\u00a0 \u3000Repair\t",
+      "tag_norm": "diy & repair"
+    },
+    {
+      "name": "zero-width space is not white space",
+      "input": "x\u200by",
+      "tag_norm": "x\u200by"
+    },
+    {
+      "name": "Greek capital sigma always maps to small sigma",
+      "input": "\u039f\u0394\u039f\u03a3",
+      "tag_norm": "\u03bf\u03b4\u03bf\u03c3"
+    },
+    {
+      "name": "final sigma in the input stays",
+      "input": "\u03bf\u03b4\u03bf\u03c2",
+      "tag_norm": "\u03bf\u03b4\u03bf\u03c2"
+    },
+    {
+      "name": "dotted capital I: full mapping, no locale",
+      "input": "\u0130stanbul",
+      "tag_norm": "i\u0307stanbul"
+    },
+    {
+      "name": "dotless small i stays",
+      "input": "\u0131rmak",
+      "tag_norm": "\u0131rmak"
+    },
+    {
+      "name": "sharp s stays (lower case, not case folding)",
+      "input": "Stra\u00dfe",
+      "tag_norm": "stra\u00dfe"
+    },
+    {
+      "name": "capital sharp s",
+      "input": "STRA\u1e9eE",
+      "tag_norm": "stra\u00dfe"
+    },
+    {
+      "name": "Kelvin sign (NFKC)",
+      "input": "\u212aelvin",
+      "tag_norm": "kelvin"
+    },
+    {
+      "name": "Roman numeral (NFKC)",
+      "input": "\u216b",
+      "tag_norm": "xii"
+    },
+    {
+      "name": "circled digit (NFKC)",
+      "input": "\u2460",
+      "tag_norm": "1"
+    },
+    {
+      "name": "DZ digraph (NFKC, then lower)",
+      "input": "\u01c4emal",
+      "tag_norm": "d\u017eemal"
+    },
+    {
+      "name": "emoji kept",
+      "input": "\ud83d\udd25 Hot",
+      "tag_norm": "\ud83d\udd25 hot"
+    },
+    {
+      "name": "punctuation kept",
+      "input": "Sci-Fi / Art",
+      "tag_norm": "sci-fi / art"
+    },
+    {
+      "name": "only white space is empty",
+      "input": "  \u00a0\u3000 ",
+      "tag_norm": ""
+    },
+    {
+      "name": "empty is empty",
+      "input": "",
+      "tag_norm": ""
+    }
+  ]
+}

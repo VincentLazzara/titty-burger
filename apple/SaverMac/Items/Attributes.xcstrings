@@ -1,0 +1,26 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "%lld of 5" : {},
+    "Category" : {},
+    "Color" : {},
+    "Edited by you" : {},
+    "Finish" : {},
+    "Junk" : {},
+    "Not categorized" : {},
+    "Room" : {},
+    "Sign in to use the assistant." : {},
+    "Style" : {},
+    "Suggest Again" : {},
+    "Suggest Attributes" : {},
+    "Suggested" : {},
+    "Suggested attributes" : {},
+    "Suggestions from the assistant. They never change your tags or the listing values." : {},
+    "The assistant could not suggest attributes. Try again." : {},
+    "The assistant's monthly budget is used up. Change it in Settings." : {},
+    "Use Suggestion" : {},
+    "Visual weight" : {},
+    "Wish list" : {}
+  },
+  "version" : "1.0"
+}

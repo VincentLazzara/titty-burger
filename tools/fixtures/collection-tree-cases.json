@@ -1,0 +1,367 @@
+{
+  "description": "ADR-0018 \u00a71: the collection tree read rule, shared by vitest:hierarchy, pgtap:nested_collections and xctest:collection_tree. Collections are refs; sort_key orders siblings bytewise, then the ref's id (the fixture's refs order as ids do: tests map refs to ids that sort the same way). ordered: depth-first tree order with depth. descendants: depth first, sibling order, never the collection itself (the server compares as sets). can_nest: may ref move under parent (null: top level). server: false marks a case the server cannot hold (a parent_id foreign key forbids a missing parent).",
+  "cases": [
+    {
+      "name": "Depth 4 with siblings",
+      "collections": [
+        {
+          "ref": "home",
+          "parent": null,
+          "sort_key": "a"
+        },
+        {
+          "ref": "apt",
+          "parent": "home",
+          "sort_key": "a"
+        },
+        {
+          "ref": "bath",
+          "parent": "apt",
+          "sort_key": "a"
+        },
+        {
+          "ref": "vanity",
+          "parent": "bath",
+          "sort_key": "a"
+        },
+        {
+          "ref": "drawer",
+          "parent": "vanity",
+          "sort_key": "a"
+        },
+        {
+          "ref": "bed",
+          "parent": "apt",
+          "sort_key": "b"
+        },
+        {
+          "ref": "office",
+          "parent": null,
+          "sort_key": "b"
+        }
+      ],
+      "ordered": [
+        [
+          "home",
+          0
+        ],
+        [
+          "apt",
+          1
+        ],
+        [
+          "bath",
+          2
+        ],
+        [
+          "vanity",
+          3
+        ],
+        [
+          "drawer",
+          4
+        ],
+        [
+          "bed",
+          2
+        ],
+        [
+          "office",
+          0
+        ]
+      ],
+      "descendants": {
+        "home": [
+          "apt",
+          "bath",
+          "vanity",
+          "drawer",
+          "bed"
+        ],
+        "bath": [
+          "vanity",
+          "drawer"
+        ],
+        "drawer": [],
+        "office": []
+      },
+      "can_nest": [
+        {
+          "ref": "home",
+          "parent": "drawer",
+          "ok": false
+        },
+        {
+          "ref": "apt",
+          "parent": "bath",
+          "ok": false
+        },
+        {
+          "ref": "bath",
+          "parent": "bath",
+          "ok": false
+        },
+        {
+          "ref": "office",
+          "parent": "drawer",
+          "ok": true
+        },
+        {
+          "ref": "drawer",
+          "parent": null,
+          "ok": true
+        },
+        {
+          "ref": "bed",
+          "parent": "vanity",
+          "ok": true
+        },
+        {
+          "ref": "vanity",
+          "parent": "office",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "name": "Sibling ties break by id",
+      "collections": [
+        {
+          "ref": "b",
+          "parent": null,
+          "sort_key": "k"
+        },
+        {
+          "ref": "a",
+          "parent": null,
+          "sort_key": "k"
+        },
+        {
+          "ref": "c",
+          "parent": "a",
+          "sort_key": "k"
+        },
+        {
+          "ref": "d",
+          "parent": "a",
+          "sort_key": "j"
+        }
+      ],
+      "ordered": [
+        [
+          "a",
+          0
+        ],
+        [
+          "d",
+          1
+        ],
+        [
+          "c",
+          1
+        ],
+        [
+          "b",
+          0
+        ]
+      ],
+      "descendants": {
+        "a": [
+          "d",
+          "c"
+        ],
+        "b": []
+      },
+      "can_nest": [
+        {
+          "ref": "a",
+          "parent": "c",
+          "ok": false
+        },
+        {
+          "ref": "b",
+          "parent": "c",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "name": "A cycle: every member is a root, what hangs off it keeps its parent",
+      "collections": [
+        {
+          "ref": "x",
+          "parent": "y",
+          "sort_key": "a"
+        },
+        {
+          "ref": "y",
+          "parent": "x",
+          "sort_key": "b"
+        },
+        {
+          "ref": "z",
+          "parent": "y",
+          "sort_key": "c"
+        },
+        {
+          "ref": "w",
+          "parent": null,
+          "sort_key": "d"
+        }
+      ],
+      "ordered": [
+        [
+          "x",
+          0
+        ],
+        [
+          "y",
+          0
+        ],
+        [
+          "z",
+          1
+        ],
+        [
+          "w",
+          0
+        ]
+      ],
+      "descendants": {
+        "x": [],
+        "y": [
+          "z"
+        ],
+        "w": []
+      },
+      "can_nest": [
+        {
+          "ref": "y",
+          "parent": "z",
+          "ok": false
+        },
+        {
+          "ref": "w",
+          "parent": "z",
+          "ok": true
+        },
+        {
+          "ref": "x",
+          "parent": "w",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "name": "A missing parent: the child is a root",
+      "server": false,
+      "collections": [
+        {
+          "ref": "lost",
+          "parent": "never",
+          "sort_key": "a"
+        },
+        {
+          "ref": "kid",
+          "parent": "lost",
+          "sort_key": "a"
+        },
+        {
+          "ref": "top",
+          "parent": null,
+          "sort_key": "b"
+        }
+      ],
+      "ordered": [
+        [
+          "lost",
+          0
+        ],
+        [
+          "kid",
+          1
+        ],
+        [
+          "top",
+          0
+        ]
+      ],
+      "descendants": {
+        "lost": [
+          "kid"
+        ],
+        "top": []
+      },
+      "can_nest": [
+        {
+          "ref": "lost",
+          "parent": "kid",
+          "ok": false
+        },
+        {
+          "ref": "top",
+          "parent": "kid",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "name": "A deleted middle level: its child becomes a root",
+      "collections": [
+        {
+          "ref": "apt",
+          "parent": null,
+          "sort_key": "a"
+        },
+        {
+          "ref": "bath",
+          "parent": "apt",
+          "sort_key": "a",
+          "deleted": true
+        },
+        {
+          "ref": "vanity",
+          "parent": "bath",
+          "sort_key": "b"
+        },
+        {
+          "ref": "sink",
+          "parent": "vanity",
+          "sort_key": "a"
+        }
+      ],
+      "ordered": [
+        [
+          "apt",
+          0
+        ],
+        [
+          "vanity",
+          0
+        ],
+        [
+          "sink",
+          1
+        ]
+      ],
+      "descendants": {
+        "apt": [],
+        "vanity": [
+          "sink"
+        ]
+      },
+      "can_nest": [
+        {
+          "ref": "apt",
+          "parent": "sink",
+          "ok": true
+        },
+        {
+          "ref": "vanity",
+          "parent": "sink",
+          "ok": false
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "id": "tags_two_devices",
+  "covers": ["SYS-03"],
+  "description": "Spec 07 'Tags or collections changed on several devices': concurrent tag and collection adds and removes. A remove takes away only the adds the device knew, so a concurrent add survives. Every device ends with the same tags and collections, and the item stays.",
+  "users": ["A"],
+  "devices": [{ "name": "mac1", "user": "A", "platform": "mac" }, { "name": "iphone", "user": "A", "platform": "ios" }],
+  "steps": [
+    { "device": "mac1", "do": "create", "entity": "items", "ref": "item1", "fields": { "type": "image", "title": "Bowl" } },
+    { "device": "mac1", "do": "add_tag", "item": "item1", "tag": "red", "ref": "tag_red" },
+    { "device": "mac1", "do": "add_tag", "item": "item1", "tag": "ceramic", "ref": "tag_ceramic" },
+    { "device": "mac1", "do": "create", "entity": "collections", "ref": "kitchen", "fields": { "name": "Kitchen", "sort_key": "a0" } },
+    { "device": "mac1", "do": "create", "entity": "collections", "ref": "gifts", "fields": { "name": "Gifts", "sort_key": "a1" } },
+    { "device": "mac1", "do": "add_to_collection", "item": "item1", "collection": "kitchen" },
+    { "device": "mac1", "do": "sync" },
+    { "device": "iphone", "do": "sync" },
+    { "device": "mac1", "do": "offline" },
+    { "device": "iphone", "do": "offline" },
+    { "device": "mac1", "do": "remove_tag", "item": "item1", "tag": "red" },
+    { "device": "mac1", "do": "add_tag", "item": "item1", "tag": "blue" },
+    { "device": "iphone", "do": "add_tag", "item": "item1", "tag": " Red ", "ref": "tag_red_again" },
+    { "device": "iphone", "do": "add_tag", "item": "item1", "tag": "Green" },
+    { "device": "iphone", "do": "remove_tag", "item": "item1", "tag": "ceramic" },
+    { "device": "mac1", "do": "remove_from_collection", "item": "item1", "collection": "kitchen" },
+    { "device": "iphone", "do": "add_to_collection", "item": "item1", "collection": "kitchen" },
+    { "device": "iphone", "do": "add_to_collection", "item": "item1", "collection": "gifts" },
+    { "device": "mac1", "do": "online" },
+    { "device": "iphone", "do": "online" },
+    { "device": "mac1", "do": "sync" },
+    { "device": "iphone", "do": "sync" },
+    { "device": "mac1", "do": "sync" }
+  ],
+  "expect": [
+    { "device": "*", "item": "item1", "tags": ["blue", "green", "red"], "collections": ["gifts", "kitchen"] },
+    { "device": "*", "entity": "item_tags", "ref": "tag_red", "deleted": true },
+    { "device": "*", "entity": "item_tags", "ref": "tag_red_again", "deleted": false, "fields": { "tag": " Red ", "tag_norm": "red" } },
+    { "device": "*", "entity": "items", "ref": "item1", "deleted": false },
+    { "server_row": true, "entity": "item_tags", "where": { "item_id": { "$ref": "item1" }, "deleted_at": null }, "count": 3 },
+    { "device": "*", "outbox_empty": true, "needs_attention": 0 }
+  ]
+}

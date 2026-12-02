@@ -1,0 +1,32 @@
+{
+  "id": "note_edit_after_lost_ack",
+  "covers": ["SYS-03", "SYS-04"],
+  "description": "02 note_revisions: a push applies a note revision on the server but its answer is lost. A revision with a push attempt is not unpushed, so the next edit starts a new revision whose parent is the sent one. Editing the sent revision in place would lose the edit: the replay is already_applied by its receipt.",
+  "users": ["A"],
+  "devices": [{ "name": "mac1", "user": "A", "platform": "mac" }, { "name": "iphone", "user": "A", "platform": "ios" }],
+  "steps": [
+    { "device": "mac1", "do": "create", "entity": "items", "ref": "note1", "fields": { "type": "note", "title": "Shopping" } },
+    { "device": "mac1", "do": "edit_note", "item": "note1", "body": "milk", "ref": "rev1" },
+    { "device": "mac1", "do": "edit_note", "item": "note1", "body": "milk, bread", "ref": "rev1" },
+    { "device": "mac1", "do": "drop_next_ack" },
+    { "device": "mac1", "do": "push" },
+    {
+      "do": "check",
+      "expect": [
+        { "server_row": true, "entity": "note_revisions", "ref": "rev1", "fields": { "body_md": "milk, bread" } },
+        { "device": "mac1", "outbox_status": { "pending": 2, "paused": 0 } }
+      ]
+    },
+    { "device": "mac1", "do": "edit_note", "item": "note1", "body": "milk, bread, eggs", "ref": "rev2" },
+    { "device": "mac1", "do": "sync" },
+    { "device": "iphone", "do": "sync" }
+  ],
+  "expect": [
+    { "device": "*", "item": "note1", "leaves": 1, "leaf_bodies": ["milk, bread, eggs"], "conflict": false },
+    { "device": "*", "entity": "items", "ref": "note1", "fields": { "body_md": "milk, bread, eggs", "conflict": false } },
+    { "device": "*", "entity": "note_revisions", "ref": "rev2", "fields": { "parent_rev_id": { "$ref": "rev1" }, "body_md": "milk, bread, eggs" } },
+    { "server_row": true, "entity": "items", "ref": "note1", "fields": { "body_md": "milk, bread, eggs", "conflict": false } },
+    { "server_row": true, "entity": "note_revisions", "where": { "item_id": { "$ref": "note1" } }, "count": 2 },
+    { "device": "*", "outbox_empty": true, "needs_attention": 0 }
+  ]
+}

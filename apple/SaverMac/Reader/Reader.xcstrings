@@ -1,0 +1,22 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "Available offline": {},
+    "Could not archive": {},
+    "Downloading…": {},
+    "Link saved": {},
+    "Make the offline copy again": {},
+    "Needs a connection": {},
+    "Note": {},
+    "Open the source page in your browser": {},
+    "Preparing offline copy": {},
+    "Retry": {},
+    "Saver could not make an offline copy of this page.": {},
+    "Saver has the link. The offline copy has not started yet.": {},
+    "Saver is making an offline copy of this page. The article shows here when it is ready.": {},
+    "Saver tries again when it syncs.": {},
+    "The article is downloading to this Mac.": {},
+    "This article is not on this Mac yet. Connect to the internet to download it.": {}
+  },
+  "version": "1.0"
+}

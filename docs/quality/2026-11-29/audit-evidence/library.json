@@ -1,0 +1,110 @@
+{
+ "results": {
+  "1.cards": [
+   "Note",
+   "Note",
+   "Note Formatting Bug",
+   "Whiteboard UI Feedback",
+   "Note-Taking App Structure Ideas",
+   "Card Pinning and Tabs"
+  ],
+  "2.afterMetaClicks": 2,
+  "2.afterShiftClick": 4,
+  "2.overlayOpen": false,
+  "2.batchBar": "4 of 492 selected",
+  "3.toastAfterDragToSidebar": [],
+  "3.scratchCount": [
+   "zz Audit scratch2",
+   "zz Audit scratch2"
+  ],
+  "3.undo": false,
+  "3.scratchCountAfterUndo": "zz Audit scratch2",
+  "3.selectedAfterEsc": 0,
+  "4.afterCmdA": 13,
+  "4.batchBar": "492 of 492 selected",
+  "5.toastAfterStack": [],
+  "5.stacks": 0,
+  "5.stacksAfterUndo": 0,
+  "6.selectedAfterArrows": [
+   "Note Formatting Bug"
+  ],
+  "6.overlayOpen": true,
+  "6.overlayAfterArrow": "Whiteboard UI Feedback Whiteboard UI Feedback",
+  "6.afterEscape": {
+   "overlay": false,
+   "active": "DIV|Note Formatting Bug"
+  },
+  "7.sidebarBefore": [
+   "0:Apartment",
+   "1:Bathroom",
+   "1:Wall Decor",
+   "1:Organization",
+   "0:3D Printing Ideas",
+   "0:Art Ideas",
+   "0:UI Inspo",
+   "0:Design Feeds",
+   "0:Purchasing",
+   "0:Wall Art",
+   "0:zz Audit scratch"
+  ],
+  "7.sidebarAfterNest": [
+   "0:Apartment",
+   "1:Bathroom",
+   "1:Wall Decor",
+   "1:Organization",
+   "0:3D Printing Ideas",
+   "0:Art Ideas",
+   "0:UI Inspo",
+   "0:Design Feeds",
+   "0:Purchasing",
+   "0:Wall Art",
+   "0:zz Audit scratch"
+  ],
+  "7.toast": [],
+  "7.undoClicked": false,
+  "7.sidebarAfterUndo": [
+   "0:Apartment",
+   "1:Bathroom",
+   "1:Wall Decor",
+   "1:Organization",
+   "0:3D Printing Ideas",
+   "0:Art Ideas",
+   "0:UI Inspo",
+   "0:Design Feeds",
+   "0:Purchasing",
+   "0:Wall Art",
+   "0:zz Audit scratch"
+  ],
+  "7b.sidebarAfterReorder": [
+   "0:Apartment",
+   "1:Bathroom",
+   "1:Wall Decor",
+   "1:Organization",
+   "0:3D Printing Ideas",
+   "0:Art Ideas",
+   "0:UI Inspo",
+   "0:Design Feeds",
+   "0:Purchasing",
+   "0:Wall Art",
+   "0:zz Audit scratch"
+  ],
+  "7b.toast": [],
+  "7c.menuItems": [
+   "Rename",
+   "Icon and color…",
+   "New subcollection",
+   "Make smart…",
+   "Move up",
+   "Move down",
+   "Move to…",
+   "Merge into",
+   "Delete collection"
+  ],
+  "8.D1toast": [],
+  "8.D1count": [
+   "zz Audit scratch2",
+   "zz Audit scratch2"
+  ]
+ },
+ "logs": []
+}

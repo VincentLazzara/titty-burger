@@ -1,0 +1,54 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "%lld × %lld" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$lld × %2$lld"
+          }
+        }
+      }
+    },
+    "%lld × %lld pixels" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$lld × %2$lld pixels"
+          }
+        }
+      }
+    },
+    "Add a caption or note" : {},
+    "Cancel" : {},
+    "Caption" : {},
+    "Collection" : {},
+    "Continue" : {},
+    "Drag to select an area. Press Escape to cancel." : {},
+    "From %@" : {},
+    "If you turned it on and snips still do not work, quit and reopen Saver." : {},
+    "Next, macOS asks you to allow screen recording for Saver." : {},
+    "No collection (Inbox)" : {},
+    "Nothing was saved. Try again." : {},
+    "OK" : {},
+    "Open System Settings" : {},
+    "Quit and Reopen Saver" : {},
+    "Save" : {},
+    "Saver could not capture the area" : {},
+    "Saver could not save the snip. Your draft is kept. Try again." : {},
+    "Screen recording is still off for Saver." : {},
+    "Screenshot" : {},
+    "Screenshot of the selected area" : {},
+    "Separate tags with commas" : {},
+    "Sign in to save a snip" : {},
+    "Snip" : {},
+    "Snip area selection" : {},
+    "Snips are saved to your library. Open Saver, sign in, then try again." : {},
+    "Tags" : {},
+    "Try Again" : {},
+    "macOS asks again from time to time if Saver can still record your screen. Choose Allow to keep using region snip." : {}
+  },
+  "version" : "1.0"
+}

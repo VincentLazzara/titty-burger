@@ -1,0 +1,91 @@
+{
+ "results": {
+  "A.card": {
+   "x": 983.066650390625,
+   "y": 603,
+   "label": "Note Formatting Bug"
+  },
+  "A.events card->row": [
+   "dragenter@div",
+   "dragleave@div",
+   "dragover@div",
+   "dragenter@div",
+   "dragleave@div",
+   "dragover@div",
+   "dragenter@div",
+   "dragleave@div",
+   "dragover@div",
+   "dragenter@div",
+   "dragleave@div",
+   "dragover@div",
+   "dragenter@div",
+   "dragleave@div",
+   "dragover@div",
+   "dragenter@div",
+   "dragleave@div",
+   "dragover@div",
+   "dragenter@div",
+   "dragleave@div",
+   "dragover@div",
+   "dragenter@div",
+   "dragleave@div",
+   "dragover@div",
+   "dragenter@button[row]",
+   "dragleave@div",
+   "dragover@button[row]",
+   "dragenter@span[row]",
+   "dragleave@button[row]",
+   "dragover@span[row]"
+  ],
+  "A.toast": [],
+  "A.row": "zz Audit scratch2",
+  "B.synthetic": {
+   "overPrevented": true,
+   "label": "Whiteboard UI Feedback"
+  },
+  "B.toast": [
+   "Added 1 item to zz Audit scratchUndo"
+  ],
+  "B.row": "zz Audit scratch3",
+  "C.events row->row": [
+   "pointerdown@span[row]",
+   "dragstart@a[row]",
+   "dragenter@span[row]",
+   "dragover@span[row]",
+   "dragenter@a[row]",
+   "dragleave@span[row]",
+   "dragover@a[row]",
+   "dragenter@li[row]",
+   "dragleave@a[row]",
+   "dragover@li[row]",
+   "dragenter@a[row]",
+   "dragleave@li[row]",
+   "dragover@a[row]",
+   "dragenter@span[row]",
+   "dragleave@a[row]",
+   "dragover@span[row]"
+  ],
+  "C.sidebar": [
+   "0:Apartment72",
+   "1:Bathroom6",
+   "1:Wall Decor0",
+   "1:Organization20",
+   "0:3D Printing Ideas3",
+   "0:Art Ideas16",
+   "0:UI Inspo19",
+   "0:Design Feeds5",
+   "0:Purchasing7",
+   "0:Wall Art13",
+   "0:zz Audit scratch3"
+  ],
+  "C.toast": [
+   "Added 1 item to zz Audit scratchUndo"
+  ],
+  "D.events page card->row": [
+   "pointerdown@div",
+   "pointerup@div"
+  ],
+  "D.toast": []
+ },
+ "logs": []
+}

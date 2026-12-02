@@ -1,0 +1,41 @@
+{
+  "description": "Plain-HTML timed auction lot: labelled bid box, <time datetime> end, premium, auctioneer, pickup. The related-lots block is ignored.",
+  "url": "https://bid.smithauctions.example/lots/123",
+  "time_zone": "America/Chicago",
+  "expected": {
+    "site": "generic",
+    "kind": "auction",
+    "url": "https://bid.smithauctions.example/lots/123",
+    "listing_id": null,
+    "title": "Lot 123: Mid-Century Walnut Credenza",
+    "images": [
+      "https://bid.smithauctions.example/photos/123-1-full.jpg",
+      "https://bid.smithauctions.example/photos/123-2-full.jpg"
+    ],
+    "price": null,
+    "shop": "Smith Auctions Online",
+    "condition": null,
+    "variant": null,
+    "category": null,
+    "auction": {
+      "kind": "timed",
+      "house": "Smith Auctions LLC",
+      "auction_title": "Fall Estate Sale",
+      "lot_number": "123",
+      "starts_at": null,
+      "ends_at": "2026-10-04T23:05:00Z",
+      "tz_assumed": false,
+      "current_bid": { "amount": 100, "currency": "USD" },
+      "starting_bid": { "amount": 25, "currency": "USD" },
+      "bid_count": 7,
+      "estimate_low": { "amount": 300, "currency": "USD" },
+      "estimate_high": { "amount": 500, "currency": "USD" },
+      "buyers_premium_pct": 18,
+      "pickup_location": "1200 Main St, Springfield, IL 62701",
+      "status": "open",
+      "parent_url": null
+    },
+    "missing": ["listing_id", "price", "condition", "variant", "category", "auction.starts_at"],
+    "source": "adapter:generic"
+  }
+}

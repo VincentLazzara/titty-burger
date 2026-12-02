@@ -1,0 +1,976 @@
+{
+  "description": "WP-10.2: what a search bar chip means and how chips combine (LIB-07 Rev 07). SaverCore SearchChipParser and ChipSearch are the reference (xctest:WebFixtureTests); web/src/core/chips.ts must agree (vitest:search_chips). Dates depend on the calendar, so each case names one with a pinned now, time zone and first weekday (1 = Sunday). Dates in expectations are ISO 8601 in UTC; a resolved search's dates are the interval its whole-day range covers.",
+  "calendars": {
+    "us": {
+      "now": "2026-10-21T19:00:00.000Z",
+      "time_zone": "America/Los_Angeles",
+      "first_weekday": 1
+    },
+    "de": {
+      "now": "2026-03-29T10:30:00.000Z",
+      "time_zone": "Europe/Berlin",
+      "first_weekday": 2
+    },
+    "jan": {
+      "now": "2026-01-03T12:00:00.000Z",
+      "time_zone": "UTC",
+      "first_weekday": 1
+    }
+  },
+  "parse": [
+    {
+      "calendar": "us",
+      "text": "lamp",
+      "meaning": {
+        "kind": "text",
+        "text": "lamp"
+      }
+    },
+    {
+      "calendar": "us",
+      "text": "  brass lamp  ",
+      "meaning": {
+        "kind": "text",
+        "text": "brass lamp"
+      }
+    },
+    {
+      "calendar": "us",
+      "text": "\"art deco\"",
+      "meaning": {
+        "kind": "phrase",
+        "text": "art deco"
+      }
+    },
+    {
+      "calendar": "us",
+      "text": "“art deco”",
+      "meaning": {
+        "kind": "phrase",
+        "text": "art deco"
+      }
+    },
+    {
+      "calendar": "us",
+      "text": "\"\"",
+      "meaning": {
+        "kind": "text",
+        "text": "\"\""
+      }
+    },
+    {
+      "calendar": "us",
+      "text": "-chair",
+      "meaning": {
+        "kind": "exclude",
+        "text": "chair"
+      }
+    },
+    {
+      "calendar": "us",
+      "text": "- chair",
+      "meaning": {
+        "kind": "exclude",
+        "text": "chair"
+      }
+    },
+    {
+      "calendar": "us",
+      "text": "-",
+      "meaning": {
+        "kind": "text",
+        "text": "-"
+      }
+    },
+    {
+      "calendar": "us",
+      "text": "#Mid Century",
+      "meaning": {
+        "kind": "tag",
+        "norm": "mid century"
+      }
+    },
+    {
+      "calendar": "us",
+      "text": "#",
+      "meaning": {
+        "kind": "text",
+        "text": "#"
+      }
+    },
+    {
+      "calendar": "us",
+      "text": "#   ",
+      "meaning": {
+        "kind": "text",
+        "text": "#"
+      }
+    },
+    {
+      "calendar": "us",
+      "text": "site:www.Etsy.com",
+      "meaning": {
+        "kind": "site",
+        "host": "etsy.com"
+      }
+    },
+    {
+      "calendar": "us",
+      "text": "SITE:https://shop.example.com/x?y",
+      "meaning": {
+        "kind": "site",
+        "host": "shop.example.com"
+      }
+    },
+    {
+      "calendar": "us",
+      "text": "site:",
+      "meaning": {
+        "kind": "text",
+        "text": "site:"
+      }
+    },
+    {
+      "calendar": "us",
+      "text": "images",
+      "meaning": {
+        "kind": "types",
+        "types": [
+          "image",
+          "snip"
+        ]
+      }
+    },
+    {
+      "calendar": "us",
+      "text": "Photo",
+      "meaning": {
+        "kind": "types",
+        "types": [
+          "image",
+          "snip"
+        ]
+      }
+    },
+    {
+      "calendar": "us",
+      "text": "quick notes",
+      "meaning": {
+        "kind": "types",
+        "types": [
+          "note"
+        ]
+      }
+    },
+    {
+      "calendar": "us",
+      "text": "ideas",
+      "meaning": {
+        "kind": "types",
+        "types": [
+          "text"
+        ]
+      }
+    },
+    {
+      "calendar": "us",
+      "text": "shopping",
+      "meaning": {
+        "kind": "types",
+        "types": [
+          "auction",
+          "product"
+        ]
+      }
+    },
+    {
+      "calendar": "us",
+      "text": "reading",
+      "meaning": {
+        "kind": "types",
+        "types": [
+          "article",
+          "video"
+        ]
+      }
+    },
+    {
+      "calendar": "us",
+      "text": "pdfs",
+      "meaning": {
+        "kind": "types",
+        "types": [
+          "file"
+        ]
+      }
+    },
+    {
+      "calendar": "us",
+      "text": "red",
+      "meaning": {
+        "kind": "color",
+        "color": "red"
+      }
+    },
+    {
+      "calendar": "us",
+      "text": "Gray",
+      "meaning": {
+        "kind": "color",
+        "color": "grey"
+      }
+    },
+    {
+      "calendar": "us",
+      "text": "purple",
+      "meaning": {
+        "kind": "color",
+        "color": "violet"
+      }
+    },
+    {
+      "calendar": "us",
+      "text": "pink",
+      "meaning": {
+        "kind": "color",
+        "color": "rose"
+      }
+    },
+    {
+      "calendar": "us",
+      "text": "teal",
+      "meaning": {
+        "kind": "color",
+        "color": "cyan"
+      }
+    },
+    {
+      "calendar": "us",
+      "text": "lime",
+      "meaning": {
+        "kind": "color",
+        "color": "chartreuse"
+      }
+    },
+    {
+      "calendar": "us",
+      "text": "today",
+      "meaning": {
+        "kind": "dates",
+        "start": "2026-10-21T07:00:00.000Z",
+        "end": "2026-10-22T07:00:00.000Z"
+      }
+    },
+    {
+      "calendar": "us",
+      "text": "Yesterday",
+      "meaning": {
+        "kind": "dates",
+        "start": "2026-10-20T07:00:00.000Z",
+        "end": "2026-10-21T07:00:00.000Z"
+      }
+    },
+    {
+      "calendar": "us",
+      "text": "this week",
+      "meaning": {
+        "kind": "dates",
+        "start": "2026-10-18T07:00:00.000Z",
+        "end": "2026-10-25T07:00:00.000Z"
+      }
+    },
+    {
+      "calendar": "us",
+      "text": "last week",
+      "meaning": {
+        "kind": "dates",
+        "start": "2026-10-11T07:00:00.000Z",
+        "end": "2026-10-18T07:00:00.000Z"
+      }
+    },
+    {
+      "calendar": "us",
+      "text": "this month",
+      "meaning": {
+        "kind": "dates",
+        "start": "2026-10-01T07:00:00.000Z",
+        "end": "2026-11-01T07:00:00.000Z"
+      }
+    },
+    {
+      "calendar": "us",
+      "text": "last month",
+      "meaning": {
+        "kind": "dates",
+        "start": "2026-09-01T07:00:00.000Z",
+        "end": "2026-10-01T07:00:00.000Z"
+      }
+    },
+    {
+      "calendar": "us",
+      "text": "this year",
+      "meaning": {
+        "kind": "dates",
+        "start": "2026-01-01T08:00:00.000Z",
+        "end": "2027-01-01T08:00:00.000Z"
+      }
+    },
+    {
+      "calendar": "us",
+      "text": "last year",
+      "meaning": {
+        "kind": "dates",
+        "start": "2025-01-01T08:00:00.000Z",
+        "end": "2026-01-01T08:00:00.000Z"
+      }
+    },
+    {
+      "calendar": "us",
+      "text": "2 days ago",
+      "meaning": {
+        "kind": "dates",
+        "start": "2026-10-19T07:00:00.000Z",
+        "end": "2026-10-20T07:00:00.000Z"
+      }
+    },
+    {
+      "calendar": "us",
+      "text": "a week ago",
+      "meaning": {
+        "kind": "dates",
+        "start": "2026-10-11T07:00:00.000Z",
+        "end": "2026-10-18T07:00:00.000Z"
+      }
+    },
+    {
+      "calendar": "us",
+      "text": "3 months ago",
+      "meaning": {
+        "kind": "dates",
+        "start": "2026-07-01T07:00:00.000Z",
+        "end": "2026-08-01T07:00:00.000Z"
+      }
+    },
+    {
+      "calendar": "us",
+      "text": "one year ago",
+      "meaning": {
+        "kind": "dates",
+        "start": "2025-01-01T08:00:00.000Z",
+        "end": "2026-01-01T08:00:00.000Z"
+      }
+    },
+    {
+      "calendar": "us",
+      "text": "past 7 days",
+      "meaning": {
+        "kind": "dates",
+        "start": "2026-10-15T07:00:00.000Z",
+        "end": "2026-10-22T07:00:00.000Z"
+      }
+    },
+    {
+      "calendar": "us",
+      "text": "last 2 weeks",
+      "meaning": {
+        "kind": "dates",
+        "start": "2026-10-08T07:00:00.000Z",
+        "end": "2026-10-22T07:00:00.000Z"
+      }
+    },
+    {
+      "calendar": "us",
+      "text": "past 1001 days",
+      "meaning": {
+        "kind": "text",
+        "text": "past 1001 days"
+      }
+    },
+    {
+      "calendar": "us",
+      "text": "0 days ago",
+      "meaning": {
+        "kind": "text",
+        "text": "0 days ago"
+      }
+    },
+    {
+      "calendar": "us",
+      "text": "2024",
+      "meaning": {
+        "kind": "dates",
+        "start": "2024-01-01T08:00:00.000Z",
+        "end": "2025-01-01T08:00:00.000Z"
+      }
+    },
+    {
+      "calendar": "us",
+      "text": "1969",
+      "meaning": {
+        "kind": "text",
+        "text": "1969"
+      }
+    },
+    {
+      "calendar": "us",
+      "text": "may",
+      "meaning": {
+        "kind": "dates",
+        "start": "2026-05-01T07:00:00.000Z",
+        "end": "2026-06-01T07:00:00.000Z"
+      }
+    },
+    {
+      "calendar": "us",
+      "text": "December",
+      "meaning": {
+        "kind": "dates",
+        "start": "2025-12-01T08:00:00.000Z",
+        "end": "2026-01-01T08:00:00.000Z"
+      }
+    },
+    {
+      "calendar": "us",
+      "text": "sept",
+      "meaning": {
+        "kind": "dates",
+        "start": "2026-09-01T07:00:00.000Z",
+        "end": "2026-10-01T07:00:00.000Z"
+      }
+    },
+    {
+      "calendar": "us",
+      "text": "Oct",
+      "meaning": {
+        "kind": "dates",
+        "start": "2026-10-01T07:00:00.000Z",
+        "end": "2026-11-01T07:00:00.000Z"
+      }
+    },
+    {
+      "calendar": "us",
+      "text": "May 2024",
+      "meaning": {
+        "kind": "dates",
+        "start": "2024-05-01T07:00:00.000Z",
+        "end": "2024-06-01T07:00:00.000Z"
+      }
+    },
+    {
+      "calendar": "us",
+      "text": "May 19",
+      "meaning": {
+        "kind": "dates",
+        "start": "2026-05-19T07:00:00.000Z",
+        "end": "2026-05-20T07:00:00.000Z"
+      }
+    },
+    {
+      "calendar": "us",
+      "text": "may 19th",
+      "meaning": {
+        "kind": "dates",
+        "start": "2026-05-19T07:00:00.000Z",
+        "end": "2026-05-20T07:00:00.000Z"
+      }
+    },
+    {
+      "calendar": "us",
+      "text": "Oct 21",
+      "meaning": {
+        "kind": "dates",
+        "start": "2026-10-21T07:00:00.000Z",
+        "end": "2026-10-22T07:00:00.000Z"
+      }
+    },
+    {
+      "calendar": "us",
+      "text": "Oct 22",
+      "meaning": {
+        "kind": "dates",
+        "start": "2025-10-22T07:00:00.000Z",
+        "end": "2025-10-23T07:00:00.000Z"
+      }
+    },
+    {
+      "calendar": "us",
+      "text": "May 19, 2024",
+      "meaning": {
+        "kind": "dates",
+        "start": "2024-05-19T07:00:00.000Z",
+        "end": "2024-05-20T07:00:00.000Z"
+      }
+    },
+    {
+      "calendar": "us",
+      "text": "Feb 29",
+      "meaning": {
+        "kind": "text",
+        "text": "Feb 29"
+      }
+    },
+    {
+      "calendar": "us",
+      "text": "Feb 29 2024",
+      "meaning": {
+        "kind": "dates",
+        "start": "2024-02-29T08:00:00.000Z",
+        "end": "2024-03-01T08:00:00.000Z"
+      }
+    },
+    {
+      "calendar": "us",
+      "text": "Feb 30 2024",
+      "meaning": {
+        "kind": "text",
+        "text": "Feb 30 2024"
+      }
+    },
+    {
+      "calendar": "us",
+      "text": "may 19 2024 noon",
+      "meaning": {
+        "kind": "text",
+        "text": "may 19 2024 noon"
+      }
+    },
+    {
+      "calendar": "us",
+      "text": "mayo",
+      "meaning": {
+        "kind": "text",
+        "text": "mayo"
+      }
+    },
+    {
+      "calendar": "de",
+      "text": "this week",
+      "meaning": {
+        "kind": "dates",
+        "start": "2026-03-22T23:00:00.000Z",
+        "end": "2026-03-29T22:00:00.000Z"
+      }
+    },
+    {
+      "calendar": "de",
+      "text": "last week",
+      "meaning": {
+        "kind": "dates",
+        "start": "2026-03-15T23:00:00.000Z",
+        "end": "2026-03-22T23:00:00.000Z"
+      }
+    },
+    {
+      "calendar": "de",
+      "text": "today",
+      "meaning": {
+        "kind": "dates",
+        "start": "2026-03-28T23:00:00.000Z",
+        "end": "2026-03-29T22:00:00.000Z"
+      }
+    },
+    {
+      "calendar": "de",
+      "text": "yesterday",
+      "meaning": {
+        "kind": "dates",
+        "start": "2026-03-27T23:00:00.000Z",
+        "end": "2026-03-28T23:00:00.000Z"
+      }
+    },
+    {
+      "calendar": "de",
+      "text": "past 7 days",
+      "meaning": {
+        "kind": "dates",
+        "start": "2026-03-22T23:00:00.000Z",
+        "end": "2026-03-29T22:00:00.000Z"
+      }
+    },
+    {
+      "calendar": "de",
+      "text": "march",
+      "meaning": {
+        "kind": "dates",
+        "start": "2026-02-28T23:00:00.000Z",
+        "end": "2026-03-31T22:00:00.000Z"
+      }
+    },
+    {
+      "calendar": "jan",
+      "text": "december",
+      "meaning": {
+        "kind": "dates",
+        "start": "2025-12-01T00:00:00.000Z",
+        "end": "2026-01-01T00:00:00.000Z"
+      }
+    },
+    {
+      "calendar": "jan",
+      "text": "Dec 25",
+      "meaning": {
+        "kind": "dates",
+        "start": "2025-12-25T00:00:00.000Z",
+        "end": "2025-12-26T00:00:00.000Z"
+      }
+    },
+    {
+      "calendar": "jan",
+      "text": "last month",
+      "meaning": {
+        "kind": "dates",
+        "start": "2025-12-01T00:00:00.000Z",
+        "end": "2026-01-01T00:00:00.000Z"
+      }
+    },
+    {
+      "calendar": "jan",
+      "text": "this week",
+      "meaning": {
+        "kind": "dates",
+        "start": "2025-12-28T00:00:00.000Z",
+        "end": "2026-01-04T00:00:00.000Z"
+      }
+    }
+  ],
+  "resolve": [
+    {
+      "calendar": "us",
+      "chips": [],
+      "typing": "",
+      "resolved": {
+        "text": "",
+        "types": [],
+        "colors": [],
+        "dates": null,
+        "tags": [],
+        "sites": [],
+        "excluded": [],
+        "impossible": false
+      }
+    },
+    {
+      "calendar": "us",
+      "chips": [
+        "lamp",
+        "\"art deco\""
+      ],
+      "typing": " bra",
+      "resolved": {
+        "text": "lamp art deco bra",
+        "types": [],
+        "colors": [],
+        "dates": null,
+        "tags": [],
+        "sites": [],
+        "excluded": [],
+        "impossible": false
+      }
+    },
+    {
+      "calendar": "us",
+      "chips": [
+        "images",
+        "photos"
+      ],
+      "typing": "",
+      "resolved": {
+        "text": "",
+        "types": [
+          "image",
+          "snip"
+        ],
+        "colors": [],
+        "dates": null,
+        "tags": [],
+        "sites": [],
+        "excluded": [],
+        "impossible": false
+      }
+    },
+    {
+      "calendar": "us",
+      "chips": [
+        "images",
+        "snips"
+      ],
+      "typing": "",
+      "resolved": {
+        "text": "",
+        "types": [
+          "snip"
+        ],
+        "colors": [],
+        "dates": null,
+        "tags": [],
+        "sites": [],
+        "excluded": [],
+        "impossible": false
+      }
+    },
+    {
+      "calendar": "us",
+      "chips": [
+        "images",
+        "notes"
+      ],
+      "typing": "",
+      "resolved": {
+        "text": "",
+        "types": [],
+        "colors": [],
+        "dates": null,
+        "tags": [],
+        "sites": [],
+        "excluded": [],
+        "impossible": true
+      }
+    },
+    {
+      "calendar": "us",
+      "chips": [
+        "red",
+        "red"
+      ],
+      "typing": "",
+      "resolved": {
+        "text": "",
+        "types": [],
+        "colors": [
+          "red"
+        ],
+        "dates": null,
+        "tags": [],
+        "sites": [],
+        "excluded": [],
+        "impossible": false
+      }
+    },
+    {
+      "calendar": "us",
+      "chips": [
+        "red",
+        "blue"
+      ],
+      "typing": "",
+      "resolved": {
+        "text": "",
+        "types": [],
+        "colors": [],
+        "dates": null,
+        "tags": [],
+        "sites": [],
+        "excluded": [],
+        "impossible": true
+      }
+    },
+    {
+      "calendar": "us",
+      "chips": [
+        "#Brass",
+        "#wood",
+        "#brass"
+      ],
+      "typing": "",
+      "resolved": {
+        "text": "",
+        "types": [],
+        "colors": [],
+        "dates": null,
+        "tags": [
+          "brass",
+          "wood"
+        ],
+        "sites": [],
+        "excluded": [],
+        "impossible": false
+      }
+    },
+    {
+      "calendar": "us",
+      "chips": [
+        "site:etsy.com",
+        "-chair",
+        "-mid century"
+      ],
+      "typing": "",
+      "resolved": {
+        "text": "",
+        "types": [],
+        "colors": [],
+        "dates": null,
+        "tags": [],
+        "sites": [
+          "etsy.com"
+        ],
+        "excluded": [
+          "chair",
+          "mid century"
+        ],
+        "impossible": false
+      }
+    },
+    {
+      "calendar": "us",
+      "chips": [
+        "last week"
+      ],
+      "typing": "",
+      "resolved": {
+        "text": "",
+        "types": [],
+        "colors": [],
+        "dates": {
+          "start": "2026-10-11T07:00:00.000Z",
+          "end": "2026-10-18T07:00:00.000Z"
+        },
+        "tags": [],
+        "sites": [],
+        "excluded": [],
+        "impossible": false
+      }
+    },
+    {
+      "calendar": "us",
+      "chips": [
+        "this month",
+        "past 7 days"
+      ],
+      "typing": "",
+      "resolved": {
+        "text": "",
+        "types": [],
+        "colors": [],
+        "dates": {
+          "start": "2026-10-15T07:00:00.000Z",
+          "end": "2026-10-22T07:00:00.000Z"
+        },
+        "tags": [],
+        "sites": [],
+        "excluded": [],
+        "impossible": false
+      }
+    },
+    {
+      "calendar": "us",
+      "chips": [
+        "yesterday",
+        "today"
+      ],
+      "typing": "",
+      "resolved": {
+        "text": "",
+        "types": [],
+        "colors": [],
+        "dates": {
+          "start": "2026-10-21T07:00:00.000Z",
+          "end": "2026-10-21T07:00:00.000Z"
+        },
+        "tags": [],
+        "sites": [],
+        "excluded": [],
+        "impossible": true
+      }
+    },
+    {
+      "calendar": "us",
+      "chips": [
+        "past 7 days"
+      ],
+      "typing": "",
+      "resolved": {
+        "text": "",
+        "types": [],
+        "colors": [],
+        "dates": {
+          "start": "2026-10-15T07:00:00.000Z",
+          "end": "2026-10-22T07:00:00.000Z"
+        },
+        "tags": [],
+        "sites": [],
+        "excluded": [],
+        "impossible": false
+      }
+    },
+    {
+      "calendar": "us",
+      "chips": [
+        "images"
+      ],
+      "typing": "",
+      "base": {
+        "types": [
+          "image",
+          "note"
+        ],
+        "preset": "pastWeek"
+      },
+      "resolved": {
+        "text": "",
+        "types": [
+          "image"
+        ],
+        "colors": [],
+        "dates": {
+          "start": "2026-10-14T07:00:00.000Z",
+          "end": null
+        },
+        "tags": [],
+        "sites": [],
+        "excluded": [],
+        "impossible": false
+      }
+    },
+    {
+      "calendar": "us",
+      "chips": [
+        "2024"
+      ],
+      "typing": "",
+      "base": {
+        "preset": "pastMonth"
+      },
+      "resolved": {
+        "text": "",
+        "types": [],
+        "colors": [],
+        "dates": {
+          "start": "2026-09-21T07:00:00.000Z",
+          "end": "2025-01-01T08:00:00.000Z"
+        },
+        "tags": [],
+        "sites": [],
+        "excluded": [],
+        "impossible": true
+      }
+    },
+    {
+      "calendar": "de",
+      "chips": [
+        "last week",
+        "red",
+        "photos",
+        "lamp"
+      ],
+      "typing": "",
+      "resolved": {
+        "text": "lamp",
+        "types": [
+          "image",
+          "snip"
+        ],
+        "colors": [
+          "red"
+        ],
+        "dates": {
+          "start": "2026-03-15T23:00:00.000Z",
+          "end": "2026-03-22T23:00:00.000Z"
+        },
+        "tags": [],
+        "sites": [],
+        "excluded": [],
+        "impossible": false
+      }
+    }
+  ]
+}

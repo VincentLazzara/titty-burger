@@ -1,0 +1,105 @@
+{
+  "description": "Recorded 2026-10-12 21:08 UTC: an open timed lot, 46 bids, 3 min soft close, first page load (the cache in script#hibid-state has the lot). Capture reads the stated close time \"8:11:10 PM EST\" (US Eastern wall time); refresh reads timeLeftSeconds 10950.573 at the response time. Both give 00:11:10Z.",
+  "url": "https://hibid.com/lot/322566408/kitchenaid-mixer-with-cover",
+  "time_zone": "America/New_York",
+  "now": "2026-10-12T21:08:39Z",
+  "expected": {
+    "site": "hibid",
+    "kind": "auction",
+    "url": "https://hibid.com/lot/322566408/kitchenaid-mixer-with-cover",
+    "listing_id": "322566408",
+    "title": "KitchenAid mixer with cover",
+    "images": [
+      "https://cdn.hibid.com/img.axd?id=8430061932&wid=&rwl=false&p=&ext=&w=0&h=0&t=&lp=&c=true&wt=false&sz=MAX&checksum=nHSw6cQVr61wGWin1GhjgLfa76IgXZZ4",
+      "https://cdn.hibid.com/img.axd?id=8430061934&wid=&rwl=false&p=&ext=&w=0&h=0&t=&lp=&c=true&wt=false&sz=MAX&checksum=nHSw6cQVr61OJorDa5VMVSQ0fR25oFzh",
+      "https://cdn.hibid.com/img.axd?id=8430061935&wid=&rwl=false&p=&ext=&w=0&h=0&t=&lp=&c=true&wt=false&sz=MAX&checksum=nHSw6cQVr621AMhyRFvADTvzoAeLtchH"
+    ],
+    "price": null,
+    "shop": "United Country Burke Auction and Realty",
+    "condition": null,
+    "variant": null,
+    "category": "Home Goods & Decor > Home Goods > Small Appliances",
+    "auction": {
+      "kind": "timed",
+      "house": "United Country Burke Auction and Realty",
+      "auction_title": "Leffler Estate Auction",
+      "lot_number": "396",
+      "starts_at": null,
+      "ends_at": "2026-10-13T00:11:10Z",
+      "tz_assumed": false,
+      "current_bid": {
+        "amount": 140,
+        "currency": "USD"
+      },
+      "starting_bid": null,
+      "bid_count": 46,
+      "estimate_low": null,
+      "estimate_high": null,
+      "buyers_premium_pct": 12,
+      "pickup_location": "12317 N. Hwy 49, Willow Hill, IL 62480",
+      "status": "open",
+      "parent_url": "https://hibid.com/catalog/778664"
+    },
+    "source": "adapter:hibid",
+    "missing": [
+      "price",
+      "condition",
+      "variant",
+      "auction.starts_at",
+      "auction.starting_bid",
+      "auction.estimate_low",
+      "auction.estimate_high"
+    ]
+  },
+  "refresh": {
+    "now": "2026-10-12T21:08:39Z",
+    "expected": {
+      "site": "hibid",
+      "kind": "auction",
+      "url": "https://hibid.com/lot/322566408/kitchenaid-mixer-with-cover",
+      "listing_id": "322566408",
+      "title": "KitchenAid mixer with cover",
+      "images": [
+        "https://cdn.hibid.com/img.axd?id=8430061932&wid=&rwl=false&p=&ext=&w=0&h=0&t=&lp=&c=true&wt=false&sz=MAX&checksum=nHSw6cQVr61wGWin1GhjgLfa76IgXZZ4",
+        "https://cdn.hibid.com/img.axd?id=8430061934&wid=&rwl=false&p=&ext=&w=0&h=0&t=&lp=&c=true&wt=false&sz=MAX&checksum=nHSw6cQVr61OJorDa5VMVSQ0fR25oFzh",
+        "https://cdn.hibid.com/img.axd?id=8430061935&wid=&rwl=false&p=&ext=&w=0&h=0&t=&lp=&c=true&wt=false&sz=MAX&checksum=nHSw6cQVr621AMhyRFvADTvzoAeLtchH"
+      ],
+      "price": null,
+      "shop": "United Country Burke Auction and Realty",
+      "condition": null,
+      "variant": null,
+      "category": "Home Goods & Decor > Home Goods > Small Appliances",
+      "auction": {
+        "kind": "timed",
+        "house": "United Country Burke Auction and Realty",
+        "auction_title": "Leffler Estate Auction",
+        "lot_number": "396",
+        "starts_at": null,
+        "ends_at": "2026-10-13T00:11:10Z",
+        "tz_assumed": false,
+        "current_bid": {
+          "amount": 140,
+          "currency": "USD"
+        },
+        "starting_bid": null,
+        "bid_count": 46,
+        "estimate_low": null,
+        "estimate_high": null,
+        "buyers_premium_pct": 12,
+        "pickup_location": "12317 N. Hwy 49, Willow Hill, IL 62480",
+        "status": "open",
+        "parent_url": "https://hibid.com/catalog/778664"
+      },
+      "source": "adapter:hibid",
+      "missing": [
+        "price",
+        "condition",
+        "variant",
+        "auction.starts_at",
+        "auction.starting_bid",
+        "auction.estimate_low",
+        "auction.estimate_high"
+      ]
+    }
+  }
+}

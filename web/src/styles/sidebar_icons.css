@@ -1,0 +1,1077 @@
+/*
+ * Collection icons in the shell (2026-11-21, mockups A, C and D; 07 §4.1, R-08): a sidebar row's
+ * icon tile or bare glyph, the guide lines of an open group, a closed parent's tiny tiles; the
+ * rail's icon tiles, a parent's count and its flyout menu; the icon picker. The tiles themselves
+ * are styles/identity.css (.ci-tile). Light and dark come from the tokens; reduced motion drops
+ * the flyout's rise.
+ */
+
+/* ---- Sidebar rows ---------------------------------------------------------------------------- */
+
+.sb-mark {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.sb-mark[data-mark='glyph'] {
+  width: 16px;
+  height: 16px;
+}
+.sb-mark .ci-tile[data-variant='tile'] {
+  border-radius: 6px;
+  transition:
+    box-shadow var(--dur-fast, 120ms) var(--ease-out),
+    transform var(--dur, 200ms) var(--ease-out);
+}
+.sb-mark:hover .ci-tile[data-variant='tile'] {
+  box-shadow: 0 0 0 1.5px color-mix(in oklab, var(--ci-fg) 45%, transparent);
+}
+.sb-mark:active .ci-tile {
+  transform: scale(0.92);
+}
+
+/* An open group's guide lines: one per ancestor level, each in that ancestor's colour at 30%
+   (set as background layers in --sb-guides by the row), under the chevrons of the levels above. */
+.sb-row[data-guides]::after {
+  content: '';
+  position: absolute;
+  top: -1px;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  background: var(--sb-guides);
+  pointer-events: none;
+}
+
+/* A closed parent's first children, as tiny tiles after its name, and "+N" past three. */
+.sb-kids {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 3px;
+  margin-left: -4px;
+}
+.sb-kids .ci-tile[data-variant='mini'] {
+  --ci-size: 15px;
+}
+.sb-kids-more::before {
+  content: attr(data-text);
+  display: inline-grid;
+  place-items: center;
+  min-width: 15px;
+  height: 15px;
+  padding: 0 3px;
+  border-radius: 4px;
+  font-size: 9.5px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+  background: color-mix(in srgb, var(--ink) 7%, transparent);
+}
+
+/* ---- Hover motion --------------------------------------------------------------------------- */
+/* 2026-11-29, the user: "think of ways to make the hover more fun. Right now it just changes the
+   background. Some websites have animated icons. Animated text. Maybe it animated differently
+   depending on the board. Make it have a delay to not be annoying so if we vertically go past a
+   lot at once they all dont animate just the last one" (research notes "Bento layout and hover
+   motion/hover.md" §4, §6). The row the pointer or the keyboard settles on gets data-play after
+   --hover-intent (useRowSettle.ts) and its icon plays its glyph's verb once, ending where it
+   started; the background still answers at once. One vocabulary, chosen from the object: what
+   stands settles from the floor, what hangs swings from the top, what is round spins, what
+   travels nudges forward, a gavel strikes. Any other glyph hops. A monogram rolls, an emoji tilts
+   and pops, a picture zooms. The name eases 2 px right and the count brightens, after the same
+   delay. Transform only, a fine pointer only, nothing with reduced motion; the selected row does
+   not replay on hover. */
+.ci-tile {
+  --glyph-anim: glyph-hop;
+  --glyph-origin: 50% 100%;
+  --glyph-dur: calc(var(--dur-slow) + var(--dur-fast));
+}
+.ci-tile:is(
+  [data-glyph='sofa'],
+  [data-glyph='armchair'],
+  [data-glyph='bed-double'],
+  [data-glyph='bed-single'],
+  [data-glyph='bed'],
+  [data-glyph='tent'],
+  [data-glyph='house'],
+  [data-glyph='home'],
+  [data-glyph='building'],
+  [data-glyph='building-2'],
+  [data-glyph='box'],
+  [data-glyph='package'],
+  [data-glyph='archive'],
+  [data-glyph='toy-brick'],
+  [data-glyph='warehouse'],
+  [data-glyph='store'],
+  [data-glyph='castle'],
+  [data-glyph='laptop'],
+  [data-glyph='lamp-desk'],
+  [data-glyph='mountain']
+) {
+  --glyph-anim: glyph-settle;
+}
+.ci-tile:is(
+  [data-glyph='frame'],
+  [data-glyph='image'],
+  [data-glyph='images'],
+  [data-glyph='lamp'],
+  [data-glyph='lamp-ceiling'],
+  [data-glyph='watch'],
+  [data-glyph='map-pin'],
+  [data-glyph='tag'],
+  [data-glyph='tags'],
+  [data-glyph='bell'],
+  [data-glyph='key'],
+  [data-glyph='key-round'],
+  [data-glyph='medal'],
+  [data-glyph='shirt']
+) {
+  --glyph-anim: glyph-swing;
+  --glyph-origin: 50% 0%;
+}
+.ci-tile:is(
+  [data-glyph='amphora'],
+  [data-glyph='flower'],
+  [data-glyph='flower-2'],
+  [data-glyph='sprout'],
+  [data-glyph='leaf'],
+  [data-glyph='tree-palm'],
+  [data-glyph='tree-pine'],
+  [data-glyph='tree-deciduous'],
+  [data-glyph='trees'],
+  [data-glyph='cactus'],
+  [data-glyph='flame'],
+  [data-glyph='wine'],
+  [data-glyph='glass-water'],
+  [data-glyph='trophy']
+) {
+  --glyph-anim: glyph-sway;
+}
+.ci-tile:is(
+  [data-glyph='bath'],
+  [data-glyph='shower-head'],
+  [data-glyph='coffee'],
+  [data-glyph='cup-soda'],
+  [data-glyph='milk'],
+  [data-glyph='beer'],
+  [data-glyph='utensils'],
+  [data-glyph='utensils-crossed'],
+  [data-glyph='chef-hat'],
+  [data-glyph='cooking-pot'],
+  [data-glyph='soup'],
+  [data-glyph='cake'],
+  [data-glyph='cake-slice'],
+  [data-glyph='droplet'],
+  [data-glyph='droplets']
+) {
+  --glyph-anim: glyph-drip;
+}
+.ci-tile:is(
+  [data-glyph='palette'],
+  [data-glyph='disc'],
+  [data-glyph='disc-2'],
+  [data-glyph='disc-3'],
+  [data-glyph='gem'],
+  [data-glyph='sun'],
+  [data-glyph='compass'],
+  [data-glyph='globe'],
+  [data-glyph='aperture'],
+  [data-glyph='cookie'],
+  [data-glyph='pizza'],
+  [data-glyph='settings']
+) {
+  --glyph-anim: glyph-spin;
+  --glyph-origin: 50% 50%;
+}
+/* The same after a quarter turn: it turns a quarter. */
+.ci-tile:is(
+  [data-glyph='layout-grid'],
+  [data-glyph='grid-2x2'],
+  [data-glyph='grid-3x3'],
+  [data-glyph='hash']
+) {
+  --glyph-anim: glyph-turn;
+  --glyph-origin: 50% 50%;
+}
+.ci-tile:is(
+  [data-glyph='car'],
+  [data-glyph='bike'],
+  [data-glyph='plane'],
+  [data-glyph='ship'],
+  [data-glyph='sailboat'],
+  [data-glyph='bus'],
+  [data-glyph='truck'],
+  [data-glyph='train-front'],
+  [data-glyph='rocket'],
+  [data-glyph='send'],
+  [data-glyph='footprints'],
+  [data-glyph='paw-print'],
+  [data-glyph='shopping-bag'],
+  [data-glyph='shopping-cart'],
+  [data-glyph='briefcase'],
+  [data-glyph='luggage'],
+  [data-glyph='map'],
+  [data-glyph='mail']
+) {
+  --glyph-anim: glyph-nudge;
+  --glyph-origin: 50% 50%;
+}
+.ci-tile:is(
+  [data-glyph='star'],
+  [data-glyph='sparkles'],
+  [data-glyph='sparkle'],
+  [data-glyph='gift'],
+  [data-glyph='heart'],
+  [data-glyph='heart-pulse'],
+  [data-glyph='music'],
+  [data-glyph='headphones'],
+  [data-glyph='guitar'],
+  [data-glyph='camera'],
+  [data-glyph='film'],
+  [data-glyph='clapperboard'],
+  [data-glyph='popcorn'],
+  [data-glyph='gamepad-2'],
+  [data-glyph='puzzle'],
+  [data-glyph='baby'],
+  [data-glyph='dumbbell'],
+  [data-glyph='lightbulb'],
+  [data-glyph='crown'],
+  [data-glyph='zap'],
+  [data-glyph='party-popper'],
+  [data-glyph='smile'],
+  [data-glyph='bookmark'],
+  [data-glyph='book'],
+  [data-glyph='book-open'],
+  [data-glyph='notebook'],
+  [data-glyph='notebook-pen'],
+  [data-glyph='folder'],
+  [data-glyph='ticket']
+) {
+  --glyph-anim: glyph-pop;
+  --glyph-origin: 50% 50%;
+}
+.ci-tile:is(
+  [data-glyph='gavel'],
+  [data-glyph='hammer'],
+  [data-glyph='axe'],
+  [data-glyph='pickaxe']
+) {
+  --glyph-anim: glyph-strike;
+  --glyph-origin: 18% 82%;
+}
+.ci-tile:is([data-glyph='glasses'], [data-glyph='eye'], [data-glyph='binoculars']) {
+  --glyph-anim: glyph-scan;
+  --glyph-origin: 50% 50%;
+}
+/* The places above the collections, by their glyphs: Home's house settles, Everything's grid
+   turns a quarter, the gavel strikes, Read later's glasses read along a line. */
+:is([data-place='home'], [data-place='everything'], [data-place='auctions'], [data-place='later'])
+  > .sb-row
+  > .sb-glyph {
+  --glyph-dur: calc(var(--dur-slow) + var(--dur-fast));
+  --glyph-anim: glyph-settle;
+  --glyph-origin: 50% 100%;
+}
+[data-place='everything'] > .sb-row > .sb-glyph {
+  --glyph-anim: glyph-turn;
+  --glyph-origin: 50% 50%;
+}
+[data-place='auctions'] > .sb-row > .sb-glyph {
+  --glyph-anim: glyph-strike;
+  --glyph-origin: 18% 82%;
+}
+[data-place='later'] > .sb-row > .sb-glyph {
+  --glyph-anim: glyph-scan;
+  --glyph-origin: 50% 50%;
+}
+/* The folded rail's links (review 2026-11-29): its collection tiles move as their rows do; its
+   house settles, its stack of layers settles, its gavel strikes, the rest hop. */
+.sb-rail-btn > svg {
+  --glyph-dur: calc(var(--dur-slow) + var(--dur-fast));
+  --glyph-anim: glyph-hop;
+  --glyph-origin: 50% 100%;
+}
+.sb-rail-btn > svg:is(.lucide-house, .lucide-layers) {
+  --glyph-anim: glyph-settle;
+}
+.sb-rail-btn > svg.lucide-gavel {
+  --glyph-anim: glyph-strike;
+  --glyph-origin: 18% 82%;
+}
+/* A child row's bare glyph moves outside its box; a tile keeps it inside (and clips a roll). */
+.sb-mark .ci-tile[data-variant='glyph']:not([data-kind='image']) {
+  overflow: visible;
+}
+/* A monogram's second copy waits one tile below, clipped, for the roll. */
+:is(.sb-mark .ci-tile[data-variant='tile'], .sb-rail-tile):not([data-kind='emoji']) > .ci-text {
+  position: relative;
+}
+:is(.sb-mark .ci-tile[data-variant='tile'], .sb-rail-tile):not([data-kind='emoji'])
+  > .ci-text::after {
+  content: attr(data-text);
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-family: var(--font-ui);
+  font-size: calc(var(--ci-size) * 0.5);
+  font-weight: 650;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+  transform: translateY(var(--ci-size));
+}
+:is(.sb-mark .ci-tile[data-variant='tile'], .sb-rail-tile) > .ci-text[data-len='2']::after {
+  font-size: calc(var(--ci-size) * 0.42);
+}
+:is(.sb-mark .ci-tile[data-variant='tile'], .sb-rail-tile) > .ci-text[data-len='3']::after {
+  font-size: calc(var(--ci-size) * 0.34);
+  letter-spacing: -0.04em;
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .sb-row[data-play] .sb-mark .ci-tile > svg,
+  .sb-row[data-play] .sb-mark .ci-tile[data-variant='glyph'] > .ci-text,
+  .sb-row[data-play] > .sb-glyph,
+  .sb-rail-btn[data-play] > svg,
+  .sb-rail-btn[data-play] .sb-rail-tile > svg {
+    transform-origin: var(--glyph-origin);
+    animation: var(--glyph-anim) var(--glyph-dur) var(--ease-out) both;
+  }
+  .sb-row[data-play] .sb-mark .ci-tile[data-variant='tile']:not([data-kind='emoji']) > .ci-text,
+  .sb-rail-btn[data-play] .sb-rail-tile:not([data-kind='emoji']) > .ci-text {
+    animation: glyph-roll var(--glyph-dur) var(--ease-out) both;
+  }
+  .sb-row[data-play] .sb-mark .ci-tile[data-kind='emoji'] > .ci-text,
+  .sb-rail-btn[data-play] .sb-rail-tile[data-kind='emoji'] > .ci-text {
+    animation: glyph-tilt var(--glyph-dur) var(--ease-out) both;
+  }
+  .sb-row[data-play] .sb-mark .ci-tile > :is(img, .ci-mask),
+  .sb-rail-btn[data-play] .sb-rail-tile > :is(img, .ci-mask) {
+    animation: glyph-zoom var(--glyph-dur) var(--ease-out) both;
+  }
+  /* The name and the count answer after the same delay, and go back at once. */
+  :is(
+      [data-place='home'],
+      [data-place='everything'],
+      [data-place='auctions'],
+      [data-place='later'],
+      [data-place='collection']
+    )
+    > .sb-row
+    .sb-label {
+    transition: transform var(--dur) var(--ease-out);
+  }
+  :is(
+      [data-place='home'],
+      [data-place='everything'],
+      [data-place='auctions'],
+      [data-place='later'],
+      [data-place='collection']
+    )
+    > .sb-row:not([aria-current='page']):is(:hover, :focus-visible)
+    .sb-label {
+    transform: translateX(2px);
+    transition-delay: var(--hover-intent);
+  }
+}
+@media (hover: hover) and (pointer: fine) {
+  :is([data-place='everything'], [data-place='later'], [data-place='collection'])
+    > .sb-row
+    .sb-count {
+    transition:
+      opacity var(--dur-fast) var(--ease-out),
+      color var(--dur) var(--ease-out);
+  }
+  :is([data-place='everything'], [data-place='later'], [data-place='collection'])
+    > .sb-row:is(:hover, :focus-visible)
+    .sb-count {
+    color: var(--ink);
+    transition-delay: 0s, var(--hover-intent);
+  }
+}
+
+/* The verbs: no 0% or 100% frame starts and ends each at rest (a turn ends a symmetric turn
+   away, and the row's data-play goes with its end). */
+@keyframes glyph-settle {
+  30% {
+    transform: translateY(1px) scale(1.1, 0.86);
+  }
+  60% {
+    transform: translateY(-1.5px) scale(0.95, 1.06);
+  }
+  82% {
+    transform: scale(1.02, 0.98);
+  }
+}
+@keyframes glyph-swing {
+  20% {
+    transform: rotate(-12deg);
+  }
+  45% {
+    transform: rotate(8deg);
+  }
+  68% {
+    transform: rotate(-4deg);
+  }
+  86% {
+    transform: rotate(1.5deg);
+  }
+}
+@keyframes glyph-sway {
+  25% {
+    transform: rotate(-7deg);
+  }
+  55% {
+    transform: rotate(5deg);
+  }
+  80% {
+    transform: rotate(-2deg);
+  }
+}
+@keyframes glyph-drip {
+  30% {
+    transform: translateY(-1px) rotate(-16deg);
+  }
+  60% {
+    transform: rotate(5deg);
+  }
+  82% {
+    transform: rotate(-1.5deg);
+  }
+}
+@keyframes glyph-spin {
+  72% {
+    transform: rotate(380deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes glyph-turn {
+  70% {
+    transform: rotate(100deg);
+  }
+  to {
+    transform: rotate(90deg);
+  }
+}
+@keyframes glyph-nudge {
+  35% {
+    transform: translateX(3px);
+  }
+  65% {
+    transform: translateX(-1px);
+  }
+  85% {
+    transform: translateX(0.5px);
+  }
+}
+@keyframes glyph-pop {
+  25% {
+    transform: scale(0.86);
+  }
+  55% {
+    transform: scale(1.16);
+  }
+  80% {
+    transform: scale(0.97);
+  }
+}
+@keyframes glyph-strike {
+  30% {
+    transform: rotate(-24deg);
+  }
+  50% {
+    transform: rotate(12deg);
+  }
+  64% {
+    transform: rotate(-4deg);
+  }
+  80% {
+    transform: rotate(2deg);
+  }
+}
+@keyframes glyph-scan {
+  30% {
+    transform: translateX(-1.5px);
+  }
+  60% {
+    transform: translateX(1.5px);
+  }
+  85% {
+    transform: translateX(-0.5px);
+  }
+}
+@keyframes glyph-hop {
+  35% {
+    transform: translateY(-3px);
+  }
+  60% {
+    transform: translateY(0.5px) scale(1.04, 0.96);
+  }
+  80% {
+    transform: translateY(-0.5px);
+  }
+}
+@keyframes glyph-roll {
+  to {
+    transform: translateY(calc(-1 * var(--ci-size)));
+  }
+}
+@keyframes glyph-tilt {
+  35% {
+    transform: scale(1.18) rotate(-10deg);
+  }
+  65% {
+    transform: scale(0.96) rotate(4deg);
+  }
+  85% {
+    transform: scale(1.02) rotate(-1deg);
+  }
+}
+@keyframes glyph-zoom {
+  45% {
+    transform: scale(1.14);
+  }
+}
+
+/* ---- The rail ------------------------------------------------------------------------------- */
+
+.sb-rail-btn.sb-rail-coll {
+  padding: 0;
+  overflow: visible;
+}
+.sb-rail-btn.sb-rail-coll:hover {
+  background: transparent;
+}
+.sb-rail-tile.ci-tile {
+  border-radius: 11px;
+  transition:
+    box-shadow var(--dur-fast, 120ms) var(--ease-out),
+    filter var(--dur-fast, 120ms) var(--ease-out);
+}
+.sb-rail-coll:hover .sb-rail-tile,
+.sb-rail-coll[aria-expanded='true'] .sb-rail-tile {
+  filter: brightness(1.04) saturate(1.08);
+  box-shadow: 0 0 0 1.5px color-mix(in oklab, var(--ci-ring, var(--ink)) 40%, transparent);
+}
+.sb-rail-btn.sb-rail-coll[aria-current='page'] {
+  background: transparent;
+  box-shadow: none;
+}
+.sb-rail-coll[aria-current='page'] .sb-rail-tile {
+  box-shadow:
+    0 0 0 2px var(--bg, var(--surface)),
+    0 0 0 3.5px color-mix(in oklab, var(--ci-ring, var(--ink)) 60%, transparent);
+}
+.sb-rail-coll:focus-visible {
+  outline: 2px solid var(--accent, var(--ink));
+  outline-offset: 2px;
+}
+
+/* A parent's count of children (not .sb-rail-badge: that is the Auctions badge). */
+.sb-rail-kids {
+  position: absolute;
+  right: -4px;
+  bottom: -4px;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  min-width: 16px;
+  height: 16px;
+  padding: 0 3px;
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 600;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+  background: var(--surface);
+  box-shadow:
+    0 0 0 1px color-mix(in oklab, var(--ci-ring, var(--ink)) 50%, transparent),
+    0 1px 2px rgb(0 0 0 / 0.12);
+  cursor: pointer;
+}
+
+/* The flyout: a menu to the right of a parent's tile. */
+.sb-flyout {
+  position: fixed;
+  z-index: 70;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  width: 256px;
+  max-width: calc(100vw - 80px);
+  max-height: calc(100vh - 16px);
+  overflow-y: auto;
+  padding: 6px;
+  border: 1px solid color-mix(in srgb, var(--line) 70%, transparent);
+  border-radius: 14px;
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: var(--panel-shadow);
+  animation: sb-fly-in var(--dur, 200ms) var(--ease-out);
+}
+@keyframes sb-fly-in {
+  from {
+    opacity: 0;
+    transform: translateX(-6px);
+  }
+}
+.sb-fly-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 34px;
+  padding: 0 10px;
+  border-radius: 9px;
+  font-size: 13.5px;
+  color: color-mix(in srgb, var(--ink) 82%, transparent);
+  text-align: left;
+  text-decoration: none;
+  outline: none;
+  transition: background-color var(--dur-fast, 120ms) var(--ease-out);
+}
+.sb-fly-row:hover,
+.sb-fly-row:focus-visible,
+.sb-fly-row:focus {
+  background: color-mix(in srgb, var(--ink) 6%, transparent);
+  color: var(--ink);
+}
+.sb-fly-row:focus-visible {
+  box-shadow: inset 0 0 0 2px var(--accent, var(--ink));
+}
+.sb-fly-row[data-depth='2'] {
+  padding-left: 30px;
+}
+.sb-fly-row[data-drop-over] {
+  box-shadow: inset 0 0 0 1.5px var(--drop-accent, var(--accent));
+}
+.sb-fly-head {
+  min-height: 44px;
+}
+.sb-fly-name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.sb-fly-title {
+  font-family: var(--font-display);
+  font-size: 16.5px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+.sb-fly-count {
+  flex: none;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.sb-fly-sep {
+  height: 1px;
+  margin: 3px 10px;
+  background: color-mix(in srgb, var(--ink) 8%, transparent);
+}
+.sb-fly-new {
+  color: var(--muted);
+}
+.sb-fly-new svg {
+  width: 16px;
+  height: 16px;
+}
+
+/* ---- The icon picker ------------------------------------------------------------------------ */
+
+.ip-pop {
+  width: min(360px, calc(100vw - 24px));
+  max-height: min(680px, var(--radix-popover-content-available-height, calc(100vh - 24px)));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.ip {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+.ip-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.ip-head .ci-tile {
+  border-radius: 12px;
+}
+.ip-title {
+  min-width: 0;
+  overflow: hidden;
+  font-size: 14px;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ip-tabs {
+  display: flex;
+  gap: 2px;
+  align-self: flex-start;
+  max-width: 100%;
+  padding: 3px;
+  overflow-x: auto;
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--ink) 5%, transparent);
+}
+.ip-tab {
+  flex: none;
+  height: 28px;
+  padding: 0 11px;
+  border-radius: 7px;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--muted);
+  transition:
+    background-color var(--dur-fast, 120ms) var(--ease-out),
+    color var(--dur-fast, 120ms) var(--ease-out);
+}
+.ip-tab:hover {
+  color: var(--ink);
+}
+.ip-tab[aria-selected='true'] {
+  color: var(--ink);
+  background: var(--surface);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.1);
+}
+:root[data-theme='dark'] .ip-tab[aria-selected='true'] {
+  background: color-mix(in srgb, var(--ink) 12%, var(--surface));
+}
+.ip-tab:focus-visible,
+.ip-cell:focus-visible,
+.ip-swatch:focus-visible,
+.ip-combo:focus-visible,
+.ip-btn:focus-visible {
+  outline: 2px solid var(--accent, var(--ink));
+  outline-offset: 2px;
+}
+.ip-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+.ip-search {
+  display: flex;
+  align-items: center;
+  height: 34px;
+  padding: 0 11px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--surface);
+}
+.ip-search:focus-within {
+  border-color: color-mix(in srgb, var(--ink) 30%, transparent);
+}
+.ip-search input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  font-size: 13px;
+  color: var(--ink);
+  outline: none;
+}
+.ip-search input::placeholder {
+  color: var(--muted);
+}
+.ip-section {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+.ip-label {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 8px;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.ip-label-note {
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: none;
+  color: color-mix(in srgb, var(--muted) 85%, transparent);
+}
+.ip-scroll {
+  max-height: 212px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.ip-grid {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 2px;
+}
+.ip-cell {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  min-width: 0;
+  border-radius: 9px;
+  color: color-mix(in srgb, var(--ink) 78%, transparent);
+  transition:
+    background-color var(--dur-fast, 120ms) var(--ease-out),
+    color var(--dur-fast, 120ms) var(--ease-out);
+}
+.ip-cell:hover {
+  background: color-mix(in srgb, var(--ink) 6%, transparent);
+  color: var(--ink);
+}
+.ip-cell[aria-pressed='true'] {
+  background: color-mix(in oklab, currentColor 16%, transparent);
+  box-shadow: inset 0 0 0 1.5px currentColor;
+}
+.ip-cell svg {
+  width: 19px;
+  height: 19px;
+  stroke-width: 1.9;
+}
+.ip-cell-wait {
+  width: 14px;
+  height: 14px;
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--ink) 8%, transparent);
+}
+.ip-emoji {
+  font-family: 'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji', sans-serif;
+  font-size: 20px;
+  line-height: 1;
+}
+.ip-emoji[aria-pressed='true'] {
+  background: color-mix(in srgb, var(--ink) 9%, transparent);
+  box-shadow: inset 0 0 0 1.5px var(--ink);
+}
+.ip-empty {
+  padding: 16px 4px;
+  font-size: 12.5px;
+  color: var(--muted);
+  text-align: center;
+}
+.ip-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.ip-btn {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 6px;
+  height: 30px;
+  padding: 0 11px;
+  border-radius: 8px;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--ink);
+  background: color-mix(in srgb, var(--ink) 6%, transparent);
+  transition: background-color var(--dur-fast, 120ms) var(--ease-out);
+}
+.ip-btn:hover {
+  background: color-mix(in srgb, var(--ink) 10%, transparent);
+}
+.ip-btn:disabled {
+  opacity: 0.45;
+  pointer-events: none;
+}
+.ip-btn svg {
+  width: 14px;
+  height: 14px;
+}
+.ip-btn-quiet {
+  color: var(--muted);
+  background: transparent;
+}
+.ip-more {
+  margin: 8px auto 2px;
+}
+.ip-letters {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 6px 0;
+}
+.ip-letters .ci-tile {
+  border-radius: 18px;
+}
+.ip-input {
+  height: 34px;
+  padding: 0 11px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--surface);
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--ink);
+}
+.ip-input:focus-visible {
+  border-color: color-mix(in srgb, var(--ink) 30%, transparent);
+  outline: none;
+}
+.ip-drop {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 18px 14px 12px;
+  border: 1.5px dashed color-mix(in srgb, var(--ink) 18%, transparent);
+  border-radius: 12px;
+  text-align: center;
+  transition:
+    border-color var(--dur-fast, 120ms) var(--ease-out),
+    background-color var(--dur-fast, 120ms) var(--ease-out);
+}
+/* A click focuses the zone (tabindex -1) so a paste after it lands; it is never a tab stop. */
+.ip-drop:focus {
+  outline: none;
+}
+.ip-drop[data-over] {
+  border-color: var(--accent, var(--ink));
+  background: color-mix(in oklab, var(--accent, var(--ink)) 8%, transparent);
+}
+.ip-drop-mark {
+  width: 24px;
+  height: 24px;
+  color: var(--muted);
+}
+.ip-drop-title {
+  font-size: 13px;
+  font-weight: 500;
+}
+.ip-hint {
+  font-size: 11.5px;
+  line-height: 1.45;
+  color: var(--muted);
+}
+.ip-status {
+  min-height: 16px;
+  font-size: 11.5px;
+  color: var(--muted);
+}
+.ip-status[role='alert'] {
+  color: var(--danger, #c2410c);
+}
+.ip-swatches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+.ip-swatch {
+  --sw: var(--ink);
+  position: relative;
+  width: 24px;
+  height: 24px;
+  border-radius: 999px;
+  background: color-mix(in oklab, var(--sw) 18%, var(--surface));
+  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--sw) 40%, transparent);
+}
+.ip-swatch::after {
+  content: '';
+  position: absolute;
+  inset: 7px;
+  border-radius: 999px;
+  background: var(--sw);
+}
+.ip-swatch-auto::after {
+  inset: 5px;
+  background: conic-gradient(
+    from 210deg,
+    var(--sw),
+    color-mix(in oklab, var(--sw) 35%, var(--surface)),
+    var(--sw)
+  );
+}
+.ip-swatch[aria-checked='true'] {
+  box-shadow:
+    0 0 0 2px var(--surface),
+    0 0 0 3.5px var(--sw);
+}
+.ip-combos {
+  display: grid;
+  grid-template-columns: repeat(10, minmax(0, 1fr));
+  gap: 5px;
+}
+.ip-combos[data-open] {
+  max-height: 168px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.ip-combo {
+  display: flex;
+  aspect-ratio: 1;
+  min-width: 0;
+  overflow: hidden;
+  border-radius: 8px;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ink) 10%, transparent);
+  transition: transform var(--dur-fast, 120ms) var(--ease-out);
+}
+.ip-combo > span {
+  flex: 1;
+}
+.ip-combo:hover {
+  transform: scale(1.06);
+}
+.ip-combo[aria-pressed='true'] {
+  box-shadow:
+    0 0 0 2px var(--surface),
+    0 0 0 3.5px var(--ink);
+}
+.ip-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  padding-top: 10px;
+  border-top: 1px solid color-mix(in srgb, var(--ink) 8%, transparent);
+}
+.ip-saved {
+  margin-left: auto;
+  font-size: 11.5px;
+  color: var(--muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sb-flyout {
+    animation: none;
+  }
+  .sb-mark .ci-tile,
+  .ip-combo {
+    transition: none;
+  }
+  .sb-mark:active .ci-tile,
+  .ip-combo:hover {
+    transform: none;
+  }
+}
+@media (forced-colors: active) {
+  .sb-row[data-guides]::after {
+    background: none;
+  }
+  .ip-swatch::after,
+  .ip-combo > span {
+    forced-color-adjust: none;
+  }
+}

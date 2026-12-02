@@ -1,0 +1,66 @@
+{
+  "description": "Recorded 2026-10-12 21:18 UTC. Timed+ lot while its catalog closes (catalogStatus live), 16 bids. The rendered page showed 'Ends in: 3hr 42min 33sec' (about 01:01 UTC), 'Current Bid (16 bids) $650', 'Estimate $0-$0', \"Buyer's Premium 15%\", 'Item located in: Sparks, NV, US'. Estimates of 0 are unknown.",
+  "url": "https://www.liveauctioneers.com/item/243337578_bob-scriver-bronze-sculpture-an-early-arrival-1974-stremmel-galleries-ltd-reno-nv-sparks-nv",
+  "time_zone": "America/New_York",
+  "expected": {
+    "site": "liveauctioneers",
+    "kind": "auction",
+    "url": "https://www.liveauctioneers.com/item/243337578_bob-scriver-bronze-sculpture-an-early-arrival-1974-stremmel-galleries-ltd-reno-nv-sparks-nv",
+    "listing_id": "243337578",
+    "title": "BOB SCRIVER BRONZE SCULPTURE AN EARLY ARRIVAL 1974 STREMMEL GALLERIES LTD. RENO, NV",
+    "images": [
+      "https://p1.liveauctioneers.com/9656/434302/243337578_1_x.jpg?quality=70&version=1791824829",
+      "https://p1.liveauctioneers.com/9656/434302/243337578_2_x.jpg?quality=70&version=1791824829",
+      "https://p1.liveauctioneers.com/9656/434302/243337578_3_x.jpg?quality=70&version=1791824829",
+      "https://p1.liveauctioneers.com/9656/434302/243337578_4_x.jpg?quality=70&version=1791824829",
+      "https://p1.liveauctioneers.com/9656/434302/243337578_5_x.jpg?quality=70&version=1791824829",
+      "https://p1.liveauctioneers.com/9656/434302/243337578_6_x.jpg?quality=70&version=1791824829",
+      "https://p1.liveauctioneers.com/9656/434302/243337578_7_x.jpg?quality=70&version=1791824829",
+      "https://p1.liveauctioneers.com/9656/434302/243337578_8_x.jpg?quality=70&version=1791824829",
+      "https://p1.liveauctioneers.com/9656/434302/243337578_9_x.jpg?quality=70&version=1791824829",
+      "https://p1.liveauctioneers.com/9656/434302/243337578_10_x.jpg?quality=70&version=1791824829",
+      "https://p1.liveauctioneers.com/9656/434302/243337578_11_x.jpg?quality=70&version=1791824829",
+      "https://p1.liveauctioneers.com/9656/434302/243337578_12_x.jpg?quality=70&version=1791824829",
+      "https://p1.liveauctioneers.com/9656/434302/243337578_13_x.jpg?quality=70&version=1791824829",
+      "https://p1.liveauctioneers.com/9656/434302/243337578_14_x.jpg?quality=70&version=1791824829",
+      "https://p1.liveauctioneers.com/9656/434302/243337578_15_x.jpg?quality=70&version=1791824829",
+      "https://p1.liveauctioneers.com/9656/434302/243337578_16_x.jpg?quality=70&version=1791824829"
+    ],
+    "price": null,
+    "shop": "Premier Auctions LLC",
+    "condition": "used",
+    "variant": null,
+    "category": "Collectibles",
+    "auction": {
+      "kind": "timed",
+      "house": "Premier Auctions LLC",
+      "auction_title": "Auction Addicts Estate Auction",
+      "lot_number": "0005",
+      "starts_at": "2026-10-09T12:00:00Z",
+      "ends_at": "2026-10-13T01:01:00Z",
+      "tz_assumed": false,
+      "current_bid": {
+        "amount": 650,
+        "currency": "USD"
+      },
+      "starting_bid": {
+        "amount": 10,
+        "currency": "USD"
+      },
+      "bid_count": 16,
+      "estimate_low": null,
+      "estimate_high": null,
+      "buyers_premium_pct": 15,
+      "pickup_location": "Sparks, NV 89431, US",
+      "status": "open",
+      "parent_url": "https://www.liveauctioneers.com/catalog/434302_auction-addicts-estate-auction/"
+    },
+    "source": "adapter:liveauctioneers",
+    "missing": [
+      "price",
+      "variant",
+      "auction.estimate_low",
+      "auction.estimate_high"
+    ]
+  }
+}

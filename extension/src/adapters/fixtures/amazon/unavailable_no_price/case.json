@@ -1,0 +1,37 @@
+{
+  "description": "Recorded 2026-10-12 in a hidden WKWebView (rendered DOM) from the US. A discontinued product: \"Currently unavailable\", no price block and no seller. The canonical link names another ASIN (B09B8V1LZ3); the listing id comes from the URL. Before the scrub, style, svg, link, iframe and script elements were removed (except the script with colorImages), and so were navigation, reviews, carousels, videos and A+ content. The delivery location and session ids are REDACTED.",
+  "url": "https://www.amazon.com/dp/B07FZ8S74R",
+  "time_zone": "America/New_York",
+  "mode": "page",
+  "now": "2026-10-12T23:20:00.000Z",
+  "expected": {
+    "site": "amazon",
+    "kind": "product",
+    "url": "https://www.amazon.com/dp/B07FZ8S74R",
+    "listing_id": "B07FZ8S74R",
+    "title": "Echo Dot (3rd Gen, 2018 release) - Smart speaker with Alexa - Charcoal",
+    "images": [
+      "https://m.media-amazon.com/images/I/61MZfowYoaL._AC_SL1000_.jpg",
+      "https://m.media-amazon.com/images/I/6182S7MYC2L._AC_SL1000_.jpg",
+      "https://m.media-amazon.com/images/I/61QYCC1rbsL._AC_SL1000_.jpg",
+      "https://m.media-amazon.com/images/I/61LipgQ484L._AC_SL1000_.jpg",
+      "https://m.media-amazon.com/images/I/611bo-rHzVL._AC_SL1000_.jpg",
+      "https://m.media-amazon.com/images/I/61zn+wIpZPL._AC_SL1000_.jpg",
+      "https://m.media-amazon.com/images/I/51MpRsiaLeL._AC_.jpg"
+    ],
+    "price": null,
+    "shop": null,
+    "condition": null,
+    "variant": null,
+    "category": null,
+    "auction": null,
+    "source": "adapter:amazon",
+    "missing": [
+      "price",
+      "shop",
+      "condition",
+      "variant",
+      "category"
+    ]
+  }
+}

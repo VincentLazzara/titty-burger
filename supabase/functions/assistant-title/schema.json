@@ -1,0 +1,76 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "title",
+    "facts",
+    "tags",
+    "collection",
+    "formatted"
+  ],
+  "properties": {
+    "title": {
+      "type": "string",
+      "description": "For a picture, product or lot: what the thing is, in one to five words, Title Case, as a catalog or museum label would name it (Enamel Coffee Pot, Oak Bench); no sizes, counts, prices, brand, seller, site, lot or file names. For a web page: the page's own name in its own case, up to ten words (react-window). For a note: its current title when it has one, else a two-to-six-word Title Case name for what it is about. Empty only when there is no picture and no text says what the thing is."
+    },
+    "facts": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "dimensions",
+        "count",
+        "materials",
+        "brand",
+        "details",
+        "summary"
+      ],
+      "properties": {
+        "dimensions": {
+          "type": "string",
+          "description": "The object's size exactly as the text states it, with units: 21.5 x 9 in, 13 in, 5x8 ft. Never a picture's pixel size or shape. Empty when the text states none."
+        },
+        "count": {
+          "type": "integer",
+          "description": "How many separate things the listing is for, when the text says so (Set of 4 is 4, Pair is 2). Parts of one thing (lights, shades, drawers, tiers) are not counted. 1 otherwise."
+        },
+        "materials": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "At most four materials or finishes the thing is made of, lower case: brass, walnut, brushed nickel, ink on paper. Never a colour."
+        },
+        "brand": {
+          "type": "string",
+          "description": "The maker or brand as the text names it. Never the shop, seller, auction house, website, a style or a product line. Empty otherwise."
+        },
+        "details": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "At most five other short facts from the old title or the picture, each at most 50 characters, sentence case: Signed, Framed, Handheld sprayer, Numbered 12/50, Black. A product line or model name goes here. Not sentences, not a category path, not the person's note."
+        },
+        "summary": {
+          "type": "string",
+          "description": "Web pages only: one plain sentence of at most 120 characters saying what the page is or sells (A steel flat-file cabinet sold by Bisley.). Empty for everything else, and when the only text is a site's general tagline."
+        }
+      }
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Notes only: one to three short topic tags in lower case, subjects the note's own words mention, the person's own tag when one fits; never note, idea or text. [] for everything else."
+    },
+    "collection": {
+      "type": "string",
+      "description": "Notes only: the id of the one listed collection the note clearly belongs with and is not already in. \"\" when none clearly fits, and for everything else."
+    },
+    "formatted": {
+      "type": "string",
+      "description": "Notes only: the note tidied (capitals, typos, punctuation, bullet lists), every idea and word kept, nothing added. \"\" when it is already tidy, and for everything else."
+    }
+  }
+}

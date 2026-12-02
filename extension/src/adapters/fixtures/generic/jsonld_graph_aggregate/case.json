@@ -1,0 +1,21 @@
+{
+  "description": "Product inside @graph with an AggregateOffer range: no single price, and the lower-ranked OpenGraph price does not replace it. Category comes from the BreadcrumbList.",
+  "url": "https://paper.example/p/a5-dot-grid",
+  "time_zone": "America/Chicago",
+  "expected": {
+    "site": "generic",
+    "kind": "product",
+    "url": "https://paper.example/p/a5-dot-grid",
+    "listing_id": null,
+    "title": "A5 Dot Grid Notebook",
+    "images": ["https://cdn.paper.example/p/notebook-a5.jpg"],
+    "price": null,
+    "shop": "Paper & Co.",
+    "condition": null,
+    "variant": null,
+    "category": "Stationery > Notebooks",
+    "auction": null,
+    "missing": ["listing_id", "price", "condition", "variant"],
+    "source": "adapter:generic"
+  }
+}

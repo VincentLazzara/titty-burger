@@ -1,0 +1,57 @@
+{
+  "description": "Recorded 2026-10-12, rendered DOM. Timed lot before bidding opens (\"until bidding begins\"). ATG lot: no bid widget values, no lot end time on the page.",
+  "url": "https://www.proxibid.com/estate-personal-property/clothing-shoes-accessories/Assorted-Luxury-Like-Designer-and-Contemporary-Handbag-Collection/lotInformation/103338707",
+  "time_zone": "America/New_York",
+  "mode": "page",
+  "now": "2026-10-12T21:29:57.471Z",
+  "response_at": "2026-10-12T21:29:50.179Z",
+  "expected": {
+    "site": "proxibid",
+    "kind": "auction",
+    "url": "https://www.proxibid.com/estate-personal-property/clothing-shoes-accessories/Assorted-Luxury-Like-Designer-and-Contemporary-Handbag-Collection/lotInformation/103338707",
+    "listing_id": "103338707",
+    "title": "Assorted Luxury Like Designer and Contemporary Handbag Collection",
+    "images": [
+      "https://images.proxibid.com/AuctionImages/12533/301762/FullSize/oct178.jpeg",
+      "https://images.proxibid.com/AuctionImages/12533/301762/FullSize/oct178b.jpeg"
+    ],
+    "price": null,
+    "shop": null,
+    "condition": null,
+    "variant": null,
+    "category": null,
+    "auction": {
+      "kind": "timed",
+      "house": "Awinr Auctions",
+      "auction_title": "Treasures from Private Estate",
+      "lot_number": "178",
+      "starts_at": "2026-10-14T16:00:00Z",
+      "ends_at": null,
+      "tz_assumed": false,
+      "current_bid": null,
+      "starting_bid": null,
+      "bid_count": null,
+      "estimate_low": null,
+      "estimate_high": null,
+      "buyers_premium_pct": 20,
+      "pickup_location": "Ambroise, Newport Coast, CA 92657",
+      "status": null,
+      "parent_url": null
+    },
+    "source": "adapter:proxibid",
+    "missing": [
+      "price",
+      "shop",
+      "condition",
+      "variant",
+      "category",
+      "auction.ends_at",
+      "auction.current_bid",
+      "auction.starting_bid",
+      "auction.bid_count",
+      "auction.estimate_low",
+      "auction.estimate_high",
+      "auction.status"
+    ]
+  }
+}

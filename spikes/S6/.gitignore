@@ -1,0 +1,5 @@
+.venv/
+.models/
+.cache/
+images/
+results/raw/*/

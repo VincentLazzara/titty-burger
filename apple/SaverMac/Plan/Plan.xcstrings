@@ -1,0 +1,20 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "A: want" : {},
+    "Add lots from Auctions or items from the library, then drag them between tiers." : {},
+    "Add to Priority List: %@" : {},
+    "B: maybe" : {},
+    "C: only if cheap" : {},
+    "Library" : {},
+    "Max" : {},
+    "Min" : {},
+    "Note" : {},
+    "Nothing on the list" : {},
+    "Priority List" : {},
+    "Remove from Priority List" : {},
+    "S: must have" : {},
+    "Set by the assistant" : {}
+  },
+  "version" : "1.0"
+}

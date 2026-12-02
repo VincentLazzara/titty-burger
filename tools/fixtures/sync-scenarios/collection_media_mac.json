@@ -1,0 +1,35 @@
+{
+  "id": "collection_media_mac",
+  "covers": ["LIB-14", "LIB-18", "SYS-03"],
+  "description": "WP-10.35 (ADR-0018 §7): a browser uploads a cover picture for the Apartment page without making an item: a collection_media row names the collection, and the page block's cover_media prop names the row (pending_upload: only media_mark_uploaded writes uploaded, after the bytes are on the server). A Mac pulls the account without error, renames the collection and edits an item of it, and nothing is lost: the server and the browser keep the media row, the page block's cover and the Mac's edits. SaverCore stores neither collection_media nor page_blocks, so the Swift driver checks those on the server only (schema.json, device expectations).",
+  "users": ["A"],
+  "devices": [{"name": "web1", "user": "A", "platform": "web"}, {"name": "mac1", "user": "A", "platform": "mac"}],
+  "steps": [
+    { "device": "web1", "do": "create", "entity": "items", "ref": "sink", "fields": {"type": "image", "title": "Sink"} },
+    { "device": "web1", "do": "create", "entity": "collections", "ref": "apt", "fields": {"name": "Apartment", "sort_key": "V"} },
+    { "device": "web1", "do": "add_to_collection", "item": "sink", "collection": "apt", "ref": "sink_apt" },
+    { "device": "web1", "do": "create", "entity": "collection_media", "ref": "cover", "fields": {"collection_id": {"$ref": "apt"}, "role": "cover", "mime": "image/jpeg", "width": 1600, "height": 900, "bytes": 2048, "sha256": "7f1d4bcaf77b4719bbc67084709ad69be3d666fb2ee145d0b0c845fc80297a1b", "bucket": "originals", "storage_path": {"$user": "A", "suffix": "/7f1d4bcaf77b4719bbc67084709ad69be3d666fb2ee145d0b0c845fc80297a1b"}, "state": "pending_upload"} },
+    { "device": "web1", "do": "create", "entity": "page_blocks", "ref": "page", "fields": {"collection_id": {"$ref": "apt"}, "kind": "page", "block_props": {"cover_media": {"$ref": "cover"}, "cover": null}} },
+    { "device": "web1", "do": "sync" },
+    { "device": "mac1", "do": "sync" },
+    { "do": "check", "expect": [
+      {"device": "mac1", "entity": "collections", "ref": "apt", "deleted": false, "fields": {"name": "Apartment"}},
+      {"device": "mac1", "item": "sink", "collections": ["apt"]},
+      {"device": "mac1", "outbox_empty": true, "needs_attention": 0}
+    ] },
+    { "device": "mac1", "do": "update", "entity": "collections", "ref": "apt", "fields": {"name": "Flat"} },
+    { "device": "mac1", "do": "update", "entity": "items", "ref": "sink", "fields": {"title": "Kitchen sink"} },
+    { "device": "mac1", "do": "sync" },
+    { "device": "web1", "do": "sync" }
+  ],
+  "expect": [
+    {"device": "*", "entity": "collections", "ref": "apt", "deleted": false, "fields": {"name": "Flat"}},
+    {"device": "*", "entity": "items", "ref": "sink", "deleted": false, "fields": {"title": "Kitchen sink"}},
+    {"device": "*", "item": "sink", "collections": ["apt"]},
+    {"device": "web1", "entity": "collection_media", "ref": "cover", "deleted": false, "fields": {"state": "pending_upload", "collection_id": {"$ref": "apt"}}},
+    {"server_row": true, "entity": "collection_media", "ref": "cover", "deleted": false, "fields": {"state": "pending_upload", "collection_id": {"$ref": "apt"}, "role": "cover", "storage_path": {"$user": "A", "suffix": "/7f1d4bcaf77b4719bbc67084709ad69be3d666fb2ee145d0b0c845fc80297a1b"}}},
+    {"server_row": true, "entity": "page_blocks", "ref": "page", "deleted": false, "fields": {"block_props": {"cover_media": {"$ref": "cover"}}}},
+    {"server_row": true, "entity": "assets", "where": {"sha256": "7f1d4bcaf77b4719bbc67084709ad69be3d666fb2ee145d0b0c845fc80297a1b"}, "count": 0},
+    {"device": "*", "outbox_empty": true, "needs_attention": 0}
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "Back" : {},
+    "Continue" : {},
+    "Downloaded files. Saver can download them again." : {},
+    "Drafts that you did not save yet" : {},
+    "If you say no, Saver tells you what did not work and how to try again." : {},
+    "Images, with their original and polished versions" : {},
+    "Item details and reminder settings" : {},
+    "Links, bookmarks, and saved articles" : {},
+    "Notes, tags, and collections" : {},
+    "Notifications" : {},
+    "Open System Settings, choose Notifications, choose Saver, and turn on Allow Notifications." : {},
+    "Open System Settings, choose Privacy & Security, choose Screen & System Audio Recording, and turn on Saver. Then try again." : {},
+    "Permissions" : {},
+    "Region snip" : {},
+    "Reminders" : {},
+    "Save images, links, notes, and files in one library. You see the same library on every device where you sign in with your Google account." : {},
+    "Saver asks for a permission only when you use a feature that needs it. It tells you why first." : {},
+    "Saver could not save a part of your screen. Nothing was saved." : {},
+    "Saver needs it to save a part of your screen." : {},
+    "Saver shows a notification when a reminder is due." : {},
+    "Screen recording" : {},
+    "Settings for this Mac, such as the storage limit" : {},
+    "This Mac shows no notification for your reminders." : {},
+    "Welcome to Saver" : {},
+    "What stays on this Mac" : {},
+    "What syncs" : {}
+  },
+  "version" : "1.0"
+}

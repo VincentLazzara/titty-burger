@@ -1,0 +1,21 @@
+{
+  "description": "A JSON-LD block that does not parse is skipped (its values are not used); OpenGraph tags fill the fields. A protocol-relative image URL takes the page scheme.",
+  "url": "https://ridge.example/gear/trail-vest",
+  "time_zone": "America/Chicago",
+  "expected": {
+    "site": "generic",
+    "kind": "product",
+    "url": "https://ridge.example/gear/trail-vest",
+    "listing_id": null,
+    "title": "Trail Running Vest",
+    "images": ["https://cdn.ridge.example/vest/main.jpg"],
+    "price": { "amount": 49.99, "currency": "USD" },
+    "shop": "Ridge Outfitters",
+    "condition": null,
+    "variant": null,
+    "category": null,
+    "auction": null,
+    "missing": ["listing_id", "condition", "variant", "category"],
+    "source": "adapter:generic"
+  }
+}

@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Snip pattern</title>
+    <style>
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+      }
+      #grid {
+        position: relative;
+        width: 1000px;
+        height: 2000px;
+      }
+      .cell {
+        position: absolute;
+        width: 50px;
+        height: 50px;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- 50 CSS px cells; cell (column c, row r) is rgb(c*12+10, r*6+10, c+r odd ? 220 : 40).
+         e2e:region_snip computes the expected color of every pixel from this rule. -->
+    <div id="grid"></div>
+    <script>
+      const grid = document.getElementById('grid');
+      for (let r = 0; r < 40; r++) {
+        for (let c = 0; c < 20; c++) {
+          const cell = document.createElement('div');
+          cell.className = 'cell';
+          cell.style.left = `${c * 50}px`;
+          cell.style.top = `${r * 50}px`;
+          cell.style.background = `rgb(${c * 12 + 10}, ${r * 6 + 10}, ${(c + r) % 2 ? 220 : 40})`;
+          grid.appendChild(cell);
+        }
+      }
+    </script>
+  </body>
+</html>

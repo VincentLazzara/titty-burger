@@ -1,0 +1,46 @@
+{
+  "id": "test24_session_expired_pending",
+  "covers": ["TEST-24", "SYS-02", "SYS-04"],
+  "description": "The session expires while work is pending. Push and pull pause and local work stays. Signing in to another account does not move the pending work there. Signing in to the same account again pushes it.",
+  "users": ["A", "B"],
+  "devices": [{ "name": "mac1", "user": "A", "platform": "mac" }],
+  "steps": [
+    { "device": "mac1", "do": "create", "entity": "items", "ref": "item1", "fields": { "type": "link", "title": "Saved before expiry", "source_url": "https://news.example/a" } },
+    { "device": "mac1", "do": "sync" },
+    { "device": "mac1", "do": "expire_session" },
+    { "device": "mac1", "do": "create", "entity": "items", "ref": "item2", "fields": { "type": "note", "title": "Written while expired" } },
+    { "device": "mac1", "do": "update", "entity": "items", "ref": "item1", "fields": { "favorite": true } },
+    { "device": "mac1", "do": "sync" },
+    {
+      "do": "check",
+      "expect": [
+        { "device": "mac1", "session": "expired", "outbox_status": { "pending": 2, "paused": 0 }, "needs_attention": 0 },
+        { "device": "mac1", "item": "item2", "sync": "waiting", "content": "complete_here" },
+        { "device": "mac1", "entity": "items", "ref": "item1", "fields": { "favorite": true } },
+        { "server_row": true, "entity": "items", "ref": "item2", "absent": true },
+        { "server_row": true, "entity": "items", "ref": "item1", "fields": { "favorite": false } }
+      ]
+    },
+    { "device": "mac1", "do": "sign_in", "user": "B" },
+    { "device": "mac1", "do": "sync" },
+    {
+      "do": "check",
+      "expect": [
+        { "device": "mac1", "active_account": "B", "session": "valid", "outbox_empty": true },
+        { "device": "mac1", "entity": "items", "ref": "item1", "absent": true },
+        { "device": "mac1", "entity": "items", "ref": "item2", "absent": true },
+        { "device": "mac1", "account": "A", "outbox_status": { "pending": 2, "paused": 0 } },
+        { "server_row": true, "entity": "items", "ref": "item2", "absent": true }
+      ]
+    },
+    { "device": "mac1", "do": "sign_in", "user": "A" },
+    { "device": "mac1", "do": "sync" }
+  ],
+  "expect": [
+    { "device": "mac1", "active_account": "A", "session": "valid", "outbox_empty": true, "needs_attention": 0 },
+    { "device": "mac1", "item": "item2", "sync": "synced" },
+    { "entity": "items", "ref": "item2", "visible_to": ["A"] },
+    { "server_row": true, "entity": "items", "ref": "item1", "fields": { "favorite": true } },
+    { "device": "mac1", "account": "B", "entity": "items", "where": {}, "count": 0 }
+  ]
+}

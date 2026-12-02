@@ -1,0 +1,150 @@
+{
+  "description": "URL and host normalization (docs/dev-plan/02: items.source_domain, tag_rules domain rules). Clients compute source_domain with source_domain_steps. Domain rules compare hosts with host_steps.",
+  "source_domain_steps": [
+    "1. Parse the URL with the WHATWG URL Standard (the browser URL class). A parse failure or a scheme other than http or https gives null.",
+    "2. Take the host: lower case, international names in ASCII (punycode) form, no port, no user info.",
+    "3. Remove trailing dots.",
+    "4. Remove one leading 'www.' label.",
+    "5. An empty result gives null."
+  ],
+  "host_steps": [
+    "1. Remove spaces, tabs, CR and LF from both ends. Lower case (ASCII).",
+    "2. Remove a leading scheme: a letter, then letters, digits, '+', '-' or '.', then '://'.",
+    "3. Remove everything from the first '/', '?' or '#'.",
+    "4. Remove everything up to and including the last '@'.",
+    "5. Remove a trailing ':' followed by digits.",
+    "6. Remove trailing dots.",
+    "7. Remove one leading 'www.' label.",
+    "8. An empty result gives null."
+  ],
+  "domain_match": "A domain rule matches an item when h = host(match_value) is not null and host(source_domain) equals h or ends with '.' followed by h. host() is host_steps. host_steps does not convert international names: clients save a domain rule's match_value in ASCII (punycode) form.",
+  "url_cases": [
+    {
+      "name": "plain https",
+      "url": "https://example.com/",
+      "source_domain": "example.com"
+    },
+    {
+      "name": "upper case scheme and host",
+      "url": "HTTPS://EXAMPLE.COM",
+      "source_domain": "example.com"
+    },
+    {
+      "name": "leading www removed; path, query and fragment ignored",
+      "url": "https://www.Example.com/path?q=1#x",
+      "source_domain": "example.com"
+    },
+    {
+      "name": "subdomain kept; port removed",
+      "url": "http://shop.example.com:8080/a",
+      "source_domain": "shop.example.com"
+    },
+    {
+      "name": "user info removed",
+      "url": "https://user:pw@sub.example.co.uk/",
+      "source_domain": "sub.example.co.uk"
+    },
+    {
+      "name": "trailing dot removed",
+      "url": "https://example.com./",
+      "source_domain": "example.com"
+    },
+    {
+      "name": "www2 is not www",
+      "url": "https://www2.example.com/",
+      "source_domain": "www2.example.com"
+    },
+    {
+      "name": "www as part of a label stays",
+      "url": "https://wwwexample.com/",
+      "source_domain": "wwwexample.com"
+    },
+    {
+      "name": "international name in ASCII (punycode)",
+      "url": "https://b\u00fccher.de/",
+      "source_domain": "xn--bcher-kva.de"
+    },
+    {
+      "name": "IPv4 address",
+      "url": "http://192.168.1.10:3000/",
+      "source_domain": "192.168.1.10"
+    },
+    {
+      "name": "ftp is not a web page",
+      "url": "ftp://example.com/file",
+      "source_domain": null
+    },
+    {
+      "name": "file URL",
+      "url": "file:///Users/me/a.pdf",
+      "source_domain": null
+    },
+    {
+      "name": "about page",
+      "url": "about:blank",
+      "source_domain": null
+    },
+    {
+      "name": "extension page",
+      "url": "moz-extension://abc/page.html",
+      "source_domain": null
+    },
+    {
+      "name": "not a URL",
+      "url": "not a url",
+      "source_domain": null
+    }
+  ],
+  "host_cases": [
+    {
+      "name": "plain host",
+      "host": "example.com",
+      "normalized": "example.com"
+    },
+    {
+      "name": "upper case and outer spaces",
+      "host": "  Example.COM ",
+      "normalized": "example.com"
+    },
+    {
+      "name": "leading www removed",
+      "host": "www.example.com",
+      "normalized": "example.com"
+    },
+    {
+      "name": "trailing dot removed",
+      "host": "example.com.",
+      "normalized": "example.com"
+    },
+    {
+      "name": "subdomain kept",
+      "host": "shop.example.com",
+      "normalized": "shop.example.com"
+    },
+    {
+      "name": "pasted URL",
+      "host": "https://www.example.com/lamps?page=2",
+      "normalized": "example.com"
+    },
+    {
+      "name": "pasted URL with port and user info",
+      "host": "http://me@shop.example.com:8080/",
+      "normalized": "shop.example.com"
+    },
+    {
+      "name": "host with path",
+      "host": "example.com/lamps",
+      "normalized": "example.com"
+    },
+    {
+      "name": "www2 is not www",
+      "host": "www2.example.com",
+      "normalized": "www2.example.com"
+    },
+    {
+      "name": "empty",
+      "host": "   ",
+      "normalized": null
+    }
+  ]
+}

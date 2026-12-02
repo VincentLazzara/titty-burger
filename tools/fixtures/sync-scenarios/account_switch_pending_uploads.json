@@ -1,0 +1,42 @@
+{
+  "id": "account_switch_pending_uploads",
+  "covers": ["SYS-02", "SYS-05"],
+  "description": "02 §10, §11: the device switches accounts while uploads are pending. The pending uploads stay in the first account's queue, nothing is uploaded under the second account, and they finish when the first account signs in again.",
+  "users": ["A", "B"],
+  "devices": [{ "name": "mac1", "user": "A", "platform": "mac" }],
+  "steps": [
+    { "device": "mac1", "do": "create", "entity": "items", "ref": "item1", "fields": { "type": "image", "title": "A's photo" } },
+    { "device": "mac1", "do": "attach_asset", "item": "item1", "ref": "orig1", "role": "original", "content": "a photo original", "cover": true },
+    { "device": "mac1", "do": "attach_asset", "item": "item1", "ref": "thumb1", "role": "thumbnail", "content": "a photo thumbnail" },
+    { "device": "mac1", "do": "sync" },
+    { "device": "mac1", "do": "switch_account", "user": "B" },
+    { "device": "mac1", "do": "create", "entity": "items", "ref": "item2", "fields": { "type": "note", "title": "B's note" } },
+    { "device": "mac1", "do": "sync" },
+    { "device": "mac1", "do": "upload" },
+    {
+      "do": "check",
+      "expect": [
+        { "device": "mac1", "active_account": "B", "upload_queue": 0 },
+        { "device": "mac1", "account": "A", "upload_queue": 2 },
+        { "device": "mac1", "entity": "items", "ref": "item1", "absent": true },
+        { "objects": { "user": "A", "bucket": "originals" }, "count": 0 },
+        { "objects": { "user": "B", "bucket": "originals" }, "count": 0 },
+        { "objects": { "user": "B", "bucket": "derived" }, "count": 0 },
+        { "server_row": true, "ref": "orig1", "asset_state": "pending_upload" }
+      ]
+    },
+    { "device": "mac1", "do": "switch_account", "user": "A" },
+    { "device": "mac1", "do": "upload" },
+    { "device": "mac1", "do": "sync" }
+  ],
+  "expect": [
+    { "device": "mac1", "active_account": "A", "upload_queue": 0, "outbox_empty": true },
+    { "objects": { "user": "A", "bucket": "originals" }, "count": 1 },
+    { "objects": { "user": "A", "bucket": "derived" }, "count": 1 },
+    { "objects": { "user": "B", "bucket": "originals" }, "count": 0 },
+    { "server_row": true, "ref": "orig1", "asset_state": "uploaded" },
+    { "device": "mac1", "item": "item1", "content": "complete_here", "sync": "synced" },
+    { "device": "mac1", "entity": "items", "ref": "item2", "absent": true },
+    { "device": "mac1", "needs_attention": 0 }
+  ]
+}

@@ -1,0 +1,764 @@
+/*
+ * Layouts, date stamps and the Display panel (WP-10.23, 07 §4.4). Plain CSS on the design tokens
+ * (07 §3), each with its light value as a fallback until the tokens land (WP-10.29).
+ */
+
+/* -- Edge scroller: a strip that scrolls sideways (EdgeScroller.tsx). ------------------------- */
+.edge-scroller {
+  position: relative;
+  min-width: 0;
+}
+.edge-scroller-track {
+  display: flex;
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  scroll-padding-inline: 2px;
+  outline: none;
+  /* Room for a lifted card's shadow, without clipping it. */
+  padding-block: 6px 10px;
+  margin-block: -6px -10px;
+}
+.edge-scroller-track::-webkit-scrollbar {
+  display: none;
+}
+.edge-scroller-track > * {
+  scroll-snap-align: start;
+  flex: none;
+}
+.edge-scroller-track:focus-visible {
+  border-radius: 12px;
+  box-shadow: 0 0 0 2px color-mix(in oklab, var(--accent, #ec5b2a) 55%, transparent);
+}
+.edge-scroller[data-fade-start] > .edge-scroller-track {
+  mask-image: linear-gradient(to right, transparent 0, #000 32px);
+}
+.edge-scroller[data-fade-end] > .edge-scroller-track {
+  mask-image: linear-gradient(to left, transparent 0, #000 32px);
+}
+.edge-scroller[data-fade-start][data-fade-end] > .edge-scroller-track {
+  mask-image: linear-gradient(
+    to right,
+    transparent 0,
+    #000 32px,
+    #000 calc(100% - 32px),
+    transparent 100%
+  );
+}
+.edge-arrow {
+  position: absolute;
+  top: 50%;
+  z-index: 5;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  margin-top: -16px;
+  border-radius: 999px;
+  color: var(--ink, #17191c);
+  background: var(--key-bg, #ffffff);
+  box-shadow: var(
+    --key-shadow,
+    0 0 0 1px rgb(15 23 42 / 0.08),
+    0 1px 1px rgb(15 23 42 / 0.06),
+    0 2px 4px -1px rgb(15 23 42 / 0.1),
+    inset 0 -1.5px 0 rgb(15 23 42 / 0.06)
+  );
+  opacity: 0;
+  scale: 0.9;
+  pointer-events: none;
+  transition:
+    opacity var(--dur-fast, 120ms) var(--ease-out),
+    scale var(--dur, 200ms) var(--ease-out),
+    box-shadow var(--dur-fast, 120ms) var(--ease-out);
+}
+:root[data-theme='dark'] .edge-arrow {
+  background: var(--key-bg, #26282c);
+  box-shadow: var(
+    --key-shadow,
+    0 0 0 1px rgb(255 255 255 / 0.07),
+    0 1px 1px rgb(0 0 0 / 0.5),
+    0 2px 5px -1px rgb(0 0 0 / 0.55),
+    inset 0 -1.5px 0 rgb(0 0 0 / 0.35)
+  );
+}
+.edge-arrow[data-side='start'] {
+  left: -6px;
+}
+.edge-arrow[data-side='end'] {
+  right: -6px;
+}
+.edge-scroller:hover > .edge-arrow:not([data-hidden]),
+.edge-scroller:focus-within > .edge-arrow:not([data-hidden]) {
+  opacity: 1;
+  scale: 1;
+  pointer-events: auto;
+}
+.edge-arrow:active {
+  scale: 0.94;
+  box-shadow: var(
+    --key-shadow-pressed,
+    0 0 0 1px rgb(15 23 42 / 0.1),
+    inset 0 1px 2px rgb(15 23 42 / 0.16)
+  );
+}
+@media (hover: none), (pointer: coarse) {
+  .edge-arrow {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .edge-arrow {
+    scale: 1;
+  }
+}
+
+/* -- The library's layouts (LibraryLayout.tsx, Masonry.tsx PlacedGrid). ---------------------- */
+.library-layout {
+  position: relative;
+  outline: none;
+}
+.library-leading {
+  margin-bottom: 20px;
+}
+/* A Grid plate's name: one line under the plate, inside the cell. */
+.grid-name {
+  height: 28px;
+  padding: 7px 2px 0;
+  overflow: hidden;
+  font-size: 12.5px;
+  line-height: 18px;
+  color: var(--ink, #17191c);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+/* Date stamps (R-14): 11 px mono uppercase, muted; in masonry a hairline runs to the column's
+   edge, in Grid and Justified the label sits in the line's top margin, over its item. */
+.date-stamp {
+  top: 0;
+  left: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted, #7d838c);
+  pointer-events: none;
+  user-select: none;
+  transition:
+    transform var(--dur-slow, 360ms) var(--ease-out),
+    opacity var(--dur, 200ms) var(--ease-out);
+}
+.date-stamp > span {
+  flex: none;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.date-stamp[data-stamp='cell'] {
+  padding-bottom: 8px;
+}
+.date-stamp[data-stamp='cell']::after {
+  content: '';
+  flex: 1;
+  min-width: 12px;
+  height: 1px;
+  background: color-mix(in oklab, var(--ink, #17191c) 12%, transparent);
+}
+.date-stamp[data-stamp='margin'] {
+  align-items: flex-start;
+  padding-top: 4px;
+}
+
+/* -- The list layout (ListView.tsx). -------------------------------------------------------- */
+.list-view {
+  overflow: clip;
+}
+.list-row {
+  grid-template-columns: var(--list-thumb, 40px) minmax(0, 1fr) 172px 104px 148px;
+  column-gap: 14px;
+  padding-inline: 12px 16px;
+  transition: background-color var(--dur-fast, 120ms) var(--ease-out);
+}
+.list-row:hover {
+  background: color-mix(in oklab, var(--ink, #17191c) 4%, transparent);
+}
+.list-row:active {
+  background: color-mix(in oklab, var(--ink, #17191c) 7%, transparent);
+}
+.list-row.is-selected {
+  background: color-mix(in oklab, var(--mark, #ec5b2a) 12%, transparent);
+}
+.list-view[data-density='compact'] .list-row {
+  --list-thumb: 24px;
+  column-gap: 12px;
+}
+.list-thumb {
+  width: var(--list-thumb, 40px);
+  height: var(--list-thumb, 40px);
+  border-radius: 8px;
+  background: color-mix(in oklab, var(--ink, #17191c) 5%, transparent);
+  transition: transform var(--dur, 200ms) var(--ease-spring);
+}
+.list-view[data-density='compact'] .list-thumb {
+  border-radius: 6px;
+}
+.list-row:hover .list-thumb {
+  transform: scale(1.06);
+}
+.list-tag {
+  display: inline-flex;
+  max-width: 100%;
+  align-items: center;
+  gap: 6px;
+  height: 22px;
+  padding: 0 9px 0 8px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  color: var(--muted, #7d838c);
+  background: color-mix(in oklab, var(--ink, #17191c) 5%, transparent);
+}
+.list-tag-dot {
+  width: 6px;
+  height: 6px;
+  flex: none;
+  border-radius: 999px;
+}
+.list-date {
+  text-align: right;
+}
+.list-end {
+  min-width: 64px;
+}
+/* The row's actions lie over its right edge under the pointer; the price never moves. */
+.list-actions {
+  position: absolute;
+  inset-block: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  padding: 0 10px 0 40px;
+  border-radius: 0 8px 8px 0;
+  background: linear-gradient(
+    to right,
+    transparent,
+    color-mix(in oklab, var(--ink, #17191c) 4%, var(--surface, #fff)) 36px
+  );
+  opacity: 0;
+  translate: 6px 0;
+  pointer-events: none;
+  transition:
+    opacity var(--dur-fast, 120ms) var(--ease-out),
+    translate var(--dur, 200ms) var(--ease-out);
+}
+.list-row.is-selected .list-actions {
+  background: linear-gradient(
+    to right,
+    transparent,
+    color-mix(in oklab, var(--mark, #ec5b2a) 12%, var(--surface, #fff)) 36px
+  );
+}
+.list-row:hover .list-actions,
+.list-row:focus-visible .list-actions,
+.list-row:focus-within .list-actions,
+.list-actions:has([data-state='open']) {
+  opacity: 1;
+  translate: 0 0;
+  pointer-events: auto;
+}
+.list-actions .card-bar {
+  position: static;
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+}
+@media (hover: none) {
+  .list-actions {
+    display: none;
+  }
+}
+/* Date groups: a 28 px header; the one in view sticks to the top of the pane. */
+.list-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 28px;
+  padding: 0 16px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted, #7d838c);
+}
+.list-group::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: color-mix(in oklab, var(--ink, #17191c) 9%, transparent);
+}
+.list-sticky {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  height: 28px;
+  margin-bottom: -28px;
+  border-radius: 16px 16px 0 0;
+  background: color-mix(in oklab, var(--surface, #fff) 86%, transparent);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+@media (max-width: 767px) {
+  .list-row {
+    grid-template-columns: var(--list-thumb, 40px) minmax(0, 1fr) 0 0 minmax(0, auto);
+    column-gap: 10px;
+  }
+}
+@media (max-width: 639px) {
+  .list-row {
+    column-gap: 8px;
+  }
+}
+
+/* -- The Display bar (DisplayBar.tsx): a frosted pill at the foot of the pane. --------------- */
+.display-dock {
+  position: sticky;
+  bottom: 16px;
+  z-index: 30;
+  display: flex;
+  justify-content: center;
+  height: 0;
+  pointer-events: none;
+}
+.display-pill,
+.display-panel {
+  border: 1px solid color-mix(in oklab, var(--ink, #17191c) 8%, transparent);
+  background: color-mix(in oklab, var(--surface, #fff) 72%, transparent);
+  -webkit-backdrop-filter: blur(20px) saturate(1.5);
+  backdrop-filter: blur(20px) saturate(1.5);
+  box-shadow: var(
+    --panel-shadow,
+    0 1px 2px rgb(20 24 30 / 0.04),
+    0 24px 64px -16px rgb(20 24 30 / 0.22)
+  );
+}
+.display-pill {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  height: 36px;
+  padding: 3px;
+  border-radius: 999px;
+  translate: 0 -100%;
+  pointer-events: auto;
+}
+.display-pill-button {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 28px;
+  border-radius: 999px;
+  color: var(--ink, #17191c);
+  transition:
+    background-color var(--dur-fast, 120ms) var(--ease-out),
+    color var(--dur-fast, 120ms) var(--ease-out),
+    transform var(--dur-fast, 120ms) var(--ease-out);
+}
+.display-pill-button:hover {
+  background: color-mix(in oklab, var(--ink, #17191c) 7%, transparent);
+}
+.display-pill-button:focus-visible {
+  outline: 2px solid color-mix(in oklab, var(--accent, #ec5b2a) 60%, transparent);
+  outline-offset: 1px;
+}
+.display-pill-button[data-open] {
+  color: var(--accent-ink, #fff);
+  background: var(--accent, #ec5b2a);
+}
+.display-kbd {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  opacity: 0.7;
+}
+.display-menu {
+  min-width: 188px;
+}
+
+/* -- The Layout panel: glass, rising 12 px as it fades in. ---------------------------------- */
+/* A popover a person opens: above the toasts (55), with the menus (toasts.tsx has the order). It
+   was 50, under them, so an Undo toast took the presses meant for its lower tiles (round 2). */
+.display-panel {
+  z-index: 60;
+  width: min(640px, calc(100vw - 24px));
+  max-height: calc(100dvh - 120px);
+  overflow-y: auto;
+  padding: 14px 16px 16px;
+  border-radius: 22px;
+  color: var(--ink, #17191c);
+  outline: none;
+  transform-origin: bottom center;
+}
+.display-panel[data-state='open'] {
+  animation: display-rise var(--dur, 200ms) var(--ease-out);
+}
+.display-panel[data-state='closed'] {
+  animation: display-fall var(--dur-fast, 120ms) var(--ease-out) forwards;
+}
+@keyframes display-rise {
+  from {
+    opacity: 0;
+    translate: 0 12px;
+  }
+}
+@keyframes display-fall {
+  to {
+    opacity: 0;
+    translate: 0 6px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .display-panel[data-state='open'],
+  .display-panel[data-state='closed'] {
+    animation-name: img-fade;
+  }
+}
+.display-panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 24px;
+  margin-bottom: 10px;
+  font-size: 12px;
+  color: var(--muted, #7d838c);
+}
+.display-everywhere {
+  height: 24px;
+  padding: 0 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--ink, #17191c);
+  background: color-mix(in oklab, var(--ink, #17191c) 6%, transparent);
+  transition: background-color var(--dur-fast, 120ms) var(--ease-out);
+}
+.display-everywhere:hover {
+  background: color-mix(in oklab, var(--ink, #17191c) 10%, transparent);
+}
+.display-everywhere:focus-visible {
+  outline: 2px solid color-mix(in oklab, var(--accent, #ec5b2a) 60%, transparent);
+  outline-offset: 1px;
+}
+
+/* The five tiles: a stencil of each layout over a grey fill; the chosen one is iridescent. */
+.layout-tiles {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 8px;
+}
+.layout-tile {
+  --tile-plate: var(--surface, #fff);
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 0;
+  border-radius: 14px;
+  outline: none;
+}
+.layout-tile-art {
+  position: relative;
+  display: block;
+  width: 100%;
+  max-width: 112px;
+  aspect-ratio: 112 / 72;
+  overflow: hidden;
+  border-radius: 12px;
+  background: color-mix(in oklab, var(--ink, #17191c) 26%, var(--tile-plate));
+  box-shadow:
+    0 0 0 1px color-mix(in oklab, var(--ink, #17191c) 7%, transparent),
+    0 1px 2px rgb(0 0 0 / 0.05);
+  transition:
+    box-shadow var(--dur-fast, 120ms) var(--ease-out),
+    transform var(--dur, 200ms) var(--ease-spring);
+}
+.layout-tile-art::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: conic-gradient(from 210deg, #a78bfa, #5eead4, #f9a8d4, #a78bfa);
+  opacity: 0;
+  transition: opacity var(--dur, 200ms) var(--ease-out);
+}
+.layout-tile-art svg {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.layout-tile-art path {
+  fill: var(--tile-plate);
+}
+.layout-tile:hover .layout-tile-art {
+  transform: translateY(-1px);
+  box-shadow:
+    0 0 0 1px color-mix(in oklab, var(--ink, #17191c) 12%, transparent),
+    0 4px 10px -4px rgb(0 0 0 / 0.18);
+}
+.layout-tile:focus-visible .layout-tile-art {
+  box-shadow: 0 0 0 2px var(--accent, #ec5b2a);
+}
+.layout-tile[data-selected] .layout-tile-art::before {
+  opacity: 1;
+}
+.layout-tile[data-selected] .layout-tile-art {
+  box-shadow:
+    0 0 0 1px color-mix(in oklab, #a78bfa 45%, transparent),
+    0 6px 16px -8px color-mix(in oklab, #a78bfa 70%, transparent);
+}
+.layout-tile-label {
+  height: 20px;
+  padding: 0 8px;
+  border-radius: 999px;
+  font-size: 12px;
+  line-height: 20px;
+  color: var(--muted, #7d838c);
+  transition:
+    background-color var(--dur-fast, 120ms) var(--ease-out),
+    color var(--dur-fast, 120ms) var(--ease-out);
+}
+.layout-tile:hover .layout-tile-label {
+  color: var(--ink, #17191c);
+}
+.layout-tile-label.is-on {
+  font-weight: 500;
+  color: var(--accent-ink, #fff);
+  background: var(--accent, #ec5b2a);
+}
+@media (prefers-reduced-motion: reduce) {
+  .layout-tile:hover .layout-tile-art {
+    transform: none;
+  }
+}
+
+/* Lower half: Sort, then the layout's options. */
+.display-panel-cols {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  gap: 20px;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid color-mix(in oklab, var(--ink, #17191c) 8%, transparent);
+}
+@media (max-width: 520px) {
+  .display-panel-cols {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+  .layout-tiles {
+    gap: 4px;
+  }
+}
+.display-col-title {
+  margin: 0 0 6px;
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--muted, #7d838c);
+}
+.display-sorts {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+.display-sort {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 30px;
+  padding: 0 8px;
+  border-radius: 9px;
+  font-size: 13px;
+  text-align: left;
+  color: var(--ink, #17191c);
+  transition: background-color var(--dur-fast, 120ms) var(--ease-out);
+}
+.display-sort svg:first-child {
+  color: var(--muted, #7d838c);
+}
+.display-sort:hover {
+  background: color-mix(in oklab, var(--ink, #17191c) 6%, transparent);
+}
+.display-sort:focus-visible,
+.display-shuffle:focus-visible {
+  outline: 2px solid color-mix(in oklab, var(--accent, #ec5b2a) 60%, transparent);
+  outline-offset: -1px;
+}
+.display-check {
+  color: var(--accent, #ec5b2a);
+}
+.display-shuffle {
+  align-self: flex-start;
+  height: 26px;
+  margin: 4px 0 0 34px;
+  padding: 0 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--ink, #17191c);
+  background: color-mix(in oklab, var(--ink, #17191c) 6%, transparent);
+}
+.display-shuffle:hover {
+  background: color-mix(in oklab, var(--ink, #17191c) 10%, transparent);
+}
+.display-options {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.display-field {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 32px;
+}
+.display-field-label {
+  flex: none;
+  width: 92px;
+  font-size: 13px;
+  color: var(--ink, #17191c);
+}
+label.display-field-label {
+  width: auto;
+  cursor: pointer;
+}
+
+/* A slider whose value shows in a bubble while it is dragged or has the keyboard. */
+.value-slider {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  height: 22px;
+  touch-action: none;
+  user-select: none;
+}
+.value-slider-track {
+  position: relative;
+  flex: 1;
+  height: 4px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: color-mix(in oklab, var(--ink, #17191c) 12%, transparent);
+}
+.value-slider-range {
+  position: absolute;
+  height: 100%;
+  border-radius: 999px;
+  background: var(--ink, #17191c);
+}
+.value-slider-thumb {
+  position: relative;
+  display: block;
+  width: 16px;
+  height: 16px;
+  border-radius: 999px;
+  background: var(--surface, #fff);
+  box-shadow:
+    0 0 0 1px color-mix(in oklab, var(--ink, #17191c) 14%, transparent),
+    0 1px 3px rgb(0 0 0 / 0.2);
+  outline: none;
+  transition: scale var(--dur-fast, 120ms) var(--ease-out);
+}
+.value-slider-thumb:hover,
+.value-slider-thumb[data-active] {
+  scale: 1.12;
+}
+.value-slider-thumb:focus-visible {
+  box-shadow:
+    0 0 0 2px var(--accent, #ec5b2a),
+    0 1px 3px rgb(0 0 0 / 0.2);
+}
+.value-slider-bubble {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 50%;
+  padding: 3px 7px;
+  border-radius: 7px;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  white-space: nowrap;
+  color: var(--surface, #fff);
+  background: var(--ink, #17191c);
+  opacity: 0;
+  translate: -50% 4px;
+  scale: calc(1 / 1.12);
+  pointer-events: none;
+  transition:
+    opacity var(--dur-fast, 120ms) var(--ease-out),
+    translate var(--dur-fast, 120ms) var(--ease-out);
+}
+.value-slider-thumb[data-active] .value-slider-bubble,
+.value-slider-thumb:focus-visible .value-slider-bubble {
+  opacity: 1;
+  translate: -50% 0;
+}
+
+/* -- Less motion: no morphs, no tilting springs, no lifts. ----------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  .masonry-cell,
+  .date-stamp {
+    transition: none;
+  }
+  .page-cell,
+  .page-stack .page-cell {
+    transition: opacity var(--dur, 200ms) var(--ease-out);
+  }
+  .page-filmstrip .page-cell:hover {
+    translate: none;
+  }
+}
+
+/* Toasts rise above the Display pill and the selection bar instead of covering them (QA). */
+:root:has(.batch-bar) .toast-stack,
+:root:has(.display-dock) .toast-stack {
+  bottom: 84px;
+  transition: bottom var(--dur) var(--ease-out);
+}
+/* The selection bar is an app dock 24px off the bottom: where the pane is narrow it has the count
+   on a line of its own (a phone) or wraps onto two rows, so the toasts clear the dock's height as
+   it is now (BatchBar keeps it in --batch-dock-h) and a tip shown above a tile. */
+:root:has(.batch-bar) .toast-stack {
+  bottom: calc(24px + var(--batch-dock-h, 66px) + 40px);
+}
+/* The Display pill sits right behind the selection bar, and would show through its frosted tray
+   (and poke out under it): it steps aside while the bar is up. */
+/* visibility stays visible for the whole fade either way, so the pill fades out and back. */
+.display-dock {
+  transition:
+    opacity var(--dur) var(--ease-out),
+    visibility var(--dur);
+}
+:root:has(.batch-bar) .display-dock {
+  opacity: 0;
+  visibility: hidden;
+}
+/* The open item's dock (organize/ItemDock.tsx) stands at the head of the details column from md
+   up, clear of the toasts at the window's foot. On a phone it is the bar at the panel's foot, so
+   the toasts rise above it (ItemDock keeps its height in --item-dock-h). */
+@media (max-width: 767px) {
+  :root:has([data-item-dock]) .toast-stack {
+    bottom: calc(var(--item-dock-h, 40px) + 32px);
+  }
+}
+
+/* A view without a Sort (Auctions, WP-10.37): the layout's options take the whole row. */
+.display-panel-cols[data-cols='one'] {
+  grid-template-columns: minmax(0, 1fr);
+}

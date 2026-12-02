@@ -1,0 +1,308 @@
+{
+ "results": {
+  "tab #/": {
+   "unique": 4,
+   "bodyHits": 19,
+   "reachedMain": false,
+   "first": [
+    "a|Saver, go Home",
+    "button|Fold the sidebar",
+    "input|Search the library",
+    "BODY",
+    "input|Search the library",
+    "BODY",
+    "input|Search the library",
+    "BODY",
+    "input|Search the library",
+    "BODY",
+    "input|Search the library",
+    "BODY",
+    "input|Search the library",
+    "BODY"
+   ],
+   "focusins": [
+    "a|Saver, go Home",
+    "button|Fold the sidebar",
+    "input|Search the library",
+    "input|Search the library",
+    "input|Search the library",
+    "input|Search the library",
+    "input|Search the library",
+    "input|Search the library",
+    "input|Search the library",
+    "input|Search the library",
+    "input|Search the library",
+    "input|Search the library",
+    "input|Search the library",
+    "input|Search the library"
+   ]
+  },
+  "tab #/c/01a2253f-7da0-7000-bcf6-3560fcefca78": {
+   "unique": 2,
+   "bodyHits": 20,
+   "reachedMain": false,
+   "first": [
+    "input|Search the library",
+    "BODY",
+    "input|Search the library",
+    "BODY",
+    "input|Search the library",
+    "BODY",
+    "input|Search the library",
+    "BODY",
+    "input|Search the library",
+    "BODY",
+    "input|Search the library",
+    "BODY",
+    "input|Search the library",
+    "BODY"
+   ],
+   "focusins": [
+    "input|Search the library",
+    "input|Search the library",
+    "input|Search the library",
+    "input|Search the library",
+    "input|Search the library",
+    "input|Search the library",
+    "input|Search the library",
+    "input|Search the library",
+    "input|Search the library",
+    "input|Search the library",
+    "input|Search the library",
+    "input|Search the library",
+    "input|Search the library",
+    "input|Search the library"
+   ]
+  },
+  "tab #/auctions": {
+   "unique": 2,
+   "bodyHits": 20,
+   "reachedMain": false,
+   "first": [
+    "input|Search the library",
+    "BODY",
+    "input|Search the library",
+    "BODY",
+    "input|Search the library",
+    "BODY",
+    "input|Search the library",
+    "BODY",
+    "input|Search the library",
+    "BODY",
+    "input|Search the library",
+    "BODY",
+    "input|Search the library",
+    "BODY"
+   ],
+   "focusins": [
+    "input|Search the library",
+    "input|Search the library",
+    "input|Search the library",
+    "input|Search the library",
+    "input|Search the library",
+    "input|Search the library",
+    "input|Search the library",
+    "input|Search the library",
+    "input|Search the library",
+    "input|Search the library",
+    "input|Search the library",
+    "input|Search the library",
+    "input|Search the library",
+    "input|Search the library"
+   ]
+  },
+  "tab #/later": {
+   "unique": 2,
+   "bodyHits": 20,
+   "reachedMain": false,
+   "first": [
+    "input|Search the library",
+    "BODY",
+    "input|Search the library",
+    "BODY",
+    "input|Search the library",
+    "BODY",
+    "input|Search the library",
+    "BODY",
+    "input|Search the library",
+    "BODY",
+    "input|Search the library",
+    "BODY",
+    "input|Search the library",
+    "BODY"
+   ],
+   "focusins": [
+    "input|Search the library",
+    "input|Search the library",
+    "input|Search the library",
+    "input|Search the library",
+    "input|Search the library",
+    "input|Search the library",
+    "input|Search the library",
+    "input|Search the library",
+    "input|Search the library",
+    "input|Search the library",
+    "input|Search the library",
+    "input|Search the library",
+    "input|Search the library",
+    "input|Search the library"
+   ]
+  },
+  "tab #/collections": {
+   "unique": 2,
+   "bodyHits": 20,
+   "reachedMain": false,
+   "first": [
+    "input|Search the library",
+    "BODY",
+    "input|Search the library",
+    "BODY",
+    "input|Search the library",
+    "BODY",
+    "input|Search the library",
+    "BODY",
+    "input|Search the library",
+    "BODY",
+    "input|Search the library",
+    "BODY",
+    "input|Search the library",
+    "BODY"
+   ],
+   "focusins": [
+    "input|Search the library",
+    "input|Search the library",
+    "input|Search the library",
+    "input|Search the library",
+    "input|Search the library",
+    "input|Search the library",
+    "input|Search the library",
+    "input|Search the library",
+    "input|Search the library",
+    "input|Search the library",
+    "input|Search the library",
+    "input|Search the library",
+    "input|Search the library",
+    "input|Search the library"
+   ]
+  },
+  "tab #/type/images": {
+   "unique": 2,
+   "bodyHits": 20,
+   "reachedMain": false,
+   "first": [
+    "input|Search the library",
+    "BODY",
+    "input|Search the library",
+    "BODY",
+    "input|Search the library",
+    "BODY",
+    "input|Search the library",
+    "BODY",
+    "input|Search the library",
+    "BODY",
+    "input|Search the library",
+    "BODY",
+    "input|Search the library",
+    "BODY"
+   ],
+   "focusins": [
+    "input|Search the library",
+    "input|Search the library",
+    "input|Search the library",
+    "input|Search the library",
+    "input|Search the library",
+    "input|Search the library",
+    "input|Search the library",
+    "input|Search the library",
+    "input|Search the library",
+    "input|Search the library",
+    "input|Search the library",
+    "input|Search the library",
+    "input|Search the library",
+    "input|Search the library"
+   ]
+  },
+  "tab from capture field": [
+   "button|Add files",
+   "div|HomeEverything490Auction",
+   "a|Home",
+   "a|Everything490",
+   "a|Auctions",
+   "a|Read later13",
+   "a|Collections",
+   "button|New collection",
+   "button|Hide Apartment’s subcoll",
+   "a|Apartment72",
+   "button|More",
+   "a|Bathroom6",
+   "button|More",
+   "a|Wall Decor0",
+   "button|More",
+   "a|Organization20",
+   "button|More",
+   "a|3D Printing Ideas3",
+   "button|More",
+   "a|Art Ideas16",
+   "button|More",
+   "a|UI Inspo19",
+   "button|More",
+   "a|Design Feeds5",
+   "button|More"
+  ],
+  "overflow390 #/": {
+   "scrollW": 390,
+   "clientW": 390,
+   "bodyScrollW": 390,
+   "wide": [],
+   "smallTargetsAboveFold": []
+  },
+  "overflow390 #/c/01a2253f-7da0-7000-bcf6-3560fcefca78": {
+   "scrollW": 390,
+   "clientW": 390,
+   "bodyScrollW": 390,
+   "wide": [],
+   "smallTargetsAboveFold": [
+    "Apartment 64x18",
+    "Insert a block here 15x15",
+    "Library 14x14",
+    "Insert a block here 15x15"
+   ]
+  },
+  "overflow390 #/auctions": {
+   "scrollW": 390,
+   "clientW": 390,
+   "bodyScrollW": 390,
+   "wide": [],
+   "smallTargetsAboveFold": []
+  },
+  "overflow390 #/later": {
+   "scrollW": 390,
+   "clientW": 390,
+   "bodyScrollW": 390,
+   "wide": [],
+   "smallTargetsAboveFold": [
+    "In UI Inspo 55x20",
+    "In UI Inspo 55x20",
+    "In UI Inspo 55x20",
+    "In UI Inspo 55x20"
+   ]
+  },
+  "overflow390 #/collections": {
+   "scrollW": 390,
+   "clientW": 390,
+   "bodyScrollW": 390,
+   "wide": [],
+   "smallTargetsAboveFold": []
+  },
+  "overflow390 #/type/images": {
+   "scrollW": 390,
+   "clientW": 390,
+   "bodyScrollW": 390,
+   "wide": [],
+   "smallTargetsAboveFold": [
+    "In Organization 81x20"
+   ]
+  }
+ },
+ "logs": []
+}

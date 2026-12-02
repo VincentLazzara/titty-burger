@@ -1,0 +1,24 @@
+{
+  "id": "lost_ack_create_after_delete",
+  "covers": ["SYS-03", "SYS-05"],
+  "description": "02 §10: a create commits but its ack is lost; another device deletes the item; the first device replays the create. The receipt answers already_applied, the pull delivers the tombstone, and the item stays deleted.",
+  "users": ["A"],
+  "devices": [{ "name": "mac1", "user": "A", "platform": "mac" }, { "name": "iphone", "user": "A", "platform": "ios" }],
+  "steps": [
+    { "device": "mac1", "do": "sync" },
+    { "device": "mac1", "do": "create", "entity": "items", "ref": "item1", "fields": { "type": "link", "title": "Coupon", "source_url": "https://deals.example/c" } },
+    { "device": "mac1", "do": "drop_next_ack" },
+    { "device": "mac1", "do": "sync" },
+    { "do": "check", "expect": [{ "device": "mac1", "outbox_status": { "pending": 1, "paused": 0 } }, { "server_row": true, "entity": "items", "ref": "item1", "deleted": false }] },
+    { "device": "iphone", "do": "sync" },
+    { "device": "iphone", "do": "delete", "entity": "items", "ref": "item1" },
+    { "device": "iphone", "do": "sync" },
+    { "device": "mac1", "do": "sync" }
+  ],
+  "expect": [
+    { "device": "*", "entity": "items", "ref": "item1", "deleted": true, "fields": { "title": "Coupon" } },
+    { "server_row": true, "entity": "items", "ref": "item1", "deleted": true },
+    { "device": "mac1", "full_resyncs": 1 },
+    { "device": "*", "outbox_empty": true, "needs_attention": 0 }
+  ]
+}

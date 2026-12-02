@@ -1,0 +1,165 @@
+{
+  "description": "When a Mac reads a tracked auction catalog again (WP-6.3, docs/dev-plan/16-phase-6.md; SaverCore CatalogCadence). Times are relative to now: ends_in_seconds (null = end unknown; negative = ended), since_last_seconds (null = never read), failed_seconds_ago (null = no failed read). expect_interval_seconds is the time between reads at now (null = no more reads).",
+  "cases": [
+    {
+      "name": "never read: due at once",
+      "ends_in_seconds": 259200,
+      "since_last_seconds": null,
+      "hidden": false,
+      "state": "open",
+      "failed_seconds_ago": null,
+      "expect_due": true,
+      "expect_interval_seconds": 21600
+    },
+    {
+      "name": "unknown end: every 6 h, not yet",
+      "ends_in_seconds": null,
+      "since_last_seconds": 18000,
+      "hidden": false,
+      "state": "open",
+      "failed_seconds_ago": null,
+      "expect_due": false,
+      "expect_interval_seconds": 21600
+    },
+    {
+      "name": "unknown end: every 6 h, due",
+      "ends_in_seconds": null,
+      "since_last_seconds": 21600,
+      "hidden": false,
+      "state": "open",
+      "failed_seconds_ago": null,
+      "expect_due": true,
+      "expect_interval_seconds": 21600
+    },
+    {
+      "name": "3 days left, read 5 h ago",
+      "ends_in_seconds": 259200,
+      "since_last_seconds": 18000,
+      "hidden": false,
+      "state": "open",
+      "failed_seconds_ago": null,
+      "expect_due": false,
+      "expect_interval_seconds": 21600
+    },
+    {
+      "name": "3 days left, read 6 h ago",
+      "ends_in_seconds": 259200,
+      "since_last_seconds": 21600,
+      "hidden": false,
+      "state": "open",
+      "failed_seconds_ago": null,
+      "expect_due": true,
+      "expect_interval_seconds": 21600
+    },
+    {
+      "name": "exactly 24 h left is the last day",
+      "ends_in_seconds": 86400,
+      "since_last_seconds": 3540,
+      "hidden": false,
+      "state": "open",
+      "failed_seconds_ago": null,
+      "expect_due": false,
+      "expect_interval_seconds": 3600
+    },
+    {
+      "name": "20 h left, read 1 h ago",
+      "ends_in_seconds": 72000,
+      "since_last_seconds": 3600,
+      "hidden": false,
+      "state": "open",
+      "failed_seconds_ago": null,
+      "expect_due": true,
+      "expect_interval_seconds": 3600
+    },
+    {
+      "name": "20 h left, read 30 min ago",
+      "ends_in_seconds": 72000,
+      "since_last_seconds": 1800,
+      "hidden": false,
+      "state": "open",
+      "failed_seconds_ago": null,
+      "expect_due": false,
+      "expect_interval_seconds": 3600
+    },
+    {
+      "name": "30 min left, read 10 min ago",
+      "ends_in_seconds": 1800,
+      "since_last_seconds": 600,
+      "hidden": false,
+      "state": "open",
+      "failed_seconds_ago": null,
+      "expect_due": true,
+      "expect_interval_seconds": 600
+    },
+    {
+      "name": "30 min left, read 5 min ago",
+      "ends_in_seconds": 1800,
+      "since_last_seconds": 300,
+      "hidden": false,
+      "state": "open",
+      "failed_seconds_ago": null,
+      "expect_due": false,
+      "expect_interval_seconds": 600
+    },
+    {
+      "name": "ended 30 min ago, read 10 min ago",
+      "ends_in_seconds": -1800,
+      "since_last_seconds": 600,
+      "hidden": false,
+      "state": "open",
+      "failed_seconds_ago": null,
+      "expect_due": true,
+      "expect_interval_seconds": 600
+    },
+    {
+      "name": "ended 2 h ago: no more reads",
+      "ends_in_seconds": -7200,
+      "since_last_seconds": 14400,
+      "hidden": false,
+      "state": "open",
+      "failed_seconds_ago": null,
+      "expect_due": false,
+      "expect_interval_seconds": null
+    },
+    {
+      "name": "hidden: never read",
+      "ends_in_seconds": 259200,
+      "since_last_seconds": null,
+      "hidden": true,
+      "state": "open",
+      "failed_seconds_ago": null,
+      "expect_due": false,
+      "expect_interval_seconds": 21600
+    },
+    {
+      "name": "archived: never read",
+      "ends_in_seconds": -259200,
+      "since_last_seconds": null,
+      "hidden": false,
+      "state": "archived",
+      "failed_seconds_ago": null,
+      "expect_due": false,
+      "expect_interval_seconds": null
+    },
+    {
+      "name": "failed 5 min ago: wait",
+      "ends_in_seconds": 1800,
+      "since_last_seconds": null,
+      "hidden": false,
+      "state": "open",
+      "failed_seconds_ago": 300,
+      "expect_due": false,
+      "expect_interval_seconds": 600
+    },
+    {
+      "name": "failed 10 min ago: retry",
+      "ends_in_seconds": 1800,
+      "since_last_seconds": null,
+      "hidden": false,
+      "state": "open",
+      "failed_seconds_ago": 600,
+      "expect_due": true,
+      "expect_interval_seconds": 600
+    }
+  ]
+}

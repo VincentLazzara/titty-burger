@@ -1,0 +1,8 @@
+{
+  "description": "Synthetic. The robot check Amazon sends instead of a product page: a form to /errors/validateCaptcha with a captcha image. Written from the public page layout; not recorded (no robot check came up on 2026-10-12). Capture must report a challenge, not a generic result.",
+  "url": "https://www.amazon.com/dp/B09B8V1LZ3",
+  "time_zone": "America/New_York",
+  "mode": "page",
+  "now": "2026-10-12T23:20:00.000Z",
+  "expected_error": { "code": "challenge", "adapter": "amazon" }
+}

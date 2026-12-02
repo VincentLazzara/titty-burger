@@ -1,0 +1,82 @@
+/*
+ * The Salty Spitoon (WP-10.41): the signed-out landing. One four-panel picture
+ * (assets/gate/salty-spitoon-bouncer.png, 959 x 651: glaring, talking, a swirl, impressed) is
+ * cropped here by background-position, so a panel change is a position change, never a new load.
+ *
+ * The scene keeps the picture's shape and covers the screen: --w is its width, the larger of the
+ * screen's width and the width that fills its height. It is placed so the bouncer's face (about
+ * 70% across and 45% down a panel) sits mid-screen and above the dialog box, clamped so no edge
+ * shows; scale(1.03) hides the panels' black dividers.
+ */
+.spitoon-scene {
+  --w: max(100vw, calc(100dvh * 959 / 651));
+  --h: calc(var(--w) * 651 / 959);
+  position: absolute;
+  width: var(--w);
+  height: var(--h);
+  left: clamp(calc(100vw - var(--w)), calc(50vw - 0.7 * var(--w)), 0px);
+  top: clamp(calc(100dvh - var(--h)), calc(36dvh - 0.45 * var(--h)), 0px);
+  background-image: url('../assets/gate/salty-spitoon-bouncer.png');
+  background-size: 200% 200%;
+  background-repeat: no-repeat;
+  background-position: 0% 0%;
+  transform: scale(1.03);
+}
+.spitoon-scene[data-panel='talk'] {
+  background-position: 100% 0;
+}
+.spitoon-scene[data-panel='impressed'] {
+  background-position: 100% 100%;
+}
+
+/* The RPG dialog box: a two-tone pixel frame with stepped corners, on deep navy. */
+.spitoon-box {
+  background: rgb(14 18 56 / 0.94);
+  color: #f6f4ea;
+  border: 4px solid #f6f4ea;
+  border-radius: 2px;
+  box-shadow:
+    0 0 0 4px #0b0d22,
+    inset 0 0 0 3px #3a46c8,
+    0 18px 40px -12px rgb(0 0 0 / 0.6);
+  image-rendering: pixelated;
+  text-shadow: 2px 2px 0 rgb(0 0 0 / 0.55);
+}
+.spitoon-tag {
+  background: #f6f4ea;
+  color: #0e1238;
+  box-shadow: 0 0 0 3px #0b0d22;
+  text-shadow: none;
+}
+
+.spitoon-caret {
+  display: inline-block;
+  width: 0.62em;
+  height: 1.05em;
+  margin-left: 1px;
+  vertical-align: -0.15em;
+  background: currentColor;
+  animation: spitoon-blink 1s steps(1, end) infinite;
+}
+@keyframes spitoon-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+/* The "go on" arrow after the line: it bobs while the box waits. */
+.spitoon-next {
+  animation: spitoon-bob 0.9s steps(2, end) infinite;
+}
+@keyframes spitoon-bob {
+  50% {
+    transform: translateY(3px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spitoon-caret,
+  .spitoon-next {
+    animation: none;
+  }
+}

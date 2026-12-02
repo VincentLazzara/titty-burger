@@ -1,0 +1,1445 @@
+/*
+ * The shell of the library (WP-10.21, 07 §4.1–4.3): the sidebar and its rail, the sidebar search,
+ * Home (the collections strip, pins, the feed bar), search results, the scope heads and the
+ * collection piles. Motion uses the tokens of 07 §3 with their values as fallbacks until
+ * WP-10.29 lands them; reduced motion keeps colour and opacity changes and drops movement.
+ */
+
+/* ---- Sidebar ------------------------------------------------------------------------------ */
+
+.sb {
+  --sb-hover: color-mix(in srgb, var(--ink) 4%, transparent);
+  --sb-press: color-mix(in srgb, var(--ink) 8%, transparent);
+}
+
+.sb-aside {
+  z-index: 30;
+}
+
+.sb-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  height: 32px;
+  padding: 0 8px 0 6px;
+  border-radius: 10px;
+  color: var(--ink);
+  transition:
+    background-color var(--dur-fast, 120ms) var(--ease-out),
+    transform var(--dur, 200ms) var(--ease-out);
+}
+.sb-logo:hover {
+  background: var(--sb-hover, color-mix(in srgb, var(--ink) 4%, transparent));
+}
+.sb-logo:active {
+  transform: scale(0.97);
+}
+
+.sb-round {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 999px;
+  color: var(--muted);
+  transition:
+    background-color var(--dur-fast, 120ms) var(--ease-out),
+    color var(--dur-fast, 120ms) var(--ease-out),
+    transform var(--dur, 200ms) var(--ease-out);
+}
+.sb-round:hover {
+  background: color-mix(in srgb, var(--ink) 6%, transparent);
+  color: var(--ink);
+}
+.sb-round:active {
+  background: color-mix(in srgb, var(--ink) 9%, transparent);
+  transform: scale(0.94);
+}
+
+/* A row: 30 px, radius 8; hover ink/4, pressed ink/8 and a slight press; the current place sits
+   on the surface with a soft shadow and medium weight (audit #2). */
+.sb-row {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 30px;
+  padding: 0 8px;
+  border-radius: 8px;
+  font-size: 13.5px;
+  color: color-mix(in srgb, var(--ink) 76%, transparent);
+  transition:
+    background-color var(--dur-fast, 120ms) var(--ease-out),
+    color var(--dur-fast, 120ms) var(--ease-out),
+    box-shadow var(--dur, 200ms) var(--ease-out),
+    transform var(--dur, 200ms) var(--ease-out);
+}
+.sb-row:hover {
+  background: var(--sb-hover);
+  color: var(--ink);
+}
+.sb-row:active {
+  background: var(--sb-press);
+  transform: scale(0.985);
+}
+.sb-row[aria-current='page'] {
+  background: var(--surface);
+  color: var(--ink);
+  font-weight: 500;
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--ink) 5%, transparent),
+    0 1px 2px rgb(0 0 0 / 0.06),
+    0 2px 6px -2px rgb(0 0 0 / 0.08);
+}
+:root[data-theme='dark'] .sb-row[aria-current='page'] {
+  background: color-mix(in srgb, var(--ink) 9%, var(--surface));
+  box-shadow:
+    0 0 0 1px rgb(255 255 255 / 0.06),
+    0 1px 2px rgb(0 0 0 / 0.4);
+}
+.sb-row .sb-glyph {
+  color: var(--muted);
+  transition: color var(--dur-fast, 120ms) var(--ease-out);
+}
+.sb-row:hover .sb-glyph,
+.sb-row[aria-current='page'] .sb-glyph {
+  color: var(--ink);
+}
+
+.sb-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 999px;
+  background: var(--dot);
+  box-shadow:
+    0 0 0 1.5px color-mix(in srgb, var(--dot) 30%, transparent),
+    inset 0 0 0 1px rgb(255 255 255 / 0.25);
+}
+
+.sb-count {
+  flex-shrink: 0;
+  font-size: 12px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+  transition: opacity var(--dur-fast, 120ms) var(--ease-out);
+}
+.group\/entry:hover .sb-count-hides,
+.group\/entry:focus-within .sb-count-hides {
+  opacity: 0;
+}
+
+.sb-menu {
+  position: absolute;
+  top: 3px;
+  right: 3px;
+  opacity: 0;
+  transition: opacity var(--dur-fast, 120ms) var(--ease-out);
+}
+.group\/entry:hover .sb-menu,
+.group\/entry:focus-within .sb-menu {
+  opacity: 1;
+}
+
+/* A collection row's wash (R-49): ThemeSurface draws it at its strength; this wrapper only shows
+   it (selected, hovered, or under a drag). */
+.sb-wash {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  border-radius: inherit;
+  opacity: 0;
+  transition: opacity var(--dur) var(--ease-out);
+  pointer-events: none;
+}
+.sb-row:hover .sb-wash,
+.sb-wash[data-selected],
+.sb-wash[data-over] {
+  opacity: 1;
+}
+/* Before the collection's look is read: its accent's wash, masked from the left. */
+.sb-wash-css {
+  position: absolute;
+  inset: 0;
+  opacity: 0.16;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 100%);
+  mask-image: linear-gradient(90deg, transparent 0%, #000 100%);
+}
+.sb-wash[data-selected] .sb-wash-css {
+  opacity: 0.5;
+}
+.sb-wash[data-over] .sb-wash-css {
+  opacity: 1;
+}
+.sb-row-collection[aria-current='page'] .sb-count {
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--surface) 70%, transparent);
+  color: var(--ink);
+}
+
+/* The ending-soon badge (R-37), in the most urgent colour. */
+.sb-badge {
+  display: inline-grid;
+  place-items: center;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: #fff;
+  background: var(--urge-day, #b7791f);
+}
+.sb-badge[data-level='hour'],
+.sb-rail-badge[data-level='hour'] {
+  background: var(--urge-hour, #c2410c);
+}
+.sb-badge[data-level='now'],
+.sb-rail-badge[data-level='now'] {
+  background: var(--urge-now, #d23b3b);
+}
+:root[data-theme='dark'] .sb-badge,
+:root[data-theme='dark'] .sb-rail-badge {
+  color: #1a1206;
+}
+
+/* Section heads: 11.5 px muted; the chevron always shows on a folded section, on hover when
+   open; a folded section shows "· N" (audit #1). The body opens and closes in height. */
+.sb-section-head {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 4px;
+  height: 24px;
+  padding: 0 8px;
+  border-radius: 6px;
+  font-size: 11.5px;
+  font-weight: 500;
+  color: color-mix(in srgb, var(--muted) 92%, transparent);
+  text-align: left;
+  transition: color var(--dur-fast, 120ms) var(--ease-out);
+}
+.sb-section-head:hover {
+  color: var(--ink);
+}
+.sb-folded-count {
+  color: color-mix(in srgb, var(--muted) 80%, transparent);
+  font-variant-numeric: tabular-nums;
+}
+.sb-chevron {
+  opacity: 0;
+  transform: rotate(90deg);
+  transition:
+    opacity var(--dur-fast, 120ms) var(--ease-out),
+    transform var(--dur, 200ms) var(--ease-out);
+}
+.sb-section-head:hover .sb-chevron,
+.sb-section-head:focus-visible .sb-chevron {
+  opacity: 1;
+}
+.sb-section:not([data-open]) .sb-chevron {
+  opacity: 1;
+  transform: rotate(0deg);
+}
+.sb-section-body {
+  display: grid;
+  grid-template-rows: 1fr;
+  opacity: 1;
+  transition:
+    grid-template-rows var(--dur, 200ms) var(--ease-out),
+    opacity var(--dur, 200ms) var(--ease-out);
+}
+.sb-section-body > ul {
+  overflow: hidden;
+}
+.sb-section:not([data-open]) .sb-section-body {
+  grid-template-rows: 0fr;
+  opacity: 0;
+}
+
+.sb-scroll {
+  -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 28px), transparent);
+  mask-image: linear-gradient(to bottom, #000 calc(100% - 28px), transparent);
+}
+
+/* ---- The sidebar search (R-06) ------------------------------------------------------------- */
+
+.sb-field {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  height: 32px;
+  padding: 0 4px 0 10px;
+  border-radius: 9px;
+  background: color-mix(in srgb, var(--ink) 5%, transparent);
+  cursor: text;
+  transition:
+    background-color var(--dur-fast, 120ms) var(--ease-out),
+    box-shadow var(--dur-fast, 120ms) var(--ease-out);
+}
+.sb-field:hover {
+  background: color-mix(in srgb, var(--ink) 7%, transparent);
+}
+.sb-field.is-focused {
+  background: var(--surface);
+  box-shadow:
+    0 0 0 1.5px color-mix(in srgb, var(--accent) 50%, transparent),
+    0 1px 2px rgb(0 0 0 / 0.05);
+}
+.sb-field input {
+  color: var(--ink);
+}
+.sb-field input::-webkit-search-cancel-button {
+  display: none;
+}
+
+.sb-kbd {
+  margin-right: 4px;
+  padding: 1px 5px;
+  border-radius: 5px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  line-height: 16px;
+  color: var(--muted);
+  background: color-mix(in srgb, var(--ink) 5%, transparent);
+  box-shadow: inset 0 -1px 0 color-mix(in srgb, var(--ink) 8%, transparent);
+  pointer-events: none;
+}
+
+/* The search's Filters button and the ⌘K hint: the stylesheet, not the field's focus, decides which
+   shows (audit AU-1). The button stays mounted, so Tab can reach it: shown while the focus is in the
+   search (the field or the button), with chips, or with its popover open; the hint shows instead. */
+.sb-search:not(:focus-within) .sb-filters:not([data-shown]) {
+  display: none;
+}
+.sb-search:focus-within .sb-kbd,
+.sb-search:has(.sb-filters[data-shown]) .sb-kbd {
+  display: none;
+}
+
+.sb-icon {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+  border-radius: 7px;
+  color: var(--muted);
+  transition:
+    background-color var(--dur-fast, 120ms) var(--ease-out),
+    color var(--dur-fast, 120ms) var(--ease-out),
+    transform var(--dur, 200ms) var(--ease-out);
+}
+.sb-icon:hover,
+.sb-icon.is-on {
+  background: color-mix(in srgb, var(--ink) 7%, transparent);
+  color: var(--ink);
+}
+.sb-icon:active {
+  transform: scale(0.94);
+}
+
+.sb-suggest {
+  position: absolute;
+  top: 36px;
+  left: 0;
+  z-index: 60;
+  width: 320px;
+  max-width: calc(100vw - 32px);
+  padding: 5px;
+  border-radius: 14px;
+  border: 1px solid color-mix(in srgb, var(--line) 80%, transparent);
+  background: var(--surface);
+  box-shadow: var(--panel-shadow);
+  animation: pop-in var(--dur-fast, 120ms) var(--ease-out);
+}
+.sb-suggest-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 30px;
+  padding: 0 9px;
+  border-radius: 8px;
+  font-size: 13px;
+  cursor: pointer;
+}
+.sb-suggest-row[aria-selected='true'] {
+  background: color-mix(in srgb, var(--ink) 6%, transparent);
+}
+
+.sb-chip {
+  display: inline-flex;
+  max-width: 100%;
+  align-items: center;
+  gap: 5px;
+  height: 24px;
+  padding: 0 2px 0 8px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  font-size: 12px;
+  box-shadow: 0 1px 1px rgb(0 0 0 / 0.03);
+}
+.sb-chip-within {
+  border-style: dashed;
+  color: var(--muted);
+}
+.sb-chip-x {
+  display: grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  border-radius: 999px;
+  color: var(--muted);
+  transition:
+    background-color var(--dur-fast, 120ms) var(--ease-out),
+    color var(--dur-fast, 120ms) var(--ease-out);
+}
+.sb-chip-x:hover {
+  background: color-mix(in srgb, var(--ink) 8%, transparent);
+  color: var(--ink);
+}
+
+/* Filter swatches: muted, each with a ring so black shows on dark and white on light (#25). */
+.sb-swatch {
+  display: inline-block;
+  flex-shrink: 0;
+  border-radius: 999px;
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--ink) 18%, transparent),
+    inset 0 0 0 1px rgb(255 255 255 / 0.12);
+  transition: transform var(--dur, 200ms) var(--ease-out);
+}
+button.sb-swatch:hover {
+  transform: scale(1.1);
+}
+.sb-filter {
+  height: 26px;
+  padding: 0 10px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  font-size: 12.5px;
+  transition:
+    border-color var(--dur-fast, 120ms) var(--ease-out),
+    background-color var(--dur-fast, 120ms) var(--ease-out);
+}
+.sb-filter:hover {
+  border-color: color-mix(in srgb, var(--ink) 22%, transparent);
+}
+
+/* ---- The rail (R-08) ------------------------------------------------------------------------ */
+
+.sb-rail-btn {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 11px;
+  color: var(--muted);
+  transition:
+    background-color var(--dur-fast, 120ms) var(--ease-out),
+    color var(--dur-fast, 120ms) var(--ease-out),
+    transform var(--dur, 200ms) var(--ease-out);
+}
+.sb-rail-btn:hover,
+.sb-rail-btn[data-on] {
+  background: color-mix(in srgb, var(--ink) 6%, transparent);
+  color: var(--ink);
+}
+.sb-rail-btn:active {
+  transform: scale(0.95);
+}
+.sb-rail-btn[aria-current='page'] {
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.08);
+}
+.sb-rail-dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 999px;
+  background: var(--dot);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--dot) 28%, transparent);
+}
+.sb-rail-badge {
+  position: absolute;
+  top: 2px;
+  right: 1px;
+  min-width: 15px;
+  height: 15px;
+  padding: 0 3px;
+  border-radius: 999px;
+  font-size: 9.5px;
+  font-weight: 700;
+  line-height: 15px;
+  color: #fff;
+  background: var(--urge-day, #b7791f);
+}
+/* The rail's top: the logo links Home; a small PanelLeftOpen disc rises at its corner on hover or
+   focus (audit #4), so the logo stays a link under the pointer. */
+.sb-rail-expand {
+  position: absolute;
+  top: -4px;
+  right: -9px;
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  color: var(--ink);
+  background: var(--surface);
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--ink) 10%, transparent),
+    0 2px 6px rgb(0 0 0 / 0.14);
+  opacity: 0;
+  transform: scale(0.8);
+  transition:
+    opacity var(--dur-fast, 120ms) var(--ease-out),
+    transform var(--dur, 200ms) var(--ease-out);
+}
+.sb-rail-expand svg {
+  width: 13px;
+  height: 13px;
+}
+.sb-rail-top:hover .sb-rail-expand,
+.sb-rail-top:focus-within .sb-rail-expand {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* ⌘K over a folded sidebar: the sidebar opens over the page until the search is left. */
+.sb-peek {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 248px;
+  background: var(--bg);
+  border-right: 1px solid var(--line);
+  box-shadow: var(--panel-shadow);
+  animation: sb-peek-in var(--dur, 200ms) var(--ease-out);
+}
+@keyframes sb-peek-in {
+  from {
+    opacity: 0;
+    transform: translateX(-12px);
+  }
+}
+.sb-drawer[data-state='open'] {
+  animation: sb-peek-in var(--dur-slow, 360ms) var(--ease-out);
+}
+
+/* ---- The main pane --------------------------------------------------------------------------- */
+
+/* On whole pixels (round 3, v2-grid; vitest:pixel_grid): 3.2vw is 46.08 px at 1440 px, which put
+   every card at x + 0.078 and antialiased its edges ("little visual tears"). The padding rounds
+   down, and the pane centres past 1720 px with whole margins, not auto ones that land on half a
+   pixel at odd widths. A page sheet on a phone cancels --pane-pad exactly (styles.css). */
+.main-pane {
+  --pane-pad: round(down, clamp(16px, 3.2vw, 56px), 1px);
+  padding-inline: var(--pane-pad);
+  margin-inline: max(0px, round(down, (100% - 1720px) / 2, 1px));
+}
+@media (min-width: 768px) {
+  .main-pane {
+    --pane-pad: round(down, clamp(24px, 3.2vw, 56px), 1px);
+  }
+}
+/* Home and the library views: a subtle static grain, nothing else (R-46, F14). */
+.main-scroll.is-home::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: var(--grain-opacity, 0.035);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  mix-blend-mode: multiply;
+}
+:root[data-theme='dark'] .main-scroll.is-home::before {
+  opacity: var(--grain-opacity, 0.055);
+  mix-blend-mode: screen;
+  filter: invert(1);
+}
+
+.home-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 26px;
+  padding: 0 9px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: color-mix(in srgb, var(--ink) 72%, transparent);
+  transition:
+    background-color var(--dur-fast, 120ms) var(--ease-out),
+    color var(--dur-fast, 120ms) var(--ease-out),
+    transform var(--dur, 200ms) var(--ease-out);
+}
+.home-link:hover {
+  background: color-mix(in srgb, var(--ink) 6%, transparent);
+  color: var(--ink);
+}
+.home-link:active {
+  transform: scale(0.97);
+}
+
+/* ---- Home: the collections strip (R-50) ------------------------------------------------------ */
+
+.home-strip {
+  margin-bottom: 28px;
+}
+.home-strip-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+.home-strip-track {
+  padding-block: 6px 12px;
+}
+/* Up to two rows of cards that fill the width; no sideways scroll. */
+.home-strip-grid {
+  display: grid;
+  grid-template-columns: repeat(var(--strip-cols, 4), minmax(0, 1fr));
+  gap: 14px;
+}
+.home-strip-grid > .home-card {
+  width: auto;
+  min-width: 0;
+}
+@media (max-width: 599px) {
+  .home-strip-grid > .home-card {
+    height: 150px;
+  }
+  .home-strip-grid .home-card-name {
+    font-size: 16px;
+  }
+  .home-strip-grid .home-card-mast {
+    font-size: 18px;
+  }
+}
+
+.home-card {
+  position: relative;
+  isolation: isolate;
+  display: block;
+  flex: 0 0 248px;
+  width: 248px;
+  height: 176px;
+  overflow: hidden;
+  border-radius: 18px;
+  scroll-snap-align: start;
+  color: var(--ink);
+  background: var(--surface-2);
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--ink) 6%, transparent),
+    0 1px 2px rgb(20 24 30 / 0.05),
+    0 6px 18px -10px rgb(20 24 30 / 0.22);
+  transition:
+    transform var(--dur, 200ms) var(--ease-out),
+    box-shadow var(--dur, 200ms) var(--ease-out);
+}
+:root[data-theme='dark'] .home-card {
+  box-shadow:
+    0 0 0 1px rgb(255 255 255 / 0.06),
+    0 1px 2px rgb(0 0 0 / 0.4),
+    0 8px 22px -12px rgb(0 0 0 / 0.7);
+}
+.home-card:hover,
+.home-card:focus-visible,
+.home-card[data-drop-over] {
+  transform: translateY(-3px);
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--ink) 8%, transparent),
+    0 4px 10px rgb(20 24 30 / 0.06),
+    0 18px 36px -14px rgb(20 24 30 / 0.32);
+}
+.home-card:active {
+  transform: translateY(-1px) scale(0.985);
+}
+.home-card[data-drop-over] {
+  outline: 2px solid var(--card-accent, var(--accent));
+  outline-offset: 2px;
+}
+
+.home-card-surface {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-color: color-mix(in oklab, var(--card-accent) 14%, var(--surface));
+  background-size: cover;
+  background-position: center;
+}
+
+/* The magazine layout: the cover fills the card, the name is its masthead. */
+.home-card-cover {
+  position: absolute !important;
+  inset: 0;
+  z-index: -2;
+  transition: transform var(--dur-slow) var(--ease-out);
+}
+.home-card.is-cover:hover .home-card-cover {
+  transform: scale(1.04);
+}
+.home-card-scrim {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(180deg, rgb(0 0 0 / 0.42) 0%, transparent 38%),
+    linear-gradient(0deg, rgb(0 0 0 / 0.5) 0%, transparent 42%);
+}
+.home-card-mast {
+  position: absolute;
+  top: 12px;
+  left: 14px;
+  right: 14px;
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 500;
+  line-height: 1.05;
+  letter-spacing: -0.015em;
+  color: #fff;
+  text-shadow: 0 1px 12px rgb(0 0 0 / 0.35);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.home-card.is-cover .home-card-count {
+  position: absolute;
+  left: 14px;
+  bottom: 12px;
+  color: rgb(255 255 255 / 0.86);
+}
+.home-card-count {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, currentColor 62%, transparent);
+}
+.home-card[data-ground='own']:not(.is-dark) .home-card-print {
+  border-color: #fff;
+  background: #fff;
+}
+/* A theme with its own ground sets the words' color: dark ink on a light one, white on a dark. */
+.home-card.is-theme[data-ground='own'] {
+  color: #1c1d20;
+}
+.home-card.is-theme[data-ground='own'].is-dark {
+  color: #fff;
+}
+
+/* Without a cover: the theme surface, the prints fanned at the right, the name at the foot. */
+.home-card-prints {
+  position: absolute;
+  top: 18px;
+  right: 16px;
+  width: 92px;
+  height: 108px;
+}
+.home-card-print {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: 9px;
+  border: 3px solid var(--surface);
+  background: var(--surface);
+  box-shadow: 0 2px 8px -2px rgb(0 0 0 / 0.22);
+  transition: transform var(--dur-slow, 360ms) var(--ease-out);
+}
+.home-card-print[data-i='0'] {
+  z-index: 3;
+  transform: rotate(0deg);
+}
+.home-card-print[data-i='1'] {
+  z-index: 2;
+  transform: translateX(-10px) rotate(3deg);
+}
+.home-card-print[data-i='2'] {
+  z-index: 1;
+  transform: translateX(-20px) rotate(-6deg);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .home-card:hover .home-card-print[data-i='1'],
+  .home-card:focus-visible .home-card-print[data-i='1'] {
+    transform: translateX(-22px) translateY(-2px) rotate(6deg);
+  }
+  .home-card:hover .home-card-print[data-i='2'],
+  .home-card:focus-visible .home-card-print[data-i='2'] {
+    transform: translateX(-42px) translateY(2px) rotate(-11deg);
+  }
+  .home-card:hover .home-card-print[data-i='0'],
+  .home-card:focus-visible .home-card-print[data-i='0'] {
+    transform: translateY(-3px) rotate(1.5deg);
+  }
+}
+.home-card-foot {
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.home-card-parent {
+  font-size: 11px;
+  color: color-mix(in srgb, currentColor 60%, transparent);
+}
+.home-card-name {
+  font-family: var(--font-display);
+  font-size: 19px;
+  font-weight: 500;
+  line-height: 1.12;
+  letter-spacing: -0.01em;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+/* The prints get the room above the name and never cover it (user feedback 2026-11-21: "fix cards
+   so theyre not behind the text"): a theme card is a column, the prints take what the name leaves,
+   each print is as tall as that room, and the name sits above them in the paint order. */
+.home-card.is-theme {
+  display: flex;
+  flex-direction: column;
+  padding: 12px 14px;
+}
+.home-card.is-theme .home-card-prints {
+  position: relative;
+  inset: auto;
+  width: auto;
+  height: auto;
+  flex: 1 1 0;
+  min-height: 0;
+  margin: 0 2px 12px 0;
+}
+.home-card.is-theme .home-card-print {
+  inset: 0 0 auto auto;
+  width: auto;
+  height: 100%;
+  max-height: 132px;
+  aspect-ratio: 92 / 108;
+}
+.home-card.is-theme .home-card-foot {
+  position: static;
+  z-index: 4;
+  flex: none;
+}
+.home-card.is-theme[data-caption='glass'],
+.home-card.is-theme[data-caption='placard'],
+.home-card.is-theme[data-caption='sticky'] {
+  padding: 10px;
+}
+/* The collection's caption style (R-50): a glass strip or a placard under the name. */
+.home-card.is-theme[data-caption='glass'] .home-card-foot,
+.home-card.is-theme[data-caption='placard'] .home-card-foot,
+.home-card.is-theme[data-caption='sticky'] .home-card-foot {
+  left: 10px;
+  right: 10px;
+  bottom: 10px;
+  padding: 8px 10px;
+  border-radius: 12px;
+}
+.home-card.is-theme[data-caption='glass'] .home-card-foot {
+  color: #fff;
+  background: var(--glass-tint, rgb(18 18 20 / 0.32));
+  border: 1px solid var(--glass-line, rgb(255 255 255 / 0.22));
+  backdrop-filter: blur(var(--glass-blur, 18px)) saturate(1.4);
+}
+.home-card.is-theme[data-caption='glass'] .home-card-count,
+.home-card.is-theme[data-caption='glass'] .home-card-parent {
+  color: rgb(255 255 255 / 0.8);
+}
+.home-card.is-theme[data-caption='placard'] .home-card-foot {
+  background: var(--placard, #faf8f5);
+  color: var(--placard-ink, #262626);
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.12);
+}
+.home-card.is-theme[data-caption='placard'] .home-card-name {
+  font-style: italic;
+}
+.home-card.is-dark.is-theme[data-caption='plain'] .home-card-foot {
+  color: #fff;
+}
+.home-card.is-dark.is-theme[data-caption='plain'] .home-card-count,
+.home-card.is-dark.is-theme[data-caption='plain'] .home-card-parent {
+  color: rgb(255 255 255 / 0.72);
+}
+
+/* The strip's last card: three fanned cards in the first collections' accents. */
+.home-card.is-all {
+  background: var(--surface);
+}
+.home-all-fan {
+  position: absolute;
+  top: 22px;
+  left: 50%;
+  width: 104px;
+  height: 78px;
+  margin-left: -52px;
+}
+.home-all-card {
+  position: absolute;
+  inset: 0;
+  border-radius: 10px;
+  border: 2px solid var(--surface);
+  box-shadow: 0 2px 8px -2px rgb(0 0 0 / 0.2);
+  transition: transform var(--dur-slow, 360ms) var(--ease-out);
+}
+.home-all-card[data-i='0'] {
+  z-index: 3;
+}
+.home-all-card[data-i='1'] {
+  z-index: 2;
+  transform: translateX(-16px) rotate(-7deg);
+}
+.home-all-card[data-i='2'] {
+  z-index: 1;
+  transform: translateX(16px) rotate(7deg);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .home-card.is-all:hover .home-all-card[data-i='1'] {
+    transform: translateX(-26px) rotate(-11deg);
+  }
+  .home-card.is-all:hover .home-all-card[data-i='2'] {
+    transform: translateX(26px) rotate(11deg);
+  }
+}
+.home-card.is-all .home-card-foot {
+  align-items: center;
+  text-align: center;
+}
+
+.home-card.is-new {
+  display: grid;
+  background: transparent;
+  box-shadow: none;
+  border: 1.5px dashed color-mix(in srgb, var(--ink) 22%, transparent);
+}
+.home-card.is-new:hover {
+  transform: none;
+  box-shadow: none;
+}
+.home-new {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: color-mix(in srgb, var(--ink) 70%, transparent);
+  border-radius: 16px;
+  transition:
+    background-color var(--dur-fast, 120ms) var(--ease-out),
+    color var(--dur-fast, 120ms) var(--ease-out);
+}
+.home-new:hover {
+  background: color-mix(in srgb, var(--ink) 4%, transparent);
+  color: var(--ink);
+}
+
+/* ---- Home: pins (R-09) ------------------------------------------------------------------------ */
+
+.home-pins {
+  margin-bottom: 26px;
+}
+.home-pins-track {
+  padding-block: 4px 6px;
+}
+.home-pin {
+  display: flex;
+  width: 96px;
+  flex-direction: column;
+  gap: 6px;
+  text-align: left;
+  scroll-snap-align: start;
+}
+.home-pin-name {
+  display: block;
+  width: 96px;
+  overflow: hidden;
+  font-size: 12px;
+  line-height: 1.3;
+  color: color-mix(in srgb, var(--ink) 78%, transparent);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ---- Home: the feed bar (R-03) ---------------------------------------------------------------- */
+
+.home-feedbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+  margin-bottom: 14px;
+}
+.home-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.home-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 30px;
+  padding: 0 12px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  color: color-mix(in srgb, var(--ink) 75%, transparent);
+  background: color-mix(in srgb, var(--ink) 4.5%, transparent);
+  transition:
+    background-color var(--dur-fast, 120ms) var(--ease-out),
+    color var(--dur-fast, 120ms) var(--ease-out),
+    box-shadow var(--dur-fast, 120ms) var(--ease-out),
+    transform var(--dur, 200ms) var(--ease-out);
+}
+.home-chip:hover {
+  background: color-mix(in srgb, var(--ink) 8%, transparent);
+  color: var(--ink);
+}
+.home-chip:active {
+  transform: scale(0.97);
+}
+.home-chip.is-on {
+  background: var(--ink);
+  color: var(--surface);
+}
+.home-chip-count {
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  opacity: 0.6;
+}
+
+/* "Skip to library" (SkipLink.tsx): off screen until it has the focus, the first Tab stop. */
+.skip-link {
+  position: fixed;
+  top: 10px;
+  left: 12px;
+  z-index: 90;
+  padding: 8px 14px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--surface);
+  background: var(--ink);
+  box-shadow: var(--panel-shadow);
+  transform: translateY(-200%);
+}
+.skip-link:focus,
+.skip-link:focus-visible {
+  transform: none;
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+/* The pane it skips to takes the focus without a ring: the next Tab is in the content. */
+#library-main:focus {
+  outline: none;
+}
+
+/* ---- Search results (07 §4.3) ------------------------------------------------------------------ */
+
+.results-head {
+  margin-bottom: 22px;
+}
+.results-clear {
+  height: 28px;
+  padding: 0 12px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 500;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  transition:
+    border-color var(--dur-fast, 120ms) var(--ease-out),
+    transform var(--dur, 200ms) var(--ease-out);
+}
+.results-clear:hover {
+  border-color: color-mix(in srgb, var(--ink) 22%, transparent);
+}
+.results-clear:active {
+  transform: scale(0.97);
+}
+::highlight(saver-search) {
+  background-color: color-mix(in srgb, var(--accent) 20%, transparent);
+  color: inherit;
+}
+
+/* Lines on collection pages that match (audit AU-7): above the cards, one row per line. */
+.page-hits {
+  margin-bottom: 28px;
+}
+.page-hits-head {
+  margin-bottom: 8px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--muted);
+}
+.page-hits-list {
+  display: grid;
+  gap: 2px;
+  max-width: 760px;
+}
+.page-hit {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  min-height: 36px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  font-size: 14px;
+  line-height: 1.4;
+  transition: background-color var(--dur-fast, 120ms) var(--ease-out);
+}
+.page-hit:hover,
+.page-hit:focus-visible {
+  background: color-mix(in srgb, var(--ink) 5%, transparent);
+}
+.page-hit-icon {
+  position: relative;
+  top: 2px;
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+  color: var(--muted);
+}
+.page-hit-line {
+  min-width: 0;
+  flex: 1;
+}
+.page-hit-page {
+  flex-shrink: 0;
+  max-width: 40%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 12px;
+  color: var(--muted);
+}
+/* The line a search hit opened the page at, marked for a moment (ui/page/reveal.ts). */
+[data-block][data-search-hit] {
+  border-radius: 8px;
+  background-color: color-mix(in srgb, var(--accent) 16%, transparent);
+  transition: background-color var(--dur-slow) var(--ease-out);
+}
+/* The card a capture toast's Open went to (a note just saved to this page; round 2, AU-8). */
+[data-item][data-search-hit] {
+  border-radius: 12px;
+  outline: 2px solid color-mix(in srgb, var(--accent) 70%, transparent);
+  outline-offset: 3px;
+}
+
+/* ---- Scope heads ------------------------------------------------------------------------------- */
+
+.scope-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 12px 20px;
+  padding-bottom: 24px;
+}
+.scope-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 30px;
+  padding: 0 12px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--danger);
+  border: 1px solid color-mix(in srgb, var(--danger) 28%, var(--line));
+  background: var(--surface);
+  transition:
+    background-color var(--dur-fast, 120ms) var(--ease-out),
+    transform var(--dur, 200ms) var(--ease-out);
+}
+.scope-action:hover {
+  background: color-mix(in srgb, var(--danger) 8%, var(--surface));
+}
+.scope-action:active {
+  transform: scale(0.97);
+}
+
+/* ---- All collections: piles in each collection's look (audit #59) ---------------------------- */
+
+.pile-dot {
+  background: var(--pile-accent);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--pile-accent) 28%, transparent);
+}
+.pile-print {
+  border: 3px solid color-mix(in oklab, var(--pile-accent) 20%, var(--surface));
+  background: color-mix(in oklab, var(--pile-accent) 20%, var(--surface));
+}
+.pile-print > * {
+  opacity: 0.92;
+}
+.pile-top {
+  border: 3px solid var(--surface);
+  background: var(--surface);
+}
+.pile-surface {
+  position: relative;
+}
+.pile-mount {
+  position: absolute;
+  inset: 14% 16%;
+  overflow: hidden;
+  border-radius: 6px;
+  border: 2px solid var(--surface);
+  box-shadow: 0 2px 10px -2px rgb(0 0 0 / 0.25);
+}
+.pile-empty {
+  color: color-mix(in srgb, var(--ink) 55%, transparent);
+}
+[data-pile][data-drop-over] .pile-top {
+  outline: 2px solid var(--pile-accent);
+  outline-offset: 3px;
+}
+
+.print-paper {
+  background: var(--paper, var(--surface));
+  color: var(--paper-ink, var(--ink));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sb-row:active,
+  .sb-round:active,
+  .sb-logo:active,
+  .sb-icon:active,
+  .sb-rail-btn:active,
+  .home-chip:active,
+  .home-link:active,
+  .results-clear:active,
+  .scope-action:active,
+  .home-card:hover,
+  .home-card:focus-visible,
+  .home-card:active,
+  .home-card[data-drop-over] {
+    transform: none;
+  }
+  .home-card-print,
+  .home-all-card,
+  .home-card-cover,
+  .sb-section-body,
+  .sb-chevron {
+    transition-duration: 0ms;
+  }
+  .sb-peek,
+  .sb-drawer[data-state='open'] {
+    animation: none;
+  }
+  .home-card.is-cover:hover .home-card-cover {
+    transform: none;
+  }
+}
+
+/* Smart spaces (WP-10.55): the rule editor's chips and conditions, and the sidebar's mark. */
+.smart-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 26px;
+  padding: 2px 10px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 12.5px;
+  line-height: 1.2;
+  transition:
+    background-color var(--dur-fast) var(--ease-out),
+    border-color var(--dur-fast) var(--ease-out),
+    color var(--dur-fast) var(--ease-out);
+}
+button.smart-chip:hover {
+  border-color: color-mix(in srgb, var(--ink) 22%, transparent);
+}
+.smart-chip[aria-pressed='true'],
+.smart-chip[data-on] {
+  border-color: transparent;
+  background: var(--ink);
+  color: var(--surface);
+}
+.smart-chip-x {
+  display: inline-grid;
+  place-items: center;
+  margin-right: -4px;
+  width: 18px;
+  height: 18px;
+  border-radius: 999px;
+  color: inherit;
+  opacity: 0.75;
+}
+.smart-chip-x:hover {
+  opacity: 1;
+  background: color-mix(in srgb, var(--surface) 22%, transparent);
+}
+.smart-condition {
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--ink) 2%, var(--surface));
+}
+.smart-condition.is-empty {
+  border-style: dashed;
+}
+.sb-smart-mark {
+  /* Close to the name, so the mark takes as little of it as it can. */
+  margin-left: -6px;
+}
+.sb-smart {
+  flex-shrink: 0;
+  width: 11px;
+  height: 11px;
+  color: var(--muted);
+}
+/* The Kind picker's two sections (the design review, SR 26, 30). */
+.smart-pick-label {
+  margin: 0 0 6px;
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--muted);
+}
+/* The rule editor's footer: Remove rule, a few matches as pictures, Cancel and Save with the count. */
+.smart-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+}
+.smart-foot-actions {
+  display: flex;
+  gap: 8px;
+  margin-left: auto;
+}
+.smart-preview {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  min-height: 32px;
+}
+.smart-preview-note {
+  font-size: 12.5px;
+  color: var(--muted);
+}
+.smart-thumbs {
+  display: flex;
+  align-items: center;
+}
+.smart-thumb {
+  display: inline-grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 7px;
+  box-shadow:
+    0 0 0 2px var(--surface),
+    0 1px 2px rgb(0 0 0 / 0.14);
+}
+.smart-thumb + .smart-thumb {
+  margin-left: -6px;
+}
+.smart-thumb-paper {
+  background: var(--paper);
+  color: var(--paper-ink);
+  font-family: var(--font-display, serif);
+  font-size: 14px;
+}
+.smart-thumb + .smart-thumb-more {
+  margin-left: 6px;
+}
+.smart-thumb-more {
+  width: auto;
+  min-width: 30px;
+  padding: 0 7px;
+  background: var(--surface-2);
+  color: var(--ink);
+  font-size: 11px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+/* A smart space's pill on its page (the design review, SR 31, 36): the page's ink on a faint wash
+   of it, so it meets 4.5:1 on any page colour; the rule truncates, Edit rule never does. */
+.smart-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  max-width: 100%;
+  height: 26px;
+  margin-left: 4px;
+  padding: 0 3px 0 9px;
+  border: 1px solid color-mix(in srgb, var(--ink) 14%, transparent);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--ink) 5%, transparent);
+  color: var(--ink);
+  font-size: 12.5px;
+  line-height: 1;
+}
+.smart-pill-glyph {
+  flex-shrink: 0;
+  width: 13px;
+  height: 13px;
+  color: var(--accent, var(--ink));
+}
+.smart-pill-label {
+  flex-shrink: 0;
+  font-weight: 600;
+}
+.smart-pill-rule {
+  min-width: 0;
+  max-width: 340px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.smart-pill-rule::before {
+  content: '·';
+  margin-right: 6px;
+  opacity: 0.6;
+}
+.smart-pill-edit {
+  flex-shrink: 0;
+  height: 20px;
+  padding: 0 8px;
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink);
+  font-weight: 500;
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--ink) 12%, transparent);
+  transition: background-color var(--dur-fast) var(--ease-out);
+}
+.smart-pill-edit:hover {
+  background: color-mix(in srgb, var(--ink) 6%, var(--surface));
+}
+/* A card the rule brought in, not one added by hand (the design review, SR 32). */
+.smart-auto-mark {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  height: 20px;
+  padding: 0 7px 0 5px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--surface) 92%, transparent);
+  color: var(--ink);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.14);
+}
+.smart-auto-mark svg {
+  width: 11px;
+  height: 11px;
+  color: var(--accent, var(--ink));
+}

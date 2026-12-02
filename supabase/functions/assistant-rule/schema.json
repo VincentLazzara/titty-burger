@@ -1,0 +1,66 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["expressible", "match", "conditions", "unmatched"],
+  "properties": {
+    "expressible": {
+      "type": "boolean",
+      "description": "False when nothing in the sentence can be written as a condition."
+    },
+    "match": {
+      "type": "string",
+      "enum": ["all", "any"],
+      "description": "all: an item must meet every condition. any: one is enough."
+    },
+    "conditions": {
+      "type": "array",
+      "description": "One to eight conditions.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["field", "negate", "values", "text", "days", "read"],
+        "properties": {
+          "field": {
+            "type": "string",
+            "enum": [
+              "kind",
+              "type",
+              "tag",
+              "site",
+              "text",
+              "saved",
+              "read",
+              "collection"
+            ]
+          },
+          "negate": {
+            "type": "boolean",
+            "description": "True turns the condition around (not tagged, not from, not in)."
+          },
+          "values": {
+            "type": "array",
+            "items": { "type": "string" },
+            "description": "kind, type, tag, site: the values; collection: the refs (c1, c2). Empty for text, saved and read."
+          },
+          "text": {
+            "type": "string",
+            "description": "text: the words to look for. Empty for every other field."
+          },
+          "days": {
+            "type": "integer",
+            "description": "saved: the number of days. 0 for every other field."
+          },
+          "read": {
+            "type": "boolean",
+            "description": "read: true for marked read, false for unread. false for every other field."
+          }
+        }
+      }
+    },
+    "unmatched": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Short phrases from the sentence that no condition expresses: a tag, site or collection the user does not have, or an idea the rule cannot test."
+    }
+  }
+}

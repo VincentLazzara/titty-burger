@@ -1,0 +1,6 @@
+dist/
+seeded-account.txt
+# Scratch e2e files (an agent's probe, e2e/zz_*): deleted before the work is done, never committed,
+# and not specs: eslint.config.js and the gesture check (src/e2e_gestures.test.ts) skip what this
+# file ignores.
+e2e/zz_*

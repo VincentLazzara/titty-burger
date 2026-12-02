@@ -1,0 +1,61 @@
+/* A short row's lone card as a feature card (review 2026-11-29; layouts.ts fillLine, Box.mw):
+   the tile at its picture's own proportion on the left, uncropped, and its words beside it, so
+   the row is filled without a banner crop. The words are quiet: the name in the display face,
+   where it came from and when it was saved under it, aligned to the picture's foot. */
+.page-feature {
+  display: flex;
+  align-items: stretch;
+  /* Whole pixels (round 3, v2-grid): the words column starts on one. The picture is the first
+     child, so the gap never moves the card itself. */
+  gap: round(clamp(16px, 3cqi, 32px), 1px);
+  width: 100%;
+  height: 100%;
+}
+.page-feature > .card-host {
+  flex: none;
+}
+.page-feature-words {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 6px;
+  min-width: 0;
+  padding: 4px 0 6px;
+  overflow: hidden;
+  pointer-events: none;
+}
+.page-feature-title {
+  display: -webkit-box;
+  overflow: hidden;
+  font-family: var(--font-display);
+  font-size: clamp(18px, 2.2vw, 28px);
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  color: var(--page-ink, var(--ink));
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+}
+.page-feature-source {
+  overflow: hidden;
+  font-size: 13.5px;
+  color: color-mix(in srgb, var(--page-ink, var(--ink)) 72%, transparent);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.page-feature-note {
+  display: -webkit-box;
+  overflow: hidden;
+  font-size: 13.5px;
+  line-height: 1.45;
+  color: color-mix(in srgb, var(--page-ink, var(--ink)) 72%, transparent);
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+.page-feature-meta {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}

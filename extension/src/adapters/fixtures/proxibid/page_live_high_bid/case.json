@@ -1,0 +1,65 @@
+{
+  "description": "Recorded 2026-10-12 in a hidden WKWebView (rendered DOM). Live (webcast) auction with absentee bidding open: \"High Bid: USD 700.00\". The sale-start countdown counts from the navigation response (response_at), not from now.",
+  "url": "https://www.proxibid.com/Heavy-Construction-Equipment/Excavators/Takeuchi-Tb235-2-Mini-Excavator-R-k/lotInformation/103133704",
+  "time_zone": "America/New_York",
+  "mode": "page",
+  "now": "2026-10-12T21:29:42.277Z",
+  "response_at": "2026-10-12T21:29:34.680Z",
+  "expected": {
+    "site": "proxibid",
+    "kind": "auction",
+    "url": "https://www.proxibid.com/Heavy-Construction-Equipment/Excavators/Takeuchi-Tb235-2-Mini-Excavator-R-k/lotInformation/103133704",
+    "listing_id": "103133704",
+    "title": "Takeuchi Tb235-2 Mini Excavator R/k",
+    "images": [
+      "https://images.proxibid.com/AuctionImages/1940/301854/FullSize/2008.jpg",
+      "https://images.proxibid.com/AuctionImages/1940/301854/FullSize/2008(1).jpg",
+      "https://images.proxibid.com/AuctionImages/1940/301854/FullSize/2008(2).jpg",
+      "https://images.proxibid.com/AuctionImages/1940/301854/FullSize/2008(3).jpg",
+      "https://images.proxibid.com/AuctionImages/1940/301854/FullSize/2008(4).jpg",
+      "https://images.proxibid.com/AuctionImages/1940/301854/FullSize/2008(5).jpg",
+      "https://images.proxibid.com/AuctionImages/1940/301854/FullSize/2008(6).jpg",
+      "https://images.proxibid.com/AuctionImages/1940/301854/FullSize/2008(7).jpg",
+      "https://images.proxibid.com/AuctionImages/1940/301854/FullSize/2008(8).jpg"
+    ],
+    "price": null,
+    "shop": null,
+    "condition": null,
+    "variant": null,
+    "category": null,
+    "auction": {
+      "kind": "live",
+      "house": "Insight Auctioneers & Sales",
+      "auction_title": "October 14th Government & Fleet Surplus Auction",
+      "lot_number": "2008",
+      "starts_at": "2026-10-14T14:00:00Z",
+      "ends_at": null,
+      "tz_assumed": false,
+      "current_bid": {
+        "amount": 700,
+        "currency": "USD"
+      },
+      "starting_bid": null,
+      "bid_count": null,
+      "estimate_low": null,
+      "estimate_high": null,
+      "buyers_premium_pct": 16,
+      "pickup_location": "5000 state road 66, Sebring, FL 33875-4557",
+      "status": "open",
+      "parent_url": null
+    },
+    "source": "adapter:proxibid",
+    "missing": [
+      "price",
+      "shop",
+      "condition",
+      "variant",
+      "category",
+      "auction.ends_at",
+      "auction.starting_bid",
+      "auction.bid_count",
+      "auction.estimate_low",
+      "auction.estimate_high"
+    ]
+  }
+}

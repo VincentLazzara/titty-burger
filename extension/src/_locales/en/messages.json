@@ -1,0 +1,1471 @@
+{
+  "extName": {
+    "message": "Saver",
+    "description": "Extension name"
+  },
+  "extDescription": {
+    "message": "Save images, pages, links and notes to one library. The library syncs through your Google account to your Mac and iPhone."
+  },
+  "actionTitle": {
+    "message": "Saver"
+  },
+  "optionsTitle": {
+    "message": "Saver settings"
+  },
+  "accountHeading": {
+    "message": "Account"
+  },
+  "signedOut": {
+    "message": "You are not signed in. Sign in to sync your saves to your other devices."
+  },
+  "signedInAs": {
+    "message": "Signed in as $EMAIL$",
+    "placeholders": {
+      "email": {
+        "content": "$1"
+      }
+    }
+  },
+  "signInGoogle": {
+    "message": "Sign in with Google"
+  },
+  "signingIn": {
+    "message": "Signing in…"
+  },
+  "signOut": {
+    "message": "Sign out"
+  },
+  "signOutConfirm": {
+    "message": "$COUNT$ changes are not synced yet. They stay on this device and sync when you sign in to this account again. Sign out?",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "sessionExpired": {
+    "message": "Your sign-in expired. Sign in again to continue syncing. Your saves stay on this device."
+  },
+  "signInFailed": {
+    "message": "Sign-in did not finish: $REASON$",
+    "placeholders": {
+      "reason": {
+        "content": "$1"
+      }
+    }
+  },
+  "signInCancelled": {
+    "message": "Sign-in did not finish because the sign-in window closed. To try again, click “Sign in with Google”."
+  },
+  "passwordSignInHeading": {
+    "message": "Or sign in with the email and password of an account on the sync server above."
+  },
+  "serverHeading": {
+    "message": "Sync server"
+  },
+  "serverHelp": {
+    "message": "The Supabase project this extension saves to. The default is the local stack on this computer. To use another project, sign out, then enter its URL and publishable key."
+  },
+  "serverUrlLabel": {
+    "message": "Project URL"
+  },
+  "serverKeyLabel": {
+    "message": "Publishable key"
+  },
+  "serverSave": {
+    "message": "Use this server"
+  },
+  "serverDefault": {
+    "message": "Use the default"
+  },
+  "serverInUse": {
+    "message": "In use: $URL$",
+    "placeholders": {
+      "url": {
+        "content": "$1"
+      }
+    }
+  },
+  "serverInUseDefault": {
+    "message": "In use: $URL$ (the default of this build)",
+    "placeholders": {
+      "url": {
+        "content": "$1"
+      }
+    }
+  },
+  "serverSignOutFirst": {
+    "message": "Sign out to change the server. Your saves stay on this computer."
+  },
+  "serverBadUrl": {
+    "message": "Enter the project URL with http:// or https://, and the publishable key."
+  },
+  "serverSaved": {
+    "message": "Server changed. Sign in to an account on it."
+  },
+  "serverPermissionDenied": {
+    "message": "Firefox did not give access to $ORIGIN$, so sync to it can fail. To try again, click “Use this server” again and choose Allow.",
+    "placeholders": {
+      "origin": {
+        "content": "$1"
+      }
+    }
+  },
+  "emailLabel": {
+    "message": "Email"
+  },
+  "passwordLabel": {
+    "message": "Password"
+  },
+  "signInPassword": {
+    "message": "Sign in"
+  },
+  "syncNow": {
+    "message": "Sync now"
+  },
+  "syncPending": {
+    "message": "$COUNT$ changes are waiting to sync.",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "syncDone": {
+    "message": "All changes are synced."
+  },
+  "syncAttention": {
+    "message": "$COUNT$ changes could not sync. Open the Saver app to fix them.",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "syncFailed": {
+    "message": "Sync did not finish: $REASON$",
+    "placeholders": {
+      "reason": {
+        "content": "$1"
+      }
+    }
+  },
+  "syncOffline": {
+    "message": "No connection. Your saves stay on this device and sync when the connection is back."
+  },
+  "clockOff": {
+    "message": "This device's clock is off by $MINUTES$ minutes.",
+    "placeholders": {
+      "minutes": {
+        "content": "$1"
+      }
+    }
+  },
+  "upgradeRequired": {
+    "message": "Update Saver to keep syncing. Your saves stay on this device."
+  },
+  "accountDeleted": {
+    "message": "This account is being deleted."
+  },
+  "unassignedPrompt": {
+    "message": "$COUNT$ saves were made while you were signed out. Add them to this account?",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "unassignedAdd": {
+    "message": "Add to this account"
+  },
+  "unassignedLater": {
+    "message": "Not now"
+  },
+  "unassignedAdded": {
+    "message": "Added $COUNT$ saves to this account.",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "settingsHeading": {
+    "message": "Saving"
+  },
+  "settingsSignInFirst": {
+    "message": "Sign in to change these settings. They sync to your other devices."
+  },
+  "settingsSaved": {
+    "message": "Saved on this device."
+  },
+  "hoverHeading": {
+    "message": "Hover-save by site"
+  },
+  "hoverHelp": {
+    "message": "Hover-save shows a save button on images when you move the pointer over them. Turn it on for the sites where you want it. When you add a site, Firefox asks you to give Saver access to it."
+  },
+  "hoverSitePlaceholder": {
+    "message": "example.com"
+  },
+  "hoverSiteLabel": {
+    "message": "Site"
+  },
+  "hoverAddSite": {
+    "message": "Add site"
+  },
+  "hoverEnabled": {
+    "message": "On"
+  },
+  "hoverOff": {
+    "message": "Off"
+  },
+  "hoverRemove": {
+    "message": "Remove"
+  },
+  "hoverNoSites": {
+    "message": "Hover-save is off on all sites. Add a site to turn it on there."
+  },
+  "hoverBadSite": {
+    "message": "Type a site name, for example example.com."
+  },
+  "hoverSiteDenied": {
+    "message": "Firefox did not give access to $HOST$, so hover-save is not on for this site. To try again, add the site again and click Allow.",
+    "placeholders": {
+      "host": {
+        "content": "$1"
+      }
+    }
+  },
+  "hoverSave": {
+    "message": "Save"
+  },
+  "hoverSaveLabel": {
+    "message": "Save this image to Saver"
+  },
+  "hoverSaving": {
+    "message": "Saving…"
+  },
+  "hoverSaved": {
+    "message": "Saved"
+  },
+  "hoverSavedScreenshot": {
+    "message": "Saved as a screenshot"
+  },
+  "hoverRetry": {
+    "message": "Retry"
+  },
+  "hoverHideSite": {
+    "message": "Hide on this site"
+  },
+  "hoverFailedTitle": {
+    "message": "Couldn't save the image file"
+  },
+  "hoverFailedDetail": {
+    "message": "The item is in your library with its page and image address."
+  },
+  "hoverNoAccess": {
+    "message": "Saver has no access to $HOST$, so it could not download the file. The save button cannot ask for access. In Saver settings, allow access to all websites, then click Retry.",
+    "placeholders": {
+      "host": {
+        "content": "$1"
+      }
+    }
+  },
+  "hoverNoScreenshot": {
+    "message": "To save a screenshot of the image instead, Saver needs access to all websites. You can give it in Saver settings."
+  },
+  "hoverScreenshot": {
+    "message": "Save a screenshot instead"
+  },
+  "hoverScreenshotFailed": {
+    "message": "The screenshot was not taken because the image is no longer on the page."
+  },
+  "hoverOpenSettings": {
+    "message": "Open Saver settings"
+  },
+  "hoverClose": {
+    "message": "Close"
+  },
+  "hoverNotSaved": {
+    "message": "Saver could not save this image. Reload the page, then try again."
+  },
+  "minSizeLabel": {
+    "message": "Minimum image size, in pixels"
+  },
+  "minSizeHelp": {
+    "message": "Saver does not offer images that are smaller than this."
+  },
+  "defaultCollectionLabel": {
+    "message": "Default collection for new saves"
+  },
+  "defaultCollectionNone": {
+    "message": "None (Inbox)"
+  },
+  "refreshLabel": {
+    "message": "Refresh auction and shopping details"
+  },
+  "refreshHelp": {
+    "message": "While Firefox is open, Saver reads your saved listings to keep bids, end times and prices current."
+  },
+  "pageScreenshotsLabel": {
+    "message": "Take a screenshot when I save a page"
+  },
+  "pageScreenshotsHelp": {
+    "message": "When you save a page for later or for reading, Saver keeps a picture of the part you can see, so the page is easy to recognize in your library. It is labeled “Page screenshot”. This setting is for this Firefox only."
+  },
+  "amazonVisitsLabel": {
+    "message": "Record prices when I visit saved Amazon items"
+  },
+  "amazonVisitsHelp": {
+    "message": "When you open the Amazon page of an item that you saved, Saver records the price that the page shows. Saver reads Amazon product pages for this, but keeps prices only for saved items. This setting is for this Firefox only."
+  },
+  "amazonVisitsDenied": {
+    "message": "Access to Amazon sites was not given. Saver does not record prices when you visit saved Amazon items. To try again, select the setting."
+  },
+  "amazonVisitsNoAccess": {
+    "message": "Saver cannot read Amazon pages now, so it does not record prices. To give access again, clear the setting and select it."
+  },
+  "permissionsHeading": {
+    "message": "Site access"
+  },
+  "permissionGranted": {
+    "message": "Saver can read pages on all websites."
+  },
+  "permissionMissing": {
+    "message": "Saver can read only the page that is open when you use it."
+  },
+  "permissionWhy": {
+    "message": "Hover-save, background refresh and saving images from other websites need access to all websites. Saver reads a page only to save what you choose and to refresh the listings you saved."
+  },
+  "permissionGrant": {
+    "message": "Allow access to all websites"
+  },
+  "permissionRevoke": {
+    "message": "Remove access"
+  },
+  "permissionDenied": {
+    "message": "Access was not given. Hover-save and background refresh stay off. To try again, click “Allow access to all websites”."
+  },
+  "diagnosticsHeading": {
+    "message": "Diagnostics"
+  },
+  "diagnosticsHelp": {
+    "message": "Export a file that helps to find sync and save problems. It has ids, states, counts and error codes of the last 1000 events. It has no titles, notes, links or images."
+  },
+  "diagnosticsExport": {
+    "message": "Export diagnostics"
+  },
+  "diagnosticsDone": {
+    "message": "The file is in your downloads."
+  },
+  "diagnosticsFailed": {
+    "message": "The export did not finish: $REASON$",
+    "placeholders": {
+      "reason": {
+        "content": "$1"
+      }
+    }
+  },
+  "popupRecent": {
+    "message": "Recent saves"
+  },
+  "popupEmpty": {
+    "message": "Nothing saved yet."
+  },
+  "popupSignIn": {
+    "message": "Sign in to sync"
+  },
+  "popupSettings": {
+    "message": "Settings"
+  },
+  "statusSavedHere": {
+    "message": "Saved on this device"
+  },
+  "statusWaiting": {
+    "message": "Waiting to sync"
+  },
+  "statusSyncing": {
+    "message": "Syncing"
+  },
+  "statusSynced": {
+    "message": "Synced"
+  },
+  "statusAvailableOffline": {
+    "message": "Available offline here"
+  },
+  "statusNeedsAttention": {
+    "message": "Needs attention"
+  },
+  "statusArriving": {
+    "message": "Image still arriving"
+  },
+  "statusNeedsConnection": {
+    "message": "Needs a connection"
+  },
+  "type_image": {
+    "message": "Image"
+  },
+  "type_snip": {
+    "message": "Snip"
+  },
+  "type_bookmark": {
+    "message": "Bookmark"
+  },
+  "type_link": {
+    "message": "Link"
+  },
+  "type_note": {
+    "message": "Note"
+  },
+  "type_text": {
+    "message": "Text"
+  },
+  "type_file": {
+    "message": "File"
+  },
+  "type_product": {
+    "message": "Product"
+  },
+  "type_auction": {
+    "message": "Auction"
+  },
+  "type_article": {
+    "message": "Article"
+  },
+  "type_video": {
+    "message": "Video"
+  },
+  "panelTitle": {
+    "message": "Saver note"
+  },
+  "commandQuickNote": {
+    "message": "Write a note beside the current page"
+  },
+  "noteHeading": {
+    "message": "New note"
+  },
+  "notePageNone": {
+    "message": "No page is attached to this note."
+  },
+  "notePageNoneShortcut": {
+    "message": "No page is attached to this note. To attach a page, go to the page and press $SHORTCUT$.",
+    "placeholders": {
+      "shortcut": {
+        "content": "$1"
+      }
+    }
+  },
+  "noteOtherTab": {
+    "message": "This note is about the page above. To write a note about the current tab, press $SHORTCUT$.",
+    "placeholders": {
+      "shortcut": {
+        "content": "$1"
+      }
+    }
+  },
+  "notePlaceholder": {
+    "message": "Write while the page stays visible…"
+  },
+  "noteEditorLabel": {
+    "message": "Note text (Markdown)"
+  },
+  "noteFormatBar": {
+    "message": "Formatting"
+  },
+  "noteFormat_heading": {
+    "message": "Heading"
+  },
+  "noteFormat_bold": {
+    "message": "Bold"
+  },
+  "noteFormat_italic": {
+    "message": "Italic"
+  },
+  "noteFormat_bullets": {
+    "message": "Bulleted list"
+  },
+  "noteFormat_numbers": {
+    "message": "Numbered list"
+  },
+  "noteFormat_link": {
+    "message": "Link"
+  },
+  "noteFormat_code": {
+    "message": "Code block"
+  },
+  "noteFormatShort_heading": {
+    "message": "H",
+    "description": "Short label on the Heading button"
+  },
+  "noteFormatShort_bold": {
+    "message": "B",
+    "description": "Short label on the Bold button"
+  },
+  "noteFormatShort_italic": {
+    "message": "I",
+    "description": "Short label on the Italic button"
+  },
+  "noteFormatShort_bullets": {
+    "message": "•",
+    "description": "Short label on the Bulleted list button"
+  },
+  "noteFormatShort_numbers": {
+    "message": "1.",
+    "description": "Short label on the Numbered list button"
+  },
+  "noteFormatShort_link": {
+    "message": "Link",
+    "description": "Short label on the Link button"
+  },
+  "noteFormatShort_code": {
+    "message": "</>",
+    "description": "Short label on the Code block button"
+  },
+  "noteSave": {
+    "message": "Save"
+  },
+  "noteCancel": {
+    "message": "Cancel"
+  },
+  "noteDraftReopened": {
+    "message": "Your unfinished draft is open again."
+  },
+  "noteSaved": {
+    "message": "Saved on this device."
+  },
+  "noteSavedSignedOut": {
+    "message": "Saved on this device. It syncs after you sign in."
+  },
+  "noteDiscarded": {
+    "message": "Draft discarded. No note was saved."
+  },
+  "noteSaveFailed": {
+    "message": "The note was not saved: $REASON$. Your draft is kept on this device.",
+    "placeholders": {
+      "reason": {
+        "content": "$1"
+      }
+    }
+  },
+  "noteDraftFailed": {
+    "message": "The draft could not be kept on this device: $REASON$. Copy your text before you close the sidebar.",
+    "placeholders": {
+      "reason": {
+        "content": "$1"
+      }
+    }
+  },
+  "noteAccountChanged": {
+    "message": "You changed accounts. Drafts stay with the account where you started them."
+  },
+  "noteDrafts": {
+    "message": "Unfinished notes ($COUNT$)",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "noteDraftNoPage": {
+    "message": "Note without a page"
+  },
+  "noteFailed": {
+    "message": "Something went wrong in the note editor: $REASON$. Close the sidebar and open it again.",
+    "placeholders": {
+      "reason": {
+        "content": "$1"
+      }
+    }
+  },
+  "menuSaveForReading": {
+    "message": "Save for reading",
+    "description": "Page menu item and popup button: save the page as an article, or a YouTube or Vimeo page as a video"
+  },
+  "readingSaving": {
+    "message": "Saving…"
+  },
+  "readingSaved": {
+    "message": "Saved for reading."
+  },
+  "readingSavedFromAddress": {
+    "message": "Saved for reading. The server gets the article from the web address, because this page could not be read here."
+  },
+  "readingSavedVideo": {
+    "message": "Saved as a video. The text version comes later."
+  },
+  "readingNotWebPage": {
+    "message": "Only web pages can be saved for reading."
+  },
+  "readingFailed": {
+    "message": "Could not save this page for reading. Try again."
+  },
+  "menuAddToImageBoard": {
+    "message": "Add to image board",
+    "description": "Image submenu: save the image file to the remembered collection, a recent collection or a chosen one"
+  },
+  "hudSaving": {
+    "message": "Saving…",
+    "description": "Image save HUD: the save is running"
+  },
+  "hudSaved": {
+    "message": "Saved",
+    "description": "Image save HUD: the image file and the item are stored on this device"
+  },
+  "hudSavedScreenshot": {
+    "message": "Saved as a screenshot",
+    "description": "Image save HUD: the user chose a screenshot and it is stored"
+  },
+  "hudAsking": {
+    "message": "To download the original image file, Saver needs access to $HOSTS$. Click Allow in the Firefox message.",
+    "description": "Image save HUD while Firefox asks for site access",
+    "placeholders": {
+      "hosts": {
+        "content": "$1",
+        "example": "cdn.example.com, shop.example.com"
+      }
+    }
+  },
+  "hudFailed": {
+    "message": "Couldn't save the image file",
+    "description": "Image save HUD: no route got the image file"
+  },
+  "hudFailedDetail": {
+    "message": "The item is in your library with its page and image address. Retry, or save a screenshot of the image instead."
+  },
+  "hudDenied": {
+    "message": "Firefox did not give access to $HOST$, so the file was not downloaded. To give access, right-click the image, choose Save image, then click Allow.",
+    "placeholders": {
+      "host": {
+        "content": "$1",
+        "example": "cdn.example.com"
+      }
+    }
+  },
+  "hudTryFromMenu": {
+    "message": "Right-click the image and choose Save image again."
+  },
+  "hudScreenshotFailed": {
+    "message": "The screenshot was not taken because the image is no longer on the page."
+  },
+  "hudRetry": {
+    "message": "Retry"
+  },
+  "hudScreenshot": {
+    "message": "Save a screenshot instead"
+  },
+  "hudAddNote": {
+    "message": "Add note"
+  },
+  "hudNoteLabel": {
+    "message": "Note"
+  },
+  "hudSaveNote": {
+    "message": "Save note"
+  },
+  "hudNoteSaved": {
+    "message": "Note saved"
+  },
+  "hudNoteFailed": {
+    "message": "Couldn't save the note. Try again."
+  },
+  "hudNoteEmpty": {
+    "message": "Type a note first"
+  },
+  "hudClose": {
+    "message": "Close"
+  },
+  "menuSaveForLater": {
+    "message": "Save for later",
+    "description": "Page menu item: save the page as a bookmark"
+  },
+  "menuSaveItem": {
+    "message": "Save item",
+    "description": "Page menu item: save a product or auction listing with its details"
+  },
+  "menuSaveLink": {
+    "message": "Save link for later",
+    "description": "Link menu item: save the link"
+  },
+  "menuSaveImage": {
+    "message": "Save image",
+    "description": "Image menu item: save the image file to Inbox or the remembered collection"
+  },
+  "menuSaveSelection": {
+    "message": "Save selection",
+    "description": "Selection menu item: save the selected text"
+  },
+  "menuInbox": {
+    "message": "Inbox",
+    "description": "Item of the Add to image board submenu when no collection is remembered"
+  },
+  "menuChooseCollection": {
+    "message": "Choose…",
+    "description": "Last item of the Add to image board submenu: save, then choose the collection in the HUD"
+  },
+  "hudSavedForLater": {
+    "message": "Saved for later"
+  },
+  "hudAlreadySaved": {
+    "message": "Already saved for later",
+    "description": "HUD title: a bookmark of this page was in the library already"
+  },
+  "hudSavedLink": {
+    "message": "Link saved for later"
+  },
+  "hudSavedSelection": {
+    "message": "Selection saved"
+  },
+  "hudSavedItem": {
+    "message": "Item saved"
+  },
+  "hudSavedForReading": {
+    "message": "Saved for reading"
+  },
+  "hudSavedVideo": {
+    "message": "Saved as a video"
+  },
+  "hudVideoLater": {
+    "message": "The text version comes later."
+  },
+  "menuSaveVideo": {
+    "message": "Save video",
+    "description": "Video menu item (also on a page, image or link over a video player): save the video file, or its link when the file cannot be kept"
+  },
+  "hudVideoSaved": {
+    "message": "Video saved",
+    "description": "HUD title: the video file and the item are stored on this device"
+  },
+  "hudVideoSavedAsLink": {
+    "message": "Video saved as a link",
+    "description": "HUD title: the item keeps the page and a picture of the video, not the file"
+  },
+  "hudVideoProtected": {
+    "message": "This video is protected, so its link and picture were saved."
+  },
+  "hudVideoStream": {
+    "message": "This site streams the video, so its link and picture were saved."
+  },
+  "hudVideoNoFile": {
+    "message": "The video file was not found, so its link and picture were saved."
+  },
+  "hudVideoTooLarge": {
+    "message": "Too large to keep (over 200 MB), so it was saved as a link."
+  },
+  "hudVideoNotDownloaded": {
+    "message": "Couldn't download the video file, so it was saved as a link."
+  },
+  "hudReadingFromAddress": {
+    "message": "The server gets the article from the web address, because this page could not be read here."
+  },
+  "hudSaveFailed": {
+    "message": "Couldn't save"
+  },
+  "hudSaveFailedDetail": {
+    "message": "Nothing was saved. Try again."
+  },
+  "hudNotWebPage": {
+    "message": "Only web pages can be saved."
+  },
+  "hudNoSelection": {
+    "message": "No text is selected. Select text, then try again."
+  },
+  "hudInInbox": {
+    "message": "In Inbox"
+  },
+  "hudInCollection": {
+    "message": "In $NAME$",
+    "description": "HUD detail: the collection that holds the saved item",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Apartment"
+      }
+    }
+  },
+  "hudListingChallenge": {
+    "message": "The site showed a bot check, so no details were read. You can enter them below."
+  },
+  "hudListingBlocked": {
+    "message": "The site blocked the page, so no details were read. You can enter them below."
+  },
+  "hudListingNoAccess": {
+    "message": "Saver cannot read this page, so no details were read. You can enter them below."
+  },
+  "hudListingFailed": {
+    "message": "The details on this page could not be read. You can enter them below."
+  },
+  "hudTags": {
+    "message": "Tags"
+  },
+  "hudTagLabel": {
+    "message": "Add a tag"
+  },
+  "hudAddTag": {
+    "message": "Add"
+  },
+  "hudRemoveTag": {
+    "message": "Remove tag $TAG$",
+    "placeholders": {
+      "tag": {
+        "content": "$1",
+        "example": "kitchen"
+      }
+    }
+  },
+  "hudRuleTag": {
+    "message": "Added by rule"
+  },
+  "hudTagFailed": {
+    "message": "Couldn't change the tags. Try again."
+  },
+  "hudCollection": {
+    "message": "Collection"
+  },
+  "hudFindCollection": {
+    "message": "Find a collection"
+  },
+  "hudInbox": {
+    "message": "Inbox"
+  },
+  "hudRemember": {
+    "message": "Use for new saves",
+    "description": "HUD collection picker: also make the chosen collection the destination of new saves"
+  },
+  "hudNoCollections": {
+    "message": "No collections yet. Make collections in the Saver app on your Mac or iPhone."
+  },
+  "hudNoMatch": {
+    "message": "No collection has this name."
+  },
+  "hudMoveFailed": {
+    "message": "Couldn't change the collection. Try again."
+  },
+  "hudFieldCurrentBid": {
+    "message": "Current bid"
+  },
+  "hudFieldBidCount": {
+    "message": "Bids"
+  },
+  "hudFieldEndsAt": {
+    "message": "Ends"
+  },
+  "hudFieldStartsAt": {
+    "message": "Starts"
+  },
+  "hudFieldLotNumber": {
+    "message": "Lot"
+  },
+  "hudFieldPickup": {
+    "message": "Pickup"
+  },
+  "hudFieldPrice": {
+    "message": "Price"
+  },
+  "hudFieldShop": {
+    "message": "Shop"
+  },
+  "hudUnknown": {
+    "message": "Unknown",
+    "description": "HUD listing value that the page did not give"
+  },
+  "hudEdit": {
+    "message": "Edit"
+  },
+  "hudEditField": {
+    "message": "Edit $FIELD$",
+    "placeholders": {
+      "field": {
+        "content": "$1",
+        "example": "Ends"
+      }
+    }
+  },
+  "hudSave": {
+    "message": "Save"
+  },
+  "hudCancel": {
+    "message": "Cancel"
+  },
+  "hudEdited": {
+    "message": "Edited by you"
+  },
+  "hudCurrencyUnknown": {
+    "message": "(currency unknown)"
+  },
+  "hudTzAssumed": {
+    "message": "(time zone assumed)"
+  },
+  "hudCorrectFailed": {
+    "message": "Couldn't save the correction. Check the value and try again."
+  },
+  "badgeSavedInbox": {
+    "message": "Saved to Inbox",
+    "description": "Toolbar button tooltip after a save on a page where the HUD cannot show"
+  },
+  "badgeSavedTo": {
+    "message": "Saved to $NAME$",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Apartment"
+      }
+    }
+  },
+  "badgeFailed": {
+    "message": "Couldn't save. Try again."
+  },
+  "menuChooseImages": {
+    "message": "Choose images on this page…",
+    "description": "Page menu item: open the picker to save some of the page's images"
+  },
+  "pickerTitle": {
+    "message": "Choose images"
+  },
+  "pickerHeading": {
+    "message": "Choose images to save"
+  },
+  "pickerScanning": {
+    "message": "Looking for images on the page…"
+  },
+  "pickerScanFailed": {
+    "message": "Saver could not read the images on this page. Reload the page, right-click it and choose \"Choose images on this page…\" again."
+  },
+  "pickerNoTab": {
+    "message": "The page is closed. Open it again, right-click it and choose \"Choose images on this page…\"."
+  },
+  "pickerNone": {
+    "message": "This page has no images of $MIN$ pixels or more. You can change the minimum image size in Saver settings.",
+    "placeholders": {
+      "min": {
+        "content": "$1"
+      }
+    }
+  },
+  "pickerSignedOut": {
+    "message": "You are not signed in. Saved images stay on this device until you sign in."
+  },
+  "pickerCount": {
+    "message": "$SELECTED$ of $TOTAL$ selected",
+    "placeholders": {
+      "selected": {
+        "content": "$1"
+      },
+      "total": {
+        "content": "$2"
+      }
+    }
+  },
+  "pickerSelectAll": {
+    "message": "Select all"
+  },
+  "pickerSelectNone": {
+    "message": "Clear selection"
+  },
+  "pickerCollection": {
+    "message": "Collection"
+  },
+  "pickerInbox": {
+    "message": "Inbox"
+  },
+  "pickerSave": {
+    "message": "Save selected images"
+  },
+  "pickerClose": {
+    "message": "Close"
+  },
+  "pickerSize": {
+    "message": "$WIDTH$ × $HEIGHT$",
+    "description": "Image size in pixels",
+    "placeholders": {
+      "width": {
+        "content": "$1"
+      },
+      "height": {
+        "content": "$2"
+      }
+    }
+  },
+  "pickerSizeUnknown": {
+    "message": "Size not known"
+  },
+  "pickerKindBackground": {
+    "message": "Background image"
+  },
+  "pickerKindOg": {
+    "message": "Page preview image"
+  },
+  "pickerNoPreview": {
+    "message": "No preview"
+  },
+  "pickerAsking": {
+    "message": "To download the original image files, Saver needs access to $HOSTS$. Click Allow in the Firefox message.",
+    "placeholders": {
+      "hosts": {
+        "content": "$1"
+      }
+    }
+  },
+  "pickerSaving": {
+    "message": "Saving…"
+  },
+  "pickerSaved": {
+    "message": "Saved",
+    "description": "Picker: the image file and the item are stored on this device"
+  },
+  "pickerSavedScreenshot": {
+    "message": "Saved as a screenshot"
+  },
+  "pickerDuplicate": {
+    "message": "Same file as another selected image. Saved one time."
+  },
+  "pickerFailed": {
+    "message": "Couldn't save the image file"
+  },
+  "pickerFailedDetail": {
+    "message": "The item is in your library with its page and image address. Retry, or save a screenshot of the image instead."
+  },
+  "pickerDenied": {
+    "message": "Firefox did not give access to $HOST$, so the file was not downloaded. Click Retry, then click Allow in the Firefox message.",
+    "placeholders": {
+      "host": {
+        "content": "$1"
+      }
+    }
+  },
+  "pickerNotOnPage": {
+    "message": "This image is not shown on the page, so a screenshot is not possible."
+  },
+  "pickerScreenshotFailed": {
+    "message": "The screenshot was not taken because the image is no longer on the page."
+  },
+  "pickerError": {
+    "message": "Something went wrong. This image was not saved."
+  },
+  "pickerRetry": {
+    "message": "Retry"
+  },
+  "pickerScreenshot": {
+    "message": "Save a screenshot instead"
+  },
+  "pickerSummary": {
+    "message": "Saved: $SAVED$. Not saved: $FAILED$.",
+    "placeholders": {
+      "saved": {
+        "content": "$1"
+      },
+      "failed": {
+        "content": "$2"
+      }
+    }
+  },
+  "bookmarkSaving": {
+    "message": "Saving this page…"
+  },
+  "bookmarkSaved": {
+    "message": "Saved to Inbox"
+  },
+  "bookmarkSavedIn": {
+    "message": "Saved to $NAME$",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarkAlready": {
+    "message": "Already saved"
+  },
+  "bookmarkFailed": {
+    "message": "Could not save this page. Try again."
+  },
+  "bookmarkNotWebPage": {
+    "message": "Only web pages can be saved."
+  },
+  "bookmarkUndone": {
+    "message": "Removed. The bookmark is in Trash."
+  },
+  "bookmarkUndo": {
+    "message": "Undo"
+  },
+  "bookmarkMore": {
+    "message": "More",
+    "description": "Popup: shows or hides the saved bookmark’s collection, tags and “Also save for reading”"
+  },
+  "bookmarkTagsLabel": {
+    "message": "Tags"
+  },
+  "bookmarkTagPlaceholder": {
+    "message": "Add a tag"
+  },
+  "bookmarkTagAdd": {
+    "message": "Add tag"
+  },
+  "bookmarkCollectionLabel": {
+    "message": "Collection"
+  },
+  "bookmarkInbox": {
+    "message": "Inbox"
+  },
+  "bookmarkAlsoReading": {
+    "message": "Also save for reading"
+  },
+  "bookmarkNoteLabel": {
+    "message": "Note on this bookmark",
+    "description": "Popup, under “More”: the saved bookmark’s own note, read-only; the quick note is added after it"
+  },
+  "bookmarkStepFailed": {
+    "message": "This change did not save. Try again."
+  },
+  "commandRegionSnip": {
+    "message": "Snip a region of the page"
+  },
+  "snipHint": {
+    "message": "Drag to select a region. Press Esc to cancel."
+  },
+  "snipSize": {
+    "message": "$WIDTH$ × $HEIGHT$ px",
+    "placeholders": {
+      "width": {
+        "content": "$1"
+      },
+      "height": {
+        "content": "$2"
+      }
+    }
+  },
+  "snipTitle": {
+    "message": "Snip"
+  },
+  "snipUnfinished": {
+    "message": "Unfinished snip"
+  },
+  "snipUnfinishedDetail": {
+    "message": "You did not save this snip. Save it or cancel it."
+  },
+  "snipScreenshotLabel": {
+    "message": "Screenshot"
+  },
+  "snipCaption": {
+    "message": "Caption"
+  },
+  "snipCollection": {
+    "message": "Collection"
+  },
+  "snipInbox": {
+    "message": "Inbox"
+  },
+  "snipTags": {
+    "message": "Tags"
+  },
+  "snipTagsPlaceholder": {
+    "message": "Separate tags with commas"
+  },
+  "snipSave": {
+    "message": "Save"
+  },
+  "snipCancel": {
+    "message": "Cancel"
+  },
+  "snipSaving": {
+    "message": "Saving…"
+  },
+  "snipSaved": {
+    "message": "Saved on this device."
+  },
+  "snipSavedSignedOut": {
+    "message": "Saved on this device. It syncs after you sign in."
+  },
+  "snipSaveFailed": {
+    "message": "The snip did not save. Try again."
+  },
+  "snipCaptureFailed": {
+    "message": "The region was not captured"
+  },
+  "snipCaptureFailedDetail": {
+    "message": "Nothing was saved. Start the snip again."
+  },
+  "snipClose": {
+    "message": "Close"
+  },
+  "quickNoteHeading": {
+    "message": "Quick note"
+  },
+  "quickNotePlaceholder": {
+    "message": "Write a note…"
+  },
+  "quickNoteAttach": {
+    "message": "Attach this page"
+  },
+  "quickNoteNoPage": {
+    "message": "No web page to attach"
+  },
+  "quickNoteSave": {
+    "message": "Save note"
+  },
+  "quickNoteShortcutMac": {
+    "message": "⌘↵",
+    "description": "Popup: the save shortcut shown inside the Save note button on a Mac"
+  },
+  "quickNoteShortcut": {
+    "message": "Ctrl+Enter",
+    "description": "Popup: the save shortcut shown inside the Save note button"
+  },
+  "quickNoteSaved": {
+    "message": "Note saved."
+  },
+  "quickNoteSavedSignedOut": {
+    "message": "Note saved on this device. It syncs after you sign in."
+  },
+  "quickNoteOnBookmark": {
+    "message": "Note added to the bookmark."
+  },
+  "quickNoteOnBookmarkSignedOut": {
+    "message": "Note added to the bookmark on this device. It syncs after you sign in."
+  },
+  "quickNoteDraftFailed": {
+    "message": "The draft could not be kept: $REASON$. Copy your text before you close the popup.",
+    "placeholders": {
+      "reason": {
+        "content": "$1"
+      }
+    }
+  },
+  "shelfLabel": {
+    "message": "Saver drop target"
+  },
+  "shelfPrompt": {
+    "message": "Drop to save in Saver"
+  },
+  "shelfRelease": {
+    "message": "Release to save"
+  },
+  "shelfSaving": {
+    "message": "Saving…"
+  },
+  "shelfSent": {
+    "message": "Sent to Saver"
+  },
+  "shelfFailed": {
+    "message": "Couldn’t save"
+  },
+  "shelfNothing": {
+    "message": "Nothing to save here"
+  },
+  "hudFileSaved": {
+    "message": "File saved"
+  },
+  "hudDropTextSaved": {
+    "message": "Text saved"
+  },
+  "hudDropVideoTooLarge": {
+    "message": "The video is over 200 MB, so it was not saved."
+  },
+  "hudDropFileTooLarge": {
+    "message": "The file is over 50 MB, so it was not saved."
+  },
+  "hudDropUnreadable": {
+    "message": "Firefox could not read the file, so it was not saved."
+  },
+  "dropHeading": {
+    "message": "Drop to save"
+  },
+  "dropHelp": {
+    "message": "Images, links, tabs, text or files. Drop text into the note to add it there."
+  },
+  "dropPrompt": {
+    "message": "Drop to save in Saver"
+  },
+  "dropIntoNote": {
+    "message": "Drop here to add it to the note"
+  },
+  "dropNothing": {
+    "message": "There was nothing to save in that drop."
+  },
+  "dropSaving": {
+    "message": "Saving $COUNT$…",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "dropError": {
+    "message": "Nothing was saved: $REASON$",
+    "placeholders": {
+      "reason": {
+        "content": "$1"
+      }
+    }
+  },
+  "dropVideoTooLarge": {
+    "message": "$NAME$ is a video over 200 MB, so it was not saved.",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "dropFileTooLarge": {
+    "message": "$NAME$ is over 50 MB, so it was not saved.",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "dropUnreadable": {
+    "message": "Firefox could not read $NAME$, so it was not saved.",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "dropFailed": {
+    "message": "$NAME$ was not saved. Try again.",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "dropImageNoAccess": {
+    "message": "Saved $NAME$ without its file: Saver has no access to $HOST$.",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      },
+      "host": {
+        "content": "$2"
+      }
+    }
+  },
+  "dropImagePending": {
+    "message": "Saved $NAME$ without its file. Retry to get the file.",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "dropSavedImage": {
+    "message": "Image saved: $NAME$",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "dropSavedVideo": {
+    "message": "Video saved: $NAME$",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "dropSavedFile": {
+    "message": "File saved: $NAME$",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "dropSavedVideoLink": {
+    "message": "Video saved as a link: $NAME$",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "dropSavedLink": {
+    "message": "Link saved for later: $NAME$",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "dropSavedBookmark": {
+    "message": "Saved for later: $NAME$",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "dropAlreadyBookmark": {
+    "message": "Already saved for later: $NAME$",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "dropSavedText": {
+    "message": "Text saved: $NAME$",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "dropSaved": {
+    "message": "Saved: $NAME$",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "dropAllowRetry": {
+    "message": "Allow access and retry"
+  },
+  "dropRetry": {
+    "message": "Retry"
+  },
+  "dropAccessDenied": {
+    "message": "Firefox did not give access to $HOST$. The item is saved without its file.",
+    "placeholders": {
+      "host": {
+        "content": "$1"
+      }
+    }
+  },
+  "dropRetryFailed": {
+    "message": "$NAME$: the file still could not be saved.",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "dropShelfLabel": {
+    "message": "Show a drop target when I drag on a page"
+  },
+  "dropShelfHelp": {
+    "message": "While you drag an image, a link, text or a file over a web page, a small target appears at the edge of the page. Drop on it to save. It never takes the drop from the page’s own targets. This setting is for this Firefox only."
+  },
+  "dropShelfEverywhere": {
+    "message": "It shows on every website."
+  },
+  "dropShelfSomeSites": {
+    "message": "It shows only on sites Saver has access to. To use it everywhere, give access to all websites below."
+  },
+  "dropTooMany": {
+    "message": "$COUNT$ more were not saved: one drop saves up to 50 things.",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "hudDropTooMany": {
+    "message": "Some were not saved: one drop saves up to 50 things."
+  },
+  "shelfSome": {
+    "message": "Some were not saved"
+  }
+}

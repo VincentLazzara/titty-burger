@@ -1,0 +1,34 @@
+{
+  "id": "tracker_two_devices",
+  "covers": ["SHOP-10", "LIB-10"],
+  "description": "WP-6.1: two Macs read one tracked auction. Offline, one marks a lot seen and stores a suggested category; the other marks it junk and overrides the category. All keys merge per key on both devices and the server. The hourly archive closes the ended auction and records the final bid.",
+  "users": ["A"],
+  "devices": [{ "name": "mac1", "user": "A", "platform": "mac" }, { "name": "mac2", "user": "A", "platform": "mac" }],
+  "steps": [
+    { "device": "mac1", "do": "create", "entity": "auctions", "ref": "auc1", "fields": { "site": "hibid", "url": "https://laughlin.hibid.com/catalog/701234", "site_auction_id": "701234", "house": "Laughlin Auctions", "observed_ends_at": "2026-01-02T18:00:00Z", "pickup_text": "Thursday, October 15th from 1-6PM" } },
+    { "device": "mac1", "do": "create", "entity": "auction_lots", "ref": "lot1", "fields": { "auction_id": { "$ref": "auc1" }, "lot_number": "12", "site_lot_id": "280112233", "title": "Walnut side table", "observed_current_bid": 40, "observed_bid_count": 3, "currency": "USD" } },
+    { "device": "mac1", "do": "sync" },
+    { "device": "mac2", "do": "sync" },
+    { "device": "mac1", "do": "offline" },
+    { "device": "mac2", "do": "offline" },
+    { "device": "mac1", "do": "update", "entity": "auction_lots", "ref": "lot1", "fields": { "user_flags": { "seen_at": "2026-10-16T12:00:00Z" }, "attributes": { "category": "table", "room": "living" } } },
+    { "device": "mac2", "do": "update", "entity": "auction_lots", "ref": "lot1", "fields": { "user_flags": { "junk": true }, "user_overrides": { "category": "side table" } } },
+    { "device": "mac1", "do": "online" },
+    { "device": "mac1", "do": "sync" },
+    { "device": "mac2", "do": "online" },
+    { "device": "mac2", "do": "sync" },
+    { "device": "mac1", "do": "sync" },
+    { "do": "check", "expect": [
+      { "device": "*", "entity": "auction_lots", "ref": "lot1", "fields": { "user_flags": { "seen_at": "2026-10-16T12:00:00Z", "junk": true }, "attributes": { "category": "table", "room": "living" }, "user_overrides": { "category": "side table" } } }
+    ] },
+    { "do": "run_cron", "name": "archive_auctions" },
+    { "device": "mac1", "do": "sync" },
+    { "device": "mac2", "do": "sync" }
+  ],
+  "expect": [
+    { "device": "*", "entity": "auctions", "ref": "auc1", "fields": { "state": "archived", "house": "Laughlin Auctions" } },
+    { "device": "*", "entity": "auction_lots", "ref": "lot1", "fields": { "final_bid": 40, "user_overrides": { "category": "side table" } } },
+    { "server_row": true, "entity": "auction_lots", "ref": "lot1", "fields": { "final_bid": 40, "user_flags": { "seen_at": "2026-10-16T12:00:00Z", "junk": true } } },
+    { "device": "*", "outbox_empty": true, "needs_attention": 0 }
+  ]
+}

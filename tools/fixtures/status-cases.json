@@ -1,0 +1,1668 @@
+{
+  "description": "Status derivation (docs/dev-plan/02 §12, 'Status derivation'). One pure function per layer (SaverCore, extension/src/status.ts, tools/syncsim/status.py) maps each input to the expected sync, content and available_offline.",
+  "input": {
+    "type": "items.type",
+    "cover_asset_id": "products and auctions: items.cover_asset_id or null",
+    "outbox": "pending: unpaused ops of the item and its child rows; in_flight: ops being sent; paused_error: the ack status of a paused op, or null",
+    "network": "online | offline",
+    "session": "valid | expired | none",
+    "assets": "every asset row of the item the device holds: id, role, server_state (pending_upload | uploaded | failed), origin_here (this device is origin_device_id), local (bytes held), uploading (optional; this device is sending the bytes now), mime (optional; assets.mime), deleted_at (optional; assets.deleted_at, null when live)",
+    "reading": "reading_content.state, or transcripts.state for a video; null when the item has none"
+  },
+  "rules": [
+    "Required assets: image: its originals, or its screenshots when it has no original, and its thumbnails; snip: screenshots and thumbnails; file: originals; product and auction with a cover: the cover asset and thumbnails (none without a cover); article, and a bookmark that has a reading state (DEC-10), when reading is available: article_html and every article_image; a stored video (a video with a live original whose mime is video/* or audio/*, ADR-0020): those originals, its thumbnails when it has any thumbnail row, else its screenshots when it has any (a fallback poster), else no poster, plus transcripts when reading is available; a linked video (no such original) when reading is available: transcripts; bookmark, link, note, text: none. Other assets are ignored. A required role with no asset row yet counts as arriving.",
+    "sync (first match): needs_attention if paused_error is set or a required asset is failed; waiting if work is pending (pending or in_flight ops, a required asset that is uploading, or a required asset in pending_upload with origin_here) and network is offline or session is not valid; syncing if an op is in flight or a required asset is uploading; saved_here if work is pending; synced.",
+    "content (first match): missing if a required asset is failed; arriving if a required role has no row or a required asset is pending_upload without origin_here; not_downloaded if a required asset is uploaded and not local; complete_here.",
+    "available_offline: content is complete_here and, for an article, a linked video (no live video/* or audio/* original) or a bookmark with a reading state, reading is available. A stored video needs no reading state."
+  ],
+  "cases": [
+    {
+      "name": "image synced, bytes here",
+      "input": {
+        "type": "image",
+        "outbox": {
+          "pending": 0,
+          "in_flight": 0,
+          "paused_error": null
+        },
+        "network": "online",
+        "session": "valid",
+        "assets": [
+          {
+            "id": "o1",
+            "role": "original",
+            "server_state": "uploaded",
+            "origin_here": false,
+            "local": true
+          },
+          {
+            "id": "t1",
+            "role": "thumbnail",
+            "server_state": "uploaded",
+            "origin_here": false,
+            "local": true
+          }
+        ],
+        "reading": null
+      },
+      "expect": {
+        "sync": "synced",
+        "content": "complete_here",
+        "available_offline": true
+      }
+    },
+    {
+      "name": "note with a pending op, online",
+      "input": {
+        "type": "note",
+        "outbox": {
+          "pending": 1,
+          "in_flight": 0,
+          "paused_error": null
+        },
+        "network": "online",
+        "session": "valid",
+        "assets": [],
+        "reading": null
+      },
+      "expect": {
+        "sync": "saved_here",
+        "content": "complete_here",
+        "available_offline": true
+      }
+    },
+    {
+      "name": "note with a pending op, offline",
+      "input": {
+        "type": "note",
+        "outbox": {
+          "pending": 2,
+          "in_flight": 0,
+          "paused_error": null
+        },
+        "network": "offline",
+        "session": "valid",
+        "assets": [],
+        "reading": null
+      },
+      "expect": {
+        "sync": "waiting",
+        "content": "complete_here",
+        "available_offline": true
+      }
+    },
+    {
+      "name": "pending op, session expired",
+      "input": {
+        "type": "link",
+        "outbox": {
+          "pending": 1,
+          "in_flight": 0,
+          "paused_error": null
+        },
+        "network": "online",
+        "session": "expired",
+        "assets": [],
+        "reading": null
+      },
+      "expect": {
+        "sync": "waiting",
+        "content": "complete_here",
+        "available_offline": true
+      }
+    },
+    {
+      "name": "own upload pending, signed out",
+      "input": {
+        "type": "image",
+        "outbox": {
+          "pending": 0,
+          "in_flight": 0,
+          "paused_error": null
+        },
+        "network": "online",
+        "session": "none",
+        "assets": [
+          {
+            "id": "o1",
+            "role": "original",
+            "server_state": "pending_upload",
+            "origin_here": true,
+            "local": true
+          },
+          {
+            "id": "t1",
+            "role": "thumbnail",
+            "server_state": "pending_upload",
+            "origin_here": true,
+            "local": true
+          }
+        ],
+        "reading": null
+      },
+      "expect": {
+        "sync": "waiting",
+        "content": "complete_here",
+        "available_offline": true
+      }
+    },
+    {
+      "name": "own upload pending, online",
+      "input": {
+        "type": "image",
+        "outbox": {
+          "pending": 0,
+          "in_flight": 0,
+          "paused_error": null
+        },
+        "network": "online",
+        "session": "valid",
+        "assets": [
+          {
+            "id": "o1",
+            "role": "original",
+            "server_state": "pending_upload",
+            "origin_here": true,
+            "local": true
+          },
+          {
+            "id": "t1",
+            "role": "thumbnail",
+            "server_state": "uploaded",
+            "origin_here": false,
+            "local": true
+          }
+        ],
+        "reading": null
+      },
+      "expect": {
+        "sync": "saved_here",
+        "content": "complete_here",
+        "available_offline": true
+      }
+    },
+    {
+      "name": "op in flight",
+      "input": {
+        "type": "text",
+        "outbox": {
+          "pending": 1,
+          "in_flight": 1,
+          "paused_error": null
+        },
+        "network": "online",
+        "session": "valid",
+        "assets": [],
+        "reading": null
+      },
+      "expect": {
+        "sync": "syncing",
+        "content": "complete_here",
+        "available_offline": true
+      }
+    },
+    {
+      "name": "upload in flight",
+      "input": {
+        "type": "image",
+        "outbox": {
+          "pending": 0,
+          "in_flight": 0,
+          "paused_error": null
+        },
+        "network": "online",
+        "session": "valid",
+        "assets": [
+          {
+            "id": "o1",
+            "role": "original",
+            "server_state": "pending_upload",
+            "origin_here": true,
+            "local": true,
+            "uploading": true
+          },
+          {
+            "id": "t1",
+            "role": "thumbnail",
+            "server_state": "uploaded",
+            "origin_here": false,
+            "local": true
+          }
+        ],
+        "reading": null
+      },
+      "expect": {
+        "sync": "syncing",
+        "content": "complete_here",
+        "available_offline": true
+      }
+    },
+    {
+      "name": "paused op wins over offline",
+      "input": {
+        "type": "note",
+        "outbox": {
+          "pending": 1,
+          "in_flight": 0,
+          "paused_error": "target_deleted"
+        },
+        "network": "offline",
+        "session": "valid",
+        "assets": [],
+        "reading": null
+      },
+      "expect": {
+        "sync": "needs_attention",
+        "content": "complete_here",
+        "available_offline": true
+      }
+    },
+    {
+      "name": "paused forbidden_reference",
+      "input": {
+        "type": "bookmark",
+        "outbox": {
+          "pending": 0,
+          "in_flight": 0,
+          "paused_error": "forbidden_reference"
+        },
+        "network": "online",
+        "session": "valid",
+        "assets": [],
+        "reading": null
+      },
+      "expect": {
+        "sync": "needs_attention",
+        "content": "complete_here",
+        "available_offline": true
+      }
+    },
+    {
+      "name": "required original failed",
+      "input": {
+        "type": "image",
+        "outbox": {
+          "pending": 0,
+          "in_flight": 0,
+          "paused_error": null
+        },
+        "network": "online",
+        "session": "valid",
+        "assets": [
+          {
+            "id": "o1",
+            "role": "original",
+            "server_state": "failed",
+            "origin_here": false,
+            "local": false
+          },
+          {
+            "id": "t1",
+            "role": "thumbnail",
+            "server_state": "uploaded",
+            "origin_here": false,
+            "local": true
+          }
+        ],
+        "reading": null
+      },
+      "expect": {
+        "sync": "needs_attention",
+        "content": "missing",
+        "available_offline": false
+      }
+    },
+    {
+      "name": "required thumbnail failed",
+      "input": {
+        "type": "snip",
+        "outbox": {
+          "pending": 0,
+          "in_flight": 0,
+          "paused_error": null
+        },
+        "network": "online",
+        "session": "valid",
+        "assets": [
+          {
+            "id": "s1",
+            "role": "screenshot",
+            "server_state": "uploaded",
+            "origin_here": false,
+            "local": true
+          },
+          {
+            "id": "t1",
+            "role": "thumbnail",
+            "server_state": "failed",
+            "origin_here": true,
+            "local": true
+          }
+        ],
+        "reading": null
+      },
+      "expect": {
+        "sync": "needs_attention",
+        "content": "missing",
+        "available_offline": false
+      }
+    },
+    {
+      "name": "offline with nothing pending",
+      "input": {
+        "type": "image",
+        "outbox": {
+          "pending": 0,
+          "in_flight": 0,
+          "paused_error": null
+        },
+        "network": "offline",
+        "session": "valid",
+        "assets": [
+          {
+            "id": "o1",
+            "role": "original",
+            "server_state": "uploaded",
+            "origin_here": false,
+            "local": true
+          },
+          {
+            "id": "t1",
+            "role": "thumbnail",
+            "server_state": "uploaded",
+            "origin_here": false,
+            "local": true
+          }
+        ],
+        "reading": null
+      },
+      "expect": {
+        "sync": "synced",
+        "content": "complete_here",
+        "available_offline": true
+      }
+    },
+    {
+      "name": "original still uploading from another device",
+      "input": {
+        "type": "image",
+        "outbox": {
+          "pending": 0,
+          "in_flight": 0,
+          "paused_error": null
+        },
+        "network": "online",
+        "session": "valid",
+        "assets": [
+          {
+            "id": "o1",
+            "role": "original",
+            "server_state": "pending_upload",
+            "origin_here": false,
+            "local": false
+          },
+          {
+            "id": "t1",
+            "role": "thumbnail",
+            "server_state": "uploaded",
+            "origin_here": false,
+            "local": true
+          }
+        ],
+        "reading": null
+      },
+      "expect": {
+        "sync": "synced",
+        "content": "arriving",
+        "available_offline": false
+      }
+    },
+    {
+      "name": "thumbnail row not pulled yet",
+      "input": {
+        "type": "image",
+        "outbox": {
+          "pending": 0,
+          "in_flight": 0,
+          "paused_error": null
+        },
+        "network": "online",
+        "session": "valid",
+        "assets": [
+          {
+            "id": "o1",
+            "role": "original",
+            "server_state": "uploaded",
+            "origin_here": false,
+            "local": true
+          }
+        ],
+        "reading": null
+      },
+      "expect": {
+        "sync": "synced",
+        "content": "arriving",
+        "available_offline": false
+      }
+    },
+    {
+      "name": "image with no asset rows yet",
+      "input": {
+        "type": "image",
+        "outbox": {
+          "pending": 0,
+          "in_flight": 0,
+          "paused_error": null
+        },
+        "network": "online",
+        "session": "valid",
+        "assets": [],
+        "reading": null
+      },
+      "expect": {
+        "sync": "synced",
+        "content": "arriving",
+        "available_offline": false
+      }
+    },
+    {
+      "name": "original uploaded, not downloaded",
+      "input": {
+        "type": "image",
+        "outbox": {
+          "pending": 0,
+          "in_flight": 0,
+          "paused_error": null
+        },
+        "network": "online",
+        "session": "valid",
+        "assets": [
+          {
+            "id": "o1",
+            "role": "original",
+            "server_state": "uploaded",
+            "origin_here": false,
+            "local": false
+          },
+          {
+            "id": "t1",
+            "role": "thumbnail",
+            "server_state": "uploaded",
+            "origin_here": false,
+            "local": true
+          }
+        ],
+        "reading": null
+      },
+      "expect": {
+        "sync": "synced",
+        "content": "not_downloaded",
+        "available_offline": false
+      }
+    },
+    {
+      "name": "screenshot fallback stands in for the original",
+      "input": {
+        "type": "image",
+        "outbox": {
+          "pending": 0,
+          "in_flight": 0,
+          "paused_error": null
+        },
+        "network": "online",
+        "session": "valid",
+        "assets": [
+          {
+            "id": "s1",
+            "role": "screenshot",
+            "server_state": "uploaded",
+            "origin_here": false,
+            "local": true
+          },
+          {
+            "id": "t1",
+            "role": "thumbnail",
+            "server_state": "uploaded",
+            "origin_here": false,
+            "local": true
+          }
+        ],
+        "reading": null
+      },
+      "expect": {
+        "sync": "synced",
+        "content": "complete_here",
+        "available_offline": true
+      }
+    },
+    {
+      "name": "snip complete",
+      "input": {
+        "type": "snip",
+        "outbox": {
+          "pending": 0,
+          "in_flight": 0,
+          "paused_error": null
+        },
+        "network": "online",
+        "session": "valid",
+        "assets": [
+          {
+            "id": "s1",
+            "role": "screenshot",
+            "server_state": "uploaded",
+            "origin_here": false,
+            "local": true
+          },
+          {
+            "id": "t1",
+            "role": "thumbnail",
+            "server_state": "uploaded",
+            "origin_here": false,
+            "local": true
+          }
+        ],
+        "reading": null
+      },
+      "expect": {
+        "sync": "synced",
+        "content": "complete_here",
+        "available_offline": true
+      }
+    },
+    {
+      "name": "snip screenshot not downloaded",
+      "input": {
+        "type": "snip",
+        "outbox": {
+          "pending": 0,
+          "in_flight": 0,
+          "paused_error": null
+        },
+        "network": "online",
+        "session": "valid",
+        "assets": [
+          {
+            "id": "s1",
+            "role": "screenshot",
+            "server_state": "uploaded",
+            "origin_here": false,
+            "local": false
+          },
+          {
+            "id": "t1",
+            "role": "thumbnail",
+            "server_state": "uploaded",
+            "origin_here": false,
+            "local": true
+          }
+        ],
+        "reading": null
+      },
+      "expect": {
+        "sync": "synced",
+        "content": "not_downloaded",
+        "available_offline": false
+      }
+    },
+    {
+      "name": "file needs only its original",
+      "input": {
+        "type": "file",
+        "outbox": {
+          "pending": 0,
+          "in_flight": 0,
+          "paused_error": null
+        },
+        "network": "online",
+        "session": "valid",
+        "assets": [
+          {
+            "id": "o1",
+            "role": "original",
+            "server_state": "uploaded",
+            "origin_here": false,
+            "local": true
+          }
+        ],
+        "reading": null
+      },
+      "expect": {
+        "sync": "synced",
+        "content": "complete_here",
+        "available_offline": true
+      }
+    },
+    {
+      "name": "file original arriving",
+      "input": {
+        "type": "file",
+        "outbox": {
+          "pending": 0,
+          "in_flight": 0,
+          "paused_error": null
+        },
+        "network": "online",
+        "session": "valid",
+        "assets": [
+          {
+            "id": "o1",
+            "role": "original",
+            "server_state": "pending_upload",
+            "origin_here": false,
+            "local": false
+          }
+        ],
+        "reading": null
+      },
+      "expect": {
+        "sync": "synced",
+        "content": "arriving",
+        "available_offline": false
+      }
+    },
+    {
+      "name": "product: cover and thumbnail here; other originals do not count",
+      "input": {
+        "type": "product",
+        "outbox": {
+          "pending": 0,
+          "in_flight": 0,
+          "paused_error": null
+        },
+        "network": "online",
+        "session": "valid",
+        "assets": [
+          {
+            "id": "c1",
+            "role": "original",
+            "server_state": "uploaded",
+            "origin_here": false,
+            "local": true
+          },
+          {
+            "id": "o2",
+            "role": "original",
+            "server_state": "uploaded",
+            "origin_here": false,
+            "local": false
+          },
+          {
+            "id": "t1",
+            "role": "thumbnail",
+            "server_state": "uploaded",
+            "origin_here": false,
+            "local": true
+          },
+          {
+            "id": "p1",
+            "role": "polished",
+            "server_state": "uploaded",
+            "origin_here": false,
+            "local": false
+          }
+        ],
+        "reading": null,
+        "cover_asset_id": "c1"
+      },
+      "expect": {
+        "sync": "synced",
+        "content": "complete_here",
+        "available_offline": true
+      }
+    },
+    {
+      "name": "product: a failed polished image is not required",
+      "input": {
+        "type": "product",
+        "outbox": {
+          "pending": 0,
+          "in_flight": 0,
+          "paused_error": null
+        },
+        "network": "online",
+        "session": "valid",
+        "assets": [
+          {
+            "id": "c1",
+            "role": "original",
+            "server_state": "uploaded",
+            "origin_here": false,
+            "local": true
+          },
+          {
+            "id": "t1",
+            "role": "thumbnail",
+            "server_state": "uploaded",
+            "origin_here": false,
+            "local": true
+          },
+          {
+            "id": "p1",
+            "role": "polished",
+            "server_state": "failed",
+            "origin_here": false,
+            "local": true
+          }
+        ],
+        "reading": null,
+        "cover_asset_id": "c1"
+      },
+      "expect": {
+        "sync": "synced",
+        "content": "complete_here",
+        "available_offline": true
+      }
+    },
+    {
+      "name": "product without a cover",
+      "input": {
+        "type": "product",
+        "outbox": {
+          "pending": 0,
+          "in_flight": 0,
+          "paused_error": null
+        },
+        "network": "online",
+        "session": "valid",
+        "assets": [
+          {
+            "id": "o1",
+            "role": "original",
+            "server_state": "uploaded",
+            "origin_here": false,
+            "local": false
+          }
+        ],
+        "reading": null,
+        "cover_asset_id": null
+      },
+      "expect": {
+        "sync": "synced",
+        "content": "complete_here",
+        "available_offline": true
+      }
+    },
+    {
+      "name": "auction cover row not pulled yet",
+      "input": {
+        "type": "auction",
+        "outbox": {
+          "pending": 0,
+          "in_flight": 0,
+          "paused_error": null
+        },
+        "network": "online",
+        "session": "valid",
+        "assets": [
+          {
+            "id": "t1",
+            "role": "thumbnail",
+            "server_state": "uploaded",
+            "origin_here": false,
+            "local": true
+          }
+        ],
+        "reading": null,
+        "cover_asset_id": "c1"
+      },
+      "expect": {
+        "sync": "synced",
+        "content": "arriving",
+        "available_offline": false
+      }
+    },
+    {
+      "name": "auction cover not downloaded",
+      "input": {
+        "type": "auction",
+        "outbox": {
+          "pending": 0,
+          "in_flight": 0,
+          "paused_error": null
+        },
+        "network": "online",
+        "session": "valid",
+        "assets": [
+          {
+            "id": "c1",
+            "role": "original",
+            "server_state": "uploaded",
+            "origin_here": false,
+            "local": false
+          },
+          {
+            "id": "t1",
+            "role": "thumbnail",
+            "server_state": "uploaded",
+            "origin_here": false,
+            "local": true
+          }
+        ],
+        "reading": null,
+        "cover_asset_id": "c1"
+      },
+      "expect": {
+        "sync": "synced",
+        "content": "not_downloaded",
+        "available_offline": false
+      }
+    },
+    {
+      "name": "article not archived yet",
+      "input": {
+        "type": "article",
+        "outbox": {
+          "pending": 0,
+          "in_flight": 0,
+          "paused_error": null
+        },
+        "network": "online",
+        "session": "valid",
+        "assets": [],
+        "reading": "preparing"
+      },
+      "expect": {
+        "sync": "synced",
+        "content": "complete_here",
+        "available_offline": false
+      }
+    },
+    {
+      "name": "article available, html and images here",
+      "input": {
+        "type": "article",
+        "outbox": {
+          "pending": 0,
+          "in_flight": 0,
+          "paused_error": null
+        },
+        "network": "online",
+        "session": "valid",
+        "assets": [
+          {
+            "id": "h1",
+            "role": "article_html",
+            "server_state": "uploaded",
+            "origin_here": false,
+            "local": true
+          },
+          {
+            "id": "i1",
+            "role": "article_image",
+            "server_state": "uploaded",
+            "origin_here": false,
+            "local": true
+          },
+          {
+            "id": "i2",
+            "role": "article_image",
+            "server_state": "uploaded",
+            "origin_here": false,
+            "local": true
+          },
+          {
+            "id": "s1",
+            "role": "snapshot",
+            "server_state": "uploaded",
+            "origin_here": false,
+            "local": false
+          }
+        ],
+        "reading": "available"
+      },
+      "expect": {
+        "sync": "synced",
+        "content": "complete_here",
+        "available_offline": true
+      }
+    },
+    {
+      "name": "article available, one image not downloaded",
+      "input": {
+        "type": "article",
+        "outbox": {
+          "pending": 0,
+          "in_flight": 0,
+          "paused_error": null
+        },
+        "network": "online",
+        "session": "valid",
+        "assets": [
+          {
+            "id": "h1",
+            "role": "article_html",
+            "server_state": "uploaded",
+            "origin_here": false,
+            "local": true
+          },
+          {
+            "id": "i1",
+            "role": "article_image",
+            "server_state": "uploaded",
+            "origin_here": false,
+            "local": true
+          },
+          {
+            "id": "i2",
+            "role": "article_image",
+            "server_state": "uploaded",
+            "origin_here": false,
+            "local": false
+          }
+        ],
+        "reading": "available"
+      },
+      "expect": {
+        "sync": "synced",
+        "content": "not_downloaded",
+        "available_offline": false
+      }
+    },
+    {
+      "name": "article available, html row not pulled yet",
+      "input": {
+        "type": "article",
+        "outbox": {
+          "pending": 0,
+          "in_flight": 0,
+          "paused_error": null
+        },
+        "network": "online",
+        "session": "valid",
+        "assets": [],
+        "reading": "available"
+      },
+      "expect": {
+        "sync": "synced",
+        "content": "arriving",
+        "available_offline": false
+      }
+    },
+    {
+      "name": "article unsupported",
+      "input": {
+        "type": "article",
+        "outbox": {
+          "pending": 0,
+          "in_flight": 0,
+          "paused_error": null
+        },
+        "network": "online",
+        "session": "valid",
+        "assets": [],
+        "reading": "unsupported"
+      },
+      "expect": {
+        "sync": "synced",
+        "content": "complete_here",
+        "available_offline": false
+      }
+    },
+    {
+      "name": "video transcript here",
+      "input": {
+        "type": "video",
+        "outbox": {
+          "pending": 0,
+          "in_flight": 0,
+          "paused_error": null
+        },
+        "network": "online",
+        "session": "valid",
+        "assets": [
+          {
+            "id": "tr1",
+            "role": "transcript",
+            "server_state": "uploaded",
+            "origin_here": false,
+            "local": true
+          }
+        ],
+        "reading": "available"
+      },
+      "expect": {
+        "sync": "synced",
+        "content": "complete_here",
+        "available_offline": true
+      }
+    },
+    {
+      "name": "video transcript queued",
+      "input": {
+        "type": "video",
+        "outbox": {
+          "pending": 0,
+          "in_flight": 0,
+          "paused_error": null
+        },
+        "network": "online",
+        "session": "valid",
+        "assets": [],
+        "reading": "queued"
+      },
+      "expect": {
+        "sync": "synced",
+        "content": "complete_here",
+        "available_offline": false
+      }
+    },
+    {
+      "name": "video transcript not downloaded",
+      "input": {
+        "type": "video",
+        "outbox": {
+          "pending": 0,
+          "in_flight": 0,
+          "paused_error": null
+        },
+        "network": "online",
+        "session": "valid",
+        "assets": [
+          {
+            "id": "tr1",
+            "role": "transcript",
+            "server_state": "uploaded",
+            "origin_here": false,
+            "local": false
+          }
+        ],
+        "reading": "available"
+      },
+      "expect": {
+        "sync": "synced",
+        "content": "not_downloaded",
+        "available_offline": false
+      }
+    },
+    {
+      "name": "stored video: original and thumbnail here",
+      "input": {
+        "type": "video",
+        "outbox": {
+          "pending": 0,
+          "in_flight": 0,
+          "paused_error": null
+        },
+        "network": "online",
+        "session": "valid",
+        "assets": [
+          {
+            "id": "o1",
+            "role": "original",
+            "server_state": "uploaded",
+            "origin_here": false,
+            "local": true,
+            "mime": "video/mp4"
+          },
+          {
+            "id": "t1",
+            "role": "thumbnail",
+            "server_state": "uploaded",
+            "origin_here": false,
+            "local": true
+          }
+        ],
+        "reading": "queued"
+      },
+      "expect": {
+        "sync": "synced",
+        "content": "complete_here",
+        "available_offline": true
+      }
+    },
+    {
+      "name": "stored video: original still uploading from another device",
+      "input": {
+        "type": "video",
+        "outbox": {
+          "pending": 0,
+          "in_flight": 0,
+          "paused_error": null
+        },
+        "network": "online",
+        "session": "valid",
+        "assets": [
+          {
+            "id": "o1",
+            "role": "original",
+            "server_state": "pending_upload",
+            "origin_here": false,
+            "local": false,
+            "mime": "video/mp4"
+          },
+          {
+            "id": "t1",
+            "role": "thumbnail",
+            "server_state": "uploaded",
+            "origin_here": false,
+            "local": true
+          }
+        ],
+        "reading": "queued"
+      },
+      "expect": {
+        "sync": "synced",
+        "content": "arriving",
+        "available_offline": false
+      }
+    },
+    {
+      "name": "stored video: original failed",
+      "input": {
+        "type": "video",
+        "outbox": {
+          "pending": 0,
+          "in_flight": 0,
+          "paused_error": null
+        },
+        "network": "online",
+        "session": "valid",
+        "assets": [
+          {
+            "id": "o1",
+            "role": "original",
+            "server_state": "failed",
+            "origin_here": false,
+            "local": false,
+            "mime": "video/mp4"
+          },
+          {
+            "id": "t1",
+            "role": "thumbnail",
+            "server_state": "uploaded",
+            "origin_here": false,
+            "local": true
+          }
+        ],
+        "reading": "queued"
+      },
+      "expect": {
+        "sync": "needs_attention",
+        "content": "missing",
+        "available_offline": false
+      }
+    },
+    {
+      "name": "stored video: original uploaded, not downloaded",
+      "input": {
+        "type": "video",
+        "outbox": {
+          "pending": 0,
+          "in_flight": 0,
+          "paused_error": null
+        },
+        "network": "online",
+        "session": "valid",
+        "assets": [
+          {
+            "id": "o1",
+            "role": "original",
+            "server_state": "uploaded",
+            "origin_here": false,
+            "local": false,
+            "mime": "video/mp4"
+          },
+          {
+            "id": "t1",
+            "role": "thumbnail",
+            "server_state": "uploaded",
+            "origin_here": false,
+            "local": true
+          }
+        ],
+        "reading": "queued"
+      },
+      "expect": {
+        "sync": "synced",
+        "content": "not_downloaded",
+        "available_offline": false
+      }
+    },
+    {
+      "name": "stored video: transcript unsupported is still available offline",
+      "input": {
+        "type": "video",
+        "outbox": {
+          "pending": 0,
+          "in_flight": 0,
+          "paused_error": null
+        },
+        "network": "online",
+        "session": "valid",
+        "assets": [
+          {
+            "id": "o1",
+            "role": "original",
+            "server_state": "uploaded",
+            "origin_here": false,
+            "local": true,
+            "mime": "video/mp4"
+          },
+          {
+            "id": "t1",
+            "role": "thumbnail",
+            "server_state": "uploaded",
+            "origin_here": false,
+            "local": true
+          }
+        ],
+        "reading": "unsupported"
+      },
+      "expect": {
+        "sync": "synced",
+        "content": "complete_here",
+        "available_offline": true
+      }
+    },
+    {
+      "name": "stored video: no poster row yet, the file is enough",
+      "input": {
+        "type": "video",
+        "outbox": {
+          "pending": 0,
+          "in_flight": 0,
+          "paused_error": null
+        },
+        "network": "online",
+        "session": "valid",
+        "assets": [
+          {
+            "id": "o1",
+            "role": "original",
+            "server_state": "uploaded",
+            "origin_here": false,
+            "local": true,
+            "mime": "video/mp4"
+          }
+        ],
+        "reading": "queued"
+      },
+      "expect": {
+        "sync": "synced",
+        "content": "complete_here",
+        "available_offline": true
+      }
+    },
+    {
+      "name": "stored video: available transcript not downloaded",
+      "input": {
+        "type": "video",
+        "outbox": {
+          "pending": 0,
+          "in_flight": 0,
+          "paused_error": null
+        },
+        "network": "online",
+        "session": "valid",
+        "assets": [
+          {
+            "id": "o1",
+            "role": "original",
+            "server_state": "uploaded",
+            "origin_here": false,
+            "local": true,
+            "mime": "video/mp4"
+          },
+          {
+            "id": "t1",
+            "role": "thumbnail",
+            "server_state": "uploaded",
+            "origin_here": false,
+            "local": true
+          },
+          {
+            "id": "tr1",
+            "role": "transcript",
+            "server_state": "uploaded",
+            "origin_here": false,
+            "local": false
+          }
+        ],
+        "reading": "available"
+      },
+      "expect": {
+        "sync": "synced",
+        "content": "not_downloaded",
+        "available_offline": false
+      }
+    },
+    {
+      "name": "linked video: a poster preview does not count, transcript queued",
+      "input": {
+        "type": "video",
+        "outbox": {
+          "pending": 0,
+          "in_flight": 0,
+          "paused_error": null
+        },
+        "network": "online",
+        "session": "valid",
+        "assets": [
+          {
+            "id": "p1",
+            "role": "preview",
+            "server_state": "uploaded",
+            "origin_here": false,
+            "local": true
+          }
+        ],
+        "reading": "queued"
+      },
+      "expect": {
+        "sync": "synced",
+        "content": "complete_here",
+        "available_offline": false
+      }
+    },
+    {
+      "name": "linked video: transcript unsupported",
+      "input": {
+        "type": "video",
+        "outbox": {
+          "pending": 0,
+          "in_flight": 0,
+          "paused_error": null
+        },
+        "network": "online",
+        "session": "valid",
+        "assets": [
+          {
+            "id": "p1",
+            "role": "preview",
+            "server_state": "uploaded",
+            "origin_here": false,
+            "local": true
+          }
+        ],
+        "reading": "unsupported"
+      },
+      "expect": {
+        "sync": "synced",
+        "content": "complete_here",
+        "available_offline": false
+      }
+    },
+    {
+      "name": "stored video: no poster at all is complete here",
+      "input": {
+        "type": "video",
+        "outbox": {
+          "pending": 0,
+          "in_flight": 0,
+          "paused_error": null
+        },
+        "network": "online",
+        "session": "valid",
+        "assets": [
+          {
+            "id": "o1",
+            "role": "original",
+            "server_state": "uploaded",
+            "origin_here": false,
+            "local": true,
+            "mime": "video/webm"
+          }
+        ],
+        "reading": "unsupported"
+      },
+      "expect": {
+        "sync": "synced",
+        "content": "complete_here",
+        "available_offline": true
+      }
+    },
+    {
+      "name": "stored video: a screenshot poster stands in when there is no thumbnail",
+      "input": {
+        "type": "video",
+        "outbox": {
+          "pending": 0,
+          "in_flight": 0,
+          "paused_error": null
+        },
+        "network": "online",
+        "session": "valid",
+        "assets": [
+          {
+            "id": "o1",
+            "role": "original",
+            "server_state": "uploaded",
+            "origin_here": false,
+            "local": true,
+            "mime": "video/mp4"
+          },
+          {
+            "id": "s1",
+            "role": "screenshot",
+            "server_state": "failed",
+            "origin_here": false,
+            "local": false
+          }
+        ],
+        "reading": "queued"
+      },
+      "expect": {
+        "sync": "needs_attention",
+        "content": "missing",
+        "available_offline": false
+      }
+    },
+    {
+      "name": "stored video: an audio original counts",
+      "input": {
+        "type": "video",
+        "outbox": {
+          "pending": 0,
+          "in_flight": 0,
+          "paused_error": null
+        },
+        "network": "online",
+        "session": "valid",
+        "assets": [
+          {
+            "id": "o1",
+            "role": "original",
+            "server_state": "uploaded",
+            "origin_here": false,
+            "local": false,
+            "mime": "audio/mpeg"
+          }
+        ],
+        "reading": "queued"
+      },
+      "expect": {
+        "sync": "synced",
+        "content": "not_downloaded",
+        "available_offline": false
+      }
+    },
+    {
+      "name": "video with an image original keeps the linked rule",
+      "input": {
+        "type": "video",
+        "outbox": {
+          "pending": 0,
+          "in_flight": 0,
+          "paused_error": null
+        },
+        "network": "online",
+        "session": "valid",
+        "assets": [
+          {
+            "id": "o1",
+            "role": "original",
+            "server_state": "uploaded",
+            "origin_here": false,
+            "local": false,
+            "mime": "image/jpeg"
+          }
+        ],
+        "reading": "queued"
+      },
+      "expect": {
+        "sync": "synced",
+        "content": "complete_here",
+        "available_offline": false
+      }
+    },
+    {
+      "name": "video with a deleted original keeps the linked rule",
+      "input": {
+        "type": "video",
+        "outbox": {
+          "pending": 0,
+          "in_flight": 0,
+          "paused_error": null
+        },
+        "network": "online",
+        "session": "valid",
+        "assets": [
+          {
+            "id": "o1",
+            "role": "original",
+            "server_state": "uploaded",
+            "origin_here": false,
+            "local": false,
+            "mime": "video/mp4",
+            "deleted_at": "2026-11-14T10:00:00Z"
+          }
+        ],
+        "reading": "queued"
+      },
+      "expect": {
+        "sync": "synced",
+        "content": "complete_here",
+        "available_offline": false
+      }
+    },
+    {
+      "name": "bookmark",
+      "input": {
+        "type": "bookmark",
+        "outbox": {
+          "pending": 0,
+          "in_flight": 0,
+          "paused_error": null
+        },
+        "network": "online",
+        "session": "valid",
+        "assets": [],
+        "reading": null
+      },
+      "expect": {
+        "sync": "synced",
+        "content": "complete_here",
+        "available_offline": true
+      }
+    },
+    {
+      "name": "bookmark made available for reading, preparing",
+      "input": {
+        "type": "bookmark",
+        "outbox": {
+          "pending": 0,
+          "in_flight": 0,
+          "paused_error": null
+        },
+        "network": "online",
+        "session": "valid",
+        "assets": [],
+        "reading": "preparing"
+      },
+      "expect": {
+        "sync": "synced",
+        "content": "complete_here",
+        "available_offline": false
+      }
+    },
+    {
+      "name": "bookmark made available for reading, html here",
+      "input": {
+        "type": "bookmark",
+        "outbox": {
+          "pending": 0,
+          "in_flight": 0,
+          "paused_error": null
+        },
+        "network": "online",
+        "session": "valid",
+        "assets": [
+          {
+            "id": "h1",
+            "role": "article_html",
+            "server_state": "uploaded",
+            "origin_here": false,
+            "local": true
+          }
+        ],
+        "reading": "available"
+      },
+      "expect": {
+        "sync": "synced",
+        "content": "complete_here",
+        "available_offline": true
+      }
+    },
+    {
+      "name": "link",
+      "input": {
+        "type": "link",
+        "outbox": {
+          "pending": 0,
+          "in_flight": 0,
+          "paused_error": null
+        },
+        "network": "online",
+        "session": "valid",
+        "assets": [],
+        "reading": null
+      },
+      "expect": {
+        "sync": "synced",
+        "content": "complete_here",
+        "available_offline": true
+      }
+    },
+    {
+      "name": "text",
+      "input": {
+        "type": "text",
+        "outbox": {
+          "pending": 0,
+          "in_flight": 0,
+          "paused_error": null
+        },
+        "network": "online",
+        "session": "valid",
+        "assets": [],
+        "reading": null
+      },
+      "expect": {
+        "sync": "synced",
+        "content": "complete_here",
+        "available_offline": true
+      }
+    },
+    {
+      "name": "note pending offline with a session",
+      "input": {
+        "type": "note",
+        "outbox": {
+          "pending": 1,
+          "in_flight": 0,
+          "paused_error": null
+        },
+        "network": "offline",
+        "session": "valid",
+        "assets": [],
+        "reading": null
+      },
+      "expect": {
+        "sync": "waiting",
+        "content": "complete_here",
+        "available_offline": true
+      }
+    }
+  ]
+}

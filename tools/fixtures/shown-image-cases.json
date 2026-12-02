@@ -1,0 +1,1040 @@
+{
+  "description": "Which picture an item shows (ADR-0021 §1, WP-10.63): the asset items.shown_asset_id names when it is valid (live, uploaded, an image, the same item's, role original, screenshot, preview, polished, cutout or effect); otherwise today's rule: a web page its screenshot, else its preview image; a product or auction with its details row its newest uploaded polished asset unless polish_params.use_original, else its cover; anything else its cover, else an original. The raw cut-out (role cutout) and effects (role effect) are versions only: no fallback shows one. One function per layer: web/src/ui/library/media.tsx shownAsset (vitest:shown_image); SaverCore adopts this file in a Mac WP. Ids are refs: a layer that needs UUIDs maps each to UUIDv5 of the uuid-namespaces fixture's namespace. `shown` is the id expected, or null for none (a card may load the picture's thumbnail in its place).",
+  "input": {
+    "item": "items row: id, type, cover_asset_id, shown_asset_id",
+    "details": "the item's product_details row (polish_state, polish_params), or null when it has none",
+    "assets": "every asset row the device holds for the item (plus any other item's, by item_id)"
+  },
+  "cases": [
+    {
+      "name": "product: the newest uploaded cut-out (polished), no version chosen",
+      "item": {
+        "id": "item",
+        "type": "product",
+        "cover_asset_id": "cover",
+        "shown_asset_id": null
+      },
+      "details": {
+        "polish_state": "ready",
+        "polish_params": {}
+      },
+      "assets": [
+        {
+          "id": "cover",
+          "item_id": "item",
+          "role": "original",
+          "mime": "image/jpeg",
+          "state": "uploaded",
+          "created_at": "2026-11-10T10:00:00Z",
+          "deleted_at": null,
+          "width": 1600,
+          "height": 1200
+        },
+        {
+          "id": "thumb",
+          "item_id": "item",
+          "role": "thumbnail",
+          "mime": "image/jpeg",
+          "state": "uploaded",
+          "created_at": "2026-11-10T10:00:00Z",
+          "deleted_at": null,
+          "width": 800,
+          "height": 600
+        },
+        {
+          "id": "polished1",
+          "item_id": "item",
+          "role": "polished",
+          "mime": "image/webp",
+          "state": "uploaded",
+          "created_at": "2026-11-11T10:00:00Z",
+          "deleted_at": null,
+          "width": 1024,
+          "height": 1024
+        },
+        {
+          "id": "polished2",
+          "item_id": "item",
+          "role": "polished",
+          "mime": "image/webp",
+          "state": "uploaded",
+          "created_at": "2026-11-12T10:00:00Z",
+          "deleted_at": null,
+          "width": 1024,
+          "height": 1024
+        },
+        {
+          "id": "cutout1",
+          "item_id": "item",
+          "role": "cutout",
+          "mime": "image/png",
+          "state": "uploaded",
+          "created_at": "2026-11-11T10:00:00Z",
+          "deleted_at": null,
+          "width": 1600,
+          "height": 1200
+        }
+      ],
+      "shown": "polished2"
+    },
+    {
+      "name": "product: a Re-run under way keeps the newest uploaded cut-out (phase-7 QA #2)",
+      "item": {
+        "id": "item",
+        "type": "product",
+        "cover_asset_id": "cover",
+        "shown_asset_id": null
+      },
+      "details": {
+        "polish_state": "pending",
+        "polish_params": {
+          "run": 1
+        }
+      },
+      "assets": [
+        {
+          "id": "cover",
+          "item_id": "item",
+          "role": "original",
+          "mime": "image/jpeg",
+          "state": "uploaded",
+          "created_at": "2026-11-10T10:00:00Z",
+          "deleted_at": null,
+          "width": 1600,
+          "height": 1200
+        },
+        {
+          "id": "polished1",
+          "item_id": "item",
+          "role": "polished",
+          "mime": "image/webp",
+          "state": "uploaded",
+          "created_at": "2026-11-11T10:00:00Z",
+          "deleted_at": null,
+          "width": 1024,
+          "height": 1024
+        },
+        {
+          "id": "cutout1",
+          "item_id": "item",
+          "role": "cutout",
+          "mime": "image/png",
+          "state": "uploaded",
+          "created_at": "2026-11-11T10:00:00Z",
+          "deleted_at": null,
+          "width": 1600,
+          "height": 1200
+        }
+      ],
+      "shown": "polished1"
+    },
+    {
+      "name": "product: use_original shows the cover",
+      "item": {
+        "id": "item",
+        "type": "product",
+        "cover_asset_id": "cover",
+        "shown_asset_id": null
+      },
+      "details": {
+        "polish_state": "none",
+        "polish_params": {
+          "use_original": true
+        }
+      },
+      "assets": [
+        {
+          "id": "cover",
+          "item_id": "item",
+          "role": "original",
+          "mime": "image/jpeg",
+          "state": "uploaded",
+          "created_at": "2026-11-10T10:00:00Z",
+          "deleted_at": null,
+          "width": 1600,
+          "height": 1200
+        },
+        {
+          "id": "polished1",
+          "item_id": "item",
+          "role": "polished",
+          "mime": "image/webp",
+          "state": "uploaded",
+          "created_at": "2026-11-11T10:00:00Z",
+          "deleted_at": null,
+          "width": 1024,
+          "height": 1024
+        },
+        {
+          "id": "cutout1",
+          "item_id": "item",
+          "role": "cutout",
+          "mime": "image/png",
+          "state": "uploaded",
+          "created_at": "2026-11-11T10:00:00Z",
+          "deleted_at": null,
+          "width": 1600,
+          "height": 1200
+        }
+      ],
+      "shown": "cover"
+    },
+    {
+      "name": "product: no cut-out yet shows the cover; the raw cut-out is never a fallback",
+      "item": {
+        "id": "item",
+        "type": "product",
+        "cover_asset_id": "cover",
+        "shown_asset_id": null
+      },
+      "details": {
+        "polish_state": "pending",
+        "polish_params": {}
+      },
+      "assets": [
+        {
+          "id": "cover",
+          "item_id": "item",
+          "role": "original",
+          "mime": "image/jpeg",
+          "state": "uploaded",
+          "created_at": "2026-11-10T10:00:00Z",
+          "deleted_at": null,
+          "width": 1600,
+          "height": 1200
+        },
+        {
+          "id": "thumb",
+          "item_id": "item",
+          "role": "thumbnail",
+          "mime": "image/jpeg",
+          "state": "uploaded",
+          "created_at": "2026-11-10T10:00:00Z",
+          "deleted_at": null,
+          "width": 800,
+          "height": 600
+        },
+        {
+          "id": "cutout1",
+          "item_id": "item",
+          "role": "cutout",
+          "mime": "image/png",
+          "state": "uploaded",
+          "created_at": "2026-11-11T10:00:00Z",
+          "deleted_at": null,
+          "width": 1600,
+          "height": 1200
+        }
+      ],
+      "shown": "cover"
+    },
+    {
+      "name": "product: Use original in the version strip (shown_asset_id = cover) wins over the cut-out",
+      "item": {
+        "id": "item",
+        "type": "product",
+        "cover_asset_id": "cover",
+        "shown_asset_id": "cover"
+      },
+      "details": {
+        "polish_state": "ready",
+        "polish_params": {}
+      },
+      "assets": [
+        {
+          "id": "cover",
+          "item_id": "item",
+          "role": "original",
+          "mime": "image/jpeg",
+          "state": "uploaded",
+          "created_at": "2026-11-10T10:00:00Z",
+          "deleted_at": null,
+          "width": 1600,
+          "height": 1200
+        },
+        {
+          "id": "polished1",
+          "item_id": "item",
+          "role": "polished",
+          "mime": "image/webp",
+          "state": "uploaded",
+          "created_at": "2026-11-11T10:00:00Z",
+          "deleted_at": null,
+          "width": 1024,
+          "height": 1024
+        },
+        {
+          "id": "cutout1",
+          "item_id": "item",
+          "role": "cutout",
+          "mime": "image/png",
+          "state": "uploaded",
+          "created_at": "2026-11-11T10:00:00Z",
+          "deleted_at": null,
+          "width": 1600,
+          "height": 1200
+        }
+      ],
+      "shown": "cover"
+    },
+    {
+      "name": "product: a chosen effect wins over the cut-out",
+      "item": {
+        "id": "item",
+        "type": "product",
+        "cover_asset_id": "cover",
+        "shown_asset_id": "effect1"
+      },
+      "details": {
+        "polish_state": "ready",
+        "polish_params": {}
+      },
+      "assets": [
+        {
+          "id": "cover",
+          "item_id": "item",
+          "role": "original",
+          "mime": "image/jpeg",
+          "state": "uploaded",
+          "created_at": "2026-11-10T10:00:00Z",
+          "deleted_at": null,
+          "width": 1600,
+          "height": 1200
+        },
+        {
+          "id": "polished1",
+          "item_id": "item",
+          "role": "polished",
+          "mime": "image/webp",
+          "state": "uploaded",
+          "created_at": "2026-11-11T10:00:00Z",
+          "deleted_at": null,
+          "width": 1024,
+          "height": 1024
+        },
+        {
+          "id": "cutout1",
+          "item_id": "item",
+          "role": "cutout",
+          "mime": "image/png",
+          "state": "uploaded",
+          "created_at": "2026-11-11T10:00:00Z",
+          "deleted_at": null,
+          "width": 1600,
+          "height": 1200
+        },
+        {
+          "id": "effect1",
+          "item_id": "item",
+          "role": "effect",
+          "mime": "image/png",
+          "state": "uploaded",
+          "created_at": "2026-11-13T10:00:00Z",
+          "deleted_at": null,
+          "width": 1600,
+          "height": 1200
+        }
+      ],
+      "shown": "effect1"
+    },
+    {
+      "name": "product: a chosen effect wins over use_original",
+      "item": {
+        "id": "item",
+        "type": "product",
+        "cover_asset_id": "cover",
+        "shown_asset_id": "effect1"
+      },
+      "details": {
+        "polish_state": "none",
+        "polish_params": {
+          "use_original": true
+        }
+      },
+      "assets": [
+        {
+          "id": "cover",
+          "item_id": "item",
+          "role": "original",
+          "mime": "image/jpeg",
+          "state": "uploaded",
+          "created_at": "2026-11-10T10:00:00Z",
+          "deleted_at": null,
+          "width": 1600,
+          "height": 1200
+        },
+        {
+          "id": "polished1",
+          "item_id": "item",
+          "role": "polished",
+          "mime": "image/webp",
+          "state": "uploaded",
+          "created_at": "2026-11-11T10:00:00Z",
+          "deleted_at": null,
+          "width": 1024,
+          "height": 1024
+        },
+        {
+          "id": "effect1",
+          "item_id": "item",
+          "role": "effect",
+          "mime": "image/png",
+          "state": "uploaded",
+          "created_at": "2026-11-13T10:00:00Z",
+          "deleted_at": null,
+          "width": 1600,
+          "height": 1200
+        }
+      ],
+      "shown": "effect1"
+    },
+    {
+      "name": "product: the raw cut-out can be chosen",
+      "item": {
+        "id": "item",
+        "type": "product",
+        "cover_asset_id": "cover",
+        "shown_asset_id": "cutout1"
+      },
+      "details": {
+        "polish_state": "ready",
+        "polish_params": {}
+      },
+      "assets": [
+        {
+          "id": "cover",
+          "item_id": "item",
+          "role": "original",
+          "mime": "image/jpeg",
+          "state": "uploaded",
+          "created_at": "2026-11-10T10:00:00Z",
+          "deleted_at": null,
+          "width": 1600,
+          "height": 1200
+        },
+        {
+          "id": "polished1",
+          "item_id": "item",
+          "role": "polished",
+          "mime": "image/webp",
+          "state": "uploaded",
+          "created_at": "2026-11-11T10:00:00Z",
+          "deleted_at": null,
+          "width": 1024,
+          "height": 1024
+        },
+        {
+          "id": "cutout1",
+          "item_id": "item",
+          "role": "cutout",
+          "mime": "image/png",
+          "state": "uploaded",
+          "created_at": "2026-11-11T10:00:00Z",
+          "deleted_at": null,
+          "width": 1600,
+          "height": 1200
+        }
+      ],
+      "shown": "cutout1"
+    },
+    {
+      "name": "product: a chosen version that was deleted falls back to today's rule",
+      "item": {
+        "id": "item",
+        "type": "product",
+        "cover_asset_id": "cover",
+        "shown_asset_id": "effect1"
+      },
+      "details": {
+        "polish_state": "ready",
+        "polish_params": {}
+      },
+      "assets": [
+        {
+          "id": "cover",
+          "item_id": "item",
+          "role": "original",
+          "mime": "image/jpeg",
+          "state": "uploaded",
+          "created_at": "2026-11-10T10:00:00Z",
+          "deleted_at": null,
+          "width": 1600,
+          "height": 1200
+        },
+        {
+          "id": "polished1",
+          "item_id": "item",
+          "role": "polished",
+          "mime": "image/webp",
+          "state": "uploaded",
+          "created_at": "2026-11-11T10:00:00Z",
+          "deleted_at": null,
+          "width": 1024,
+          "height": 1024
+        },
+        {
+          "id": "effect1",
+          "item_id": "item",
+          "role": "effect",
+          "mime": "image/png",
+          "state": "uploaded",
+          "created_at": "2026-11-13T10:00:00Z",
+          "deleted_at": "2026-11-15T12:00:00Z",
+          "width": 1600,
+          "height": 1200
+        }
+      ],
+      "shown": "polished1"
+    },
+    {
+      "name": "product: a chosen version still uploading falls back",
+      "item": {
+        "id": "item",
+        "type": "product",
+        "cover_asset_id": "cover",
+        "shown_asset_id": "effect1"
+      },
+      "details": {
+        "polish_state": "ready",
+        "polish_params": {}
+      },
+      "assets": [
+        {
+          "id": "cover",
+          "item_id": "item",
+          "role": "original",
+          "mime": "image/jpeg",
+          "state": "uploaded",
+          "created_at": "2026-11-10T10:00:00Z",
+          "deleted_at": null,
+          "width": 1600,
+          "height": 1200
+        },
+        {
+          "id": "polished1",
+          "item_id": "item",
+          "role": "polished",
+          "mime": "image/webp",
+          "state": "uploaded",
+          "created_at": "2026-11-11T10:00:00Z",
+          "deleted_at": null,
+          "width": 1024,
+          "height": 1024
+        },
+        {
+          "id": "effect1",
+          "item_id": "item",
+          "role": "effect",
+          "mime": "image/png",
+          "state": "pending_upload",
+          "created_at": "2026-11-13T10:00:00Z",
+          "deleted_at": null,
+          "width": 1600,
+          "height": 1200
+        }
+      ],
+      "shown": "polished1"
+    },
+    {
+      "name": "product: a chosen version that failed to upload falls back",
+      "item": {
+        "id": "item",
+        "type": "product",
+        "cover_asset_id": "cover",
+        "shown_asset_id": "effect1"
+      },
+      "details": {
+        "polish_state": "ready",
+        "polish_params": {}
+      },
+      "assets": [
+        {
+          "id": "cover",
+          "item_id": "item",
+          "role": "original",
+          "mime": "image/jpeg",
+          "state": "uploaded",
+          "created_at": "2026-11-10T10:00:00Z",
+          "deleted_at": null,
+          "width": 1600,
+          "height": 1200
+        },
+        {
+          "id": "polished1",
+          "item_id": "item",
+          "role": "polished",
+          "mime": "image/webp",
+          "state": "uploaded",
+          "created_at": "2026-11-11T10:00:00Z",
+          "deleted_at": null,
+          "width": 1024,
+          "height": 1024
+        },
+        {
+          "id": "effect1",
+          "item_id": "item",
+          "role": "effect",
+          "mime": "image/png",
+          "state": "failed",
+          "created_at": "2026-11-13T10:00:00Z",
+          "deleted_at": null,
+          "width": 1600,
+          "height": 1200
+        }
+      ],
+      "shown": "polished1"
+    },
+    {
+      "name": "product: a shown id that is no asset of the item falls back",
+      "item": {
+        "id": "item",
+        "type": "product",
+        "cover_asset_id": "cover",
+        "shown_asset_id": "missing"
+      },
+      "details": {
+        "polish_state": "ready",
+        "polish_params": {}
+      },
+      "assets": [
+        {
+          "id": "cover",
+          "item_id": "item",
+          "role": "original",
+          "mime": "image/jpeg",
+          "state": "uploaded",
+          "created_at": "2026-11-10T10:00:00Z",
+          "deleted_at": null,
+          "width": 1600,
+          "height": 1200
+        },
+        {
+          "id": "polished1",
+          "item_id": "item",
+          "role": "polished",
+          "mime": "image/webp",
+          "state": "uploaded",
+          "created_at": "2026-11-11T10:00:00Z",
+          "deleted_at": null,
+          "width": 1024,
+          "height": 1024
+        }
+      ],
+      "shown": "polished1"
+    },
+    {
+      "name": "product: another item's asset is never shown",
+      "item": {
+        "id": "item",
+        "type": "product",
+        "cover_asset_id": "cover",
+        "shown_asset_id": "foreign"
+      },
+      "details": {
+        "polish_state": "ready",
+        "polish_params": {}
+      },
+      "assets": [
+        {
+          "id": "cover",
+          "item_id": "item",
+          "role": "original",
+          "mime": "image/jpeg",
+          "state": "uploaded",
+          "created_at": "2026-11-10T10:00:00Z",
+          "deleted_at": null,
+          "width": 1600,
+          "height": 1200
+        },
+        {
+          "id": "polished1",
+          "item_id": "item",
+          "role": "polished",
+          "mime": "image/webp",
+          "state": "uploaded",
+          "created_at": "2026-11-11T10:00:00Z",
+          "deleted_at": null,
+          "width": 1024,
+          "height": 1024
+        },
+        {
+          "id": "foreign",
+          "item_id": "other",
+          "role": "effect",
+          "mime": "image/png",
+          "state": "uploaded",
+          "created_at": "2026-11-14T10:00:00Z",
+          "deleted_at": null,
+          "width": 1600,
+          "height": 1200
+        }
+      ],
+      "shown": "polished1"
+    },
+    {
+      "name": "product: a shown asset that is not a picture falls back",
+      "item": {
+        "id": "item",
+        "type": "product",
+        "cover_asset_id": "cover",
+        "shown_asset_id": "snap"
+      },
+      "details": {
+        "polish_state": "ready",
+        "polish_params": {}
+      },
+      "assets": [
+        {
+          "id": "cover",
+          "item_id": "item",
+          "role": "original",
+          "mime": "image/jpeg",
+          "state": "uploaded",
+          "created_at": "2026-11-10T10:00:00Z",
+          "deleted_at": null,
+          "width": 1600,
+          "height": 1200
+        },
+        {
+          "id": "polished1",
+          "item_id": "item",
+          "role": "polished",
+          "mime": "image/webp",
+          "state": "uploaded",
+          "created_at": "2026-11-11T10:00:00Z",
+          "deleted_at": null,
+          "width": 1024,
+          "height": 1024
+        },
+        {
+          "id": "snap",
+          "item_id": "item",
+          "role": "effect",
+          "mime": "application/json",
+          "state": "uploaded",
+          "created_at": "2026-11-14T10:00:00Z",
+          "deleted_at": null,
+          "width": 1600,
+          "height": 1200
+        }
+      ],
+      "shown": "polished1"
+    },
+    {
+      "name": "product: a thumbnail is never a version",
+      "item": {
+        "id": "item",
+        "type": "product",
+        "cover_asset_id": "cover",
+        "shown_asset_id": "thumb"
+      },
+      "details": {
+        "polish_state": "ready",
+        "polish_params": {}
+      },
+      "assets": [
+        {
+          "id": "cover",
+          "item_id": "item",
+          "role": "original",
+          "mime": "image/jpeg",
+          "state": "uploaded",
+          "created_at": "2026-11-10T10:00:00Z",
+          "deleted_at": null,
+          "width": 1600,
+          "height": 1200
+        },
+        {
+          "id": "thumb",
+          "item_id": "item",
+          "role": "thumbnail",
+          "mime": "image/jpeg",
+          "state": "uploaded",
+          "created_at": "2026-11-10T10:00:00Z",
+          "deleted_at": null,
+          "width": 800,
+          "height": 600
+        },
+        {
+          "id": "polished1",
+          "item_id": "item",
+          "role": "polished",
+          "mime": "image/webp",
+          "state": "uploaded",
+          "created_at": "2026-11-11T10:00:00Z",
+          "deleted_at": null,
+          "width": 1024,
+          "height": 1024
+        }
+      ],
+      "shown": "polished1"
+    },
+    {
+      "name": "image: its cover",
+      "item": {
+        "id": "item",
+        "type": "image",
+        "cover_asset_id": "cover",
+        "shown_asset_id": null
+      },
+      "details": null,
+      "assets": [
+        {
+          "id": "cover",
+          "item_id": "item",
+          "role": "original",
+          "mime": "image/jpeg",
+          "state": "uploaded",
+          "created_at": "2026-11-10T10:00:00Z",
+          "deleted_at": null,
+          "width": 1600,
+          "height": 1200
+        },
+        {
+          "id": "thumb",
+          "item_id": "item",
+          "role": "thumbnail",
+          "mime": "image/jpeg",
+          "state": "uploaded",
+          "created_at": "2026-11-10T10:00:00Z",
+          "deleted_at": null,
+          "width": 800,
+          "height": 600
+        }
+      ],
+      "shown": "cover"
+    },
+    {
+      "name": "image: cut-outs and effects are never a fallback",
+      "item": {
+        "id": "item",
+        "type": "image",
+        "cover_asset_id": "cover",
+        "shown_asset_id": null
+      },
+      "details": null,
+      "assets": [
+        {
+          "id": "cover",
+          "item_id": "item",
+          "role": "original",
+          "mime": "image/jpeg",
+          "state": "uploaded",
+          "created_at": "2026-11-10T10:00:00Z",
+          "deleted_at": null,
+          "width": 1600,
+          "height": 1200
+        },
+        {
+          "id": "thumb",
+          "item_id": "item",
+          "role": "thumbnail",
+          "mime": "image/jpeg",
+          "state": "uploaded",
+          "created_at": "2026-11-10T10:00:00Z",
+          "deleted_at": null,
+          "width": 800,
+          "height": 600
+        },
+        {
+          "id": "cutout1",
+          "item_id": "item",
+          "role": "cutout",
+          "mime": "image/png",
+          "state": "uploaded",
+          "created_at": "2026-11-11T10:00:00Z",
+          "deleted_at": null,
+          "width": 1600,
+          "height": 1200
+        },
+        {
+          "id": "effect1",
+          "item_id": "item",
+          "role": "effect",
+          "mime": "image/png",
+          "state": "uploaded",
+          "created_at": "2026-11-13T10:00:00Z",
+          "deleted_at": null,
+          "width": 1600,
+          "height": 1200
+        }
+      ],
+      "shown": "cover"
+    },
+    {
+      "name": "image: a chosen effect",
+      "item": {
+        "id": "item",
+        "type": "image",
+        "cover_asset_id": "cover",
+        "shown_asset_id": "effect1"
+      },
+      "details": null,
+      "assets": [
+        {
+          "id": "cover",
+          "item_id": "item",
+          "role": "original",
+          "mime": "image/jpeg",
+          "state": "uploaded",
+          "created_at": "2026-11-10T10:00:00Z",
+          "deleted_at": null,
+          "width": 1600,
+          "height": 1200
+        },
+        {
+          "id": "thumb",
+          "item_id": "item",
+          "role": "thumbnail",
+          "mime": "image/jpeg",
+          "state": "uploaded",
+          "created_at": "2026-11-10T10:00:00Z",
+          "deleted_at": null,
+          "width": 800,
+          "height": 600
+        },
+        {
+          "id": "effect1",
+          "item_id": "item",
+          "role": "effect",
+          "mime": "image/png",
+          "state": "uploaded",
+          "created_at": "2026-11-13T10:00:00Z",
+          "deleted_at": null,
+          "width": 1600,
+          "height": 1200
+        }
+      ],
+      "shown": "effect1"
+    },
+    {
+      "name": "image: an icon is never shown",
+      "item": {
+        "id": "item",
+        "type": "image",
+        "cover_asset_id": "cover",
+        "shown_asset_id": "icon1"
+      },
+      "details": null,
+      "assets": [
+        {
+          "id": "cover",
+          "item_id": "item",
+          "role": "original",
+          "mime": "image/jpeg",
+          "state": "uploaded",
+          "created_at": "2026-11-10T10:00:00Z",
+          "deleted_at": null,
+          "width": 1600,
+          "height": 1200
+        },
+        {
+          "id": "icon1",
+          "item_id": "item",
+          "role": "icon",
+          "mime": "image/png",
+          "state": "uploaded",
+          "created_at": "2026-11-14T10:00:00Z",
+          "deleted_at": null,
+          "width": 1600,
+          "height": 1200
+        }
+      ],
+      "shown": "cover"
+    },
+    {
+      "name": "bookmark: its page screenshot",
+      "item": {
+        "id": "item",
+        "type": "bookmark",
+        "cover_asset_id": "preview1",
+        "shown_asset_id": null
+      },
+      "details": null,
+      "assets": [
+        {
+          "id": "shot",
+          "item_id": "item",
+          "role": "screenshot",
+          "mime": "image/png",
+          "state": "uploaded",
+          "created_at": "2026-11-11T10:00:00Z",
+          "deleted_at": null,
+          "width": 1600,
+          "height": 1200
+        },
+        {
+          "id": "preview1",
+          "item_id": "item",
+          "role": "preview",
+          "mime": "image/jpeg",
+          "state": "uploaded",
+          "created_at": "2026-11-10T10:00:00Z",
+          "deleted_at": null,
+          "width": 1600,
+          "height": 1200
+        }
+      ],
+      "shown": "shot"
+    },
+    {
+      "name": "bookmark: a chosen preview image wins over the screenshot",
+      "item": {
+        "id": "item",
+        "type": "bookmark",
+        "cover_asset_id": "preview1",
+        "shown_asset_id": "preview1"
+      },
+      "details": null,
+      "assets": [
+        {
+          "id": "shot",
+          "item_id": "item",
+          "role": "screenshot",
+          "mime": "image/png",
+          "state": "uploaded",
+          "created_at": "2026-11-11T10:00:00Z",
+          "deleted_at": null,
+          "width": 1600,
+          "height": 1200
+        },
+        {
+          "id": "preview1",
+          "item_id": "item",
+          "role": "preview",
+          "mime": "image/jpeg",
+          "state": "uploaded",
+          "created_at": "2026-11-10T10:00:00Z",
+          "deleted_at": null,
+          "width": 1600,
+          "height": 1200
+        }
+      ],
+      "shown": "preview1"
+    },
+    {
+      "name": "snip: no picture of its own yet",
+      "item": {
+        "id": "item",
+        "type": "snip",
+        "cover_asset_id": null,
+        "shown_asset_id": null
+      },
+      "details": null,
+      "assets": [
+        {
+          "id": "cover",
+          "item_id": "item",
+          "role": "original",
+          "mime": "image/jpeg",
+          "state": "pending_upload",
+          "created_at": "2026-11-11T10:00:00Z",
+          "deleted_at": null,
+          "width": 1600,
+          "height": 1200
+        }
+      ],
+      "shown": null
+    }
+  ]
+}

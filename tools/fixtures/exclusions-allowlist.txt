@@ -1,0 +1,4 @@
+# Allowed phrases for tools/exclusions_check.py, one for each line, case-insensitive.
+# A phrase is removed from a UI string before the check looks for excluded terms.
+# Add a phrase only to fix a false positive. Never remove a term from the check without a spec
+# revision: Rev 06 (2026-10-16) removed the AI and chat terms (tools/exclusions_check.py).

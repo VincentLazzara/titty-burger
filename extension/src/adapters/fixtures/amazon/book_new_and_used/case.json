@@ -1,0 +1,30 @@
+{
+  "description": "Recorded 2026-10-12 in a hidden WKWebView (rendered DOM) from the US. Paperback with a buy-box accordion: \"Buy new\" $18.81 (open row, seller Libup Books!) and \"Used\" $6.52 (closed row, sold by ThriftBooks-Seattle). The list price $19.99 is not the price. Breadcrumbs give the category; the format swatch gives the variant. Before the scrub, style, svg, link, iframe and script elements were removed (except the script with colorImages), and so were navigation, reviews, carousels, videos and A+ content. The delivery location and session ids are REDACTED.",
+  "url": "https://www.amazon.com/dp/0547928211",
+  "time_zone": "America/New_York",
+  "mode": "page",
+  "now": "2026-10-12T23:20:00.000Z",
+  "expected": {
+    "site": "amazon",
+    "kind": "product",
+    "url": "https://www.amazon.com/dp/0547928211",
+    "listing_id": "0547928211",
+    "title": "The Fellowship Of The Ring: Being the First Part of The Lord of the Rings",
+    "images": [
+      "https://m.media-amazon.com/images/I/71Ep7UNeTtL._SL1500_.jpg"
+    ],
+    "price": {
+      "amount": 18.81,
+      "currency": "USD"
+    },
+    "shop": "Libup Books!",
+    "condition": null,
+    "variant": "Format: Paperback",
+    "category": "Books > Science Fiction & Fantasy > Fantasy > Paranormal & Urban > Paranormal",
+    "auction": null,
+    "source": "adapter:amazon",
+    "missing": [
+      "condition"
+    ]
+  }
+}

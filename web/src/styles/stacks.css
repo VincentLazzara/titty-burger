@@ -1,0 +1,472 @@
+/*
+ * Stacks, dragging cards and collection drop targets (WP-10.24, 07 §4.6, R-26, R-28). Plain CSS on
+ * the design tokens (07 §3), each with its light value as a fallback until the tokens land
+ * (WP-10.29). Reduced motion keeps every state and drops the movement.
+ */
+
+/* -- A collection under dragged cards: its theme's accent ring and wash, "Add to <name>". ------ */
+[data-drop-target='collection'] {
+  position: relative;
+  transition:
+    box-shadow var(--dur-fast, 120ms) var(--ease-out, cubic-bezier(0.22, 1, 0.36, 1)),
+    transform var(--dur, 200ms) var(--ease-out, cubic-bezier(0.22, 1, 0.36, 1)),
+    background-color var(--dur-fast, 120ms) var(--ease-out, cubic-bezier(0.22, 1, 0.36, 1));
+}
+[data-drop-target='collection'][data-drop-over] {
+  background-color: color-mix(
+    in oklab,
+    var(--drop-accent, var(--accent, #ec5b2a)) 16%,
+    transparent
+  );
+  box-shadow:
+    inset 0 0 0 1.5px var(--drop-accent, var(--accent, #ec5b2a)),
+    0 10px 28px -14px
+      color-mix(in oklab, var(--drop-accent, var(--accent, #ec5b2a)) 70%, transparent);
+  transform: translateY(-1px);
+}
+/* "Add to <name>" floats over a card-sized target (Home cards, piles); rows show it in their own words. */
+[data-drop-target='collection'][data-drop-over][data-drop-size='card']::after {
+  content: attr(data-drop-label);
+  position: absolute;
+  left: 50%;
+  bottom: 12px;
+  translate: -50% 0;
+  max-width: calc(100% - 24px);
+  overflow: hidden;
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: var(--drop-accent, var(--accent, #ec5b2a));
+  color: #fff;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  box-shadow: 0 6px 18px -8px rgb(0 0 0 / 0.45);
+  pointer-events: none;
+  animation: drop-label-in var(--dur, 200ms) var(--ease-out, cubic-bezier(0.22, 1, 0.36, 1));
+}
+@keyframes drop-label-in {
+  from {
+    opacity: 0;
+    translate: -50% 4px;
+  }
+}
+
+/* -- A card being dragged, and a card that will stack what is dropped on it. ------------------ */
+[data-drag-source][data-dragging] {
+  opacity: 0.38;
+  transition: opacity var(--dur-fast, 120ms) var(--ease-out, cubic-bezier(0.22, 1, 0.36, 1));
+}
+[data-stack-drop] {
+  transition: transform var(--dur, 200ms) var(--ease-spring, cubic-bezier(0.34, 1.56, 0.64, 1));
+}
+[data-stack-drop='hover'] .card-frame {
+  box-shadow:
+    0 0 0 1.5px color-mix(in oklab, var(--accent, #ec5b2a) 45%, transparent),
+    var(--card-shadow, 0 1px 3px rgb(20 24 30 / 0.05));
+}
+[data-stack-drop='armed'] {
+  transform: scale(1.03);
+  z-index: 3;
+}
+[data-stack-drop='armed'] .card-frame {
+  box-shadow:
+    0 0 0 2px var(--accent, #ec5b2a),
+    0 18px 40px -16px rgb(0 0 0 / 0.45);
+}
+[data-stack-drop='armed']::after {
+  content: attr(data-stack-label);
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  translate: -50% -50%;
+  z-index: 4;
+  padding: 6px 12px 6px 30px;
+  border-radius: 999px;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z'/%3E%3Cpath d='m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65'/%3E%3Cpath d='m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65'/%3E%3C/svg%3E")
+      12px 50% / 14px no-repeat,
+    color-mix(in oklab, var(--ink, #15171a) 86%, transparent);
+  color: #fff;
+  font-size: 12.5px;
+  font-weight: 600;
+  white-space: nowrap;
+  box-shadow: 0 8px 22px -10px rgb(0 0 0 / 0.55);
+  pointer-events: none;
+  animation: stack-label-in var(--dur, 200ms) var(--ease-out, cubic-bezier(0.22, 1, 0.36, 1));
+}
+@keyframes stack-label-in {
+  from {
+    opacity: 0;
+    scale: 0.92;
+  }
+}
+
+/* The drag image of several cards: the card, a sheet behind it, a count pill. Off screen. */
+.drag-ghost {
+  position: fixed;
+  top: -10000px;
+  left: -10000px;
+  pointer-events: none;
+}
+.drag-ghost-card {
+  position: absolute;
+  inset: 0;
+}
+.drag-ghost-sheet {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius-card, 10px);
+  background: var(--surface, #fff);
+  box-shadow:
+    0 0 0 1px rgb(0 0 0 / 0.06),
+    0 8px 20px -8px rgb(0 0 0 / 0.35);
+  transform: translate(7px, 6px) rotate(3deg);
+}
+.drag-ghost-count {
+  position: absolute;
+  right: -8px;
+  top: -8px;
+  min-width: 24px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--accent, #ec5b2a);
+  color: #fff;
+  font: 600 11px/1.4 var(--font-mono, ui-monospace, monospace);
+  box-shadow: 0 4px 12px -4px rgb(0 0 0 / 0.5);
+}
+
+/* -- The stack tile (07 §4.6): the top member's face on two prints, a count, a name. ---------- */
+.stack-card {
+  position: relative;
+  outline: none;
+}
+.stack-pile {
+  position: relative;
+}
+.stack-print {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: var(--radius-card, 10px);
+  background: var(--surface-2, #f6f7f8);
+  box-shadow:
+    0 0 0 1px color-mix(in oklab, var(--ink, #15171a) 6%, transparent),
+    0 4px 12px -6px rgb(0 0 0 / 0.3);
+  transition: transform var(--dur-slow, 360ms) var(--ease-spring, cubic-bezier(0.34, 1.56, 0.64, 1));
+}
+.stack-print::after {
+  /* The prints sit under the top one: a little shade so the top reads first. */
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: color-mix(in oklab, var(--ink, #15171a) 7%, transparent);
+}
+.stack-print[data-print='0'] {
+  transform: translate(-3px, -6px) rotate(-4deg);
+}
+.stack-print[data-print='1'] {
+  transform: translate(4px, -4px) rotate(3deg);
+}
+.stack-card:hover .stack-print[data-print='0'],
+.stack-card:focus-within .stack-print[data-print='0'],
+.stack-card:has([data-stack-drop]) .stack-print[data-print='0'] {
+  transform: translate(-6px, -8px) rotate(-6deg);
+}
+.stack-card:hover .stack-print[data-print='1'],
+.stack-card:focus-within .stack-print[data-print='1'],
+.stack-card:has([data-stack-drop]) .stack-print[data-print='1'] {
+  transform: translate(7px, -6px) rotate(5deg);
+}
+.stack-top {
+  position: relative;
+  border-radius: var(--radius-card, 10px);
+}
+.stack-count {
+  position: absolute;
+  right: 9px;
+  bottom: 9px;
+  z-index: 2;
+  min-width: 22px;
+  padding: 2px 7px;
+  border-radius: 999px;
+  /* A plain dark pill: no backdrop blur over the picture (V1c, round 3). */
+  background: #16171a;
+  color: #fff;
+  font: 600 10.5px/1.5 var(--font-mono, 'JetBrains Mono Variable', ui-monospace, monospace);
+  letter-spacing: 0.04em;
+  text-align: center;
+  box-shadow: 0 0 0 1px rgb(255 255 255 / 0.14);
+  pointer-events: none;
+  transition: opacity var(--dur, 200ms) var(--ease-out, cubic-bezier(0.22, 1, 0.36, 1));
+}
+/* The count steps aside while the top card's bar is up: they share the corner (V1g, round 3). */
+.stack-card:has(
+    .card-host:hover,
+    .card-host:focus-visible,
+    .card-bar:focus-within,
+    .card-bar [aria-expanded='true']
+  )
+  .stack-count {
+  opacity: 0;
+}
+@media (hover: none) {
+  .stack-card:has(.card-host:is([data-held], [aria-selected='true'])) .stack-count {
+    opacity: 0;
+  }
+}
+.stack-name {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  height: var(--stack-name-h, 28px);
+  padding: 8px 2px 0;
+  overflow: hidden;
+  font-size: 12.5px;
+  line-height: 18px;
+  color: var(--ink, #15171a);
+}
+.stack-name > span:first-child {
+  min-width: 0;
+  overflow: hidden;
+  font-weight: 560;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.stack-name > span + span {
+  flex: none;
+  color: var(--muted, #7d838c);
+  font: 500 10px/18px var(--font-mono, 'JetBrains Mono Variable', ui-monospace, monospace);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* -- The stack sheet: a wide dialog over the dimmed grid. ------------------------------------- */
+.stack-sheet {
+  width: min(960px, calc(100vw - 32px));
+  max-height: min(86vh, 980px);
+}
+.stack-sheet-name {
+  width: 100%;
+  min-width: 0;
+  padding: 2px 6px;
+  margin-left: -6px;
+  border-radius: 8px;
+  background: transparent;
+  font: 400 26px/1.2 var(--font-display, 'Newsreader Variable', Georgia, serif);
+  letter-spacing: -0.01em;
+  color: var(--ink, #15171a);
+  outline: none;
+  transition: background-color var(--dur-fast, 120ms)
+    var(--ease-out, cubic-bezier(0.22, 1, 0.36, 1));
+}
+.stack-sheet-name::placeholder {
+  color: var(--muted, #7d838c);
+}
+.stack-sheet-name:hover {
+  background: color-mix(in oklab, var(--ink, #15171a) 4%, transparent);
+}
+.stack-sheet-name:focus-visible {
+  background: var(--surface-2, #f6f7f8);
+  box-shadow: 0 0 0 1.5px color-mix(in oklab, var(--accent, #ec5b2a) 50%, transparent);
+}
+.stack-sheet-meta {
+  font: 500 10.5px/1 var(--font-mono, 'JetBrains Mono Variable', ui-monospace, monospace);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted, #7d838c);
+}
+.stack-members {
+  position: relative;
+}
+.stack-member {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transition: transform var(--dur-slow, 360ms) var(--ease-out, cubic-bezier(0.22, 1, 0.36, 1));
+  touch-action: none;
+}
+.stack-member[data-moving] {
+  opacity: 0;
+}
+.stack-member:focus-within {
+  z-index: 2;
+}
+.stack-member-tools {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  z-index: 3;
+  display: flex;
+  gap: 4px;
+  opacity: 0;
+  transition: opacity var(--dur-fast, 120ms) var(--ease-out, cubic-bezier(0.22, 1, 0.36, 1));
+}
+.stack-member:hover .stack-member-tools,
+.stack-member:focus-within .stack-member-tools {
+  opacity: 1;
+}
+@media (hover: none) {
+  .stack-member-tools {
+    opacity: 1;
+  }
+}
+.stack-tool {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 999px;
+  /* A plain dark disc over the member's picture: no backdrop blur (round 3, V1c sweep). */
+  background: color-mix(in oklab, #0b0c0e 72%, transparent);
+  color: #fff;
+  box-shadow: 0 0 0 1px rgb(255 255 255 / 0.18);
+  transition:
+    background-color var(--dur-fast, 120ms) var(--ease-out, cubic-bezier(0.22, 1, 0.36, 1)),
+    scale var(--dur-fast, 120ms) var(--ease-out, cubic-bezier(0.22, 1, 0.36, 1));
+}
+.stack-tool:hover {
+  background: color-mix(in oklab, #0b0c0e 82%, transparent);
+}
+.stack-tool:active {
+  scale: 0.94;
+}
+.stack-tool:focus-visible {
+  outline: 2px solid var(--accent, #ec5b2a);
+  outline-offset: 2px;
+}
+.stack-tool svg {
+  width: 13px;
+  height: 13px;
+}
+.stack-lifted {
+  cursor: grabbing;
+  box-shadow:
+    0 2px 6px rgb(0 0 0 / 0.12),
+    0 30px 64px -14px rgb(0 0 0 / 0.48);
+  border-radius: var(--radius-card, 10px);
+  rotate: 1.5deg;
+}
+/* A member dragged past the sheet's edge (round 2, 2026-11-29): the sheet and its scrim step
+   aside and stop taking the pointer, so the rows, tiles and cards behind them do. The modal keeps
+   the body's pointer events off while it is open (Radix, inline): lifted for that drag only. */
+html[data-stack-out] body {
+  pointer-events: auto !important;
+}
+html[data-stack-out],
+html[data-stack-out] body * {
+  cursor: grabbing !important;
+}
+.stack-sheet[data-aside],
+.stack-scrim[data-aside] {
+  opacity: 0;
+  pointer-events: none !important;
+}
+.stack-sheet,
+.stack-scrim {
+  transition: opacity var(--dur-fast, 120ms) var(--ease-out, cubic-bezier(0.22, 1, 0.36, 1));
+}
+.stack-token {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 80;
+  pointer-events: none;
+  transform-origin: 0 0;
+  border-radius: var(--radius-card, 10px);
+  box-shadow:
+    0 2px 6px rgb(0 0 0 / 0.14),
+    0 18px 40px -12px rgb(0 0 0 / 0.5);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stack-sheet,
+  .stack-scrim {
+    transition: none;
+  }
+  [data-stack-drop],
+  [data-stack-drop='armed'],
+  .stack-print,
+  .stack-member,
+  [data-drop-target='collection'] {
+    transition: none;
+    animation: none;
+  }
+  [data-stack-drop='armed'],
+  [data-drop-target='collection'][data-drop-over] {
+    transform: none;
+  }
+  [data-stack-drop='armed']::after,
+  [data-drop-target='collection'][data-drop-over][data-drop-size='card']::after {
+    animation: none;
+  }
+  .stack-card:hover .stack-print[data-print='0'],
+  .stack-card:focus-within .stack-print[data-print='0'],
+  .stack-card:has([data-stack-drop]) .stack-print[data-print='0'] {
+    transform: translate(-3px, -6px) rotate(-4deg);
+  }
+  .stack-card:hover .stack-print[data-print='1'],
+  .stack-card:focus-within .stack-print[data-print='1'],
+  .stack-card:has([data-stack-drop]) .stack-print[data-print='1'] {
+    transform: translate(4px, -4px) rotate(3deg);
+  }
+  .stack-lifted {
+    rotate: none;
+  }
+}
+
+/* A stack in a collection page's "Everything else" (R-25): its top member's cell with two prints
+   behind it and the count at its foot; a plain click opens the sheet. */
+.page-cell[data-stack] {
+  isolation: isolate;
+}
+.page-cell[data-stack]::before,
+.page-cell[data-stack]::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: var(--card-radius, 12px);
+  background: var(--surface);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--ink) 8%, transparent);
+  transition: rotate var(--dur-fast, 120ms) var(--ease-out);
+}
+.page-cell[data-stack]::before {
+  rotate: -4deg;
+}
+.page-cell[data-stack]::after {
+  rotate: 3deg;
+}
+.page-cell[data-stack]:hover::before {
+  rotate: -6deg;
+}
+.page-cell[data-stack]:hover::after {
+  rotate: 5deg;
+}
+.page-stack-count {
+  position: absolute;
+  bottom: 8px;
+  left: 50%;
+  translate: -50% 0;
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--surface) 88%, transparent);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--ink) 10%, transparent);
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .page-cell[data-stack]::before,
+  .page-cell[data-stack]::after {
+    transition: none;
+  }
+  .page-cell[data-stack]:hover::before {
+    rotate: -4deg;
+  }
+  .page-cell[data-stack]:hover::after {
+    rotate: 3deg;
+  }
+}

@@ -1,0 +1,4604 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/instrument-sans';
+@import '@fontsource-variable/jetbrains-mono';
+@import '@fontsource-variable/newsreader/opsz.css';
+@import '@fontsource-variable/newsreader/opsz-italic.css';
+
+/*
+ * Design tokens (WP-10.3, WP-10.7, WP-10.9). The library is a light table: cool grey under the
+ * work, white prints on it, ink for text, and one safelight mark for what the user picked
+ * (selection, pins, the new-note label). Display type is Newsreader, set large and italic for the
+ * search and titles; the interface is Instrument Sans. Presets and the accent are set on <html> by
+ * prefs/theme.ts.
+ */
+:root {
+  --bg: #f0f1f3;
+  --surface: #ffffff;
+  --surface-2: #f6f7f8;
+  --ink: #17191c;
+  --muted: #7d838c;
+  --line: #e1e4e8;
+  --mark: #ec5b2a;
+  --accent: #ec5b2a;
+  --accent-ink: #ffffff;
+  --danger: #d23b3b;
+  --ok: #2f855a;
+  --scrim: rgb(240 241 243 / 0.86);
+  --scrim-blur: 18px;
+  --radius-card: 10px;
+  --card-shadow: 0 1px 1px rgb(20 24 30 / 0.03), 0 1px 3px rgb(20 24 30 / 0.05);
+  --card-shadow-hover: 0 2px 4px rgb(20 24 30 / 0.04), 0 14px 32px -8px rgb(20 24 30 / 0.18);
+  --panel-shadow: 0 1px 2px rgb(20 24 30 / 0.04), 0 24px 64px -16px rgb(20 24 30 / 0.22);
+  /* Tooltips (WP-10.79): the page's inverse, so a dark pill on a light page and the user's light
+     pill on a dark one; every theme and preset follows from its ink and surface. */
+  --tip-bg: var(--ink);
+  --tip-ink: var(--surface);
+  --font-ui: 'Instrument Sans Variable', system-ui, sans-serif;
+  --font-display: 'Newsreader Variable', 'Iowan Old Style', Georgia, serif;
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, monospace;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  /* Living cards (WP-10.13): how far a card lifts, how it presses, and its springs. */
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-press: cubic-bezier(0.3, 0, 0.5, 1);
+  --lift: -4px;
+  --press-scale: 0.985;
+  --hover-duration: var(--dur-slow);
+  --image-zoom: 1.035;
+  /* Round 11 (WP-10.29, 07 §3): one motion vocabulary (R-55), urgency, paper, placard, sticky,
+     glass and keycap surfaces, and the Home grain. */
+  --dur-fast: 120ms;
+  --dur: 200ms;
+  --dur-slow: 360ms;
+  --dur-type: 18ms;
+  /* How long the pointer rests on a sidebar row before its motion plays (2026-11-29; the user:
+     "a delay ... so if we vertically go past a lot at once they all dont animate just the last
+     one"). useRowSettle.ts HOVER_INTENT_MS is its twin. */
+  --hover-intent: 140ms;
+  --urge-day: #b7791f;
+  --urge-hour: #c2410c;
+  --urge-now: #d23b3b;
+  --paper: #fbf8f1;
+  --paper-ink: #3d3a31;
+  --paper-rule: #ece6d3;
+  --paper-muted: #a39e86;
+  --placard: #faf8f5;
+  --placard-ink: #262626;
+  --placard-muted: #8a8780;
+  --placard-line: #e6e3dd;
+  --placard-back: #e8edf3;
+  --sticky-lemon: #f7e27a;
+  --sticky-lime: #d4f84c;
+  --sticky-peach: #ffc8a6;
+  --sticky-sky: #bde0ff;
+  --sticky-ink: #1b1b14;
+  --glass-tint: rgb(18 18 20 / 0.32);
+  --glass-line: rgb(255 255 255 / 0.22);
+  --glass-blur: 18px;
+  --key-bg: #ffffff;
+  --key-shadow:
+    0 0 0 1px rgb(15 23 42 / 0.08), 0 1px 1px rgb(15 23 42 / 0.06),
+    0 2px 4px -1px rgb(15 23 42 / 0.1), inset 0 -1.5px 0 rgb(15 23 42 / 0.06);
+  --key-shadow-pressed: 0 0 0 1px rgb(15 23 42 / 0.1), inset 0 1px 2px rgb(15 23 42 / 0.16);
+  --grain-opacity: 0.035;
+  color-scheme: light;
+}
+
+:root[data-theme='dark'] {
+  --bg: #141517;
+  --surface: #1d1f22;
+  --surface-2: #232529;
+  --ink: #ecebe8;
+  --muted: #8f949b;
+  --line: #2e3135;
+  --mark: #f2683a;
+  --accent: #f2683a;
+  --accent-ink: #160b06;
+  --danger: #f07171;
+  --ok: #68d391;
+  --scrim: rgb(14 15 17 / 0.84);
+  /* A faint light edge, so a card and its lift read on a dark table. */
+  --card-shadow: 0 0 0 1px rgb(255 255 255 / 0.045), 0 1px 2px rgb(0 0 0 / 0.4);
+  --card-shadow-hover:
+    0 0 0 1px rgb(255 255 255 / 0.09), 0 4px 10px rgb(0 0 0 / 0.35),
+    0 20px 44px -10px rgb(0 0 0 / 0.8);
+  --panel-shadow: 0 0 0 1px rgb(255 255 255 / 0.04), 0 24px 64px -12px rgb(0 0 0 / 0.7);
+  --urge-day: #f2c14e;
+  --urge-hour: #f59e5b;
+  --urge-now: #f07171;
+  --paper: #26241f;
+  --paper-ink: #e9e4d6;
+  --paper-rule: #34312a;
+  --paper-muted: #8f8a78;
+  --placard: #242320;
+  --placard-ink: #ecebe6;
+  --placard-muted: #9a968c;
+  --placard-line: #34322e;
+  --placard-back: #1e2530;
+  --glass-tint: rgb(10 10 12 / 0.42);
+  --glass-line: rgb(255 255 255 / 0.16);
+  --key-bg: #26282c;
+  --key-shadow:
+    0 0 0 1px rgb(255 255 255 / 0.07), 0 1px 1px rgb(0 0 0 / 0.5), 0 2px 5px -1px rgb(0 0 0 / 0.55),
+    inset 0 -1.5px 0 rgb(0 0 0 / 0.35);
+  --key-shadow-pressed: 0 0 0 1px rgb(255 255 255 / 0.06), inset 0 1px 3px rgb(0 0 0 / 0.6);
+  --grain-opacity: 0.055;
+  color-scheme: dark;
+}
+
+/* Presets: a palette on top of light or dark. */
+:root[data-preset='paper'] {
+  --bg: #f6f5f1;
+  --surface: #fffefb;
+  --surface-2: #f0efea;
+  --ink: #1f2124;
+  --muted: #7f7c74;
+  --line: #e2e0d8;
+  --scrim: rgb(246 245 241 / 0.88);
+}
+:root[data-preset='darkroom'] {
+  --bg: #120f0d;
+  --surface: #1c1714;
+  --surface-2: #241e1a;
+  --ink: #efe4d6;
+  --muted: #a3927c;
+  --line: #352c25;
+  --mark: #e9572b;
+  --accent: #e9572b;
+  --accent-ink: #160b06;
+  --scrim: rgb(18 15 13 / 0.86);
+  color-scheme: dark;
+}
+:root[data-preset='studio'] {
+  --bg: #262a31;
+  --surface: #30353d;
+  --surface-2: #373c45;
+  --ink: #eef1f5;
+  --muted: #a3abb7;
+  --line: #444b56;
+  --scrim: rgb(38 42 49 / 0.86);
+  color-scheme: dark;
+}
+
+:root[data-preset='darkroom'],
+:root[data-preset='studio'] {
+  --card-shadow: 0 0 0 1px rgb(255 255 255 / 0.045), 0 1px 2px rgb(0 0 0 / 0.4);
+  --card-shadow-hover:
+    0 0 0 1px rgb(255 255 255 / 0.09), 0 4px 10px rgb(0 0 0 / 0.35),
+    0 20px 44px -10px rgb(0 0 0 / 0.8);
+  --urge-day: #f2c14e;
+  --urge-hour: #f59e5b;
+  --urge-now: #f07171;
+  --paper: #26241f;
+  --paper-ink: #e9e4d6;
+  --paper-rule: #34312a;
+  --paper-muted: #8f8a78;
+  --placard: #242320;
+  --placard-ink: #ecebe6;
+  --placard-muted: #9a968c;
+  --placard-line: #34322e;
+  --placard-back: #1e2530;
+  --glass-tint: rgb(10 10 12 / 0.42);
+  --glass-line: rgb(255 255 255 / 0.16);
+  --key-bg: #26282c;
+  --key-shadow:
+    0 0 0 1px rgb(255 255 255 / 0.07), 0 1px 1px rgb(0 0 0 / 0.5), 0 2px 5px -1px rgb(0 0 0 / 0.55),
+    inset 0 -1.5px 0 rgb(0 0 0 / 0.35);
+  --key-shadow-pressed: 0 0 0 1px rgb(255 255 255 / 0.06), inset 0 1px 3px rgb(0 0 0 / 0.6);
+  --grain-opacity: 0.055;
+}
+
+:root[data-cards='flat'] {
+  --radius-card: 2px;
+  --card-shadow: none;
+}
+:root[data-cards='polaroid'] {
+  --radius-card: 3px;
+}
+/* A polaroid's matte, wider at the foot; only picture cards have one (Card.tsx MATTE_KINDS). The
+   matted frame keeps its ground, the matte (styles/faces.css). */
+:root[data-cards='polaroid'] .card-matte {
+  padding: 6px 6px 16px;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-mark: var(--mark);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-danger: var(--danger);
+  --color-ok: var(--ok);
+  --font-sans: var(--font-ui);
+  --font-display: var(--font-display);
+  --font-mono: var(--font-mono);
+  --radius-card: var(--radius-card);
+  --ease-out: var(--ease-out);
+  --ease-spring: var(--ease-spring);
+  /* Tailwind's bare transition utilities (transition-colors and the rest) run on the tokens. */
+  --default-transition-duration: var(--dur-fast);
+  --default-transition-timing-function: var(--ease-out);
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-ui);
+  font-size: 14px;
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  font-feature-settings: 'ss01', 'cv11';
+}
+
+/* In the base layer, so a component's own outline utility wins over it. */
+@layer base {
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+}
+
+::selection {
+  background: color-mix(in srgb, var(--mark) 28%, transparent);
+}
+
+/* Display type: Newsreader at its optical size, for the search, titles and quotes. */
+.font-display {
+  font-family: var(--font-display);
+  font-optical-sizing: auto;
+  font-feature-settings: 'kern', 'liga', 'onum';
+}
+
+/* Thin scrollbars that keep out of the way of the work. */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--ink) 18%, transparent) transparent;
+}
+
+/*
+ * Living cards (ADR-0013 §4, WP-10.13). A card (`.card-host`, its frame `.card-frame`) lifts
+ * under the pointer with a deeper shadow, its image eases in, and it presses down when clicked;
+ * the press springs back. Pressing a hover-bar button does not press the card. A frame's shadow
+ * is Tailwind's `--tw-shadow`, so the selection ring (also a box-shadow) stays while it lifts.
+ */
+.card-lift,
+.card-frame {
+  transition:
+    transform var(--hover-duration) var(--ease-spring),
+    box-shadow var(--dur-slow) var(--ease-out);
+}
+.card-lift:hover {
+  transform: translateY(var(--lift));
+  box-shadow: var(--card-shadow-hover);
+}
+.card-host:hover .card-frame {
+  transform: translateY(var(--lift));
+  --tw-shadow: var(--card-shadow-hover);
+}
+.card-lift:active,
+.card-host:active:not(:has(:is(button, a):active)) .card-frame {
+  transform: translateY(calc(var(--lift) / 2)) scale(var(--press-scale));
+  transition-duration: var(--dur-fast);
+  transition-timing-function: var(--ease-press);
+}
+/* The card the keyboard is on: a soft ring outside the selection ring. */
+.card-host:focus-visible .card-frame {
+  outline: 2px solid color-mix(in srgb, var(--accent) 60%, transparent);
+  outline-offset: 7px;
+  transform: translateY(var(--lift));
+  --tw-shadow: var(--card-shadow-hover);
+}
+/* A card's picture holds still under the pointer (V1c, round 3): a zoomed picture under the bar in
+   a rounded clip split into GPU tiles there, the hairlines of WP-10.58 and the user's "little visual
+   tears". The lift and the shadow say "here". vitest:card_surfaces keeps it so. */
+
+/*
+ * Catalog cards (WP-10.19, the curated.supply look on Saver tokens): products and auction lots on
+ * one plate, the cut-out (transparent) or the original contained, with the caption inside the
+ * card. The plate is the card's own white in light themes and a soft light neutral in dark ones
+ * (on a collection page with its own colors, the page's light or dark decides), so a cut-out and
+ * a seller's white-backed photo sit on the same ground in both. No shadow; dark
+ * themes keep the faint edge every card has there. Under a fine pointer the picture lifts 3px,
+ * never the card; a press sinks the picture.
+ */
+.catalog-frame {
+  --catalog-plate: var(--surface);
+  --catalog-edge: 0 0 #0000;
+}
+:root[data-theme='dark'] .catalog-frame,
+:root[data-preset='darkroom'] .catalog-frame,
+:root[data-preset='studio'] .catalog-frame,
+.page-doc[data-colors='dark'] .catalog-frame,
+[data-page-theme][data-colors='dark'] .catalog-frame {
+  --catalog-plate: #e9e8e4;
+  --catalog-edge: 0 0 0 1px rgb(255 255 255 / 0.045);
+}
+/* A page's own colors decide over the app's theme (same specificity, so it comes later). */
+.page-doc[data-colors='light'] .catalog-frame,
+[data-page-theme][data-colors='light'] .catalog-frame {
+  --catalog-plate: var(--surface);
+  --catalog-edge: 0 0 #0000;
+}
+.catalog-plate {
+  background: var(--catalog-plate);
+}
+/* A plate, and the picture of another item carded beside catalog tiles (Tile.tsx CardTile). */
+.catalog-plate,
+.tile-picture {
+  border-radius: max(2px, calc(var(--radius-card) * 1.6 - 5px));
+}
+.card-host:hover .card-frame.catalog-frame,
+.card-host:focus-visible .card-frame.catalog-frame,
+.card-host:active:not(:has(:is(button, a):active)) .card-frame.catalog-frame {
+  transform: none;
+  --tw-shadow: var(--catalog-edge);
+}
+.catalog-lift {
+  transition: transform var(--dur) var(--ease-out);
+}
+@media (hover: hover) and (pointer: fine) {
+  .card-host:hover .catalog-lift {
+    transform: translateY(-3px);
+  }
+}
+.card-host:active:not(:has(:is(button, a):active)) .catalog-lift {
+  transform: translateY(-1px) scale(var(--press-scale));
+  transition-duration: var(--dur-fast);
+}
+/* A card beside catalog tiles (page rows): its picture has no plate behind it, so it neither lifts
+   (that would uncover the card's surface at its foot) nor zooms (V1c, round 3: a zoom under the bar
+   in a rounded clip is the tears' recipe). The bar and the card's press give the feedback. */
+.tile-picture {
+  background: var(--surface-2);
+}
+
+/*
+ * The hover bar: fades and rises in at the card's foot. A menu trigger's `aria-expanded` holds it
+ * up while its menu is open (its `data-state` is the tooltip's, which wraps it). On a touch screen
+ * it shows on intent: a finger held on the card (Card.tsx `data-held`) or the card selected (H4,
+ * round 3), never on every card at rest. The card faces' own rules (WP-10.22) are in
+ * styles/faces.css.
+ */
+.card-bar {
+  opacity: 0;
+  transform: translateY(4px);
+  pointer-events: none;
+  transition:
+    opacity var(--dur) var(--ease-out),
+    transform var(--dur) var(--ease-out);
+}
+.card-host:hover .card-bar,
+.card-host:focus-visible .card-bar,
+.card-bar:has(:focus-visible),
+.card-bar:has([aria-expanded='true']) {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+}
+/* One bar at a time (R-23, audit #14): while the pointer is on a card, the card the keyboard is on
+   keeps only its ring. */
+:root:has(.card-host:hover)
+  .card-host:focus-visible:not(:hover)
+  .card-bar:not(:has(:focus-visible, [aria-expanded='true'])) {
+  opacity: 0;
+  transform: translateY(4px);
+  pointer-events: none;
+}
+@media (hover: none) {
+  .card-host:is([data-held], [aria-selected='true']) .card-bar {
+    opacity: 1;
+    transform: none;
+    pointer-events: auto;
+  }
+}
+
+/* The masonry grid slides its cards to their new places; new cards pop in, gone ones fade. A
+   layout switch (Grid, Masonry, Justified) morphs the same way (WP-10.23). */
+.masonry-cell {
+  transition: transform var(--dur-slow, 360ms) var(--ease-out);
+}
+/* (Reduced motion: no morph; styles/layout.css.) */
+.card-arrive {
+  animation: card-arrive var(--dur-slow) var(--ease-spring) both;
+}
+@keyframes card-arrive {
+  from {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+}
+.card-leave {
+  pointer-events: none;
+  animation: card-leave var(--dur) var(--ease-out) forwards;
+}
+/* Its hover bar too, which touch screens keep on (the ghost is also `inert`). */
+.card-leave * {
+  pointer-events: none !important;
+}
+@keyframes card-leave {
+  to {
+    opacity: 0;
+    transform: scale(0.94);
+  }
+}
+
+/* Film frames rise and brighten under the pointer. */
+.film-frame {
+  transition:
+    transform var(--dur-slow) var(--ease-spring),
+    filter var(--dur-slow) var(--ease-out),
+    border-color var(--dur) var(--ease-out);
+}
+.film-frame:hover,
+.film-frame:focus-visible {
+  transform: translateY(-3px);
+  filter: brightness(1.08);
+}
+/* (Its picture holds still: no zoom in the frame's clip, V1c.) */
+.film-frame:active {
+  transform: translateY(-1px) scale(0.98);
+  transition-duration: var(--dur-fast);
+}
+
+/* Small controls press in (R-56; kit/pressable.ts is the utility form). */
+.press-in,
+.pressable {
+  transition:
+    transform var(--dur-fast) var(--ease-out),
+    background-color var(--dur-fast) var(--ease-out),
+    color var(--dur-fast) var(--ease-out);
+}
+.press-in:active,
+.pressable:active {
+  transform: scale(0.97);
+}
+@media (prefers-reduced-motion: reduce) {
+  .press-in:active,
+  .pressable:active {
+    transform: none;
+  }
+}
+
+/* The theme cross-fades where the browser has view transitions (kit/transition.ts, audit #56). */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: var(--dur);
+  animation-timing-function: var(--ease-out);
+}
+
+/* A subtle static grain on Home and the library's main pane (R-46). */
+.grain {
+  position: relative;
+  isolation: isolate;
+}
+.grain::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: var(--grain-opacity);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 160px 160px;
+}
+:root[data-theme='dark'] .grain::before,
+:root[data-preset='darkroom'] .grain::before,
+:root[data-preset='studio'] .grain::before {
+  mix-blend-mode: screen;
+  filter: invert(1);
+}
+
+/* Cards settle into a new view. */
+.card-in {
+  animation: card-in var(--dur-slow) var(--ease-out) both;
+}
+@keyframes card-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+/* Menus, popovers and dialogs open from where they were asked for. */
+.pop-in[data-state='open'],
+.pop-in[data-state='delayed-open'],
+.pop-in[data-state='instant-open'] {
+  animation: pop-in var(--dur) var(--ease-out);
+  transform-origin: var(
+    --radix-dropdown-menu-content-transform-origin,
+    var(
+      --radix-popover-content-transform-origin,
+      var(--radix-tooltip-content-transform-origin, center)
+    )
+  );
+}
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+}
+.fade-in[data-state='open'] {
+  animation: img-fade var(--dur) var(--ease-out);
+}
+.dialog-in[data-state='open'] {
+  animation: dialog-in var(--dur) var(--ease-out);
+}
+@keyframes dialog-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.98);
+  }
+}
+.sheet-in[data-state='open'] {
+  animation: sheet-in var(--dur-slow) var(--ease-out);
+}
+@keyframes sheet-in {
+  from {
+    transform: translateX(24px);
+    opacity: 0;
+  }
+}
+
+/* Images fade in once their bytes arrive, then let go: `backwards` fills only the start. `both`
+   kept the finished fade in effect, and Chrome kept every card picture on a GPU layer of its own
+   for good, and every overlay on it on another (V1c, round 3; vitest:card_surfaces). */
+.img-fade {
+  animation: img-fade var(--dur-slow) var(--ease-out) backwards;
+}
+
+/* The library while its items are read (GridSkeleton): placeholder cards in masonry columns. */
+.grid-skeleton {
+  columns: 4 220px;
+  column-gap: 22px;
+  padding-top: 8px;
+  animation: img-fade var(--dur-slow) var(--ease-out) both;
+}
+.grid-skeleton__card {
+  break-inside: avoid;
+  margin-bottom: 22px;
+  border-radius: 14px;
+  background: linear-gradient(
+    100deg,
+    var(--surface-2) 30%,
+    color-mix(in srgb, var(--ink) 6%, var(--surface-2)) 50%,
+    var(--surface-2) 70%
+  );
+  background-size: 300% 100%;
+  animation: skeleton-sheen 1.6s ease-in-out infinite;
+}
+@keyframes skeleton-sheen {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: 0 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .grid-skeleton__card {
+    animation: none;
+  }
+}
+@keyframes img-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+/* The safelight glow behind the sign-in screen. */
+.safelight {
+  background:
+    radial-gradient(60% 50% at 50% 38%, var(--surface) 0 58%, transparent 72%),
+    radial-gradient(
+      48% 46% at 18% 30%,
+      color-mix(in srgb, var(--mark) 55%, transparent),
+      transparent 70%
+    ),
+    radial-gradient(
+      44% 44% at 84% 28%,
+      color-mix(in srgb, #f4a261 60%, transparent),
+      transparent 70%
+    ),
+    radial-gradient(
+      60% 50% at 50% 100%,
+      color-mix(in srgb, #ef476f 30%, transparent),
+      transparent 70%
+    ),
+    var(--bg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    transition-duration: 0.01ms !important;
+  }
+  /* No movement: cards, images, bars and frames keep still; only color and shadow change. */
+  .card-lift:hover,
+  .card-lift:active,
+  .card-host:hover .card-frame,
+  .card-host:active .card-frame,
+  .card-host:focus-visible .card-frame,
+  .card-host:hover .catalog-lift,
+  .card-host:active .catalog-lift,
+  .card-bar,
+  .film-frame:hover,
+  .film-frame:focus-visible,
+  .film-frame:active,
+  .press-in:active {
+    transform: none !important;
+  }
+  .masonry-cell {
+    transition: none;
+  }
+}
+
+/*
+ * Collection pages (WP-10.15, ADR-0013 §3). A collection opens as a document over an optional
+ * backdrop. The document sets --page-doc, --page-text, --page-accent, --page-font,
+ * --page-title-font and --page-pad (ui/page/look.ts); with its own colors the library's tokens are
+ * mixed from them inside it, so cards, menus in place and controls take the page's colors. Rows
+ * lay out again from the live order while something is dragged, and their cells slide.
+ */
+.page-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.page-root {
+  position: relative;
+  transition: padding-right var(--dur-slow) var(--ease-out);
+}
+/* The inspector makes room beside the page only where both fit (1200 px); on a narrower window
+   it lies over the page, so the page column keeps its width and its title stays on one line.
+   Where the page's right gutter is already wide enough for the rail (336 px), the rail lies in it
+   and nothing moves (audit #29): the padding is only what the gutter lacks, and it eases. */
+@media (min-width: 1200px) {
+  .page-root[data-inspector] {
+    padding-right: clamp(0px, 1772px - 100%, 336px);
+  }
+  .page-root[data-inspector]:has(.page-doc[data-wide]) {
+    padding-right: clamp(0px, 2172px - 100%, 336px);
+  }
+}
+/* Centred on whole pixels (round 3, v2-grid): auto margins put the page on half a pixel whenever
+   the room beside it was odd, so its width keeps that room even (vitest:pixel_grid). */
+.page-doc {
+  --page-pad: 0px;
+  --page-max: 1100px;
+  position: relative;
+  max-width: calc(var(--page-max) - mod(100% - var(--page-max), 2px));
+  margin-inline: auto;
+  color: var(--ink);
+  font-family: var(--page-font, var(--font-ui));
+}
+.page-doc[data-wide] {
+  --page-max: 1500px;
+}
+.page-doc[data-sheet] {
+  --page-pad: 20px;
+  padding: 0 var(--page-pad) 56px;
+  border-radius: 20px;
+  background: var(--page-doc, color-mix(in srgb, var(--surface) 92%, transparent));
+  box-shadow:
+    0 1px 2px rgb(0 0 0 / 0.05),
+    0 34px 90px -34px rgb(0 0 0 / 0.38);
+}
+.page-doc[data-sheet]:not([data-colors]) {
+  -webkit-backdrop-filter: blur(28px) saturate(1.3);
+  backdrop-filter: blur(28px) saturate(1.3);
+}
+@media (min-width: 768px) {
+  .page-doc[data-sheet] {
+    --page-pad: 52px;
+  }
+}
+/* A phone: the page card goes edge to edge, over the main pane's gutter (audit #41), so the
+   content gets the width instead of two insets. */
+@media (max-width: 767px) {
+  .page-doc[data-sheet] {
+    --page-pad: 16px;
+    /* The main pane's own rounded padding (home.css), so the sheet stays on whole pixels. */
+    margin-inline: calc(-1 * var(--pane-pad, 16px));
+    border-radius: 0;
+  }
+}
+.page-doc[data-colors],
+[data-page-theme][data-colors] {
+  --bg: var(--page-doc);
+  --surface: color-mix(in srgb, var(--page-doc) 50%, white);
+  --surface-2: color-mix(in srgb, var(--ink) 5%, var(--page-doc));
+  --line: color-mix(in srgb, var(--ink) 12%, var(--page-doc));
+  --muted: color-mix(in srgb, var(--ink) 56%, var(--page-doc));
+  color-scheme: light;
+}
+.page-doc[data-colors='dark'],
+[data-page-theme][data-colors='dark'] {
+  --surface: color-mix(in srgb, var(--page-doc) 88%, white);
+  --surface-2: color-mix(in srgb, var(--page-doc) 93%, white);
+  --card-shadow: 0 0 0 1px rgb(255 255 255 / 0.05), 0 1px 2px rgb(0 0 0 / 0.4);
+  --card-shadow-hover:
+    0 0 0 1px rgb(255 255 255 / 0.09), 0 4px 10px rgb(0 0 0 / 0.35),
+    0 20px 44px -10px rgb(0 0 0 / 0.8);
+  color-scheme: dark;
+}
+.page-doc[data-text],
+[data-page-theme][data-text] {
+  --ink: var(--page-text);
+}
+.page-doc[data-accent],
+[data-page-theme][data-accent] {
+  --accent: var(--page-accent);
+}
+/* Headings (palettes, 2026-11-12): the title, title and heading text, and row titles. */
+.page-doc[data-heading]
+  :is(.page-title, .page-text-title, .page-text-subtitle, .page-text-heading, .page-row-title) {
+  color: var(--page-heading);
+}
+
+/* The grain on the document sheet too (2026-11-12, 2026-11-13): the backdrop's pattern stops at
+   the sheet, so the sheet carries the grain over its own color, under the page's content (the
+   sheet is its own stacking context; the layer sits at z-index -1). Hatches and grids stay off
+   the sheet, away from the text. */
+.page-doc[data-sheet] {
+  isolation: isolate;
+}
+.page-doc[data-texture]::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  pointer-events: none;
+  background-image: var(--page-texture);
+  background-size: var(--page-texture-size, auto);
+}
+
+/* On the page's backdrop, outside its document (the pinned strip): ink that reads on it. */
+[data-page-ground='light'] {
+  --ink: #1d1e21;
+  --muted: rgb(29 30 33 / 0.62);
+  color-scheme: light;
+}
+[data-page-ground='dark'] {
+  --ink: #f1efea;
+  --muted: rgb(241 239 234 / 0.66);
+  color-scheme: dark;
+}
+.page-doc[data-cards='rounded'] {
+  --radius-card: 14px;
+}
+.page-doc[data-cards='flat'] {
+  --radius-card: 2px;
+  --card-shadow: none;
+}
+.page-doc[data-cards='polaroid'] {
+  --radius-card: 3px;
+}
+.page-doc[data-cards='polaroid'] .card-frame:not(.page-list-line, .catalog-frame) {
+  padding: 6px 6px 16px;
+}
+
+/* Every control of a page presses (R-56): the ones without a press of their own scale a little
+   (the `scale` property, so their own transforms stay); reduced motion keeps them still. */
+:is(
+  .page-gap-plus,
+  .page-block-more,
+  .page-tab,
+  .page-tab-more,
+  .page-ghost-button,
+  .page-look-choice,
+  .page-emoji-choice
+):active {
+  scale: 0.97;
+}
+@media (prefers-reduced-motion: reduce) {
+  :is(
+    .page-gap-plus,
+    .page-block-more,
+    .page-tab,
+    .page-tab-more,
+    .page-ghost-button,
+    .page-look-choice,
+    .page-emoji-choice
+  ):active {
+    scale: none;
+  }
+}
+
+/* The head: cover band, parent, title, count and actions. */
+.page-cover {
+  position: relative;
+  margin-inline: calc(var(--page-pad) * -1);
+  overflow: hidden;
+  border-radius: 20px 20px 0 0;
+}
+.page-doc:not([data-sheet]) .page-cover {
+  margin-top: 4px;
+  border-radius: 18px;
+}
+.page-cover-fade {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    to bottom,
+    transparent 42%,
+    color-mix(in srgb, var(--page-doc, var(--bg)) 55%, transparent) 76%,
+    var(--page-doc, var(--bg))
+  );
+}
+.page-cover-remove {
+  position: absolute;
+  top: 14px;
+  right: calc(var(--page-pad) + 6px);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 28px;
+  padding: 0 11px;
+  border-radius: 999px;
+  background: rgb(0 0 0 / 0.38);
+  color: white;
+  font-size: 12px;
+  font-weight: 500;
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  opacity: 0;
+  transform: translateY(-3px);
+  transition:
+    opacity var(--dur-fast) var(--ease-out),
+    transform var(--dur) var(--ease-out),
+    background-color var(--dur-fast);
+}
+.page-cover-remove:hover {
+  background: rgb(0 0 0 / 0.55);
+}
+.page-cover-handle {
+  position: absolute;
+  bottom: 10px;
+  left: 50%;
+  width: 48px;
+  height: 6px;
+  margin-left: -24px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--ink) 30%, transparent);
+  cursor: ns-resize;
+  touch-action: none;
+  opacity: 0;
+  transition:
+    opacity var(--dur-fast) var(--ease-out),
+    width var(--dur) var(--ease-out),
+    margin var(--dur) var(--ease-out);
+}
+.page-cover-handle::before {
+  content: '';
+  position: absolute;
+  inset: -12px -20px;
+}
+.page-cover-handle:hover,
+.page-cover-handle:active {
+  width: 72px;
+  margin-left: -36px;
+  background: color-mix(in srgb, var(--ink) 55%, transparent);
+}
+/* WP-10.65: "Header style" (image, effect, position), at the band's foot as in the mockup. */
+.page-cover-style {
+  position: absolute;
+  right: calc(var(--page-pad) + 6px);
+  bottom: 16px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 36px;
+  padding: 0 14px;
+  border-radius: 10px;
+  background: rgb(20 21 23 / 0.78);
+  color: white;
+  font-size: 13px;
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  opacity: 0;
+  transition:
+    opacity var(--dur-fast) var(--ease-out),
+    background-color var(--dur-fast);
+}
+.page-cover-style:hover {
+  background: rgb(20 21 23 / 0.9);
+}
+/* The band's preview of an effect being picked. */
+.page-cover-preview {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+.page-cover:hover .page-cover-remove,
+.page-cover:hover .page-cover-handle,
+.page-cover:hover .page-cover-style,
+.page-cover-style[data-state='open'],
+.page-cover-style:focus-visible,
+.page-cover-remove:focus-visible,
+.page-cover-handle:focus-visible {
+  opacity: 1;
+  transform: none;
+}
+@media (hover: none) {
+  .page-cover-style,
+  .page-cover-remove,
+  .page-cover-handle {
+    opacity: 1;
+    transform: none;
+  }
+}
+.page-titlebar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 14px 24px;
+  padding: 26px 0 18px;
+}
+.page-cover + .page-titlebar {
+  position: relative;
+  margin-top: -44px;
+}
+.page-parent {
+  display: inline-block;
+  margin-bottom: 4px;
+  font-size: 12.5px;
+  color: var(--muted);
+  text-decoration: none;
+  transition: color var(--dur-fast);
+}
+.page-parent:hover {
+  color: var(--ink);
+}
+.page-title-wrap {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  min-width: 0;
+  margin: 0;
+}
+.page-title-dot {
+  flex-shrink: 0;
+  align-self: center;
+  width: 13px;
+  height: 13px;
+  border: 3px solid;
+  border-radius: 999px;
+}
+.page-title {
+  font-family: var(--page-title-font, var(--font-display));
+  font-optical-sizing: auto;
+  font-size: clamp(32px, 4.6vw, 48px);
+  font-weight: 500;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+}
+.page-doc[data-font='default'] .page-title {
+  font-style: italic;
+  font-weight: 400;
+}
+.page-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-top: 6px;
+  font-size: 13px;
+  color: var(--muted);
+}
+.page-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+/* A tab with nothing on it says so, and offers a row or an insert (audit #35). */
+.page-tab-empty {
+  display: grid;
+  justify-items: start;
+  gap: 4px;
+  margin: 8px 0 6px;
+  padding: 22px 24px;
+  border-radius: 16px;
+  background: color-mix(in srgb, var(--ink) 2.5%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ink) 7%, transparent);
+}
+.page-tab-empty-title {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ink);
+}
+.page-tab-empty-lead {
+  margin: 0 0 10px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+/* Tabs. */
+.page-tabs {
+  margin: 0 0 18px;
+  border-bottom: 1px solid var(--line);
+}
+.page-tabs-list {
+  position: relative;
+  display: flex;
+  align-items: center;
+  padding: 2px 0 10px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+/* The tab list holds only the tabs (TabsBar); the menus lie over their tab's end. */
+.page-tabs-tabs {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 2px;
+}
+.page-tab-wrap {
+  position: relative;
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+}
+.page-tab-wrap[data-dragging] {
+  z-index: 2;
+  opacity: 0.85;
+}
+.page-tab {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  height: 32px;
+  padding: 0 13px;
+  border-radius: 999px;
+  color: var(--muted);
+  font-size: 13.5px;
+  font-weight: 500;
+  white-space: nowrap;
+  transition:
+    color var(--dur-fast),
+    background-color var(--dur-fast);
+}
+.page-tab:hover,
+.page-tab[aria-selected='true'] {
+  color: var(--ink);
+}
+.page-tab:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+/* The tab on show leaves room at its end for its "…". */
+.page-tab[data-menu-room] {
+  padding-right: 34px;
+}
+.page-tab[data-over],
+.page-tab-wrap[data-over] .page-tab {
+  background: color-mix(in srgb, var(--accent) 15%, transparent);
+  color: var(--accent);
+}
+.page-tab-pill {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: color-mix(in srgb, var(--ink) 7%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ink) 6%, transparent);
+}
+.page-tab-input {
+  min-width: 4ch;
+  font-size: 13.5px;
+  font-weight: 500;
+}
+.page-tab-more,
+.page-tab-add {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 999px;
+  color: var(--muted);
+  transition:
+    opacity var(--dur-fast),
+    background-color var(--dur-fast),
+    color var(--dur-fast);
+}
+.page-tab-add {
+  width: 28px;
+  height: 28px;
+  margin-left: 4px;
+}
+.page-tab-more {
+  position: absolute;
+  top: 6px;
+  z-index: 1;
+}
+.page-tab-more[data-hidden] {
+  opacity: 0;
+  pointer-events: none;
+}
+.page-tab-more:hover,
+.page-tab-more[data-state='open'],
+.page-tab-add:hover {
+  background: color-mix(in srgb, var(--ink) 7%, transparent);
+  color: var(--ink);
+}
+.page-tab-more:focus-visible,
+.page-tab-add:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+/* Blocks: handle and menu in the gutters, "+" between them. */
+.page-blocks {
+  position: relative;
+}
+/* The blocks on every tab (FrozenBlocks): spaced as the gaps between blocks space them. */
+.page-frozen {
+  display: grid;
+  gap: 16px;
+  padding-top: 16px;
+}
+.page-block {
+  position: relative;
+  border-radius: 14px;
+}
+.page-block[data-dragging] {
+  z-index: 5;
+  background: var(--page-doc, var(--bg));
+  box-shadow: var(--panel-shadow);
+  scale: 1.01;
+}
+.page-block-gutter,
+.page-block-menu {
+  position: absolute;
+  top: 6px;
+  z-index: 2;
+  opacity: 0;
+  transition: opacity var(--dur-fast) var(--ease-out);
+}
+.page-block-gutter {
+  left: -34px;
+}
+.page-block-menu {
+  right: -34px;
+}
+.page-block:hover > .page-block-gutter,
+.page-block:hover > .page-block-menu,
+.page-block:focus-within > .page-block-gutter,
+.page-block:focus-within > .page-block-menu,
+.page-block[data-menu] > .page-block-menu,
+.page-block[data-menu] > .page-block-gutter,
+.page-block[data-dragging] > .page-block-gutter {
+  opacity: 1;
+}
+.page-handle,
+.page-block-more {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 28px;
+  border-radius: 8px;
+  color: var(--muted);
+  transition:
+    background-color var(--dur-fast),
+    color var(--dur-fast),
+    transform var(--dur-fast);
+}
+.page-handle {
+  cursor: grab;
+  touch-action: none;
+}
+.page-handle:active {
+  cursor: grabbing;
+  transform: scale(0.94);
+}
+.page-handle:hover,
+.page-block-more:hover,
+.page-block-more[data-state='open'] {
+  background: color-mix(in srgb, var(--ink) 7%, transparent);
+  color: var(--ink);
+}
+@media (max-width: 767px), (hover: none) {
+  .page-block-gutter,
+  .page-block-menu {
+    top: 4px;
+    opacity: 0.55;
+  }
+  .page-block-gutter {
+    left: auto;
+    right: 26px;
+  }
+  .page-block-menu {
+    right: -4px;
+  }
+  /* The handle and menu sit in the block's top right corner here: a row's header keeps clear of
+     them (phase-9 Q4). 10 px of the padding is the header's own (it runs 10 px past the block),
+     52 the handle and menu, 4 a gap. */
+  .page-block .page-row-header {
+    padding-right: 66px;
+  }
+  /* Only the title line needs that clearance: a toolbar that went to a line of its own under the
+     title (items/toolbar_fit.ts data-wrapped) takes it back, so it lines up with the cards' edge
+     (phase-10 QA 2). As wide as the header's line, it never comes back up beside the title. */
+  .page-block .page-row-header[data-wrapped] .page-row-tools {
+    flex: 0 0 calc(100% + 56px);
+    margin-right: -56px;
+  }
+}
+.page-gap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 16px;
+}
+.page-gap-line {
+  position: absolute;
+  inset-inline: 0;
+  top: 50%;
+  height: 2px;
+  margin-top: -1px;
+  border-radius: 2px;
+  background: var(--line);
+  opacity: 0;
+  transform: scaleX(0.6);
+  transition:
+    opacity var(--dur-fast) var(--ease-out),
+    transform var(--dur) var(--ease-out),
+    background-color var(--dur-fast);
+}
+.page-gap-plus {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--muted);
+  box-shadow:
+    0 0 0 1px var(--line),
+    0 2px 6px rgb(0 0 0 / 0.08);
+  opacity: 0;
+  transform: scale(0.7);
+  transition:
+    opacity var(--dur-fast) var(--ease-out),
+    transform var(--dur) var(--ease-spring),
+    color var(--dur-fast);
+}
+.page-gap:hover .page-gap-line,
+.page-gap[data-open] .page-gap-line {
+  opacity: 1;
+  transform: none;
+}
+.page-gap:hover .page-gap-plus,
+.page-gap[data-open] .page-gap-plus,
+.page-gap-plus:focus-visible {
+  opacity: 1;
+  transform: none;
+}
+.page-gap-plus:hover {
+  color: var(--accent);
+}
+.page-gap[data-lit] .page-gap-line {
+  height: 3px;
+  background: var(--accent);
+  opacity: 1;
+  transform: none;
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 16%, transparent);
+}
+.page-blocks[data-dragging] .page-gap-plus,
+.page-gap[data-lit] .page-gap-plus {
+  visibility: hidden;
+}
+/* Phones: a block's handle and menu show on the block in use (tapped or focused) only, not on
+   every text, divider and callout of the page; elsewhere they take no taps. (Their selector
+   outweighs the phone rule above, which places them.) */
+@media (max-width: 767px), (hover: none) {
+  .page-block:not([data-focused]):not([data-menu]):not([data-dragging]):not(:focus-within)
+    > :is(.page-block-gutter, .page-block-menu) {
+    opacity: 0;
+    pointer-events: none;
+  }
+}
+/* A whiteboard on the move: a short chip with its name, the board hidden under it (BlockList). */
+.page-block[data-compact] > :not(.page-block-gutter, .page-block-menu, .page-block-chip) {
+  display: none;
+}
+.page-block[data-compact] > .page-block-gutter {
+  top: 12px;
+}
+.page-block-chip {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  height: 52px;
+  padding: 0 16px;
+  border-radius: 14px;
+  background: var(--surface);
+  box-shadow: 0 0 0 1px var(--line);
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 560;
+  animation: page-slot var(--dur) var(--ease-out);
+}
+.page-block-chip > svg {
+  flex-shrink: 0;
+  color: var(--muted);
+}
+
+/* Rows. */
+/* An empty untitled row is one slim drop line until the pointer or the focus comes to it, or cards
+   are dragged (audit #35): two empty rows no longer stack two dashed boxes. */
+.page-row[data-slim]:not(:hover, :focus-within) > .page-row-header {
+  height: 0;
+  padding-block: 0;
+  overflow: hidden;
+  opacity: 0;
+}
+.page-row[data-slim]:not(:hover, :focus-within) .page-empty-zone:not([data-dragging]) {
+  min-height: 12px;
+  border-width: 1.5px 0 0;
+  border-radius: 0;
+  background: none;
+  translate: 0 6px;
+}
+.page-row[data-slim]:not(:hover, :focus-within)
+  .page-empty-zone:not([data-dragging])
+  .page-empty-hint {
+  display: none;
+}
+.page-row[data-slim] > .page-row-header {
+  transition: opacity var(--dur) var(--ease-out);
+}
+
+.page-row {
+  padding: 4px 0 12px;
+}
+.page-row-header {
+  position: relative;
+  container-type: inline-size;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 8px 14px;
+  margin-inline: -10px;
+  padding: 6px 10px 12px;
+  border-radius: 14px;
+  transition:
+    background-color var(--dur) var(--ease-out),
+    box-shadow var(--dur) var(--ease-out);
+}
+.page-row-header[data-over] {
+  background: color-mix(in srgb, var(--accent) 9%, transparent);
+  box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--accent) 45%, transparent);
+}
+/* The title keeps its own width; the toolbar goes under it or folds, it never squeezes the title.
+   A subtitle adds nothing to that width (it wraps at whatever the heading gets). */
+.page-row-heading {
+  flex: 1 0 auto;
+  max-width: 100%;
+  min-width: 0;
+}
+.page-row-subtitle-wrap {
+  width: 0;
+  min-width: 100%;
+}
+.page-row-title {
+  font-family: var(--page-font, var(--font-ui));
+  font-size: 20px;
+  font-weight: 620;
+  line-height: 1.28;
+  letter-spacing: -0.014em;
+}
+.page-doc[data-font='serif'] .page-row-title {
+  font-weight: 560;
+}
+.page-row-subtitle {
+  font-size: 13.5px;
+  line-height: 1.45;
+  color: var(--muted);
+}
+.page-count {
+  flex-shrink: 0;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--muted);
+}
+.page-smart-badge {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 4px;
+  height: 20px;
+  padding: 0 8px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+  color: var(--accent);
+  font-size: 11px;
+  font-weight: 600;
+  align-self: center;
+}
+.page-ghost-button {
+  flex-shrink: 0;
+  padding: 2px 7px;
+  border-radius: 7px;
+  color: var(--muted);
+  font-size: 12px;
+  opacity: 0;
+  transition:
+    opacity var(--dur-fast),
+    background-color var(--dur-fast),
+    color var(--dur-fast);
+}
+.page-ghost-button:hover {
+  background: color-mix(in srgb, var(--ink) 6%, transparent);
+  color: var(--ink);
+}
+.page-row-header:hover .page-ghost-button,
+.page-row-header:focus-within .page-ghost-button {
+  opacity: 1;
+}
+/* An untitled row shows no "Untitled row" at rest, only under the pointer or while it is edited
+   (audit #37); the field keeps its width, so nothing moves when it shows. */
+.page-row-header:not(:hover, :focus-within) .page-row-title::placeholder {
+  color: transparent;
+}
+/* A row's toolbar (and the one of "Everything else"), shown under the pointer. */
+.page-row-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+  margin-left: auto;
+  opacity: 0;
+  transform: translateY(3px);
+  transition:
+    opacity var(--dur-fast) var(--ease-out),
+    transform var(--dur) var(--ease-out);
+}
+.page-row-header:hover .page-row-tools,
+.page-row-header:focus-within .page-row-tools,
+.page-row-tools:has([data-state='open'], [aria-expanded='true']) {
+  opacity: 1;
+  transform: none;
+}
+/* A narrow header (a phone, a styled page, the inspector open) folds the toolbar into one button
+   that opens every option (items/LookControls.tsx). */
+.page-row-tools-compact {
+  display: none;
+  flex-wrap: nowrap;
+  gap: 4px;
+}
+@container (max-width: 640px) {
+  .page-row-tools-full {
+    display: none;
+  }
+  .page-row-tools-compact {
+    display: flex;
+  }
+}
+/* A wider header folds it too when it would not fit beside the title (items/toolbar_fit.ts), and
+   shows it when even the folded one goes under the title: the line it takes is never blank. */
+.page-row-header[data-fold] .page-row-tools-full {
+  display: none;
+}
+.page-row-header[data-fold] .page-row-tools-compact {
+  display: flex;
+}
+.page-row-header[data-wrapped] .page-row-tools {
+  opacity: 1;
+  transform: none;
+}
+.page-look-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  max-width: 190px;
+  height: 30px;
+  padding: 0 10px 0 11px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--ink) 5%, transparent);
+  color: color-mix(in srgb, var(--ink) 82%, transparent);
+  font-size: 12.5px;
+  font-weight: 500;
+  transition:
+    background-color var(--dur-fast),
+    color var(--dur-fast),
+    transform var(--dur-fast);
+}
+.page-look-button:hover,
+.page-look-button[data-state='open'] {
+  background: color-mix(in srgb, var(--ink) 9%, transparent);
+  color: var(--ink);
+}
+.page-look-button:active {
+  transform: scale(0.97);
+}
+.page-look-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted);
+}
+.page-look-choice {
+  height: 30px;
+  border-radius: 9px;
+  color: var(--muted);
+  font-size: 12.5px;
+  transition:
+    background-color var(--dur-fast),
+    color var(--dur-fast);
+}
+.page-look-choice:hover {
+  background: color-mix(in srgb, var(--ink) 5%, transparent);
+  color: var(--ink);
+}
+.page-look-choice[aria-pressed='true'] {
+  background: color-mix(in srgb, var(--ink) 8%, transparent);
+  color: var(--ink);
+  font-weight: 500;
+}
+.page-row-drop-hint {
+  position: absolute;
+  right: 12px;
+  bottom: 10px;
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 600;
+  animation: img-fade var(--dur) var(--ease-out);
+}
+@media (hover: none), (max-width: 767px) {
+  .page-row-tools {
+    opacity: 1;
+    transform: none;
+  }
+  /* "Add a subtitle" only while the row's header is in use (audit #37). */
+  .page-row-header:not(:focus-within) .page-ghost-button {
+    display: none;
+  }
+  .page-row-tools-full {
+    justify-content: flex-start;
+    margin-left: 0;
+  }
+  /* "Add a subtitle" is always there: it takes the subtitle's line, under the title, and adds
+     nothing to the title's width (as the subtitle), so the folded toolbar stays beside it. */
+  .page-row-title-line {
+    flex-wrap: wrap;
+    row-gap: 2px;
+  }
+  .page-row-heading .page-ghost-button {
+    width: 0;
+    min-width: 100%;
+    margin-inline-start: -7px;
+    text-align: start;
+  }
+}
+
+/* A container's items. Cells slide when the order changes (a translate from where they were,
+   items/slide.ts: their left and top move at once); a moving card leaves a soft slot. */
+.page-field {
+  transition: height var(--dur-slow, 360ms) var(--ease-out);
+}
+.page-cell {
+  transition:
+    rotate var(--dur, 200ms) var(--ease-out),
+    width var(--dur, 200ms) var(--ease-out),
+    height var(--dur, 200ms) var(--ease-out),
+    opacity var(--dur, 200ms) var(--ease-out);
+  touch-action: manipulation;
+  -webkit-touch-callout: none;
+}
+/* The Pile (R-60, audit #33) tilts and fans with a spring. */
+.page-stack .page-cell {
+  transition:
+    rotate var(--dur-slow, 360ms) var(--ease-spring),
+    width var(--dur, 200ms) var(--ease-out),
+    height var(--dur, 200ms) var(--ease-out),
+    opacity var(--dur, 200ms) var(--ease-out);
+}
+/* How many cards a closed pile holds: a count on the pile (it opens them all), and the way back
+   to a pile. */
+.page-stack-more {
+  position: absolute;
+  z-index: 8;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 24px;
+  padding: 0 9px 0 7px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--surface) 88%, transparent);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--ink) 9%, transparent),
+    0 4px 12px -4px rgb(0 0 0 / 0.35);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  translate: -100% -100%;
+  transition:
+    left var(--dur-slow, 360ms) var(--ease-out),
+    top var(--dur-slow, 360ms) var(--ease-out),
+    translate var(--dur-slow, 360ms) var(--ease-out),
+    background-color var(--dur-fast, 120ms),
+    scale var(--dur-fast, 120ms) var(--ease-out);
+}
+/* Beside a fanned pile, when there is room: after its last card, centred on it. */
+.page-stack-more[data-beside] {
+  translate: 0 -50%;
+}
+.page-stack-more:hover {
+  background: var(--surface);
+}
+.page-stack-more:active {
+  scale: 0.95;
+}
+.page-stack-more:focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--accent) 60%, transparent);
+  outline-offset: 2px;
+}
+.page-stack-fold {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 28px;
+  margin-top: 10px;
+  padding: 0 11px;
+  border-radius: 999px;
+  color: var(--muted);
+  font-size: 12.5px;
+  font-weight: 500;
+  transition:
+    background-color var(--dur-fast),
+    color var(--dur-fast);
+}
+.page-stack-fold:hover {
+  background: color-mix(in srgb, var(--ink) 6%, transparent);
+  color: var(--ink);
+}
+.page-cell-hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+.page-placeholder {
+  border-radius: var(--radius-card);
+  background: color-mix(in srgb, var(--accent) 7%, transparent);
+  box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--accent) 32%, transparent);
+  animation: page-slot var(--dur) var(--ease-out);
+}
+@keyframes page-slot {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+}
+.page-empty-zone {
+  display: grid;
+  place-items: center;
+  min-height: 112px;
+  border: 1.5px dashed color-mix(in srgb, var(--ink) 16%, transparent);
+  border-radius: 16px;
+  background: color-mix(in srgb, var(--ink) 2%, transparent);
+  transition:
+    border-color var(--dur) var(--ease-out),
+    background-color var(--dur) var(--ease-out),
+    transform var(--dur) var(--ease-spring);
+}
+.page-empty-zone[data-over] {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 9%, transparent);
+  transform: scale(1.006);
+}
+/* "Everything is in a row": one muted line, a drop zone again while cards are dragged. */
+.page-empty-zone[data-quiet] {
+  min-height: 0;
+  justify-items: start;
+  border-color: transparent;
+  background: none;
+  transition:
+    min-height var(--dur-slow) var(--ease-out),
+    border-color var(--dur) var(--ease-out),
+    background-color var(--dur) var(--ease-out);
+}
+.page-empty-zone[data-quiet] .page-empty-hint {
+  padding: 2px 0 8px;
+  text-align: left;
+}
+.page-empty-zone[data-quiet][data-dragging] {
+  min-height: 96px;
+  justify-items: center;
+  border-color: color-mix(in srgb, var(--ink) 16%, transparent);
+  background: color-mix(in srgb, var(--ink) 2%, transparent);
+}
+.page-empty-zone[data-quiet][data-dragging] .page-empty-hint {
+  padding: 18px;
+  text-align: center;
+}
+.page-empty-zone[data-quiet][data-over] {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 9%, transparent);
+}
+.page-empty-line {
+  font-size: 13px;
+  color: var(--muted);
+}
+.page-empty-hint {
+  display: grid;
+  gap: 3px;
+  padding: 18px;
+  text-align: center;
+}
+.card-host:hover .page-list-line,
+.card-host:focus-visible .page-list-line {
+  background: color-mix(in srgb, var(--ink) 4.5%, transparent);
+  transform: none;
+  --tw-shadow: none;
+}
+.card-host:active .page-list-line {
+  transform: scale(0.995);
+}
+.page-list-line {
+  transition: background-color var(--dur-fast) var(--ease-out);
+}
+
+/* Strips that scroll sideways: snap points, soft edges, arrows; they bleed to the sheet's edge. */
+.page-strip-wrap {
+  --strip-inset: var(--page-pad);
+  position: relative;
+  margin-inline: calc(var(--page-pad) * -1);
+}
+.page-strip {
+  margin-block: -16px -26px;
+  padding-block: 16px 26px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x proximity;
+  scroll-padding-inline: var(--strip-inset);
+  scrollbar-width: none;
+  transition: background-color var(--dur) var(--ease-out);
+}
+.page-strip::-webkit-scrollbar {
+  display: none;
+}
+.page-strip .page-cell {
+  scroll-snap-align: start;
+}
+.page-strip[data-fade-start] {
+  mask-image: linear-gradient(to right, transparent, black 64px);
+}
+.page-strip[data-fade-end] {
+  mask-image: linear-gradient(to right, black calc(100% - 64px), transparent);
+}
+.page-strip[data-fade-start][data-fade-end] {
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    black 64px,
+    black calc(100% - 64px),
+    transparent
+  );
+}
+.page-strip[data-over] {
+  background: color-mix(in srgb, var(--accent) 5%, transparent);
+}
+/* Its arrows are the edge scroller's keycap discs (layout.css .edge-arrow). */
+.page-strip-arrow {
+  position: absolute;
+  top: 50%;
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  margin-top: -16px;
+  border-radius: 999px;
+  background: var(--key-bg, var(--surface));
+  color: var(--ink);
+  box-shadow: var(
+    --key-shadow,
+    0 0 0 1px rgb(15 23 42 / 0.08),
+    0 1px 1px rgb(15 23 42 / 0.06),
+    0 2px 4px -1px rgb(15 23 42 / 0.1),
+    inset 0 -1.5px 0 rgb(15 23 42 / 0.06)
+  );
+  opacity: 0;
+  pointer-events: none;
+  transform: scale(0.9);
+  transition:
+    opacity var(--dur-fast, 120ms) var(--ease-out),
+    transform var(--dur, 200ms) var(--ease-out);
+}
+:root[data-theme='dark'] .page-strip-arrow {
+  box-shadow: var(
+    --key-shadow,
+    0 0 0 1px rgb(255 255 255 / 0.07),
+    0 1px 1px rgb(0 0 0 / 0.5),
+    0 2px 5px -1px rgb(0 0 0 / 0.55),
+    inset 0 -1.5px 0 rgb(0 0 0 / 0.35)
+  );
+}
+.page-strip-wrap:focus-within .page-strip-arrow:not([data-hidden]),
+.page-strip-wrap:hover .page-strip-arrow:not([data-hidden]) {
+  opacity: 1;
+  pointer-events: auto;
+  transform: none;
+}
+/* Touch screens swipe; an arrow nobody can see must not catch a tap meant for a card. */
+@media (hover: none) {
+  .page-strip-arrow {
+    display: none;
+  }
+}
+.page-strip-arrow:active {
+  transform: scale(0.94);
+  box-shadow: var(
+    --key-shadow-pressed,
+    0 0 0 1px rgb(15 23 42 / 0.1),
+    inset 0 1px 2px rgb(15 23 42 / 0.16)
+  );
+}
+.page-strip-arrow[data-hidden] {
+  pointer-events: none;
+}
+/* A film strip: frames on film with sprocket holes that run with them. It sits in the text column
+   as other blocks do, rounded as they are; light film in a light theme, dark film in a dark one. */
+.page-film {
+  --strip-inset: 16px;
+  --film: color-mix(in srgb, var(--ink) 11%, var(--surface));
+  --film-hole: color-mix(in srgb, var(--surface) 88%, var(--bg));
+  margin-inline: 0;
+}
+.page-film .page-strip {
+  margin-block: 0;
+  padding-block: 24px;
+  border-radius: calc(var(--radius-card) + 4px);
+  background-color: var(--film);
+  background-image:
+    linear-gradient(90deg, var(--film-hole) 0 9px, transparent 9px),
+    linear-gradient(90deg, var(--film-hole) 0 9px, transparent 9px);
+  background-size: 20px 7px;
+  background-position:
+    6px 8px,
+    6px calc(100% - 8px);
+  background-repeat: repeat-x;
+  background-attachment: local;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ink) 6%, transparent);
+}
+/* The compact film strip (F10, after opensourceui's film-strip): a dark strip whatever the theme,
+   sprocket holes along both edges, small frames numbered in mono, and the roll's label in tracked
+   capitals above it. */
+.page-filmstrip {
+  --strip-inset: 14px;
+  margin-inline: 0;
+}
+.page-filmstrip-label {
+  margin: 0 0 8px 2px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.page-filmstrip .page-strip {
+  margin-block: 0;
+  padding-block: 18px;
+  border-radius: 6px;
+  background-color: #161616;
+  background-image:
+    linear-gradient(90deg, #3a3a3a 0 7px, transparent 7px),
+    linear-gradient(90deg, #3a3a3a 0 7px, transparent 7px);
+  background-size: 16px 5px;
+  background-position:
+    6px 6px,
+    6px calc(100% - 6px);
+  background-repeat: repeat-x;
+  background-attachment: local;
+  box-shadow:
+    0 10px 24px -14px rgb(0 0 0 / 0.6),
+    inset 0 0 0 1px rgb(255 255 255 / 0.04);
+}
+.page-filmstrip .page-cell {
+  border-radius: 2px;
+  outline: 2px solid #262626;
+  transition:
+    outline-color var(--dur-fast, 120ms) var(--ease-out),
+    filter var(--dur, 200ms) var(--ease-out),
+    translate var(--dur, 200ms) var(--ease-out);
+}
+.page-filmstrip .page-cell:hover {
+  outline-color: #5a5a5a;
+  filter: brightness(1.08);
+  translate: 0 -2px;
+}
+.page-filmstrip .page-cell > :first-child {
+  border-radius: 2px;
+  overflow: hidden;
+}
+.page-filmstrip-no {
+  position: absolute;
+  bottom: 3px;
+  left: 3px;
+  z-index: 2;
+  padding: 0 3px;
+  font-family: var(--font-mono);
+  font-size: 8px;
+  line-height: 12px;
+  letter-spacing: 0.06em;
+  color: #fff;
+  background: rgb(0 0 0 / 0.62);
+  pointer-events: none;
+}
+
+.page-film .card-frame {
+  --card-shadow: none;
+}
+
+/* The card under the pointer while it moves, and a dragged preset. */
+.page-lifted {
+  cursor: grabbing;
+}
+/* The lifted card and dnd-kit's box around it are a picture: the pointer goes through them to
+   what is under it, as the drop's hit test does (pointerTargets.ts topAt). Before round 2 the box
+   took every hover, so a rail tile never heard the pointer and its flyout never opened mid-drag.
+   While anything of the page is dragged (a card, a block, a tab, a preset; PageDnd sets the root's
+   data-card-drag) the cursor stays a grab and the cards it passes keep their bars down. Every drag
+   takes it off, also one dnd-kit ended unheard (d2-drag: PageDnd UnheardEnd and its backstop). */
+.drag-layer {
+  pointer-events: none;
+}
+html[data-card-drag],
+html[data-card-drag] body * {
+  cursor: grabbing !important;
+}
+html[data-card-drag] [data-page] .card-bar {
+  opacity: 0 !important;
+}
+.page-lifted .card-frame {
+  transform: none !important;
+  box-shadow:
+    0 2px 6px rgb(0 0 0 / 0.12),
+    0 30px 64px -14px rgb(0 0 0 / 0.48) !important;
+  transition: box-shadow var(--dur-slow) var(--ease-out);
+}
+.page-lifted-card[data-dropping] .card-frame {
+  box-shadow: var(--card-shadow) !important;
+}
+.page-lifted .card-bar,
+.page-lifted [aria-label][title] > svg {
+  opacity: 0 !important;
+}
+/* A lifted selection's sheets. LiftedCard gives them the corners of the frame they lie behind (a
+   catalog card's are 1.6 times rounder, d2-drag V1g); this radius is only the start. */
+.page-lifted-sheet {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius-card);
+  background: var(--surface);
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--ink) 6%, transparent),
+    0 12px 30px -12px rgb(0 0 0 / 0.4);
+}
+
+/* Under the rows: "Everything else". */
+.page-rest {
+  padding-top: 4px;
+}
+.page-rest-tools {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 10px;
+  margin: -6px 0 10px;
+}
+.page-rest-size-label {
+  font-size: 12px;
+  line-height: 16px;
+  color: color-mix(in srgb, var(--ink) 68%, transparent);
+}
+
+/* Dividers. */
+.page-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px 0;
+  color: color-mix(in srgb, var(--ink) 30%, transparent);
+}
+.page-divider-line {
+  display: block;
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(to right, transparent, var(--line) 12%, var(--line) 88%, transparent);
+}
+.page-divider:has(.page-divider-dots) {
+  padding: 30px 0;
+}
+/* Quiet enough not to read as a handle or a "more" button (audit #36). */
+.page-divider-dots {
+  display: flex;
+  gap: 18px;
+  color: color-mix(in srgb, var(--ink) 16%, transparent);
+}
+.page-divider-dots i {
+  width: 3.5px;
+  height: 3.5px;
+  border-radius: 999px;
+  background: currentColor;
+}
+.page-divider-wave {
+  display: block;
+  color: color-mix(in srgb, var(--ink) 28%, transparent);
+}
+.page-divider-ornament {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  color: color-mix(in srgb, var(--accent) 65%, var(--ink));
+}
+.page-divider-ornament > span {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(to right, transparent, var(--line));
+}
+.page-divider-ornament > span:last-child {
+  background: linear-gradient(to left, transparent, var(--line));
+}
+.page-divider-space {
+  display: block;
+  height: 28px;
+}
+
+/* A link to a subcollection. */
+.page-link-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  max-width: 560px;
+  margin: 6px 0;
+  padding: 12px 18px 12px 12px;
+  border-radius: 18px;
+  background: var(--surface);
+  color: inherit;
+  text-decoration: none;
+  box-shadow: var(--card-shadow);
+  transition:
+    transform var(--hover-duration) var(--ease-spring),
+    box-shadow var(--dur-slow) var(--ease-out);
+}
+a.page-link-card:hover,
+a.page-link-card:focus-visible {
+  transform: translateY(var(--lift));
+  box-shadow: var(--card-shadow-hover);
+}
+a.page-link-card:active {
+  transform: translateY(calc(var(--lift) / 2)) scale(var(--press-scale));
+  transition-duration: var(--dur-fast);
+}
+.page-link-empty {
+  background: transparent;
+  border: 1.5px dashed var(--line);
+  box-shadow: none;
+}
+.page-link-art {
+  position: relative;
+  flex-shrink: 0;
+  width: 78px;
+  height: 62px;
+}
+.page-link-print {
+  position: absolute;
+  inset: 4px 11px;
+  overflow: hidden;
+  border: 2px solid var(--surface);
+  border-radius: 9px;
+  background: var(--surface-2);
+  box-shadow: var(--card-shadow);
+  transition: transform var(--dur-slow) var(--ease-out);
+}
+.page-link-print[data-n='0'] {
+  transform: translateX(-9px) rotate(-8deg);
+}
+.page-link-print[data-n='1'] {
+  transform: translateX(9px) rotate(7deg);
+}
+a.page-link-card:hover .page-link-print[data-n='0'] {
+  transform: translateX(-14px) rotate(-12deg);
+}
+a.page-link-card:hover .page-link-print[data-n='1'] {
+  transform: translateX(14px) rotate(11deg);
+}
+.page-link-top {
+  z-index: 1;
+  box-shadow: var(--card-shadow-hover);
+}
+
+/* Text blocks (Stage B keeps these classes for its editor). */
+.page-text {
+  padding: 3px 0;
+  font-size: 15px;
+  line-height: 1.62;
+  overflow-wrap: anywhere;
+}
+.page-text-title {
+  padding-top: 14px;
+  font-family: var(--page-title-font, var(--font-display));
+  font-size: clamp(28px, 3.6vw, 36px);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+.page-doc[data-font='default'] .page-text-title {
+  font-style: italic;
+  font-weight: 450;
+}
+.page-text-subtitle {
+  padding-top: 4px;
+  color: var(--muted);
+  font-size: 20px;
+  line-height: 1.38;
+}
+.page-text-heading {
+  padding-top: 12px;
+  font-size: 19px;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+}
+.page-text-strong {
+  font-weight: 650;
+}
+.page-text-caption {
+  color: var(--muted);
+  font-size: 12.5px;
+}
+.page-text-quote {
+  margin: 6px 0;
+  padding: 4px 0 4px 18px;
+  border-left: 3px solid var(--accent);
+  font-family: var(--font-display);
+  font-size: 18.5px;
+  font-style: italic;
+  color: color-mix(in srgb, var(--ink) 86%, transparent);
+}
+.page-text-callout {
+  margin: 6px 0;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--accent) 8%, var(--surface));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 14%, transparent);
+}
+.page-callout-emoji {
+  font-size: 18px;
+  line-height: 1.4;
+}
+.page-text-placeholder {
+  color: color-mix(in srgb, var(--muted) 72%, transparent);
+}
+.page-code {
+  padding: 1px 5px;
+  border-radius: 5px;
+  background: color-mix(in srgb, var(--ink) 7%, transparent);
+  font-family: var(--font-mono);
+  font-size: 0.88em;
+}
+.page-highlight {
+  padding: 0 2px;
+  border-radius: 3px;
+  background: color-mix(in srgb, #ffd84d 55%, transparent);
+  color: inherit;
+}
+.page-link-text {
+  color: var(--accent);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--accent) 40%, transparent);
+  text-underline-offset: 3px;
+}
+.page-todo-box {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  margin-top: 4px;
+  border: 1.5px solid color-mix(in srgb, var(--ink) 30%, transparent);
+  border-radius: 6px;
+  color: transparent;
+  transition:
+    background-color var(--dur-fast),
+    border-color var(--dur-fast),
+    color var(--dur-fast),
+    transform var(--dur) var(--ease-spring);
+}
+.page-todo-box:active {
+  transform: scale(0.88);
+}
+.page-todo-box[aria-checked='true'] {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: white;
+}
+.page-todo-done {
+  color: var(--muted);
+  text-decoration: line-through;
+  text-decoration-color: color-mix(in srgb, var(--muted) 60%, transparent);
+}
+.page-bullet {
+  flex-shrink: 0;
+  width: 6px;
+  height: 6px;
+  margin: 0.66em 4px 0 6px;
+  border-radius: 999px;
+  background: currentColor;
+  opacity: 0.7;
+}
+.page-number {
+  min-width: 1.5em;
+  color: var(--muted);
+  text-align: right;
+}
+
+/* A whiteboard's frame (WP-10.16 fills it). */
+.page-board-frame {
+  margin: 6px 0;
+  border-radius: 18px;
+  background-color: var(--surface-2);
+  background-image: radial-gradient(
+    color-mix(in srgb, var(--ink) 14%, transparent) 1px,
+    transparent 1.3px
+  );
+  background-size: 18px 18px;
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+
+/* The block dock (ui/page/PageDock.tsx): the editors' tool dock at the right of the page. The
+   lane covers the page's box and lets the pointer through; PageDock measures it and marks the
+   page root with where the dock stands (data-dock, dockRoom):
+   - gutter: the page is wide enough for the dock beside the document (1100px, or a wide page's
+     1500px), a 32px gap past its right edge and clear of the blocks' "…" menus (right: -34px),
+     reaching 16px into the main pane's own padding (at least 24px);
+   - reserve: from 880px of page (a 1440 or 1512 laptop with the sidebar open, a wide page), the
+     document gives up the tray's width at its right and the dock stands there, so it never
+     covers the page or its cards (not while the inspector is open: the dock is hidden then);
+   - none (a tablet, a phone): no dock; the header's Insert does the work.
+   The dock sticks in the middle of the window, never closer than 16px to its top and never taller
+   than the window less 32px (its tiles scroll then), so a pinned strip above the page cannot push
+   it off the bottom. The lane is at least tall enough for it to reach the middle, so it stands in
+   the same place on a short page as on a long one. The inspector takes the right side, so the
+   dock fades out under it (and is inert) and fades back after. The fades are on the tray itself,
+   not the stick: an ancestor below full opacity would leave the tray's backdrop blur nothing to
+   blur until the fade ended. */
+.page-root {
+  --page-dock-room: 66px;
+  --page-dock-doc: 1100px;
+}
+.page-root:has(> .page-doc[data-wide]) {
+  --page-dock-doc: 1500px;
+}
+.page-root[data-dock='reserve']:not([data-inspector]) > .page-doc {
+  max-width: min(var(--page-dock-doc), calc(100% - var(--page-dock-room)));
+  /* Rounded (round 3, v2-grid): half of an odd room put the page on half a pixel. */
+  margin-left: max(0px, round(down, (100% - var(--page-dock-room) - var(--page-dock-doc)) / 2, 1px));
+  margin-right: auto;
+}
+/* Review 2026-11-29: on a page without a sheet the blocks reach the document's edge and their
+   "•••" (.page-block-menu, 34 px out) stood under the dock's first 18 px, drawn above it, so a
+   click on a dock tile opened a block's menu. There the document gives up 20 px more and the dock
+   stands 20 px further from it (same place on screen), clear of the menus; and the dock is drawn
+   above the page's own chrome, so its tiles take their clicks wherever they are. */
+.page-root:has(> .page-doc:not([data-sheet])) {
+  --page-dock-clear: 20px;
+}
+.page-root[data-dock='reserve']:has(> .page-doc:not([data-sheet])) {
+  --page-dock-room: calc(66px + var(--page-dock-clear));
+}
+.page-dock-lane {
+  --page-dock-gap: calc(32px + var(--page-dock-clear, 0px) / 5);
+  --page-dock-h: 400px;
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 3;
+  min-height: max(100%, calc(50dvh + var(--page-dock-h) / 2));
+  pointer-events: none;
+}
+.page-dock-stick {
+  position: sticky;
+  top: max(16px, calc(50dvh - var(--page-dock-h) / 2));
+  display: none;
+  width: max-content;
+  max-height: calc(100dvh - 32px);
+}
+.page-root[data-dock='gutter'] .page-dock-stick {
+  display: flex;
+  margin-left: calc(50% + var(--page-dock-doc) / 2 + var(--page-dock-gap));
+}
+.page-root[data-dock='reserve'] .page-dock-stick {
+  display: flex;
+  margin-left: calc(100% - var(--page-dock-room) + 16px + var(--page-dock-clear, 0px));
+}
+.page-dock-stick > .dock {
+  max-height: calc(100dvh - 32px);
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+.page-dock-stick > .dock {
+  pointer-events: auto;
+  animation: page-dock-in var(--dur-slow) var(--ease-out) backwards;
+  transition:
+    opacity var(--dur) var(--ease-out),
+    translate var(--dur) var(--ease-out);
+}
+.page-dock-stick[data-hidden] > .dock {
+  opacity: 0;
+  translate: 12px 0;
+  pointer-events: none;
+}
+@keyframes page-dock-in {
+  from {
+    opacity: 0;
+    translate: 12px 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .page-dock-stick > .dock,
+  .page-dock-stick[data-hidden] > .dock {
+    translate: none;
+  }
+  .page-dock-stick > .dock {
+    animation-name: page-dock-fade;
+  }
+}
+@keyframes page-dock-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+/* The inspector: a rail on wide windows, a sheet on phones. */
+.page-rail {
+  position: fixed;
+  top: 12px;
+  right: 12px;
+  bottom: 12px;
+  z-index: 40;
+  display: flex;
+  flex-direction: column;
+  width: 320px;
+  border-radius: 20px;
+  background: color-mix(in srgb, var(--surface) 94%, transparent);
+  color: var(--ink);
+  -webkit-backdrop-filter: blur(24px) saturate(1.4);
+  backdrop-filter: blur(24px) saturate(1.4);
+  box-shadow:
+    var(--panel-shadow),
+    0 0 0 1px color-mix(in srgb, var(--ink) 7%, transparent);
+}
+.page-sheet {
+  position: fixed;
+  inset-inline: 0;
+  bottom: 0;
+  z-index: 40;
+  display: flex;
+  flex-direction: column;
+  max-height: 72dvh;
+  padding-bottom: env(safe-area-inset-bottom);
+  border-radius: 22px 22px 0 0;
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow:
+    0 -20px 60px -20px rgb(0 0 0 / 0.4),
+    0 0 0 1px color-mix(in srgb, var(--ink) 7%, transparent);
+}
+.page-sheet-grip {
+  display: block;
+  width: 40px;
+  height: 5px;
+  margin: 8px auto 0;
+  border-radius: 999px;
+  background: var(--line);
+}
+.page-inspector-heading {
+  margin: 0 0 8px 2px;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.page-insert-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  padding: 6px 8px;
+  border-radius: 12px;
+  text-align: left;
+  cursor: grab;
+  touch-action: none;
+  transition:
+    background-color var(--dur-fast),
+    transform var(--dur-fast);
+}
+.page-insert-item:hover {
+  background: color-mix(in srgb, var(--ink) 5%, transparent);
+}
+.page-insert-item:active {
+  cursor: grabbing;
+  transform: scale(0.98);
+}
+.page-insert-icon {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow:
+    0 0 0 1px var(--line),
+    0 1px 2px rgb(0 0 0 / 0.05);
+}
+.page-insert-wide .page-insert-icon {
+  width: 34px;
+  height: 34px;
+}
+.page-insert-chip {
+  cursor: grabbing;
+  transform: rotate(-1.5deg);
+}
+
+/* Inline text: a field that looks like the text it edits. */
+.inline-text textarea::placeholder {
+  font-style: inherit;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-block[data-dragging] {
+    scale: none;
+  }
+  a.page-link-card:hover,
+  a.page-link-card:active,
+  .page-insert-chip {
+    transform: none !important;
+  }
+  a.page-link-card:hover .page-link-print[data-n='0'] {
+    transform: translateX(-9px) rotate(-8deg);
+  }
+  a.page-link-card:hover .page-link-print[data-n='1'] {
+    transform: translateX(9px) rotate(7deg);
+  }
+}
+
+/* Page styles (WP-10.15, ADR-0013 §3): how a page's style reaches it, and the Style panel. ------ */
+
+/* The document eases into a new style: its sheet color, text color, width and shadow. */
+.page-doc {
+  transition:
+    background-color var(--dur-slow) var(--ease-out),
+    color var(--dur-slow) var(--ease-out),
+    box-shadow var(--dur-slow) var(--ease-out),
+    max-width var(--dur-slow) var(--ease-out);
+}
+/* A document of its own colors and no text color keeps text that reads on it. */
+.page-doc[data-colors='light']:not([data-text]),
+[data-page-theme][data-colors='light']:not([data-text]) {
+  --ink: #17191c;
+}
+.page-doc[data-colors='dark']:not([data-text]),
+[data-page-theme][data-colors='dark']:not([data-text]) {
+  --ink: #ecebe8;
+}
+
+/* A style in miniature (StylePreview): sizes in container units, so it scales with its card. */
+.style-preview {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  border-radius: 12px;
+  background: var(--bg);
+  container-type: inline-size;
+  isolation: isolate;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ink) 8%, transparent);
+  transition:
+    box-shadow var(--dur) var(--ease-out),
+    transform var(--dur) var(--ease-out);
+}
+.style-preview[data-size='hero'] {
+  aspect-ratio: 16 / 10;
+  border-radius: 16px;
+}
+.style-preview-backdrop,
+.style-art-layer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: -1;
+  width: 400%;
+  height: 400%;
+  transform: scale(0.25);
+  transform-origin: 0 0;
+}
+.style-preview-doc {
+  position: absolute;
+  inset: 15% 12% -10%;
+  display: flex;
+  flex-direction: column;
+  gap: 3.4cqw;
+  padding: 6.5cqw 7cqw;
+  border-radius: 3.4cqw;
+  background: var(--mini-doc);
+  color: var(--mini-ink);
+  box-shadow:
+    0 0.6cqw 1.4cqw rgb(0 0 0 / 0.08),
+    0 6cqw 12cqw -5cqw rgb(0 0 0 / 0.32);
+  transition:
+    background-color var(--dur-slow) var(--ease-out),
+    inset var(--dur-slow) var(--ease-out);
+}
+.style-preview:not([data-sheet]) .style-preview-doc {
+  inset: 9% 8% -10%;
+  box-shadow: 0 0 0 1px var(--line);
+}
+.style-preview[data-wide] .style-preview-doc {
+  inset-inline: 6%;
+}
+.style-preview-cover {
+  display: block;
+  flex-shrink: 0;
+  height: 15cqw;
+  margin: -6.5cqw -7cqw 0;
+  border-radius: 3.4cqw 3.4cqw 0 0;
+  background-position: center;
+  background-size: cover;
+}
+.style-preview-title {
+  display: flex;
+  align-items: center;
+  gap: 2cqw;
+  min-width: 0;
+  font-family: var(--page-title-font, var(--font-display));
+  font-size: 7.4cqw;
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+}
+.style-preview-dot {
+  flex-shrink: 0;
+  width: 2.6cqw;
+  height: 2.6cqw;
+  border-radius: 999px;
+  background: var(--mini-accent);
+}
+.style-preview-lines {
+  display: flex;
+  flex-direction: column;
+  gap: 1.6cqw;
+}
+.style-preview-lines i {
+  display: block;
+  width: 88%;
+  height: 1.7cqw;
+  border-radius: 1cqw;
+  background: color-mix(in srgb, var(--mini-ink) 17%, transparent);
+}
+.style-preview-lines i + i {
+  width: 61%;
+}
+.style-preview-tiles {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2.2cqw;
+}
+.style-preview-tiles i {
+  display: block;
+  aspect-ratio: 1;
+  border-radius: 1.8cqw;
+  background: color-mix(in srgb, var(--mini-accent) 34%, var(--mini-doc));
+  box-shadow: 0 0.3cqw 0.8cqw rgb(0 0 0 / 0.08);
+}
+.style-preview-tiles i:nth-child(2) {
+  background: color-mix(in srgb, var(--mini-ink) 13%, var(--mini-doc));
+}
+.style-preview-tiles i:nth-child(3) {
+  background: color-mix(in srgb, var(--mini-accent) 16%, var(--mini-doc));
+}
+.style-preview-tiles i:nth-child(4) {
+  background: color-mix(in srgb, var(--mini-ink) 7%, var(--mini-doc));
+}
+.style-preview-doc[data-cards='rounded'] .style-preview-tiles i {
+  border-radius: 3cqw;
+}
+.style-preview-doc[data-cards='flat'] .style-preview-tiles i {
+  border-radius: 0.4cqw;
+  box-shadow: none;
+}
+.style-preview-doc[data-cards='polaroid'] .style-preview-tiles i {
+  border: 0.6cqw solid #f1eee6;
+  border-bottom-width: 1.7cqw;
+  border-radius: 0.5cqw;
+  background-clip: padding-box;
+  box-shadow: 0 0.4cqw 1cqw rgb(0 0 0 / 0.18);
+}
+.style-preview-sep {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 3cqw;
+  color: color-mix(in srgb, var(--mini-ink) 36%, transparent);
+}
+.style-preview-sep-line {
+  display: block;
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(
+    to right,
+    transparent,
+    currentColor 15%,
+    currentColor 85%,
+    transparent
+  );
+  opacity: 0.6;
+}
+.style-preview-sep-dots {
+  display: flex;
+  gap: 2.4cqw;
+}
+.style-preview-sep-dots i {
+  width: 1.4cqw;
+  height: 1.4cqw;
+  border-radius: 999px;
+  background: currentColor;
+}
+.style-preview-sep-wave {
+  width: 70%;
+  height: 2.6cqw;
+}
+.style-preview-sep-ornament {
+  display: flex;
+  align-items: center;
+  gap: 2cqw;
+  width: 100%;
+}
+.style-preview-sep-ornament span {
+  flex: 1;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.5;
+}
+.style-preview-sep-ornament i {
+  width: 1.8cqw;
+  height: 1.8cqw;
+  background: var(--mini-accent);
+  transform: rotate(45deg);
+}
+
+/* The Style panel's miniature of the page, which opens the gallery. */
+.style-hero {
+  position: relative;
+  display: block;
+  width: 100%;
+  border-radius: 16px;
+  text-align: left;
+}
+.style-hero .style-preview {
+  box-shadow:
+    inset 0 0 0 1px color-mix(in srgb, var(--ink) 8%, transparent),
+    0 1px 2px rgb(0 0 0 / 0.05);
+}
+.style-hero:hover .style-preview {
+  box-shadow:
+    inset 0 0 0 1px color-mix(in srgb, var(--ink) 10%, transparent),
+    0 16px 36px -16px rgb(0 0 0 / 0.38);
+}
+.style-hero:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* The presets in a strip that scrolls sideways. */
+.style-strip {
+  display: flex;
+  gap: 8px;
+  margin: 4px -16px 0;
+  padding: 7px 16px 6px;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  scroll-padding-inline: 16px;
+  scrollbar-width: none;
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent,
+    #000 14px,
+    #000 calc(100% - 14px),
+    transparent
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    #000 14px,
+    #000 calc(100% - 14px),
+    transparent
+  );
+}
+.style-strip::-webkit-scrollbar {
+  display: none;
+}
+.style-strip-item {
+  display: flex;
+  flex: 0 0 82px;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+  border-radius: 12px;
+  scroll-snap-align: start;
+  outline: none;
+}
+.style-strip-item .style-preview {
+  border-radius: 10px;
+}
+.style-strip-item:hover .style-preview {
+  transform: translateY(-2px);
+  box-shadow:
+    inset 0 0 0 1px color-mix(in srgb, var(--ink) 10%, transparent),
+    0 8px 18px -8px rgb(0 0 0 / 0.35);
+}
+.style-strip-item:active .style-preview {
+  transform: scale(0.96);
+}
+.style-strip-item[aria-pressed='true'] .style-preview,
+.style-gallery-card[aria-pressed='true'] .style-preview {
+  box-shadow:
+    0 0 0 2px var(--surface),
+    0 0 0 3.5px var(--ink),
+    0 8px 18px -10px rgb(0 0 0 / 0.35);
+}
+.style-strip-item:focus-visible .style-preview,
+.style-gallery-card:focus-visible .style-preview {
+  box-shadow:
+    0 0 0 2px var(--surface),
+    0 0 0 4px var(--accent);
+}
+.style-strip-name {
+  overflow: hidden;
+  color: var(--muted);
+  font-size: 11px;
+  text-align: center;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  transition: color var(--dur);
+}
+.style-strip-item:hover .style-strip-name,
+.style-strip-item[aria-pressed='true'] .style-strip-name {
+  color: var(--ink);
+}
+.style-strip-item[aria-pressed='true'] .style-strip-name {
+  font-weight: 600;
+}
+
+/* Fields: a label and the value that opens its picker. */
+.style-group {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--ink) 3.5%, transparent);
+}
+.style-field {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 40px;
+  padding: 4px 5px 4px 10px;
+  border-radius: 11px;
+}
+.style-field-label {
+  color: var(--ink);
+  font-size: 12.5px;
+  font-weight: 500;
+}
+.style-field-button {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 7px;
+  max-width: 152px;
+  height: 30px;
+  padding: 0 11px 0 6px;
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  box-shadow:
+    0 0 0 1px var(--line),
+    0 1px 2px rgb(0 0 0 / 0.04);
+  transition:
+    box-shadow var(--dur) var(--ease-out),
+    transform var(--dur) var(--ease-out);
+}
+.style-field-button:hover,
+.style-field-button[data-state='open'] {
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--ink) 22%, transparent),
+    0 3px 8px -2px rgb(0 0 0 / 0.12);
+}
+.style-field-button:active {
+  transform: scale(0.97);
+}
+.style-field-button:focus-visible,
+.style-choice:focus-visible,
+.style-font:focus-visible,
+.style-swatch:focus-visible,
+.style-image-cell:focus-visible,
+.style-art-cell:focus-visible,
+.style-angle:focus-visible,
+.style-chip:focus-visible,
+.style-reset:focus-visible,
+.style-link-button:focus-visible,
+.style-none-choice:focus-visible,
+.style-warning-fix:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.style-dot {
+  position: relative;
+  display: block;
+  flex-shrink: 0;
+  width: 18px;
+  height: 18px;
+  overflow: hidden;
+  border-radius: 999px;
+  box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.12);
+}
+.style-dot-auto {
+  background: linear-gradient(135deg, var(--surface) 50%, var(--ink) 50%);
+  box-shadow: 0 0 0 1px var(--line);
+}
+.style-dot-none {
+  background:
+    linear-gradient(
+      135deg,
+      transparent calc(50% - 0.75px),
+      var(--muted) calc(50% - 0.75px) calc(50% + 0.75px),
+      transparent calc(50% + 0.75px)
+    ),
+    var(--surface-2);
+  box-shadow: 0 0 0 1px var(--line);
+}
+/* Placed by its user (absolute in a tile, relative in a dot); unlayered CSS would beat utilities. */
+.style-art {
+  display: block;
+  overflow: hidden;
+  isolation: isolate;
+}
+.style-cover-thumb {
+  flex-shrink: 0;
+  width: 30px;
+  height: 21px;
+  border-radius: 5px;
+  box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.1);
+}
+
+/* Swatches, chips and the custom color. */
+.style-swatches {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 7px;
+}
+.style-swatch {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  border-radius: 999px;
+  box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.12);
+  transition:
+    transform var(--dur) var(--ease-spring),
+    box-shadow var(--dur);
+}
+.style-swatch:hover {
+  transform: scale(1.13);
+}
+.style-swatch:active {
+  transform: scale(0.94);
+}
+.style-swatch[aria-pressed='true'] {
+  box-shadow:
+    inset 0 0 0 1px rgb(0 0 0 / 0.12),
+    0 0 0 2px var(--surface),
+    0 0 0 3.5px var(--ink);
+}
+.style-swatch-check {
+  width: 12px;
+  height: 12px;
+  color: #fff;
+  filter: drop-shadow(0 0 1.5px rgb(0 0 0 / 0.7));
+}
+.style-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 28px;
+  padding: 0 10px 0 5px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--ink) 5%, transparent);
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 500;
+  transition:
+    background-color var(--dur-fast),
+    box-shadow var(--dur-fast),
+    transform var(--dur-fast);
+}
+.style-chip:hover {
+  background: color-mix(in srgb, var(--ink) 9%, transparent);
+}
+.style-chip:active {
+  transform: scale(0.97);
+}
+.style-chip[aria-pressed='true'] {
+  background: var(--surface);
+  box-shadow: 0 0 0 1.5px var(--ink);
+}
+.style-custom-color {
+  position: relative;
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  padding: 2.5px;
+  border-radius: 999px;
+  background: conic-gradient(#ff4d4d, #ffcf3f, #5fe36a, #3fd5ff, #4f6bff, #d04dff, #ff4d4d);
+  cursor: pointer;
+  transition: transform var(--dur) var(--ease-spring);
+}
+.style-custom-color:hover {
+  transform: scale(1.08);
+}
+.style-custom-color:focus-within {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.style-custom-color-ring {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  border-radius: 999px;
+  color: #fff;
+  box-shadow: inset 0 0 0 2px var(--surface);
+  filter: drop-shadow(0 0 0.5px rgb(0 0 0 / 0.4));
+}
+.style-custom-color-ring svg {
+  filter: drop-shadow(0 0 1.5px rgb(0 0 0 / 0.7));
+}
+
+/* The contrast warning under Text color. */
+.style-warning {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 8px;
+  margin: 0 5px 5px;
+  padding: 8px 8px 8px 10px;
+  border-radius: 10px;
+  background: color-mix(in srgb, #f59e0b 15%, transparent);
+  color: color-mix(in srgb, #9a4a06 88%, var(--ink));
+  font-size: 11.5px;
+  line-height: 1.35;
+}
+:root[data-theme='dark'] .style-warning {
+  color: #fbbf5c;
+}
+/* WP-10.65: the background picker's readability line (green when the text reads, amber when not). */
+.fx-read {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--ok) 12%, transparent);
+  font-size: 12.5px;
+  line-height: 1.4;
+}
+.fx-read-dot {
+  width: 8px;
+  height: 8px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--ok);
+}
+.fx-read[data-readability='low'] {
+  background: color-mix(in srgb, #f59e0b 15%, transparent);
+}
+.fx-read[data-readability='low'] .fx-read-dot {
+  background: #f59e0b;
+}
+.style-warning-fix {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 24px;
+  padding: 0 9px 0 5px;
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 11px;
+  font-weight: 600;
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.12);
+  transition: transform var(--dur-fast);
+}
+.style-warning-fix:hover {
+  transform: translateY(-1px);
+}
+
+/* Palettes (PalettePicker): each a small page in its own colors on its backdrop. */
+.style-palettes {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+.style-palette {
+  position: relative;
+  display: flex;
+  aspect-ratio: 1.45;
+  padding: 8px 9px 0;
+  overflow: hidden;
+  border-radius: 10px;
+  box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.08);
+  transition:
+    box-shadow var(--dur) var(--ease-out),
+    transform var(--dur) var(--ease-out);
+}
+.style-palette:hover {
+  transform: translateY(-1px);
+}
+.style-palette:active {
+  transform: scale(0.97);
+}
+.style-palette[aria-checked='true'] {
+  box-shadow:
+    0 0 0 2px var(--surface),
+    0 0 0 3.5px var(--ink);
+}
+.style-palette:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.style-palette-doc {
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 3px;
+  padding: 5px 6px;
+  border-radius: 5px 5px 0 0;
+  box-shadow: 0 -1px 6px rgb(0 0 0 / 0.12);
+}
+.style-palette-aa {
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1;
+  text-align: left;
+}
+.style-palette-line {
+  height: 2px;
+  width: 100%;
+  border-radius: 2px;
+  opacity: 0.55;
+}
+.style-palette-line.short {
+  width: 60%;
+}
+.style-palette-dot {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 6px;
+  height: 6px;
+  border-radius: 99px;
+}
+
+/* Separator, card style and font choices. */
+.style-choice,
+.style-font {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  padding: 9px 2px 7px;
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--ink) 3.5%, transparent);
+  color: color-mix(in srgb, var(--ink) 55%, transparent);
+  transition:
+    background-color var(--dur),
+    box-shadow var(--dur) var(--ease-out),
+    transform var(--dur) var(--ease-out);
+}
+.style-choice:hover,
+.style-font:hover {
+  background: color-mix(in srgb, var(--ink) 6.5%, transparent);
+}
+.style-choice:active,
+.style-font:active {
+  transform: scale(0.97);
+}
+.style-choice[aria-checked='true'],
+.style-font[aria-checked='true'] {
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow:
+    0 0 0 1.5px var(--ink),
+    0 6px 14px -6px rgb(0 0 0 / 0.22);
+}
+.style-choice-label {
+  overflow: hidden;
+  max-width: 100%;
+  color: var(--muted);
+  font-size: 10px;
+  letter-spacing: -0.01em;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+[aria-checked='true'] > .style-choice-label {
+  color: var(--ink);
+  font-weight: 600;
+}
+.style-sep-art {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 16px;
+  padding: 0 5px;
+  overflow: hidden;
+}
+.style-sep-art svg.page-divider-wave {
+  height: 10px;
+}
+.style-sep-art .page-divider-dots {
+  gap: 5px;
+}
+.style-sep-art .page-divider-dots i {
+  width: 3.5px;
+  height: 3.5px;
+}
+.style-sep-art .page-divider-ornament {
+  gap: 3px;
+}
+.style-sep-art .page-divider-ornament svg {
+  width: 10px;
+  height: 10px;
+}
+.style-sep-space {
+  display: block;
+  width: 60%;
+  height: 8px;
+  border-inline: 1.5px solid currentColor;
+  opacity: 0.55;
+}
+.style-card-art {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 22px;
+}
+.style-card-art i {
+  display: block;
+  width: 22px;
+  height: 18px;
+  border-radius: var(--radius-card);
+  background: color-mix(in srgb, currentColor 22%, transparent);
+}
+.style-card-art[data-kind='rounded'] i {
+  border-radius: 6px;
+}
+.style-card-art[data-kind='flat'] i {
+  border-radius: 1px;
+}
+.style-card-art[data-kind='polaroid'] i {
+  padding: 2px 2px 5px;
+  border-radius: 2px;
+  background:
+    linear-gradient(
+        color-mix(in srgb, currentColor 30%, transparent),
+        color-mix(in srgb, currentColor 30%, transparent)
+      )
+      content-box,
+    #fdfcf8;
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.22);
+}
+.style-font {
+  align-items: flex-start;
+  gap: 0;
+  padding: 10px 12px 9px;
+  text-align: left;
+}
+.style-font-sample {
+  margin-bottom: 5px;
+  color: var(--ink);
+  font-size: 24px;
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+}
+
+/* Pickers: tabs of art, a picture grid, a search, empty states. */
+.style-search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 34px;
+  padding: 0 10px;
+  border-radius: 10px;
+  background: var(--surface);
+  box-shadow: 0 0 0 1px var(--line);
+  transition: box-shadow var(--dur);
+}
+.style-search:focus-within {
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--ink) 30%, transparent),
+    0 0 0 4px color-mix(in srgb, var(--accent) 16%, transparent);
+}
+.style-gallery .style-search {
+  height: 40px;
+}
+/* The gallery's search stays on top as the grid scrolls; nothing peeks above it. */
+.style-gallery .style-search::before {
+  position: absolute;
+  inset: -16px -8px 100%;
+  background: var(--surface);
+  content: '';
+}
+.style-art-grid,
+.style-image-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+}
+.style-art-cell,
+.style-image-cell {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  border-radius: 10px;
+  isolation: isolate;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ink) 9%, transparent);
+  transition:
+    transform var(--dur) var(--ease-out),
+    box-shadow var(--dur) var(--ease-out);
+}
+.style-image-cell {
+  aspect-ratio: 1;
+  background: var(--surface-2);
+}
+.style-art-cell:hover,
+.style-image-cell:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    inset 0 0 0 1px color-mix(in srgb, var(--ink) 12%, transparent),
+    0 8px 16px -8px rgb(0 0 0 / 0.35);
+}
+.style-art-cell:active,
+.style-image-cell:active {
+  transform: scale(0.97);
+}
+.style-art-cell[aria-pressed='true'],
+.style-image-cell[aria-pressed='true'] {
+  box-shadow:
+    0 0 0 2px var(--surface),
+    0 0 0 3.5px var(--ink);
+}
+.style-image-cell img {
+  transition: transform var(--dur-slow) var(--ease-out);
+}
+.style-image-cell:hover img {
+  transform: scale(1.06);
+}
+.style-art-name {
+  position: absolute;
+  bottom: 5px;
+  left: 7px;
+  z-index: 1;
+  color: rgb(20 20 24 / 0.68);
+  font-size: 10.5px;
+  font-weight: 600;
+}
+.style-art-name[data-dark] {
+  color: rgb(255 255 255 / 0.86);
+}
+.style-image-check {
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--surface);
+  box-shadow: 0 2px 6px rgb(0 0 0 / 0.3);
+  animation: pop-in var(--dur) var(--ease-spring);
+}
+.style-none-choice {
+  display: grid;
+  place-items: center;
+  gap: 4px;
+  width: 100%;
+  padding: 24px 12px;
+  border: 1px dashed var(--line);
+  border-radius: 12px;
+  text-align: center;
+  transition:
+    background-color var(--dur),
+    border-color var(--dur);
+}
+.style-none-choice:hover {
+  background: color-mix(in srgb, var(--ink) 4%, transparent);
+}
+.style-none-choice[aria-pressed='true'] {
+  border-style: solid;
+  border-color: color-mix(in srgb, var(--ink) 35%, transparent);
+  background: var(--surface);
+}
+.style-gradient-preview {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 22px;
+  border-radius: 999px;
+  color: #fff;
+  box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.12);
+  transition: transform var(--dur) var(--ease-out);
+}
+.style-gradient-preview:hover {
+  transform: scale(1.06);
+}
+.style-gradient-preview[aria-pressed='true'] {
+  box-shadow:
+    0 0 0 2px var(--surface),
+    0 0 0 3.5px var(--ink);
+}
+.style-angle {
+  height: 28px;
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--ink) 4%, transparent);
+  color: var(--muted);
+  font-size: 13px;
+  transition:
+    background-color var(--dur-fast),
+    color var(--dur-fast),
+    transform var(--dur-fast);
+}
+.style-angle:hover {
+  background: color-mix(in srgb, var(--ink) 9%, transparent);
+  color: var(--ink);
+}
+.style-angle:active {
+  transform: scale(0.92);
+}
+.style-angle[aria-pressed='true'] {
+  background: var(--ink);
+  color: var(--surface);
+}
+.style-empty {
+  display: grid;
+  place-items: center;
+  gap: 6px;
+  padding: 22px 14px;
+  border: 1px dashed var(--line);
+  border-radius: 12px;
+  text-align: center;
+}
+.style-link-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin: -4px -8px;
+  padding: 4px 8px;
+  border-radius: 8px;
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 600;
+  transition: background-color var(--dur-fast);
+}
+.style-link-button:hover {
+  background: color-mix(in srgb, var(--ink) 6%, transparent);
+}
+.style-reset {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 100%;
+  height: 38px;
+  border: 1px dashed var(--line);
+  border-radius: 12px;
+  color: var(--muted);
+  font-size: 12.5px;
+  font-weight: 500;
+  transition:
+    color var(--dur),
+    border-color var(--dur),
+    background-color var(--dur),
+    transform var(--dur);
+}
+.style-reset:hover {
+  border-color: color-mix(in srgb, var(--ink) 26%, transparent);
+  background: color-mix(in srgb, var(--ink) 3%, transparent);
+  color: var(--ink);
+}
+.style-reset:active {
+  transform: scale(0.98);
+}
+.style-reset:disabled {
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+/* The style gallery. */
+.style-gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 18px 16px;
+}
+@media (max-width: 560px) {
+  .style-gallery-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px 10px;
+  }
+}
+.style-gallery-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  border-radius: 14px;
+  text-align: left;
+  outline: none;
+}
+.style-gallery-card .style-preview {
+  border-radius: 14px;
+  box-shadow:
+    inset 0 0 0 1px color-mix(in srgb, var(--ink) 8%, transparent),
+    0 1px 2px rgb(0 0 0 / 0.05);
+}
+.style-gallery-card:hover .style-preview {
+  box-shadow:
+    inset 0 0 0 1px color-mix(in srgb, var(--ink) 10%, transparent),
+    0 22px 40px -18px rgb(0 0 0 / 0.42);
+}
+.style-gallery-name {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  min-width: 0;
+  padding: 0 2px;
+  color: var(--ink);
+  font-size: 14.5px;
+  font-weight: 600;
+  letter-spacing: -0.005em;
+}
+.style-current {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--surface);
+  animation: pop-in var(--dur) var(--ease-spring);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-doc,
+  .style-preview,
+  .style-preview-doc {
+    transition: none;
+  }
+  .style-strip-item:hover .style-preview,
+  .style-art-cell:hover,
+  .style-image-cell:hover,
+  .style-image-cell:hover img,
+  .style-swatch:hover,
+  .style-custom-color:hover {
+    transform: none;
+  }
+}
+
+/* Page text (WP-10.15): the text block's editor, the slash menu, the floating format toolbar, the
+   Format panel and the color tones. A tone is stored as its light hex and drawn from these
+   variables, so it follows the page's light or dark colors. */
+:root,
+.page-doc[data-colors='light'],
+[data-page-theme][data-colors='light'] {
+  --tone-gray: #787774;
+  --tone-brown: #9f6b53;
+  --tone-orange: #d9730d;
+  --tone-yellow: #b7891a;
+  --tone-green: #448361;
+  --tone-teal: #2b8a86;
+  --tone-blue: #337ea9;
+  --tone-indigo: #5b5bd6;
+  --tone-purple: #9065b0;
+  --tone-pink: #c14c8a;
+  --tone-red: #d44c47;
+  --wash-yellow: rgb(250 214 66 / 0.42);
+  --wash-orange: rgb(247 160 92 / 0.36);
+  --wash-red: rgb(240 118 108 / 0.32);
+  --wash-pink: rgb(236 122 178 / 0.3);
+  --wash-purple: rgb(170 128 222 / 0.3);
+  --wash-blue: rgb(104 162 230 / 0.32);
+  --wash-teal: rgb(84 196 182 / 0.32);
+  --wash-green: rgb(110 192 128 / 0.32);
+  --wash-gray: rgb(140 138 132 / 0.24);
+}
+:root[data-theme='dark'],
+:root[data-preset='darkroom'],
+:root[data-preset='studio'],
+.page-doc[data-colors='dark'],
+[data-page-theme][data-colors='dark'] {
+  --tone-gray: #a3a29e;
+  --tone-brown: #c49a85;
+  --tone-orange: #f0a35e;
+  --tone-yellow: #e2c25b;
+  --tone-green: #6fc092;
+  --tone-teal: #5cc4bd;
+  --tone-blue: #6cb1e4;
+  --tone-indigo: #9b9df5;
+  --tone-purple: #c39be0;
+  --tone-pink: #e88bbd;
+  --tone-red: #f08a83;
+  --wash-yellow: rgb(226 186 40 / 0.3);
+  --wash-orange: rgb(232 132 58 / 0.3);
+  --wash-red: rgb(228 88 80 / 0.3);
+  --wash-pink: rgb(222 92 154 / 0.28);
+  --wash-purple: rgb(150 104 214 / 0.32);
+  --wash-blue: rgb(74 138 214 / 0.32);
+  --wash-teal: rgb(52 168 156 / 0.3);
+  --wash-green: rgb(78 166 100 / 0.3);
+  --wash-gray: rgb(160 158 152 / 0.24);
+}
+[data-tone='gray'] {
+  color: var(--tone-gray);
+}
+[data-tone='brown'] {
+  color: var(--tone-brown);
+}
+[data-tone='orange'] {
+  color: var(--tone-orange);
+}
+[data-tone='yellow'] {
+  color: var(--tone-yellow);
+}
+[data-tone='green'] {
+  color: var(--tone-green);
+}
+[data-tone='teal'] {
+  color: var(--tone-teal);
+}
+[data-tone='blue'] {
+  color: var(--tone-blue);
+}
+[data-tone='indigo'] {
+  color: var(--tone-indigo);
+}
+[data-tone='purple'] {
+  color: var(--tone-purple);
+}
+[data-tone='pink'] {
+  color: var(--tone-pink);
+}
+[data-tone='red'] {
+  color: var(--tone-red);
+}
+[data-wash='yellow'] {
+  background: var(--wash-yellow);
+}
+[data-wash='orange'] {
+  background: var(--wash-orange);
+}
+[data-wash='red'] {
+  background: var(--wash-red);
+}
+[data-wash='pink'] {
+  background: var(--wash-pink);
+}
+[data-wash='purple'] {
+  background: var(--wash-purple);
+}
+[data-wash='blue'] {
+  background: var(--wash-blue);
+}
+[data-wash='teal'] {
+  background: var(--wash-teal);
+}
+[data-wash='green'] {
+  background: var(--wash-green);
+}
+[data-wash='gray'] {
+  background: var(--wash-gray);
+}
+.page-highlight:not([data-wash]):not([style]) {
+  background: var(--wash-yellow);
+}
+
+/* The editor: ProseMirror's own rules (injectCSS is off), the caret, the selection and the
+   placeholder that an empty line shows. */
+.page-rich {
+  position: relative;
+  min-height: 1lh;
+  outline: none;
+  white-space: pre-wrap;
+  white-space: break-spaces;
+  word-wrap: break-word;
+  font-variant-ligatures: none;
+  caret-color: var(--accent);
+  cursor: text;
+}
+.page-rich p {
+  margin: 0;
+}
+.page-rich [contenteditable='false'] {
+  white-space: normal;
+}
+.page-rich img.ProseMirror-separator {
+  display: inline !important;
+  border: none !important;
+  margin: 0 !important;
+}
+.page-rich.ProseMirror-hideselection *::selection {
+  background: transparent;
+}
+.page-rich ::selection {
+  background: color-mix(in srgb, var(--accent) 24%, transparent);
+}
+.page-rich .page-selection {
+  border-radius: 2px;
+  background: color-mix(in srgb, var(--accent) 18%, transparent);
+}
+.page-rich p.page-empty::before {
+  content: attr(data-placeholder);
+  float: left;
+  height: 0;
+  color: color-mix(in srgb, var(--muted) 78%, transparent);
+  pointer-events: none;
+  animation: page-placeholder var(--dur) var(--ease-out);
+}
+@keyframes page-placeholder {
+  from {
+    opacity: 0;
+  }
+}
+.page-rich a.page-link-text {
+  cursor: text;
+  transition: text-decoration-color var(--dur-fast);
+}
+.page-rich a.page-link-text:hover {
+  text-decoration-color: var(--accent);
+}
+.page-text-edit {
+  min-width: 0;
+}
+.page-text[data-align='center'] .page-rich p.page-empty::before,
+.page-text[data-align='right'] .page-rich p.page-empty::before {
+  float: none;
+  display: inline-block;
+  width: 100%;
+}
+.page-todo-done .page-rich {
+  color: var(--muted);
+  text-decoration: line-through;
+  text-decoration-color: color-mix(in srgb, var(--muted) 60%, transparent);
+  transition: color var(--dur) var(--ease-out);
+}
+button.page-callout-emoji {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  margin: -2px 0 -2px -4px;
+  border-radius: 9px;
+  transition:
+    background-color var(--dur-fast),
+    transform var(--dur) var(--ease-spring);
+}
+button.page-callout-emoji:hover {
+  background: color-mix(in srgb, var(--ink) 7%, transparent);
+}
+button.page-callout-emoji:active {
+  transform: scale(0.9);
+}
+.page-emoji-choice {
+  display: grid;
+  place-items: center;
+  height: 34px;
+  border-radius: 9px;
+  font-size: 18px;
+  transition:
+    background-color var(--dur-fast),
+    transform var(--dur) var(--ease-spring);
+}
+.page-emoji-choice:hover {
+  background: color-mix(in srgb, var(--ink) 7%, transparent);
+  transform: scale(1.12);
+}
+.page-emoji-choice[aria-pressed='true'] {
+  background: color-mix(in srgb, var(--accent) 14%, transparent);
+}
+
+/* Text runs read as one document: the gap between two text blocks closes up (the "+" still shows
+   on hover), and list items of one list sit closer still. */
+.page-blocks
+  > div:has(> .page-block[data-kind='text'])
+  + div:has(> .page-block[data-kind='text'])
+  > .page-gap {
+  height: 4px;
+}
+.page-blocks
+  > div:has(.page-text-bullet, .page-text-number, .page-text-todo)
+  + div:has(.page-text-bullet, .page-text-number, .page-text-todo)
+  > .page-gap {
+  height: 0;
+}
+
+/* The line an empty tab shows: click or type to start writing. */
+.page-empty-line {
+  display: block;
+  width: 100%;
+  padding: 7px 0;
+  border-radius: 10px;
+  color: color-mix(in srgb, var(--muted) 78%, transparent);
+  font-size: 15px;
+  line-height: 1.62;
+  text-align: left;
+  cursor: text;
+  transition: color var(--dur);
+}
+.page-empty-line:hover,
+.page-empty-line:focus-visible {
+  color: var(--muted);
+}
+
+/*
+ * The slash menu, and the rows of every block list (ui/page/add/BlockOptions.tsx): an icon and one
+ * word on one line, as Notion's add menu. Opaque, as popovers are, with no backdrop filter over the
+ * page's pictures. Every height is a whole pixel, so rows stay on the pixel grid down the list.
+ */
+.page-slash {
+  position: fixed;
+  z-index: 60;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow:
+    var(--panel-shadow),
+    0 0 0 1px color-mix(in srgb, var(--ink) 9%, transparent);
+  transform-origin: 20px 0;
+}
+.page-slash[data-above] {
+  transform-origin: 20px 100%;
+}
+.page-slash-list {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 4px;
+  scroll-padding: 4px;
+}
+.page-slash-list:empty {
+  padding: 0;
+}
+.page-slash-group {
+  padding: 8px 8px 4px;
+  color: var(--muted);
+  font-size: 10.5px;
+  font-weight: 600;
+  line-height: 14px;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+.page-slash-list > [role='group']:first-child > .page-slash-group {
+  padding-top: 4px;
+}
+.page-slash-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 30px;
+  padding: 0 8px 0 3px;
+  border-radius: 7px;
+  font-size: 13.5px;
+  line-height: 18px;
+  cursor: pointer;
+  transition: background-color var(--dur-fast);
+}
+.page-slash-item[data-active] {
+  background: color-mix(in srgb, var(--ink) 7%, transparent);
+}
+.page-slash-icon {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  background: var(--surface);
+  color: color-mix(in srgb, var(--ink) 84%, transparent);
+  box-shadow: 0 0 0 1px var(--line);
+}
+.page-slash-label {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.page-slash-kbd {
+  flex-shrink: 0;
+  padding: 1px 6px;
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--ink) 6%, transparent);
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  line-height: 16px;
+}
+.page-slash-tag {
+  flex-shrink: 0;
+  color: var(--muted);
+  font-size: 12px;
+}
+.page-slash-more {
+  flex-shrink: 0;
+  width: 14px;
+  height: 14px;
+  margin-right: -3px;
+  color: var(--muted);
+}
+.page-slash-none {
+  padding: 12px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 18px;
+  text-align: center;
+}
+.page-swatch-dot {
+  display: block;
+  width: 14px;
+  height: 14px;
+  border-radius: 999px;
+  background: currentColor;
+}
+.page-swatch-dot[data-tone='default'] {
+  background: transparent;
+  box-shadow: inset 0 0 0 1.5px var(--ink);
+}
+
+/* The floating format toolbar. */
+.page-toolbar-anchor {
+  position: fixed;
+  z-index: 60;
+  pointer-events: none;
+}
+.page-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+  padding: 4px;
+  border-radius: 13px;
+  background: color-mix(in srgb, var(--surface) 96%, transparent);
+  color: var(--ink);
+  pointer-events: auto;
+  -webkit-backdrop-filter: blur(20px) saturate(1.5);
+  backdrop-filter: blur(20px) saturate(1.5);
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--ink) 8%, transparent),
+    0 2px 4px rgb(0 0 0 / 0.06),
+    0 14px 34px -10px rgb(0 0 0 / 0.32);
+}
+.page-toolbar-button {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  color: color-mix(in srgb, var(--ink) 78%, transparent);
+  transition:
+    background-color var(--dur-fast),
+    color var(--dur-fast),
+    transform var(--dur) var(--ease-spring);
+}
+.page-toolbar-button:hover {
+  background: color-mix(in srgb, var(--ink) 7%, transparent);
+  color: var(--ink);
+}
+.page-toolbar-button:active {
+  transform: scale(0.9);
+}
+.page-toolbar-button[data-active] {
+  background: color-mix(in srgb, var(--accent) 14%, transparent);
+  color: var(--accent);
+}
+.page-toolbar-button:focus-visible,
+.page-toolbar-turn:focus-visible,
+.page-toolbar-style:focus-visible,
+.page-swatch:focus-visible,
+.page-format-style:focus-visible,
+.page-format-toggle:focus-visible,
+.page-format-mark:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+.page-toolbar-rule {
+  width: 1px;
+  height: 18px;
+  margin: 0 3px;
+  background: var(--line);
+}
+.page-toolbar-turn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 30px;
+  padding: 0 8px 0 9px;
+  border-radius: 9px;
+  font-size: 12.5px;
+  font-weight: 560;
+  white-space: nowrap;
+  transition: background-color var(--dur-fast);
+}
+.page-toolbar-turn:hover {
+  background: color-mix(in srgb, var(--ink) 7%, transparent);
+}
+.page-toolbar-field {
+  width: min(240px, 60vw);
+  height: 30px;
+  padding: 0 10px;
+  border-radius: 9px;
+  background: color-mix(in srgb, var(--ink) 5%, transparent);
+  color: var(--ink);
+  font-size: 13px;
+  outline: none;
+  box-shadow: inset 0 0 0 1px transparent;
+  transition: box-shadow var(--dur-fast);
+}
+.page-toolbar-field:focus {
+  box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--accent) 70%, transparent);
+}
+.page-toolbar-field[aria-invalid='true'] {
+  box-shadow: inset 0 0 0 1.5px var(--danger);
+  animation: page-shake var(--dur-slow) var(--ease-out);
+}
+@keyframes page-shake {
+  25% {
+    translate: -3px 0;
+  }
+  75% {
+    translate: 3px 0;
+  }
+}
+.page-toolbar-label {
+  color: var(--muted);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+.page-toolbar-style {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 132px;
+  padding: 6px 10px 6px 8px;
+  border-radius: 9px;
+  font-size: 13px;
+  text-align: left;
+  transition: background-color var(--dur-fast);
+}
+.page-toolbar-style:hover {
+  background: color-mix(in srgb, var(--ink) 7%, transparent);
+}
+.page-toolbar-style[aria-checked='true'] {
+  background: color-mix(in srgb, var(--accent) 13%, transparent);
+  color: var(--accent);
+}
+.page-toolbar-style[aria-checked='true'] svg {
+  color: var(--accent);
+}
+.page-toolbar-url {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  max-width: min(260px, 60vw);
+  height: 30px;
+  padding: 0 8px;
+  border-radius: 9px;
+  color: var(--accent);
+  font-size: 12.5px;
+  transition: background-color var(--dur-fast);
+}
+.page-toolbar-url:hover {
+  background: color-mix(in srgb, var(--accent) 10%, transparent);
+}
+
+/* Swatches. */
+.page-swatches {
+  display: grid;
+  grid-template-columns: repeat(6, 28px);
+  gap: 5px;
+}
+[data-format-panel] .page-swatches {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+}
+.page-swatches[data-kind='wash'] {
+  grid-template-columns: repeat(5, 28px);
+}
+[data-format-panel] .page-swatches[data-kind='wash'] {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+[data-format-panel] .page-swatch {
+  width: auto;
+  height: 32px;
+}
+.page-swatch {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ink) 8%, transparent);
+  transition:
+    transform var(--dur) var(--ease-spring),
+    box-shadow var(--dur-fast);
+}
+.page-swatch[data-kind='text'] {
+  background: color-mix(in srgb, var(--ink) 4%, transparent);
+}
+.page-swatch[data-tone='default'] {
+  color: var(--ink);
+}
+.page-swatch[data-kind='text']:not([data-tone='default']) {
+  background: color-mix(in srgb, currentColor 13%, transparent);
+}
+.page-swatch[data-wash='none'] {
+  color: var(--muted);
+}
+.page-swatch:hover {
+  transform: translateY(-1px) scale(1.08);
+}
+.page-swatch:active {
+  transform: scale(0.92);
+}
+.page-swatch[aria-pressed='true'] {
+  box-shadow:
+    0 0 0 2px var(--surface),
+    0 0 0 3.5px var(--accent);
+}
+
+/* The Format panel. */
+.page-format-empty {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  background: var(--surface-2);
+  color: var(--muted);
+}
+.page-format-style {
+  display: flex;
+  align-items: center;
+  min-height: 52px;
+  padding: 8px 12px;
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 13.5px;
+  line-height: 1.2;
+  text-align: left;
+  box-shadow: inset 0 0 0 1px var(--line);
+  transition:
+    box-shadow var(--dur-fast),
+    background-color var(--dur-fast),
+    transform var(--dur) var(--ease-spring);
+}
+.page-format-style:hover {
+  background: color-mix(in srgb, var(--ink) 3%, var(--surface));
+}
+.page-format-style:active {
+  transform: scale(0.97);
+}
+.page-format-style[aria-checked='true'] {
+  background: color-mix(in srgb, var(--accent) 7%, var(--surface));
+  box-shadow: inset 0 0 0 1.5px var(--accent);
+}
+.page-format-style-title {
+  font-family: var(--font-display);
+  font-size: 21px;
+  font-style: italic;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+.page-format-style-subtitle {
+  color: var(--muted);
+  font-size: 16px;
+}
+.page-format-style-heading {
+  font-size: 15px;
+  font-weight: 650;
+}
+.page-format-style-strong {
+  font-weight: 650;
+}
+.page-format-style-caption {
+  color: var(--muted);
+  font-size: 12px;
+}
+.page-format-toggle {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-width: 0;
+  height: 58px;
+  padding: 0 6px;
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 11.5px;
+  box-shadow: inset 0 0 0 1px var(--line);
+  transition:
+    box-shadow var(--dur-fast),
+    background-color var(--dur-fast),
+    transform var(--dur) var(--ease-spring);
+}
+.page-format-toggle:hover {
+  background: color-mix(in srgb, var(--ink) 3%, var(--surface));
+}
+.page-format-toggle:active {
+  transform: scale(0.96);
+}
+.page-format-toggle svg {
+  color: var(--muted);
+}
+.page-format-toggle[aria-pressed='true'] {
+  background: color-mix(in srgb, var(--accent) 7%, var(--surface));
+  color: var(--accent);
+  box-shadow: inset 0 0 0 1.5px var(--accent);
+}
+.page-format-toggle[aria-pressed='true'] svg {
+  color: var(--accent);
+}
+.page-format-bar {
+  display: flex;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 12px;
+  background: var(--surface-2);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--line) 70%, transparent);
+}
+.page-format-mark {
+  display: grid;
+  flex: 1;
+  place-items: center;
+  height: 32px;
+  border-radius: 9px;
+  color: color-mix(in srgb, var(--ink) 75%, transparent);
+  transition:
+    background-color var(--dur-fast),
+    color var(--dur-fast),
+    box-shadow var(--dur-fast),
+    transform var(--dur) var(--ease-spring);
+}
+.page-format-mark:hover {
+  color: var(--ink);
+  background: color-mix(in srgb, var(--ink) 6%, transparent);
+}
+.page-format-mark:active {
+  transform: scale(0.92);
+}
+.page-format-mark[aria-pressed='true'],
+.page-format-mark[aria-checked='true'] {
+  background: var(--surface);
+  color: var(--accent);
+  box-shadow:
+    0 1px 2px rgb(0 0 0 / 0.08),
+    0 0 0 1px color-mix(in srgb, var(--ink) 6%, transparent);
+}
+.page-format-link {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 38px;
+  padding: 0 6px 0 11px;
+  border-radius: 11px;
+  background: var(--surface-2);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--line) 70%, transparent);
+  transition: box-shadow var(--dur-fast);
+}
+.page-format-link:focus-within {
+  box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--accent) 70%, transparent);
+}
+.page-format-link[data-invalid] {
+  box-shadow: inset 0 0 0 1.5px var(--danger);
+}
+.page-format-mini {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 7px;
+  color: var(--muted);
+  transition:
+    background-color var(--dur-fast),
+    color var(--dur-fast);
+}
+.page-format-mini:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--ink) 7%, transparent);
+  color: var(--ink);
+}
+.page-format-mini:disabled {
+  opacity: 0.4;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-rich p.page-empty::before,
+  .page-toolbar-field[aria-invalid='true'] {
+    animation: none;
+  }
+  .page-swatch:hover,
+  .page-swatch:active,
+  .page-emoji-choice:hover,
+  .page-format-style:active,
+  .page-format-toggle:active,
+  .page-format-mark:active,
+  .page-toolbar-button:active,
+  button.page-callout-emoji:active {
+    transform: none;
+  }
+}
+/* End of Page text. */
+
+/* AI names in the overlay (WP-10.38, AiName.tsx; Direction A): one quiet line under the title,
+   "✦ Named from the picture" with the text buttons Undo and Rename; the facts are the column's
+   muted description paragraph. The note pass's "Tidied" line (NotePass.tsx) shares the icon,
+   label and action. */
+.ai-name,
+.ai-name--offer,
+.ai-name__edit {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  margin: 0;
+  font-size: 12px;
+  color: var(--muted);
+}
+.ai-name__edit {
+  gap: 0.25rem;
+}
+.ai-name__mark {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+  color: color-mix(in srgb, var(--ink) 78%, transparent);
+}
+.ai-name__icon {
+  width: 0.8rem;
+  height: 0.8rem;
+  flex: none;
+  opacity: 0.8;
+}
+.ai-name__mark .ai-name__icon {
+  color: var(--accent);
+  opacity: 1;
+}
+.ai-name__label {
+  margin-right: auto;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ai-name__text {
+  height: 24px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  font-weight: 500;
+  color: var(--muted);
+  cursor: pointer;
+  border-radius: 4px;
+  transition: color var(--dur-fast) var(--ease-out);
+}
+.ai-name__text:hover {
+  color: var(--ink);
+}
+.ai-name__text:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.ai-name__action {
+  color: color-mix(in srgb, var(--ink) 75%, transparent);
+}
+.ai-name__action svg {
+  width: 0.85rem;
+  height: 0.85rem;
+}
+.ai-name__input {
+  flex: 1;
+  min-width: 0;
+  padding: 0.3rem 0.55rem;
+  border: 1px solid var(--line);
+  border-radius: 0.5rem;
+  background: transparent;
+  color: var(--ink);
+  font-size: 13px;
+}
+/* End of AI names. */
+
+/*
+ * Scene changes in the main pane (ui/library/scene.ts; the user, 2026-11-13: "make it match the
+ * level of immersion. make it feel alive"). Enter only, so the old scene never lingers under the
+ * pointer; the fill mode is `backwards`, so nothing (no transform, no filter) stays on the scene
+ * once it has arrived and sticky or fixed parts inside it behave as before.
+ *   area    the new scene clears from a soft blur while its parts rise in turn (the header, the
+ *           strip, the bar, the grid), 60 ms apart;
+ *   deeper  a collection inside the last one comes forward from a little behind;
+ *   up      its parent settles back from a little in front;
+ *   across  a sibling: a short rise.
+ */
+.scene[data-shift] {
+  animation: var(--scene-anim) var(--scene-dur) var(--ease-out) backwards;
+}
+.scene[data-shift='area'] {
+  --scene-anim: scene-clear;
+  --scene-dur: calc(var(--dur-slow) * 1.45);
+}
+.scene[data-shift='area'] > * > * {
+  animation: scene-rise calc(var(--dur-slow) * 1.55) var(--ease-out) backwards;
+}
+.scene[data-shift='area'] > * > :nth-child(2) {
+  animation-delay: calc(var(--dur-fast) * 0.5);
+}
+.scene[data-shift='area'] > * > :nth-child(3) {
+  animation-delay: calc(var(--dur-fast) * 1);
+}
+.scene[data-shift='area'] > * > :nth-child(n + 4) {
+  animation-delay: calc(var(--dur-fast) * 1.5);
+}
+.scene[data-shift='deeper'] {
+  --scene-anim: scene-forward;
+  --scene-dur: var(--dur-slow);
+}
+.scene[data-shift='up'] {
+  --scene-anim: scene-back;
+  --scene-dur: var(--dur-slow);
+}
+.scene[data-shift='across'] {
+  --scene-anim: scene-across;
+  --scene-dur: var(--dur-slow);
+}
+@keyframes scene-clear {
+  from {
+    opacity: 0;
+    filter: blur(6px);
+  }
+}
+@keyframes scene-rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+@keyframes scene-forward {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.985);
+    transform-origin: 50% 0;
+  }
+}
+@keyframes scene-back {
+  from {
+    opacity: 0;
+    transform: translateY(-10px) scale(1.012);
+    transform-origin: 50% 0;
+  }
+}
+@keyframes scene-across {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .scene[data-shift],
+  .scene[data-shift='area'] > * > * {
+    animation: scene-fade var(--dur-fast) var(--ease-out) backwards;
+    animation-delay: 0s;
+  }
+}
+@keyframes scene-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+/*
+ * Steps between collection pages as a view transition (ui/library/viewTransition.ts). The main
+ * pane is the one named part, and only while a step runs (html[data-page-shift]): a theme's cross-
+ * fade (kit/transition.ts) never lifts the pane over an open sheet. The old page is a picture, the
+ * new one is live. Each step takes at most --dur-slow, with no blur: the old page is gone within
+ * --dur-fast, and the new one only comes up after it, so the two never show through each other
+ * (design review 2026-11-13). The lens opens from where you clicked (--vt-x, --vt-y).
+ */
+html[data-page-shift] .main-scroll {
+  view-transition-name: scene;
+}
+::view-transition-group(scene) {
+  animation-duration: 0s;
+}
+::view-transition-old(scene),
+::view-transition-new(scene) {
+  mix-blend-mode: normal;
+  transform-origin: var(--vt-x, 50%) var(--vt-y, 18%);
+}
+/* The old page fades within --dur-fast, stepping a little the way you go: forward, back, up. */
+html[data-page-shift='deeper']::view-transition-old(scene) {
+  animation: vt-forward-out var(--dur-fast) var(--ease-out) both;
+}
+html[data-page-shift='up']::view-transition-old(scene) {
+  animation: vt-back-out var(--dur-fast) var(--ease-out) both;
+}
+html[data-page-shift='across']::view-transition-old(scene) {
+  animation: vt-lift-out var(--dur-fast) var(--ease-out) both;
+}
+html[data-page-shift='deeper']::view-transition-new(scene) {
+  animation: vt-lens-in var(--dur-slow) var(--ease-out) both;
+}
+html[data-page-shift='up']::view-transition-new(scene) {
+  animation: vt-settle-in var(--dur-slow) var(--ease-out) both;
+}
+html[data-page-shift='across']::view-transition-new(scene) {
+  animation: vt-rise-in var(--dur-slow) var(--ease-out) both;
+}
+@keyframes vt-forward-out {
+  to {
+    opacity: 0;
+    transform: scale(1.02);
+  }
+}
+@keyframes vt-back-out {
+  to {
+    opacity: 0;
+    transform: scale(0.98);
+  }
+}
+@keyframes vt-lift-out {
+  to {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
+/* The new page waits out the old one's fade (the first third), then comes up. */
+@keyframes vt-lens-in {
+  0%,
+  30% {
+    opacity: 0;
+    transform: scale(0.97);
+    clip-path: circle(8% at var(--vt-x, 50%) var(--vt-y, 18%));
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    clip-path: circle(150% at var(--vt-x, 50%) var(--vt-y, 18%));
+  }
+}
+@keyframes vt-settle-in {
+  0%,
+  30% {
+    opacity: 0;
+    transform: scale(1.02);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes vt-rise-in {
+  0%,
+  30% {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(scene),
+  ::view-transition-new(scene) {
+    animation: none;
+  }
+}
+
+/* A link list's line (Tile LinkLine): no card, a tint under the pointer, the site fading in. */
+.page-link-line {
+  transition: background-color var(--dur-fast) var(--ease-out);
+}
+/* The " / Image" meta and the site's address: 68% ink, well over 4.5:1 on the page's colours
+   (design review 2026-11-13; --muted is about 3.5:1 there). */
+.page-link-meta {
+  color: color-mix(in srgb, var(--ink) 68%, transparent);
+}
+/* A picture's thumbnail in place of the document glyph, with a hairline so pale ones hold. */
+.page-link-thumb {
+  display: block;
+  border-radius: 4px;
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--ink) 10%, transparent);
+}
+.page-link-line:hover {
+  background: color-mix(in srgb, var(--ink) 4.5%, transparent);
+}
+.page-link-line .page-link-host,
+.page-link-line .page-link-actions {
+  transition: opacity var(--dur-fast) var(--ease-out);
+}
+.page-link-line .page-link-actions {
+  opacity: 0;
+}
+.page-link-line:hover .page-link-host,
+.page-link-line:focus-within .page-link-host {
+  opacity: 0;
+}
+.page-link-line:hover .page-link-actions,
+.page-link-line:focus-within .page-link-actions,
+[aria-selected='true'] > .page-link-line .page-link-actions {
+  opacity: 1;
+}

@@ -1,0 +1,41 @@
+{
+  "id": "restore_from_trash",
+  "covers": ["SYS-05"],
+  "description": "An explicit restore brings a deleted item back on every device. A restore of an item that was purged meanwhile is answered purged: the device drops the restore, turns the item into its tombstone from the answer (before any pull) and shows it under Needs attention.",
+  "users": ["A"],
+  "devices": [{ "name": "mac1", "user": "A", "platform": "mac" }, { "name": "iphone", "user": "A", "platform": "ios" }],
+  "steps": [
+    { "device": "mac1", "do": "create", "entity": "items", "ref": "item1", "fields": { "type": "link", "title": "Article to read", "source_url": "https://blog.example/post" } },
+    { "device": "mac1", "do": "create", "entity": "items", "ref": "item2", "fields": { "type": "note", "title": "Old note" } },
+    { "device": "mac1", "do": "sync" },
+    { "device": "iphone", "do": "sync" },
+    { "device": "mac1", "do": "delete", "entity": "items", "ref": "item1" },
+    { "device": "mac1", "do": "delete", "entity": "items", "ref": "item2" },
+    { "device": "mac1", "do": "sync" },
+    { "device": "iphone", "do": "sync" },
+    { "do": "check", "expect": [{ "device": "*", "entity": "items", "ref": "item1", "deleted": true }, { "device": "*", "entity": "items", "ref": "item2", "deleted": true }] },
+    { "device": "iphone", "do": "restore", "ref": "item1" },
+    { "device": "iphone", "do": "sync" },
+    { "device": "mac1", "do": "sync" },
+    { "do": "check", "expect": [{ "device": "*", "entity": "items", "ref": "item1", "deleted": false, "fields": { "title": "Article to read" } }] },
+    { "device": "mac1", "do": "purge", "ref": "item2" },
+    { "device": "mac1", "do": "sync" },
+    { "device": "iphone", "do": "restore", "ref": "item2" },
+    { "device": "iphone", "do": "push" },
+    {
+      "do": "check",
+      "expect": [
+        { "device": "iphone", "entity": "items", "ref": "item2", "deleted": true, "purged": true },
+        { "device": "iphone", "needs_attention": ["purged"], "outbox_empty": true }
+      ]
+    },
+    { "device": "iphone", "do": "sync" }
+  ],
+  "expect": [
+    { "device": "*", "entity": "items", "ref": "item1", "deleted": false, "fields": { "title": "Article to read" } },
+    { "device": "*", "entity": "items", "ref": "item2", "deleted": true, "purged": true },
+    { "server_row": true, "entity": "items", "ref": "item2", "purged": true, "fields": { "title": null } },
+    { "device": "iphone", "needs_attention": ["purged"], "outbox_empty": true },
+    { "device": "mac1", "needs_attention": 0, "outbox_empty": true }
+  ]
+}

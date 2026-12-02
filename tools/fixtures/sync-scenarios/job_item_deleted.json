@@ -1,0 +1,29 @@
+{
+  "id": "job_item_deleted",
+  "covers": ["SYS-03", "SYS-05"],
+  "description": "03 jobs: the item is deleted while its polish job runs. The job is cancelled and its late result is rejected. Restoring the item from Trash queues the job again.",
+  "users": ["A"],
+  "devices": [{ "name": "mac1", "user": "A", "platform": "mac" }],
+  "steps": [
+    { "device": "mac1", "do": "create", "entity": "items", "ref": "item1", "fields": { "type": "auction", "title": "Brass lamp" } },
+    { "device": "mac1", "do": "create", "entity": "product_details", "ref": "item1", "fields": { "site": "hibid" } },
+    { "device": "mac1", "do": "attach_asset", "item": "item1", "ref": "cover1", "role": "original", "content": "brass lamp photo", "cover": true },
+    { "device": "mac1", "do": "sync" },
+    { "device": "mac1", "do": "upload" },
+    { "do": "worker", "queue": "polish", "action": "claim", "result": { "claimed": 1 } },
+    { "device": "mac1", "do": "delete", "entity": "items", "ref": "item1" },
+    { "device": "mac1", "do": "sync" },
+    { "do": "check", "expect": [{ "job": { "item": "item1", "kind": "polish" }, "job_states": ["cancelled"] }] },
+    { "do": "worker", "queue": "polish", "action": "complete", "item": "item1", "result": { "status": "cancelled" } },
+    { "do": "check", "expect": [{ "server_row": true, "entity": "assets", "where": { "item_id": { "$ref": "item1" }, "role": "polished" }, "count": 0 }] },
+    { "device": "mac1", "do": "restore", "ref": "item1" },
+    { "device": "mac1", "do": "sync" }
+  ],
+  "expect": [
+    { "job": { "item": "item1", "kind": "polish" }, "job_states": ["queued"], "job_attempts": 0 },
+    { "device": "mac1", "entity": "items", "ref": "item1", "deleted": false },
+    { "device": "mac1", "entity": "product_details", "ref": "item1", "fields": { "polish_state": "pending" } },
+    { "device": "mac1", "entity": "assets", "where": { "item_id": { "$ref": "item1" }, "role": "polished" }, "count": 0 },
+    { "device": "mac1", "outbox_empty": true, "needs_attention": 0 }
+  ]
+}

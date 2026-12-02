@@ -1,0 +1,67 @@
+{
+  "description": "Recorded 2026-10-12 21:14 UTC (server HTML through Firefox 157). Timed lot (isTimedAuction) before its sale, 2 bids. The rendered page showed 'The auction starts: Oct 14, 2026, 6:00 PM EDT', 'Current Bid (2 bids) $30', 'Estimate $2,500-$4,500', \"Buyer's Premium 20%\", 'Item located in: Sun Prarie, WI, US' and no end time; lotEndTimeEstimatedTs is saleStartTs + 60 s, so ends_at is unknown.",
+  "url": "https://www.liveauctioneers.com/item/239806168_large-antique-hammond-motored-neon-advertising-working-store-display-clock-sun-prarie-wi",
+  "time_zone": "America/New_York",
+  "expected": {
+    "site": "liveauctioneers",
+    "kind": "auction",
+    "url": "https://www.liveauctioneers.com/item/239806168_large-antique-hammond-motored-neon-advertising-working-store-display-clock-sun-prarie-wi",
+    "listing_id": "239806168",
+    "title": "LARGE ANTIQUE HAMMOND MOTORED NEON ADVERTISING WORKING STORE DISPLAY CLOCK",
+    "images": [
+      "https://p1.liveauctioneers.com/9511/429581/239806168_1_x.jpg?quality=70&version=1789955754",
+      "https://p1.liveauctioneers.com/9511/429581/239806168_2_x.jpg?quality=70&version=1789955754",
+      "https://p1.liveauctioneers.com/9511/429581/239806168_3_x.jpg?quality=70&version=1789955754",
+      "https://p1.liveauctioneers.com/9511/429581/239806168_4_x.jpg?quality=70&version=1789955754",
+      "https://p1.liveauctioneers.com/9511/429581/239806168_5_x.jpg?quality=70&version=1789955754",
+      "https://p1.liveauctioneers.com/9511/429581/239806168_6_x.jpg?quality=70&version=1789955754",
+      "https://p1.liveauctioneers.com/9511/429581/239806168_7_x.jpg?quality=70&version=1789955754",
+      "https://p1.liveauctioneers.com/9511/429581/239806168_8_x.jpg?quality=70&version=1789955754",
+      "https://p1.liveauctioneers.com/9511/429581/239806168_9_x.jpg?quality=70&version=1789955754",
+      "https://p1.liveauctioneers.com/9511/429581/239806168_10_x.jpg?quality=70&version=1789955754",
+      "https://p1.liveauctioneers.com/9511/429581/239806168_11_x.jpg?quality=70&version=1789955754",
+      "https://p1.liveauctioneers.com/9511/429581/239806168_12_x.jpg?quality=70&version=1789955754"
+    ],
+    "price": null,
+    "shop": "Sphere Auctions LLC",
+    "condition": "used",
+    "variant": null,
+    "category": "Collectibles",
+    "auction": {
+      "kind": "timed",
+      "house": "Sphere Auctions LLC",
+      "auction_title": "Antiques,Fans,Neon Clocks and Advertising",
+      "lot_number": "0262",
+      "starts_at": "2026-10-14T22:00:00Z",
+      "ends_at": null,
+      "tz_assumed": false,
+      "current_bid": {
+        "amount": 30,
+        "currency": "USD"
+      },
+      "starting_bid": {
+        "amount": 10,
+        "currency": "USD"
+      },
+      "bid_count": 2,
+      "estimate_low": {
+        "amount": 2500,
+        "currency": "USD"
+      },
+      "estimate_high": {
+        "amount": 4500,
+        "currency": "USD"
+      },
+      "buyers_premium_pct": 20,
+      "pickup_location": "Sun Prarie, WI 53590, US",
+      "status": "open",
+      "parent_url": "https://www.liveauctioneers.com/catalog/429581_antiques-fans-neon-clocks-and-advertising/"
+    },
+    "source": "adapter:liveauctioneers",
+    "missing": [
+      "price",
+      "variant",
+      "auction.ends_at"
+    ]
+  }
+}

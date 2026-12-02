@@ -1,0 +1,21 @@
+{
+  "description": "Two different prices and no structured data: no price is chosen. No images, shop or other details: only the title is known.",
+  "url": "https://linenworks.example/apron",
+  "time_zone": "America/Chicago",
+  "expected": {
+    "site": "generic",
+    "kind": "product",
+    "url": "https://linenworks.example/apron",
+    "listing_id": null,
+    "title": "Linen Apron",
+    "images": [],
+    "price": null,
+    "shop": null,
+    "condition": null,
+    "variant": null,
+    "category": null,
+    "auction": null,
+    "missing": ["listing_id", "images", "price", "shop", "condition", "variant", "category"],
+    "source": "adapter:generic"
+  }
+}

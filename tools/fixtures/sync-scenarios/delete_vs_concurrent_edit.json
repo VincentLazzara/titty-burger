@@ -1,0 +1,29 @@
+{
+  "id": "delete_vs_concurrent_edit",
+  "covers": ["SYS-03", "SYS-05"],
+  "description": "One device deletes an item while another edits its title and note offline, and the edit reaches the server first. Delete wins: the item is in Trash everywhere and carries the edit.",
+  "users": ["A"],
+  "devices": [{ "name": "mac1", "user": "A", "platform": "mac" }, { "name": "iphone", "user": "A", "platform": "ios" }],
+  "steps": [
+    { "device": "mac1", "do": "create", "entity": "items", "ref": "item1", "fields": { "type": "note", "title": "Draft" } },
+    { "device": "mac1", "do": "edit_note", "item": "item1", "body": "first" },
+    { "device": "mac1", "do": "sync" },
+    { "device": "iphone", "do": "sync" },
+    { "device": "mac1", "do": "offline" },
+    { "device": "iphone", "do": "offline" },
+    { "device": "mac1", "do": "delete", "entity": "items", "ref": "item1" },
+    { "device": "iphone", "do": "update", "entity": "items", "ref": "item1", "fields": { "title": "Draft v2" } },
+    { "device": "iphone", "do": "edit_note", "item": "item1", "body": "second" },
+    { "device": "iphone", "do": "online" },
+    { "device": "iphone", "do": "sync" },
+    { "device": "mac1", "do": "online" },
+    { "device": "mac1", "do": "sync" },
+    { "device": "iphone", "do": "sync" }
+  ],
+  "expect": [
+    { "device": "*", "entity": "items", "ref": "item1", "deleted": true, "purged": false, "fields": { "title": "Draft v2", "body_md": "second" } },
+    { "server_row": true, "entity": "items", "ref": "item1", "deleted": true, "fields": { "title": "Draft v2", "body_md": "second" } },
+    { "device": "*", "item": "item1", "leaves": 1 },
+    { "device": "*", "outbox_empty": true, "needs_attention": 0 }
+  ]
+}

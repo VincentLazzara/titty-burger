@@ -1,0 +1,21 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "%lld added" : {},
+    "About us" : {},
+    "Add" : {},
+    "Assistant" : {},
+    "Glad" : {},
+    "Monthly budget" : {},
+    "Most the assistant may spend each month (USD)" : {},
+    "Neutral" : {},
+    "Past purchases" : {},
+    "Paste CSV with a header row: title, category, house, price, date, verdict (glad, regret or neutral), note." : {},
+    "Regret" : {},
+    "Save" : {},
+    "Sign in to use the assistant." : {},
+    "Spent this month: %@" : {},
+    "What you value, your rooms, finishes you like. Research and chat use it. Its answers are opinions." : {}
+  },
+  "version" : "1.0"
+}

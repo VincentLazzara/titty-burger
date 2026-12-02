@@ -1,0 +1,362 @@
+{
+  "labels": {
+    "used": [
+      "good",
+      "fair",
+      "pass",
+      "rare"
+    ],
+    "new": [
+      "buy",
+      "wait",
+      "elsewhere",
+      "skip"
+    ],
+    "essential": [
+      "worth_it",
+      "generic_fine",
+      "skip"
+    ]
+  },
+  "keys": {
+    "used": [
+      "fit_for_us",
+      "visual_weight",
+      "scarcity",
+      "condition_risk",
+      "price_vs_comps",
+      "logistics"
+    ],
+    "new": [
+      "price_now",
+      "price_history",
+      "cheaper_elsewhere",
+      "trend",
+      "reseller_risk",
+      "budget_fit"
+    ],
+    "essential": [
+      "effectiveness",
+      "generic_substitute",
+      "brand_premium",
+      "review_consensus"
+    ]
+  },
+  "schemas": {
+    "used": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "label",
+        "summary",
+        "scores",
+        "body_md",
+        "est_value_low",
+        "est_value_high",
+        "suggested_max_bid",
+        "currency",
+        "sources"
+      ],
+      "properties": {
+        "label": {
+          "type": "string",
+          "enum": [
+            "good",
+            "fair",
+            "pass",
+            "rare"
+          ]
+        },
+        "summary": {
+          "type": "string",
+          "description": "Two sentences: the verdict and the main reason."
+        },
+        "scores": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "key",
+              "score",
+              "reason"
+            ],
+            "properties": {
+              "key": {
+                "type": "string",
+                "enum": [
+                  "fit_for_us",
+                  "visual_weight",
+                  "scarcity",
+                  "condition_risk",
+                  "price_vs_comps",
+                  "logistics"
+                ]
+              },
+              "score": {
+                "type": "integer",
+                "enum": [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5
+                ],
+                "description": "5 = this factor favors buying, 1 = it argues against."
+              },
+              "reason": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "body_md": {
+          "type": "string",
+          "description": "The full report in Markdown, at most about 400 words, with the comparisons you used."
+        },
+        "est_value_low": {
+          "type": "number",
+          "description": "Your best guess of what it is worth to this household, as a narrow range."
+        },
+        "est_value_high": {
+          "type": "number"
+        },
+        "suggested_max_bid": {
+          "type": "number",
+          "description": "Auction lots: the highest bid you would place, before buyer's premium. 0 for other items."
+        },
+        "currency": {
+          "type": "string"
+        },
+        "sources": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "title",
+              "url"
+            ],
+            "properties": {
+              "title": {
+                "type": "string"
+              },
+              "url": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    "new": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "label",
+        "summary",
+        "scores",
+        "body_md",
+        "est_value_low",
+        "est_value_high",
+        "suggested_max_bid",
+        "currency",
+        "sources"
+      ],
+      "properties": {
+        "label": {
+          "type": "string",
+          "enum": [
+            "buy",
+            "wait",
+            "elsewhere",
+            "skip"
+          ]
+        },
+        "summary": {
+          "type": "string",
+          "description": "Two sentences: the verdict and the main reason."
+        },
+        "scores": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "key",
+              "score",
+              "reason"
+            ],
+            "properties": {
+              "key": {
+                "type": "string",
+                "enum": [
+                  "price_now",
+                  "price_history",
+                  "cheaper_elsewhere",
+                  "trend",
+                  "reseller_risk",
+                  "budget_fit"
+                ]
+              },
+              "score": {
+                "type": "integer",
+                "enum": [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5
+                ],
+                "description": "5 = this factor favors buying, 1 = it argues against."
+              },
+              "reason": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "body_md": {
+          "type": "string",
+          "description": "The full report in Markdown, at most about 400 words, with the comparisons you used."
+        },
+        "est_value_low": {
+          "type": "number",
+          "description": "Your best guess of what it is worth to this household, as a narrow range."
+        },
+        "est_value_high": {
+          "type": "number"
+        },
+        "suggested_max_bid": {
+          "type": "number",
+          "description": "Auction lots: the highest bid you would place, before buyer's premium. 0 for other items."
+        },
+        "currency": {
+          "type": "string"
+        },
+        "sources": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "title",
+              "url"
+            ],
+            "properties": {
+              "title": {
+                "type": "string"
+              },
+              "url": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    "essential": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "label",
+        "summary",
+        "scores",
+        "body_md",
+        "est_value_low",
+        "est_value_high",
+        "suggested_max_bid",
+        "currency",
+        "sources"
+      ],
+      "properties": {
+        "label": {
+          "type": "string",
+          "enum": [
+            "worth_it",
+            "generic_fine",
+            "skip"
+          ]
+        },
+        "summary": {
+          "type": "string",
+          "description": "Two sentences: the verdict and the main reason."
+        },
+        "scores": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "key",
+              "score",
+              "reason"
+            ],
+            "properties": {
+              "key": {
+                "type": "string",
+                "enum": [
+                  "effectiveness",
+                  "generic_substitute",
+                  "brand_premium",
+                  "review_consensus"
+                ]
+              },
+              "score": {
+                "type": "integer",
+                "enum": [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5
+                ],
+                "description": "5 = this factor favors buying, 1 = it argues against."
+              },
+              "reason": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "body_md": {
+          "type": "string",
+          "description": "The full report in Markdown, at most about 400 words, with the comparisons you used."
+        },
+        "est_value_low": {
+          "type": "number",
+          "description": "Your best guess of what it is worth to this household, as a narrow range."
+        },
+        "est_value_high": {
+          "type": "number"
+        },
+        "suggested_max_bid": {
+          "type": "number",
+          "description": "Auction lots: the highest bid you would place, before buyer's premium. 0 for other items."
+        },
+        "currency": {
+          "type": "string"
+        },
+        "sources": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "title",
+              "url"
+            ],
+            "properties": {
+              "title": {
+                "type": "string"
+              },
+              "url": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

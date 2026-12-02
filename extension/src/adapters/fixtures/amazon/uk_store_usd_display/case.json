@@ -1,0 +1,35 @@
+{
+  "description": "Recorded 2026-10-12 in a hidden WKWebView (rendered DOM) from the US. amazon.co.uk shows prices in the visitor's currency (USD8.37), so the currency is USD, not GBP. The buy box has one-time purchase (open) and Subscribe & Save USD7.54 (closed); the unit price USD0.42 / count is not the price. Before the scrub, style, svg, link, iframe and script elements were removed (except the script with colorImages), and so were navigation, reviews, carousels, videos and A+ content. The delivery location and session ids are REDACTED.",
+  "url": "https://www.amazon.co.uk/dp/B00NTCH52W?th=1",
+  "time_zone": "America/New_York",
+  "mode": "page",
+  "now": "2026-10-12T23:20:00.000Z",
+  "expected": {
+    "site": "amazon",
+    "kind": "product",
+    "url": "https://www.amazon.co.uk/dp/B00NTCH52W?th=1",
+    "listing_id": "B00NTCH52W",
+    "title": "Amazon Basics 20-Pack AA Alkaline High-Performance Batteries, 1.5 Volt, 10-Year Shelf Life",
+    "images": [
+      "https://m.media-amazon.com/images/I/81U2sRlmzNL._AC_SL1500_.jpg",
+      "https://m.media-amazon.com/images/I/61eIpBOw10L._AC_SL1500_.jpg",
+      "https://m.media-amazon.com/images/I/61kpX0lKgUL._AC_SL1500_.jpg",
+      "https://m.media-amazon.com/images/I/71QEB7lBulL._AC_SL1500_.jpg",
+      "https://m.media-amazon.com/images/I/71RU5Rutm2L._AC_SL1500_.jpg",
+      "https://m.media-amazon.com/images/I/81G2XcIMwDL._AC_SL1500_.jpg"
+    ],
+    "price": {
+      "amount": 8.37,
+      "currency": "USD"
+    },
+    "shop": "Amazon",
+    "condition": null,
+    "variant": "Size Name: 20-Pack / Style Name: AA",
+    "category": "Electronics & Photo > Household Batteries, Chargers & Accessories > Disposable Batteries",
+    "auction": null,
+    "source": "adapter:amazon",
+    "missing": [
+      "condition"
+    ]
+  }
+}

@@ -1,0 +1,34 @@
+[project]
+name = "saver-worker"
+version = "0.0.0"
+description = "Background job worker: polish, archive, transcribe and maintenance"
+requires-python = "==3.12.*"
+dependencies = [
+    "faster-whisper==1.2.1",
+    "httpx==0.28.1",
+    "lxml==6.1.3",
+    "nh3==0.3.7",
+    "numpy==2.5.3",
+    "pillow==12.3.0",
+    "rembg[cpu]==2.0.85",
+    "scipy==1.18.1",
+    "trafilatura==2.3.0",
+    "yt-dlp[default]==2026.8.19",
+]
+
+[dependency-groups]
+dev = [
+    "anyio==4.15.1",
+    "psycopg[binary]==3.3.6",
+    "pytest==9.1.1",
+    "ruff==0.16.10",
+]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+addopts = "-m 'not slow'"
+markers = ["slow: needs network access and downloads models; run with `-m slow` (make test-worker-slow)"]

@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Designing a tiny database</title>
+  <meta name="author" content="Okafor Reyes">
+  <base href="https://spa.example.com/posts/tiny-database">
+</head>
+<body>
+<div id="readability-page-1" class="page">
+  <h1>Designing a tiny database</h1>
+  <p>A single-page app renders its text in the browser, so a server that fetches the page sees only an empty shell. The snapshot taken in Firefox holds the text that the reader actually saw on the screen.</p>
+  <p>The design started with one rule: every write is appended to a log, and the log is the database. Everything else, including the index and the cache, can be rebuilt by reading the log from the start.</p>
+  <img src="../media/log-diagram.png" alt="Log and index">
+  <p>Compaction runs in the background. It rewrites old segments without the records that a later record replaced, and it never touches the segment that is still open for writes.</p>
+</div>
+</body>
+</html>

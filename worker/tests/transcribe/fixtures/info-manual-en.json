@@ -1,0 +1,53 @@
+{
+  "id": "VIDEOID1",
+  "duration": 19,
+  "live_status": "not_live",
+  "is_live": false,
+  "age_limit": 0,
+  "availability": "public",
+  "language": null,
+  "subtitles": {
+    "en": [
+      {
+        "ext": "srv3",
+        "url": "https://www.youtube.com/api/timedtext?v=VIDEOID&ei=EI&key=yt8&lang=en&fmt=srv3"
+      },
+      {
+        "ext": "vtt",
+        "url": "https://www.youtube.com/api/timedtext?v=VIDEOID&ei=EI&key=yt8&lang=en&fmt=vtt"
+      }
+    ],
+    "de": [
+      {
+        "ext": "vtt",
+        "url": "https://www.youtube.com/api/timedtext?v=VIDEOID&ei=EI&key=yt8&lang=de&fmt=vtt"
+      }
+    ]
+  },
+  "automatic_captions": {
+    "en": [
+      {
+        "ext": "vtt",
+        "url": "https://manifest.googlevideo.com/api/manifest/hls_timedtext_playlist/id/X/tts_params/caps%3Dasr%26lang%3Den/playlist/index.m3u8"
+      }
+    ],
+    "en-en": [
+      {
+        "ext": "vtt",
+        "url": "https://www.youtube.com/api/timedtext?v=VIDEOID&ei=EI&key=yt8&lang=en&fmt=vtt"
+      }
+    ],
+    "en-de": [
+      {
+        "ext": "vtt",
+        "url": "https://www.youtube.com/api/timedtext?v=VIDEOID&ei=EI&key=yt8&lang=de&tlang=en-de&fmt=vtt"
+      }
+    ],
+    "de": [
+      {
+        "ext": "vtt",
+        "url": "https://www.youtube.com/api/timedtext?v=VIDEOID&ei=EI&key=yt8&lang=de&fmt=vtt"
+      }
+    ]
+  }
+}

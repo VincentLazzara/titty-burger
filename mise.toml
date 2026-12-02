@@ -1,0 +1,9 @@
+# Pinned tool versions. Install with `mise install`.
+# XcodeGen 2.46.0 and Xcode are installed outside mise (see README.md).
+[tools]
+node = "22.23.3"
+pnpm = "11.22.0"
+python = "3.12.14"
+uv = "0.12.19"
+supabase = "2.119.0"
+deno = "2.9.7"

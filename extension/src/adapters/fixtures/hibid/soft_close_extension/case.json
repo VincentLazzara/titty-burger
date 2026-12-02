@@ -1,0 +1,54 @@
+{
+  "description": "Derived from closing_lot, not observed live: biddingExtended set to true and timeLeftSeconds raised by 60 s (one soft-close period of that auction). No lot was in an extension when a page was recorded; closed_after_extension is a recorded lot after its extension.",
+  "url": "https://hibid.com/lot/325504936/eotech-complete-system-exps3-4-hws-g45-sts-mnt",
+  "time_zone": "America/New_York",
+  "refresh": {
+    "now": "2026-10-12T21:12:44Z",
+    "expected": {
+      "site": "hibid",
+      "kind": "auction",
+      "url": "https://hibid.com/lot/325504936/eotech-complete-system-exps3-4-hws-g45-sts-mnt",
+      "listing_id": "325504936",
+      "title": "EOTECH COMPLETE SYSTEM EXPS3-4 HWS G45 STS MNT",
+      "images": [
+        "https://cdn.hibid.com/img.axd?id=8441963345&wid=&rwl=false&p=&ext=&w=0&h=0&t=&lp=&c=true&wt=false&sz=MAX&checksum=XvXbbZRyJfIUNNe39cChO%2bk8zsqV6OWD"
+      ],
+      "price": null,
+      "shop": "Guns & Gear",
+      "condition": null,
+      "variant": null,
+      "category": "Construction & Farm > Precision Ag > GPS Complete Systems",
+      "auction": {
+        "kind": "timed",
+        "house": "Guns & Gear",
+        "auction_title": "October 12 @ 4pm CST Guns-Gear.com",
+        "lot_number": "115",
+        "starts_at": null,
+        "ends_at": "2026-10-12T21:18:30Z",
+        "tz_assumed": false,
+        "current_bid": {
+          "amount": 560,
+          "currency": "USD"
+        },
+        "starting_bid": null,
+        "bid_count": 15,
+        "estimate_low": null,
+        "estimate_high": null,
+        "buyers_premium_pct": 23,
+        "pickup_location": "Steele, ND 58482",
+        "status": "closing",
+        "parent_url": "https://hibid.com/catalog/784181"
+      },
+      "source": "adapter:hibid",
+      "missing": [
+        "price",
+        "condition",
+        "variant",
+        "auction.starts_at",
+        "auction.starting_bid",
+        "auction.estimate_low",
+        "auction.estimate_high"
+      ]
+    }
+  }
+}

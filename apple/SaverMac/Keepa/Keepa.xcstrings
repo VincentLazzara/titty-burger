@@ -1,0 +1,14 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "A Keepa API key is saved on this Mac." : {},
+    "Keepa API key" : {},
+    "Keepa price history" : {},
+    "Paste your key" : {},
+    "Remove Key" : {},
+    "Save Key" : {},
+    "Saver could not change the key in the keychain. Try again." : {},
+    "With a Keepa API key, Saver gets the price history of your saved Amazon items from Keepa, one time each day for each item that you open. Keepa sells keys from €49 a month. The key stays in the keychain of this Mac and does not sync." : {}
+  },
+  "version" : "1.0"
+}

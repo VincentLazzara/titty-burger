@@ -1,0 +1,434 @@
+{
+  "description": "Tag rule application (docs/dev-plan/02, tag_rules and item_tags). Each case starts with an empty library that holds the collections below and the rules the case lists.",
+  "rules_apply": [
+    "item_created: every enabled, not deleted rule with match_kind domain or type that matches the new item.",
+    "added_to_collection: every enabled, not deleted rule with match_kind collection whose match_value is that collection id. The item already exists, so domain and type rules do not apply again.",
+    "domain: see domain_match in url-normalization.json. type: match_value equals items.type exactly. collection: match_value is the collection id.",
+    "A rule adds one item_tags row: id = uuid_v5(NS_RULE_TAG, item_id + ':' + rule_id) (uuid-namespaces.json), tag = the rule's tag as written, tag_norm per tag-norm-cases.json, source = rule, rule_id = the rule id.",
+    "When a row with that id exists, live or removed, nothing changes. So a rule tag that the user removed is never added again.",
+    "Existing user tags do not change the result: rule application reads only the item, the rules and the ids of existing rule rows."
+  ],
+  "case_fields": {
+    "event": "item_created or added_to_collection",
+    "item": "the new item (item_created) or the item being added (added_to_collection)",
+    "collection": "added_to_collection: key in collections",
+    "rules": "keys in rules that exist for this case",
+    "removed": "keys in rules whose rule tag for this item exists and was removed before the event",
+    "expect": "the live rule-added rows after the event, sorted by rule key; id uses item_id"
+  },
+  "item_id": "01920000-0000-7000-8000-0000000000a1",
+  "collections": {
+    "home": "01920000-0000-7000-8000-0000000000c1",
+    "office": "01920000-0000-7000-8000-0000000000c2"
+  },
+  "rules": {
+    "example_domain": {
+      "id": "01920000-0000-7000-8000-000000000101",
+      "match_kind": "domain",
+      "match_value": "example.com",
+      "tag": "Example",
+      "enabled": true,
+      "deleted": false
+    },
+    "shop_subdomain": {
+      "id": "01920000-0000-7000-8000-000000000102",
+      "match_kind": "domain",
+      "match_value": "shop.example.com",
+      "tag": "Example shop",
+      "enabled": true,
+      "deleted": false
+    },
+    "messy_domain": {
+      "id": "01920000-0000-7000-8000-000000000103",
+      "match_kind": "domain",
+      "match_value": " WWW.Example.COM. ",
+      "tag": "Messy",
+      "enabled": true,
+      "deleted": false
+    },
+    "pasted_domain": {
+      "id": "01920000-0000-7000-8000-000000000104",
+      "match_kind": "domain",
+      "match_value": "https://www.example.com/lamps",
+      "tag": "Pasted",
+      "enabled": true,
+      "deleted": false
+    },
+    "auction_type": {
+      "id": "01920000-0000-7000-8000-000000000105",
+      "match_kind": "type",
+      "match_value": "auction",
+      "tag": "Auctions",
+      "enabled": true,
+      "deleted": false
+    },
+    "image_type": {
+      "id": "01920000-0000-7000-8000-000000000106",
+      "match_kind": "type",
+      "match_value": "image",
+      "tag": "Mid Century",
+      "enabled": true,
+      "deleted": false
+    },
+    "home_collection": {
+      "id": "01920000-0000-7000-8000-000000000107",
+      "match_kind": "collection",
+      "match_value": "01920000-0000-7000-8000-0000000000c1",
+      "tag": "Home",
+      "enabled": true,
+      "deleted": false
+    },
+    "disabled_type": {
+      "id": "01920000-0000-7000-8000-000000000108",
+      "match_kind": "type",
+      "match_value": "image",
+      "tag": "Off",
+      "enabled": false,
+      "deleted": false
+    },
+    "deleted_type": {
+      "id": "01920000-0000-7000-8000-000000000109",
+      "match_kind": "type",
+      "match_value": "image",
+      "tag": "Gone",
+      "deleted": true,
+      "enabled": true
+    }
+  },
+  "cases": [
+    {
+      "name": "domain rule: equal host",
+      "event": "item_created",
+      "item": {
+        "type": "link",
+        "source_domain": "example.com"
+      },
+      "rules": [
+        "example_domain"
+      ],
+      "expect": [
+        {
+          "rule": "example_domain",
+          "id": "4b809274-0123-5830-a129-07f1ff0ac4b4",
+          "tag": "Example",
+          "tag_norm": "example"
+        }
+      ]
+    },
+    {
+      "name": "domain rule: subdomain of the host",
+      "event": "item_created",
+      "item": {
+        "type": "link",
+        "source_domain": "shop.example.com"
+      },
+      "rules": [
+        "example_domain"
+      ],
+      "expect": [
+        {
+          "rule": "example_domain",
+          "id": "4b809274-0123-5830-a129-07f1ff0ac4b4",
+          "tag": "Example",
+          "tag_norm": "example"
+        }
+      ]
+    },
+    {
+      "name": "domain rule: deeper subdomain",
+      "event": "item_created",
+      "item": {
+        "type": "link",
+        "source_domain": "a.b.example.com"
+      },
+      "rules": [
+        "example_domain"
+      ],
+      "expect": [
+        {
+          "rule": "example_domain",
+          "id": "4b809274-0123-5830-a129-07f1ff0ac4b4",
+          "tag": "Example",
+          "tag_norm": "example"
+        }
+      ]
+    },
+    {
+      "name": "domain rule: same suffix without a dot does not match",
+      "event": "item_created",
+      "item": {
+        "type": "link",
+        "source_domain": "badexample.com"
+      },
+      "rules": [
+        "example_domain"
+      ],
+      "expect": []
+    },
+    {
+      "name": "domain rule: the parent host does not match a subdomain rule",
+      "event": "item_created",
+      "item": {
+        "type": "link",
+        "source_domain": "example.com"
+      },
+      "rules": [
+        "shop_subdomain"
+      ],
+      "expect": []
+    },
+    {
+      "name": "domain rule: match_value is normalized",
+      "event": "item_created",
+      "item": {
+        "type": "link",
+        "source_domain": "example.com"
+      },
+      "rules": [
+        "messy_domain"
+      ],
+      "expect": [
+        {
+          "rule": "messy_domain",
+          "id": "811ef84f-b1cb-5611-b3f1-b86dc894e775",
+          "tag": "Messy",
+          "tag_norm": "messy"
+        }
+      ]
+    },
+    {
+      "name": "domain rule: a pasted URL as match_value",
+      "event": "item_created",
+      "item": {
+        "type": "link",
+        "source_domain": "shop.example.com"
+      },
+      "rules": [
+        "pasted_domain"
+      ],
+      "expect": [
+        {
+          "rule": "pasted_domain",
+          "id": "a69eb5c0-505e-59f7-b754-8044d486a753",
+          "tag": "Pasted",
+          "tag_norm": "pasted"
+        }
+      ]
+    },
+    {
+      "name": "domain rule: source_domain is normalized too",
+      "event": "item_created",
+      "item": {
+        "type": "link",
+        "source_domain": "Shop.Example.COM."
+      },
+      "rules": [
+        "example_domain"
+      ],
+      "expect": [
+        {
+          "rule": "example_domain",
+          "id": "4b809274-0123-5830-a129-07f1ff0ac4b4",
+          "tag": "Example",
+          "tag_norm": "example"
+        }
+      ]
+    },
+    {
+      "name": "domain rule: an item without source_domain",
+      "event": "item_created",
+      "item": {
+        "type": "note",
+        "source_domain": null
+      },
+      "rules": [
+        "example_domain"
+      ],
+      "expect": []
+    },
+    {
+      "name": "type rule matches",
+      "event": "item_created",
+      "item": {
+        "type": "auction",
+        "source_domain": "hibid.com"
+      },
+      "rules": [
+        "auction_type"
+      ],
+      "expect": [
+        {
+          "rule": "auction_type",
+          "id": "c297ab9d-9647-5a9a-9608-5470408f0c1b",
+          "tag": "Auctions",
+          "tag_norm": "auctions"
+        }
+      ]
+    },
+    {
+      "name": "type rule does not match another type",
+      "event": "item_created",
+      "item": {
+        "type": "product",
+        "source_domain": "hibid.com"
+      },
+      "rules": [
+        "auction_type"
+      ],
+      "expect": []
+    },
+    {
+      "name": "display form kept, tag_norm normalized",
+      "event": "item_created",
+      "item": {
+        "type": "image",
+        "source_domain": "example.com"
+      },
+      "rules": [
+        "image_type"
+      ],
+      "expect": [
+        {
+          "rule": "image_type",
+          "id": "2bc6c910-2c77-566e-9009-b85f1f9526c9",
+          "tag": "Mid Century",
+          "tag_norm": "mid century"
+        }
+      ]
+    },
+    {
+      "name": "domain and type rules both apply",
+      "event": "item_created",
+      "item": {
+        "type": "image",
+        "source_domain": "example.com"
+      },
+      "rules": [
+        "example_domain",
+        "image_type",
+        "auction_type"
+      ],
+      "expect": [
+        {
+          "rule": "example_domain",
+          "id": "4b809274-0123-5830-a129-07f1ff0ac4b4",
+          "tag": "Example",
+          "tag_norm": "example"
+        },
+        {
+          "rule": "image_type",
+          "id": "2bc6c910-2c77-566e-9009-b85f1f9526c9",
+          "tag": "Mid Century",
+          "tag_norm": "mid century"
+        }
+      ]
+    },
+    {
+      "name": "a disabled rule does not apply",
+      "event": "item_created",
+      "item": {
+        "type": "image",
+        "source_domain": "example.com"
+      },
+      "rules": [
+        "disabled_type"
+      ],
+      "expect": []
+    },
+    {
+      "name": "a deleted rule does not apply",
+      "event": "item_created",
+      "item": {
+        "type": "image",
+        "source_domain": "example.com"
+      },
+      "rules": [
+        "deleted_type"
+      ],
+      "expect": []
+    },
+    {
+      "name": "collection rules do not apply on create",
+      "event": "item_created",
+      "item": {
+        "type": "image",
+        "source_domain": "example.com"
+      },
+      "rules": [
+        "home_collection"
+      ],
+      "expect": []
+    },
+    {
+      "name": "collection rule applies when the item is added to its collection",
+      "event": "added_to_collection",
+      "collection": "home",
+      "item": {
+        "type": "image",
+        "source_domain": "example.com"
+      },
+      "rules": [
+        "home_collection"
+      ],
+      "expect": [
+        {
+          "rule": "home_collection",
+          "id": "0e2ff91e-6eac-59ee-a4e3-3314a8efd7e2",
+          "tag": "Home",
+          "tag_norm": "home"
+        }
+      ]
+    },
+    {
+      "name": "collection rule: another collection",
+      "event": "added_to_collection",
+      "collection": "office",
+      "item": {
+        "type": "image",
+        "source_domain": "example.com"
+      },
+      "rules": [
+        "home_collection"
+      ],
+      "expect": []
+    },
+    {
+      "name": "adding to a collection does not apply domain or type rules",
+      "event": "added_to_collection",
+      "collection": "home",
+      "item": {
+        "type": "image",
+        "source_domain": "example.com"
+      },
+      "rules": [
+        "home_collection",
+        "example_domain",
+        "image_type"
+      ],
+      "expect": [
+        {
+          "rule": "home_collection",
+          "id": "0e2ff91e-6eac-59ee-a4e3-3314a8efd7e2",
+          "tag": "Home",
+          "tag_norm": "home"
+        }
+      ]
+    },
+    {
+      "name": "a rule tag the user removed is not added again",
+      "event": "added_to_collection",
+      "collection": "home",
+      "item": {
+        "type": "image",
+        "source_domain": "example.com"
+      },
+      "rules": [
+        "home_collection"
+      ],
+      "removed": [
+        "home_collection"
+      ],
+      "expect": []
+    }
+  ]
+}

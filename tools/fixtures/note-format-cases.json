@@ -1,0 +1,178 @@
+{
+  "description": "WP-10.25 (ADR-0017, R-30): the Markdown a formatting operation writes into a note's body_md. SaverCore's NoteFormatting is the reference for the formats its bar has (cases with 'mac'); the web notebook must write the same markers. 'text' is the note before the operation. 'mac' lists NoteFormatting operations in order, each with its UTF-16 selection in the source text (NoteFormatTests.swift: NoteFormatFixtureTests). 'web' lists the notebook's operations on the rendered text, selections as offsets in the text the user sees, markers excluded (vitest:notebook_editor); every case's 'expected' parses and writes back byte for byte, and the notebook's own writer makes exactly 'expected' from it (vitest:note_markdown). 'styles' are the span kinds SaverCore's NoteStyling finds in 'expected', so the Mac shows what the web wrote. Cases without 'mac' are formats the Mac bar has no button for; the Mac shows them as Markdown source.",
+  "cases": [
+    {
+      "id": "bold",
+      "text": "hello world",
+      "mac": [{ "format": "bold", "start": 0, "end": 5 }],
+      "web": [{ "op": "bold", "from": 0, "to": 5 }],
+      "expected": "**hello** world",
+      "styles": ["bold"]
+    },
+    {
+      "id": "bold_keeps_spaces_outside",
+      "text": "hello world",
+      "mac": [{ "format": "bold", "start": 0, "end": 6 }],
+      "web": [{ "op": "bold", "from": 0, "to": 6 }],
+      "expected": "**hello** world",
+      "styles": ["bold"]
+    },
+    {
+      "id": "bold_off",
+      "text": "**hello** world",
+      "mac": [{ "format": "bold", "start": 2, "end": 7 }],
+      "web": [{ "op": "bold", "from": 0, "to": 5 }],
+      "expected": "hello world",
+      "styles": []
+    },
+    {
+      "id": "italic",
+      "text": "a quiet room",
+      "mac": [{ "format": "italic", "start": 2, "end": 7 }],
+      "web": [{ "op": "italic", "from": 2, "to": 7 }],
+      "expected": "a _quiet_ room",
+      "styles": ["italic"]
+    },
+    {
+      "id": "italic_off",
+      "text": "a _quiet_ room",
+      "mac": [{ "format": "italic", "start": 3, "end": 8 }],
+      "web": [{ "op": "italic", "from": 2, "to": 7 }],
+      "expected": "a quiet room",
+      "styles": []
+    },
+    {
+      "id": "bold_then_italic",
+      "text": "hello",
+      "mac": [
+        { "format": "bold", "start": 0, "end": 5 },
+        { "format": "italic", "start": 2, "end": 7 }
+      ],
+      "web": [
+        { "op": "bold", "from": 0, "to": 5 },
+        { "op": "italic", "from": 0, "to": 5 }
+      ],
+      "expected": "**_hello_**",
+      "styles": ["bold"]
+    },
+    {
+      "id": "heading",
+      "text": "Packing",
+      "mac": [{ "format": "heading", "start": 0, "end": 0 }],
+      "web": [{ "op": "heading", "level": 1, "from": 0, "to": 0 }],
+      "expected": "# Packing",
+      "styles": ["heading1"]
+    },
+    {
+      "id": "heading_off",
+      "text": "# Packing",
+      "mac": [{ "format": "heading", "start": 4, "end": 4 }],
+      "web": [{ "op": "heading", "level": 1, "from": 0, "to": 0 }],
+      "expected": "Packing",
+      "styles": []
+    },
+    {
+      "id": "bullets",
+      "text": "socks",
+      "mac": [{ "format": "bullets", "start": 0, "end": 0 }],
+      "web": [{ "op": "bullets", "from": 0, "to": 0 }],
+      "expected": "- socks",
+      "styles": ["markup"]
+    },
+    {
+      "id": "bullets_off",
+      "text": "- socks",
+      "mac": [{ "format": "bullets", "start": 3, "end": 3 }],
+      "web": [{ "op": "bullets", "from": 0, "to": 0 }],
+      "expected": "socks",
+      "styles": []
+    },
+    {
+      "id": "numbers",
+      "text": "socks",
+      "mac": [{ "format": "numbers", "start": 0, "end": 0 }],
+      "web": [{ "op": "numbers", "from": 0, "to": 0 }],
+      "expected": "1. socks",
+      "styles": ["markup"]
+    },
+    {
+      "id": "code_block",
+      "text": "let x = 1",
+      "mac": [{ "format": "code", "start": 0, "end": 9 }],
+      "web": [{ "op": "code_block", "from": 0, "to": 0 }],
+      "expected": "```\nlet x = 1\n```",
+      "styles": ["codeBlock"]
+    },
+    {
+      "id": "link",
+      "text": "see example",
+      "mac": [{ "format": "link", "start": 4, "end": 11 }],
+      "web": [{ "op": "link", "href": "https://", "from": 4, "to": 11 }],
+      "expected": "see [example](https://)",
+      "styles": ["link"]
+    },
+    {
+      "id": "heading_2",
+      "text": "This week",
+      "web": [{ "op": "heading", "level": 2, "from": 0, "to": 0 }],
+      "expected": "## This week",
+      "styles": ["heading2"]
+    },
+    {
+      "id": "heading_3",
+      "text": "Monday",
+      "web": [{ "op": "heading", "level": 3, "from": 0, "to": 0 }],
+      "expected": "### Monday",
+      "styles": ["heading3"]
+    },
+    {
+      "id": "heading_4",
+      "text": "Errands",
+      "web": [{ "op": "heading", "level": 4, "from": 0, "to": 0 }],
+      "expected": "#### Errands",
+      "styles": ["heading4"]
+    },
+    {
+      "id": "strike",
+      "text": "old price",
+      "web": [{ "op": "strike", "from": 0, "to": 3 }],
+      "expected": "~~old~~ price",
+      "styles": []
+    },
+    {
+      "id": "inline_code",
+      "text": "run make test",
+      "web": [{ "op": "code", "from": 4, "to": 13 }],
+      "expected": "run `make test`",
+      "styles": ["inlineCode"]
+    },
+    {
+      "id": "todo",
+      "text": "call the framer",
+      "web": [{ "op": "todo", "from": 0, "to": 0 }],
+      "expected": "- [ ] call the framer",
+      "styles": ["markup"]
+    },
+    {
+      "id": "todo_done",
+      "text": "- [ ] call the framer",
+      "web": [{ "op": "check", "from": 0, "to": 0 }],
+      "expected": "- [x] call the framer",
+      "styles": ["markup"]
+    },
+    {
+      "id": "quote",
+      "text": "less, but better",
+      "web": [{ "op": "quote", "from": 0, "to": 0 }],
+      "expected": "> less, but better",
+      "styles": []
+    },
+    {
+      "id": "divider",
+      "text": "above",
+      "web": [{ "op": "divider", "from": 5, "to": 5 }],
+      "expected": "above\n\n---",
+      "styles": []
+    }
+  ]
+}

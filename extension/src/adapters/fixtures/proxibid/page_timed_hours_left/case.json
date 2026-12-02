@@ -1,0 +1,62 @@
+{
+  "description": "Recorded 2026-10-12, rendered DOM. Open timed lot about 3 h before its close. The page script removed the exact per-lot seconds; the end comes from the shown \"2 Hours 48 Minutes\" and now (minute resolution, lower bound). The page-wide countdown (auction end) is not the lot end.",
+  "url": "https://www.proxibid.com/estate-personal-property/sporting-goods/Collection-of-Books-on-Lures/lotInformation/103163034",
+  "time_zone": "America/New_York",
+  "mode": "page",
+  "now": "2026-10-12T21:29:25.051Z",
+  "response_at": "2026-10-12T21:29:01.942Z",
+  "expected": {
+    "site": "proxibid",
+    "kind": "auction",
+    "url": "https://www.proxibid.com/estate-personal-property/sporting-goods/Collection-of-Books-on-Lures/lotInformation/103163034",
+    "listing_id": "103163034",
+    "title": "Collection of Books on Lures",
+    "images": [
+      "https://images.proxibid.com/AuctionImages/993/301919/FullSize/239-1.jpg",
+      "https://images.proxibid.com/AuctionImages/993/301919/FullSize/239-2.jpg",
+      "https://images.proxibid.com/AuctionImages/993/301919/FullSize/239-3.jpg",
+      "https://images.proxibid.com/AuctionImages/993/301919/FullSize/239-4.jpg",
+      "https://images.proxibid.com/AuctionImages/993/301919/FullSize/239-5.jpg",
+      "https://images.proxibid.com/AuctionImages/993/301919/FullSize/239-6.jpg"
+    ],
+    "price": null,
+    "shop": null,
+    "condition": null,
+    "variant": null,
+    "category": null,
+    "auction": {
+      "kind": "timed",
+      "house": "Pacific Auction Companies",
+      "auction_title": "October Field & Stream I 2026",
+      "lot_number": "239",
+      "starts_at": null,
+      "ends_at": "2026-10-13T00:17:25Z",
+      "tz_assumed": false,
+      "current_bid": {
+        "amount": 18,
+        "currency": "USD"
+      },
+      "starting_bid": null,
+      "bid_count": null,
+      "estimate_low": null,
+      "estimate_high": null,
+      "buyers_premium_pct": 18,
+      "pickup_location": "4315 S Lincoln Ave, Loveland, CO 80537",
+      "status": "open",
+      "parent_url": null
+    },
+    "source": "adapter:proxibid",
+    "missing": [
+      "price",
+      "shop",
+      "condition",
+      "variant",
+      "category",
+      "auction.starts_at",
+      "auction.starting_bid",
+      "auction.bid_count",
+      "auction.estimate_low",
+      "auction.estimate_high"
+    ]
+  }
+}

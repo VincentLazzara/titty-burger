@@ -1,0 +1,53 @@
+:root {
+  color-scheme: light dark;
+  font:
+    14px/1.45 system-ui,
+    sans-serif;
+}
+body {
+  margin: 0;
+}
+main {
+  max-width: 40rem;
+  margin: 0 auto;
+  padding: 1.5rem;
+}
+h1 {
+  font-size: 1.4rem;
+}
+h2 {
+  font-size: 1.1rem;
+  margin-top: 2rem;
+}
+section > * + * {
+  margin-top: 0.5rem;
+}
+label {
+  display: block;
+}
+.help {
+  color: GrayText;
+  margin-top: 0.25rem;
+}
+.notice {
+  padding: 0.5rem 0.75rem;
+  border-left: 3px solid Highlight;
+}
+.row {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  flex-wrap: wrap;
+}
+fieldset {
+  border: 0;
+  padding: 0;
+  margin: 0;
+}
+fieldset > * + * {
+  margin-top: 0.75rem;
+}
+ul.plain {
+  list-style: none;
+  padding: 0;
+}

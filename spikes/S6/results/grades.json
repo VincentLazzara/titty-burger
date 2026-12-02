@@ -1,0 +1,32 @@
+{
+  "rubric": {
+    "5": "Catalog-ready as is.",
+    "4": "Small defect that the cleanup step removes without touching the subject (specks, light haze, small interior holes, soft edge). Also the cap when a mannequin or stand stays in the cut-out.",
+    "3": "Visible defect that cleanup does not fix: a second object or a chunk of background kept, or a small part of the subject clipped.",
+    "2": "Large defect: a major part of the item missing, or a large background area kept.",
+    "1": "Failure: subject lost or wrong subject. The mask guard (area under 5% or over 95%) would trip."
+  },
+  "grader": "Claude (WP-0.2 agent) from results/sheets/*.jpg, not the user",
+  "grades": {
+    "furn-01-leather-chair": {"birefnet-general-lite": [5, "Clean; thin legs and spindles intact."], "isnet-general-use": [5, "Same."]},
+    "furn-02-easy-chair": {"birefnet-general-lite": [5, "Clean, incl. claw feet."], "isnet-general-use": [4, "Yellow haze and shadow smears around the feet."]},
+    "furn-03-coffee-table": {"birefnet-general-lite": [5, "Clean; castors intact."], "isnet-general-use": [5, "Same."]},
+    "furn-04-side-chair": {"birefnet-general-lite": [5, "Clean."], "isnet-general-use": [5, "Same."]},
+    "shoe-01-puma-suede": {"birefnet-general-lite": [5, "Clean."], "isnet-general-use": [4, "Stray table-seam sliver in the top-right corner."]},
+    "shoe-02-adidas-sl72": {"birefnet-general-lite": [5, "Clean; gum sole teeth intact."], "isnet-general-use": [4, "Grey sliver at the top-left (table edge)."]},
+    "shoe-03-white-boots": {"birefnet-general-lite": [5, "Clean on a strong vignette."], "isnet-general-use": [3, "Dark book spines and a red streak kept behind the boots."]},
+    "cloth-01-mink-jacket": {"birefnet-general-lite": [4, "Clean fur edge; mannequin head and legs kept."], "isnet-general-use": [4, "Mannequin head kept; soft dark halo on the hood."]},
+    "cloth-02-silk-jacket": {"birefnet-general-lite": [4, "Clean; wooden stand and mannequin neck kept."], "isnet-general-use": [3, "Stand kept; haze left of the sleeve; shadow smear right of the hem."]},
+    "cloth-03-fox-jacket": {"birefnet-general-lite": [4, "Soft natural fur edge; mannequin head and white trousers kept."], "isnet-general-use": [4, "Same content kept; slightly harder fur edge."]},
+    "small-01-silver-teapot": {"birefnet-general-lite": [5, "Clean; reflective silver intact."], "isnet-general-use": [5, "Same."]},
+    "small-02-painted-teapot": {"birefnet-general-lite": [5, "Clean."], "isnet-general-use": [5, "Same."]},
+    "small-03-watch": {"birefnet-general-lite": [2, "Black leather strap dropped; only the case and lugs remain."], "isnet-general-use": [2, "Strap kept only as a see-through ghost; grey haze above the case."]},
+    "small-04-duck-mug": {"birefnet-general-lite": [5, "Clean; handle opening kept transparent."], "isnet-general-use": [4, "Three see-through holes in the duck wing (small-hole fill repairs them)."]},
+    "small-05-vase": {"birefnet-general-lite": [5, "Clean."], "isnet-general-use": [5, "Same."]},
+    "clutter-01-nike-hightops": {"birefnet-general-lite": [5, "Clean on a wood floor; laces intact."], "isnet-general-use": [5, "Same."]},
+    "clutter-02-sneakers-rug": {"birefnet-general-lite": [4, "Orange specks of the blurred second shoe float above the shoe (largest-part filter removes them)."], "isnet-general-use": [3, "Grey haze above the shoe and rug colour smeared along the sole edge."]},
+    "clutter-03-red-chair": {"birefnet-general-lite": [3, "Second chair behind the item kept; clean edges."], "isnet-general-use": [3, "Second chair kept, plus table bits between the slats and a blob at the bottom."]},
+    "clutter-04-market-bag": {"birefnet-general-lite": [2, "Bite out of the bag front (8.3% of the image, about 14% of the bag); the holding hand and wall kept (12.5% of the image, not in the isnet mask)."], "isnet-general-use": [3, "Bag complete; fragments of the stall (wood, cream strap) kept at the lower corners."]},
+    "clutter-05-library-lamp": {"birefnet-general-lite": [5, "Lamp, shade and tripod base isolated; table and tin dropped."], "isnet-general-use": [3, "Table surface haze, photo frame and red tin kept."]}
+  }
+}

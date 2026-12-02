@@ -1,0 +1,29 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "Matches: %lld": {},
+    "Captions": {},
+    "Captions, %@": {},
+    "No match in this text": {},
+    "No text version is possible for this video": {},
+    "No text version of this video": {},
+    "Open the video": {},
+    "Open the video at %@": {},
+    "Saver downloads it when this Mac is online.": {},
+    "Saver is making the text version": {},
+    "Search this text": {},
+    "Speech recognition": {},
+    "Speech recognition, %@": {},
+    "Text only — the video is not saved": {},
+    "The text is not on this Mac yet": {},
+    "The text version could not be made": {},
+    "The video link is saved.": {},
+    "The video link is saved. Saver has not made a text version.": {},
+    "This can take a few minutes. The text shows here when it is ready.": {},
+    "This text version cannot be read": {},
+    "This text version has no words": {},
+    "Try again": {},
+    "Update Saver, then open this video again.": {}
+  },
+  "version": "1.0"
+}

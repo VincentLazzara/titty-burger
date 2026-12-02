@@ -1,0 +1,55 @@
+{
+  "id": "test12_three_devices_first_offline",
+  "covers": ["TEST-12", "SYS-02", "SYS-03"],
+  "description": "Two Macs and an iPhone on one account. The first Mac saves a product with images, a note, a tag and a collection, uploads, and goes offline for good. The worker polishes the image while it is off. The other devices get the same item, images (original and polished), note, tag and collection, and keep working with each other.",
+  "users": ["A"],
+  "devices": [
+    { "name": "mac1", "user": "A", "platform": "mac" },
+    { "name": "mac2", "user": "A", "platform": "mac" },
+    { "name": "iphone", "user": "A", "platform": "ios" }
+  ],
+  "steps": [
+    { "device": "mac1", "do": "create", "entity": "items", "ref": "item1", "fields": { "type": "product", "title": "Walnut side table", "source_url": "https://shop.example/table", "source_domain": "shop.example" } },
+    { "device": "mac1", "do": "create", "entity": "product_details", "ref": "item1", "fields": { "site": "generic", "price": 120, "currency": "USD" } },
+    { "device": "mac1", "do": "attach_asset", "item": "item1", "ref": "orig1", "role": "original", "content": "walnut table original", "cover": true },
+    { "device": "mac1", "do": "attach_asset", "item": "item1", "ref": "thumb1", "role": "thumbnail", "content": "walnut table thumbnail" },
+    { "device": "mac1", "do": "edit_note", "item": "item1", "body": "Check the drawer", "ref": "rev1" },
+    { "device": "mac1", "do": "add_tag", "item": "item1", "tag": "walnut", "ref": "tag1" },
+    { "device": "mac1", "do": "create", "entity": "collections", "ref": "coll1", "fields": { "name": "Living room", "sort_key": "a0" } },
+    { "device": "mac1", "do": "add_to_collection", "item": "item1", "collection": "coll1", "ref": "member1" },
+    { "device": "mac1", "do": "sync" },
+    { "device": "mac1", "do": "upload" },
+    { "device": "mac1", "do": "offline" },
+    { "do": "worker", "queue": "polish", "action": "claim", "result": { "claimed": 1 } },
+    { "do": "worker", "queue": "polish", "action": "complete", "item": "item1", "result": { "status": "done" } },
+    { "device": "mac2", "do": "sync" },
+    { "device": "iphone", "do": "sync" },
+    { "device": "mac2", "do": "download" },
+    { "device": "iphone", "do": "download" },
+    {
+      "do": "check",
+      "expect": [
+        { "device": ["mac2", "iphone"], "entity": "items", "ref": "item1", "deleted": false, "fields": { "title": "Walnut side table", "body_md": "Check the drawer", "cover_asset_id": { "$ref": "orig1" } } },
+        { "device": ["mac2", "iphone"], "entity": "product_details", "ref": "item1", "fields": { "polish_state": "ready", "price": 120 } },
+        { "device": ["mac2", "iphone"], "item": "item1", "tags": ["walnut"], "collections": ["coll1"], "leaves": 1, "content": "complete_here", "sync": "synced" },
+        { "device": ["mac2", "iphone"], "ref": "orig1", "asset_state": "uploaded", "local_bytes": true },
+        { "device": ["mac2", "iphone"], "entity": "assets", "where": { "item_id": { "$ref": "item1" }, "role": "polished" }, "count": 1, "asset_state": "uploaded", "local_bytes": true, "fields": { "acquisition": "worker" } }
+      ]
+    },
+    { "device": "mac2", "do": "update", "entity": "items", "ref": "item1", "fields": { "title": "Walnut side table, measured" } },
+    { "device": "iphone", "do": "add_tag", "item": "item1", "tag": "living room", "ref": "tag2" },
+    { "device": "mac2", "do": "create", "entity": "items", "ref": "item2", "fields": { "type": "link", "title": "Lamp idea", "source_url": "https://lamps.example/idea" } },
+    { "device": "mac2", "do": "sync" },
+    { "device": "iphone", "do": "sync" },
+    { "device": "mac2", "do": "sync" }
+  ],
+  "expect": [
+    { "device": ["mac2", "iphone"], "entity": "items", "ref": "item1", "fields": { "title": "Walnut side table, measured" } },
+    { "device": ["mac2", "iphone"], "item": "item1", "tags": ["living room", "walnut"] },
+    { "device": ["mac2", "iphone"], "entity": "items", "ref": "item2", "deleted": false, "fields": { "title": "Lamp idea" } },
+    { "device": "mac1", "entity": "items", "ref": "item1", "fields": { "title": "Walnut side table" } },
+    { "device": "mac1", "entity": "items", "ref": "item2", "absent": true },
+    { "device": "*", "outbox_empty": true },
+    { "device": "*", "needs_attention": 0 }
+  ]
+}
