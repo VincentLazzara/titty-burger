@@ -1,4 +1,6 @@
 # titty-burger
+
+![titty-burger](assets/hero.png)
 will eventually add a hidden tab for porn
 
 
